@@ -3171,7 +3171,7 @@ function drawGuide(){ const g = $('#gl'); if (!g || getComputedStyle(g.parentNod
   g.innerHTML = GUIDE.map(([k, i, n, d]) => `<button data-a="nav" data-v="${k}" aria-current="${cur === k}"><i>${ic(i)}</i><span><b>${n}</b><small>${d}</small></span></button>`).join(''); }
 function nav(k){ stopTimers(); trEv('view', k); if (ROOT[k]) { UI.tab = k; UI.stack = []; } else if (PUSH[k]) { UI.tab = 'home'; UI.stack = [{s:k}]; if (k === 'scout') UI.sc = null; if (k === 'book') UI.bk = null; } render(true); }
 function setBanner(){ const b = $('#banner'), s = $('#bkst');
-  const msg = B.readonly ? ['warn', 'You can look around, but this view cannot save. Ask the owner for Contributor access.'] : B.status === 'off' ? ['warn', 'Student concept demo, not an official Tubudd app. What you do stays on this device.'] : null;
+  const msg = B.readonly ? ['warn', 'You can look around, but this view cannot save. Ask the owner for Contributor access.'] : null;
   b.hidden = !msg; if (msg) { b.className = 'banner ' + msg[0]; b.innerHTML = `<i></i>${esc(msg[1])}`; }
   if (s) { s.className = 'bk-st' + (B.status === 'on' && !B.readonly ? ' on' : ''); s.querySelector('span').textContent = B.status === 'on' ? (B.readonly ? 'Backend connected, read-only for you' : `Backend connected`) : B.status === 'off' ? 'Demo mode: what you do stays on this device' : 'Connecting to the backend…'; } }
 
