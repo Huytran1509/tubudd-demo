@@ -7,6 +7,8 @@ A student concept for Tubudd (RMIT Work Integrated Learning project, December 20
 | Tubudd website concept | https://huytran1509.github.io/tubudd-demo/ |
 | Tubudd app | https://huytran1509.github.io/tubudd-demo/app/ |
 | Hanoi Food Map | https://huytran1509.github.io/tubudd-demo/foodmap/ |
+| Partner console (hotel, employer, clinic) | https://huytran1509.github.io/tubudd-demo/partners/ |
+| Buddy app (requests, Academy, answer checks, paid hours) | https://huytran1509.github.io/tubudd-demo/buddy/ |
 
 ## How the demo works
 

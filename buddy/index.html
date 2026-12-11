@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Tubudd Buddy</title>
+<meta name="description" content="The buddy-side app for Tubudd: today's requests with source and consent, the Buddy Academy, answers to re-check, and paid hours. Student concept with sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+:root{color-scheme:light;--o:#FD550A;--o2:#D94400;--g:#015D47;--g2:#014536;--l:#E0F354;--ls:#F4F9D2;--ps:#FFEBDF;--ink:#0B3B2E;--mut:#5F756E;--line:#E3E8E1;--grey:#F4F6F1;--red:#B42318;--k:1}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--g2);color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.stage{height:100%;display:grid;grid-template-columns:minmax(0,400px) auto;justify-content:center;align-items:center;gap:56px;padding:16px max(4vw,16px)}
+.guide{color:#fff}
+.guide .lg{display:flex;align-items:center;gap:10px}.guide .lg img{width:44px}.guide .lg b{font-size:22px;font-weight:800}
+.guide h1{font-size:32px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:14px}
+.guide p{color:#cfe3da;margin-top:10px;font-size:14.5px}
+.gl{display:grid;gap:6px;margin-top:16px}
+.gl button{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:9px 12px;border-radius:14px;border:0;background:rgba(255,255,255,.06);color:#fff}
+.gl button[aria-current=true]{background:rgba(224,243,84,.16)}.gl button[aria-current=true] b{color:var(--l)}
+.gl i{width:36px;height:36px;border-radius:11px;background:var(--o);display:grid;place-items:center}
+.gl b{display:block;font-size:14px}.gl small{display:block;font-size:12px;color:#b9d3c9;line-height:1.4}
+.glinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.glinks a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--l);color:var(--g);font-weight:800;font-size:13px;text-decoration:none}
+.glinks a.w{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.gnote{font-size:12px;color:#9fc0b4;margin-top:12px}
+.dev{width:calc(390px * var(--k));height:calc(844px * var(--k))}
+.phone{position:relative;width:390px;height:844px;transform:scale(var(--k));transform-origin:top left;background:#fff;border-radius:48px;box-shadow:0 0 0 10px #0a1512,0 0 0 11px #2b3a35,0 30px 80px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column}
+.sbar{height:46px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 30px 0 34px;font-size:14px;font-weight:700}
+#scr{flex:1;display:flex;flex-direction:column;min-height:0}
+.body{flex:1;overflow:auto;scrollbar-width:none;padding:14px 16px 28px}
+.body::-webkit-scrollbar{display:none}
+.top{flex:none;display:flex;align-items:center;gap:10px;padding:6px 16px 10px;border-bottom:1px solid var(--line)}
+.top>b{font-size:16px;font-weight:800;flex:1;text-align:center;margin-right:44px}
+.bk{width:44px;height:36px;border-radius:12px;border:0;background:var(--grey);display:grid;place-items:center}
+.tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid var(--line);background:#fff;padding:6px 4px calc(10px + env(safe-area-inset-bottom,0px))}
+.tabs button{display:grid;justify-items:center;gap:2px;border:0;background:none;font-size:11px;font-weight:700;color:var(--mut);padding:4px 0;position:relative}
+.tabs button svg{width:24px;height:24px}
+.tabs button[aria-current=true]{color:var(--o)}
+.tabs .dot{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--o);color:#fff;font-size:10.5px;line-height:17px;padding:0 4px}
+.hh{display:flex;align-items:center;gap:10px}
+.hh img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.hh b{display:block;font-size:18px;font-weight:800;line-height:1.2}.hh small{display:block;font-size:12.5px;color:var(--mut)}
+.hh .on{margin-left:auto}
+.h1{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.h2{font-size:17px;font-weight:800}
+.sm{font-size:13.5px}.mut{color:var(--mut)}
+.sec{margin-top:20px}
+.sech{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--l);color:var(--g);white-space:nowrap}
+.tag.g{background:var(--grey);color:var(--mut)}.tag.o{background:var(--o);color:#fff}.tag.p{background:var(--ps);color:var(--o2)}.tag.r{background:#fde8e6;color:var(--red)}
+.tag svg{width:13px;height:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--g);color:#fff;font-weight:800;font-size:14px}
+.btn.o{background:var(--o)}.btn.l{background:var(--grey);color:var(--ink)}.btn.sm{min-height:36px;padding:0 12px;font-size:12.5px;border-radius:10px}.btn.block{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hero{position:relative;margin:-14px -16px 0;height:150px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(1,40,30,.75))}
+.hero span{position:absolute;left:16px;bottom:12px;z-index:1;color:#fff;font-weight:800;font-size:13px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi div{padding:10px;border-radius:14px;background:var(--grey)}
+.kpi b{display:block;font-size:22px;font-weight:800;line-height:1.1}.kpi small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.rq{padding:12px;border-radius:16px;box-shadow:0 0 0 1px var(--line);margin-top:10px;display:grid;gap:8px}
+.rq.done{opacity:.6}
+.rq .t{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rq b{font-size:15px}
+.rq .sum{font-size:13.5px;line-height:1.45;background:var(--grey);border-radius:12px;padding:8px 10px}
+.rq .sum small{display:block;font-size:11px;font-weight:800;color:var(--mut)}
+.rq .meta{display:flex;gap:6px;flex-wrap:wrap}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:700;background:var(--grey);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.mod{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:16px;border:0;background:#fff;box-shadow:0 0 0 1px var(--line);margin-top:8px;color:var(--ink)}
+.mod i{width:44px;height:44px;border-radius:14px;background:var(--grey);color:var(--g);display:grid;place-items:center}
+.mod.ok i{background:var(--g);color:var(--l)}
+.mod b{display:block;font-size:14.5px}.mod small{display:block;font-size:12px;color:var(--mut)}
+.meter{height:8px;border-radius:4px;background:var(--grey);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--o)}
+.lesson{padding:14px;border-radius:16px;background:var(--ls);font-size:14px;line-height:1.55;margin-top:10px}
+.lesson b{display:block;font-size:12px;color:var(--g);margin-bottom:4px}
+.qz{margin-top:14px}
+.qz>b{display:block;font-size:14.5px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;margin-top:6px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:13.5px;line-height:1.4}
+.opt[aria-pressed=true]{border-color:var(--g);background:var(--ls)}
+.opt.right{border-color:var(--g);background:var(--ls)}.opt.wrong{border-color:var(--red);background:#fde8e6}
+.fb{font-size:12.5px;margin-top:6px;font-weight:700}.fb.ok{color:var(--g)}.fb.no{color:var(--red)}
+.badge{display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:var(--g);color:#fff;margin-top:12px}
+.badge i{width:40px;height:40px;border-radius:50%;background:var(--l);color:var(--g);display:grid;place-items:center}
+.vq{padding:12px;border-radius:16px;box-shadow:0 0 0 1px var(--line);margin-top:10px}
+.vq b{display:block;font-size:14.5px;line-height:1.35}.vq p{font-size:13.5px;line-height:1.5;margin-top:6px;color:var(--ink)}
+.vq .src{font-size:12px;color:var(--mut);margin-top:6px;overflow-wrap:anywhere}
+.in{width:100%;min-height:44px;border:1px solid #BFCBC4;border-radius:12px;padding:8px 12px;background:#fff;font-size:15px}
+textarea.in{min-height:80px;resize:vertical}
+.pay{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.pay b{font-variant-numeric:tabular-nums}
+.pay.t{border-bottom:0;font-weight:800;font-size:15px}
+.rule{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.45;margin-top:8px}
+.rule svg{width:18px;height:18px;color:var(--g);margin-top:1px}
+.bdg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.bdg span{display:flex;gap:8px;align-items:center;padding:10px;border-radius:14px;font-size:12.5px;font-weight:800;line-height:1.25;background:var(--grey);color:var(--mut)}
+.bdg span.on{background:var(--ls);color:var(--g)}
+.bdg i{width:28px;height:28px;border-radius:50%;background:#d6ddd8;color:#fff;display:grid;place-items:center;flex:none}
+.bdg span.on i{background:var(--g)}
+.bdg i svg{width:15px;height:15px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
+.days button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:800}
+.days button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.note{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.45}
+.empty{padding:16px;border-radius:16px;background:var(--grey);text-align:center;font-size:13.5px;color:var(--mut);margin-top:10px}
+.toast{position:absolute;left:16px;right:16px;bottom:92px;z-index:40;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;font-size:13.5px;font-weight:600;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+@media(max-width:959px){html,body{background:#fff}.stage{display:block;padding:0;height:100%}.guide{display:none}.dev{width:100%;height:100%}.phone{width:100%;height:100%;border-radius:0;box-shadow:none;transform:none}.sbar{display:none}}
+</style></head><body>
+<div class="stage">
+ <aside class="guide"><div class="lg"><img src="../app/img/land0.png" alt=""><b>Tubudd Buddy</b></div>
+  <h1>The app buddies use</h1>
+  <p>Requests arrive with a summary, the link that brought the traveller and their consent. Buddies train in the Academy, re-check the answers travellers read, and see every paid hour.</p>
+  <div class="gl" id="gl"></div>
+  <div class="glinks"><a href="../app/">Traveller app</a><a class="w" href="../partners/">Partner console</a></div>
+  <p class="gnote">Student concept for Tubudd (RMIT WIL project, December 2026), not an official Tubudd product. Requests, hours and travellers are sample data. The pay rules are proposals for the pilot.</p></aside>
+ <div class="dev"><div class="phone" id="phone"><div class="sbar"><span>9:41</span><span>5G</span></div><div id="scr"></div><nav class="tabs" id="tabs"></nav><div class="toast" id="toast" role="status"></div></div></div>
+</div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const IC = {today:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', school:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>', verify:'<path d="M12 3l7 3v6c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6z"/><path d="m9 12 2 2 4-4"/>', coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9 9.5h4.5a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3H15"/>', me:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', check:'<path d="m5 12 4.5 4.5L19 7"/>', clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', health:'<path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/>', eye:'<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', shield:'<path d="M12 3l7 3v6c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6z"/>', pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>', back:'<path d="M15 5l-7 7 7 7"/>', warn:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/>', chev:'<path d="m9 6 6 6-6 6"/>'};
+const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k] || ''}</svg>`;
+const MODS = [
+ {k:'visa', n:'Honest visa help', i:'clock', les:['Only Vietnam’s Immigration Department decides on an e-visa. Never promise approval or a time, even when a traveller asks you to.', 'The official portals are evisa.gov.vn and thithucdientu.gov.vn. When a traveller paid somewhere else, check the address with them in the Visa site check.', 'Tubudd charges a service fee on top of the government fee. Say both amounts before anything is paid.'],
+  q:[['A traveller asks if you can guarantee the visa by Friday. What do you say?', ['Yes, for an extra fee.', 'Nobody can guarantee approval or timing. I can help check the application and plan B.', 'Probably yes, it is usually fast.'], 1], ['Which address is an official e-visa portal?', ['evisa.gov.vn', 'vietnam-evisa.org', 'evisa-vietnam.com'], 0], ['What should a traveller see before paying Tubudd?', ['Only the total.', 'The government fee and Tubudd’s service fee, shown separately.', 'Nothing until the visa arrives.'], 1]]},
+ {k:'health', n:'Hospital visits', i:'health', les:['Translate exactly what the doctor and the patient say. Never add your own medical opinion.', 'Ask before you enter the consultation room, and leave when the doctor or the patient asks.', 'Medical papers stay with the patient. Never photograph them into a chat. In an emergency call 115 first.'],
+  q:[['The doctor asks you what you think the patient should do. What do you do?', ['Give your honest opinion.', 'Translate the question to the patient and give no advice of your own.', 'Tell the doctor what most people choose.'], 1], ['Which number calls an ambulance in Vietnam?', ['113', '114', '115'], 2], ['A patient sends a photo of test results in the chat. What do you do?', ['Save it for the next visit.', 'Ask them not to send medical papers in the chat and to show them at the desk instead.', 'Forward it to the clinic.'], 1]]},
+ {k:'privacy', n:'Privacy and consent', i:'eye', les:['Vietnam’s personal data law has applied since 1 January 2026, and consent is the default. Each chat records whether the traveller agreed.', 'Passports, visas and medical papers never go into the AI assistant, and never into a chat summary.', 'Partners see counts and steps, never chats. If a partner asks what a guest said, the answer is no.'],
+  q:[['A traveller answered No to keeping the chat. What happens?', ['The chat is kept for 90 days anyway.', 'The chat is deleted and only a count that a tool was used remains.', 'The buddy keeps a copy.'], 1], ['Can you paste a passport number into the AI assistant to save time?', ['Yes, if the traveller agreed to the chat.', 'No, passports never go into the AI.', 'Only the last four digits.'], 1], ['The partner hotel asks what its guest booked and said. What can you share?', ['The booking count only, never the chat.', 'The full chat, because the hotel sent the guest.', 'The guest’s phone number.'], 0]]},
+ {k:'safety', n:'Safety and limits', i:'shield', les:['Meet in a public place the first time, and share your live location with the Buddy Desk on night jobs.', 'You can end a job that feels unsafe. Tell the Desk, and the time you worked is still paid.', 'Emergency numbers in Vietnam are 113 for the police, 114 for fire and 115 for an ambulance.'],
+  q:[['Which number calls the police in Vietnam?', ['113', '114', '115'], 0], ['A traveller asks you to carry a package through the airport for them. What do you do?', ['Do it if they pay extra.', 'Decline and tell the Buddy Desk.', 'Check what is inside first.'], 1], ['A job starts to feel unsafe. What happens to your pay if you leave?', ['You lose the whole job.', 'You tell the Desk and the time you worked is paid.', 'You pay a fine.'], 1]]},
+ {k:'answer', n:'Writing a checked answer', i:'pen', les:['Answer the question in the first sentence, in plain words.', 'Link the official source, and put your name and the date on it.', 'Say what a buddy cannot do. That is what makes the answer trustworthy enough for AI assistants to quote.'],
+  q:[['What must every checked answer show?', ['A buddy’s name, the date and the source.', 'A discount code.', 'Only the answer.'], 0], ['When is an answer checked again?', ['Never, once it is published.', 'Every 30 days, or on the day a rule changes.', 'Only when someone complains.'], 1], ['Which sentence belongs in a visa answer?', ['We guarantee your visa in three days.', 'Only the Immigration Department decides, so nobody can speed up approval.', 'Agents can always make it faster.'], 1]]}];
+const RQ0 = [
+ {ref:'TB-HAN-VISA-AI-7Q2K', t:'E-visa standby', who:'Traveller from Australia', src:'AI-ASSIST', srcn:'AI assistant connector', consent:1, when:'Thu 18 Dec, flight lands 21:40', sum:'E-visa still processing, flying to Hanoi on Thursday. Wants a buddy on standby. The assistant quoted the checked e-visa answer.', st:'new'},
+ {ref:'TB-HAN-FAST-PARTNER-K3D9', t:'Airport pickup', who:'Guest of Lakeside Boutique Hotel', src:'P-HOT-LBH', srcn:'Hotel QR', consent:1, when:'Fri 19 Dec, 23:40 at Nội Bài', sum:'Friend landing late, needs someone at arrivals with a name card and a SIM.', st:'new'},
+ {ref:'TB-HAN-VISA-RELO-M8T2', t:'Residence card papers', who:'New hire, Lotus Components', src:'HR-LOTUS-DWE-RELO', srcn:'Employer plan', consent:1, when:'Mon 22 Dec, 10:00', sum:'Checklist and translation for the temporary residence card. HR files the application.', st:'accepted', paid:'Covered by the employer'},
+ {ref:'TB-HAN-VISA-SITECHK-2PXW', t:'Visa site check', who:'Traveller from India', src:'APP', srcn:'Tubudd app', consent:0, when:'Today', sum:'Paid on a site that may not be the official portal. Wants help checking the application.', st:'new'}];
+const VQ0 = [{id:'s0', q:'How long does a Vietnam e-visa take?', a:'The official time is up to three working days, and weekends and public holidays do not count. Apply at least a week before you fly. Only Vietnam’s Immigration Department decides, so nobody, including a buddy, can speed up approval.', src:'https://evisa.gov.vn', last:'4 Nov 2026'}, {id:'s7', q:'Which SIM card should I buy at the airport?', a:'Viettel, Vinaphone and MobiFone all sell tourist SIMs and eSIMs in the arrival halls. You need your passport to register the SIM.', src:'Operators’ airport counters', last:'2 Nov 2026'}, {id:'s5', q:'Is a motorbike taxi safe at night?', a:'Book it in a ride app such as Grab so the route, the driver and the price are recorded, and wear the helmet the driver gives you. Skip drivers who wave from the kerb without an app.', src:'Buddy experience', last:'1 Nov 2026'}];
+const LK = 'tubudd-buddy-v1';
+let S = null; try { S = JSON.parse(localStorage.getItem(LK) || 'null'); } catch(e){}
+if (!S || !S.rq) S = {rq:RQ0, mods:{visa:{done:1, score:3}, privacy:{done:1, score:3}}, vq:{}, oos:0, days:[1, 0, 1, 1, 0, 1, 1]};
+const save = () => { try { localStorage.setItem(LK, JSON.stringify(S)); } catch(e){} };
+let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); };
+const UI = {tab:'today', mod:null, ans:{}, edit:null};
+const TABS = [['today', 'today', 'Today'], ['academy', 'school', 'Academy'], ['verify', 'verify', 'Check'], ['pay', 'coin', 'Hours'], ['me', 'me', 'Me']];
+const mdone = () => MODS.filter(m => (S.mods[m.k] || {}).done).length;
+const due = () => VQ0.filter(v => !S.vq[v.id]).length;
+const fh = h => String(Math.round(h * 100) / 100);
+const top = t => `<div class="top"><button class="bk" data-a="back" aria-label="Back">${ic('back')}</button><b>${esc(t)}</b></div>`;
+
+function vToday(){ const open = S.rq.filter(r => r.st !== 'done');
+  return `<div class="body"><div class="hh"><img src="../app/img/lan.jpg" alt=""><span><b>Hi Lan</b><small>Hà Nội buddy since 2019</small></span><span class="tag on">Available</span></div>
+   <div class="sec kpi"><div><b>${open.length}</b><small>open requests</small></div><div><b>${mdone()}/${MODS.length}</b><small>Academy badges</small></div><div><b>${due()}</b><small>answers to re-check</small></div></div>
+   <div class="sec"><div class="sech"><span class="h2">Requests for you</span><span class="tag g">Sample</span></div>
+   ${S.rq.map((r, i) => `<div class="rq ${r.st === 'done' ? 'done' : ''}"><div class="t"><b>${esc(r.t)}</b><span class="tag ${r.st === 'new' ? 'o' : r.st === 'accepted' ? '' : 'g'}">${r.st === 'new' ? 'New' : r.st === 'accepted' ? 'Accepted' : 'Done'}</span></div>
+    <div class="sm mut">${esc(r.who)} · ${esc(r.when)}</div>
+    <div class="sum"><small>Summary from the AI assistant</small>${esc(r.sum)}</div>
+    <div class="meta"><span class="code">${esc(r.src)}</span><span class="tag g">${esc(r.srcn)}</span>${r.consent ? `<span class="tag">${ic('check')}Consent recorded</span>` : '<span class="tag p">Waiting for consent</span>'}${r.paid ? `<span class="tag g">${esc(r.paid)}</span>` : ''}</div>
+    ${r.st === 'done' ? '' : !r.consent ? '<p class="note" style="margin:0">You can read the summary. The chat opens once the traveller agrees to keep it.</p>' : `<div class="row2">${r.st === 'new' ? `<button class="btn sm o" data-a="acc" data-v="${i}">Accept</button>` : `<button class="btn sm" data-a="fin" data-v="${i}">Mark finished</button>`}<button class="btn sm l" data-a="oos" data-v="${i}">Out of scope</button></div>`}</div>`).join('')}</div>
+   <p class="note">“Out of scope” sends the request to the Buddy Desk lead, for example medical advice or a legal question. The time you spent is paid.</p></div>`; }
+
+function vAcademy(){ if (UI.mod) return vModule(MODS.find(m => m.k === UI.mod));
+  return `<div class="body"><div class="hero"><img src="../app/img/bg-city.jpg" alt=""><span>Buddy Academy</span></div><h1 class="h1" style="margin-top:14px">Earn the badge before you take the request</h1><p class="sm mut" style="margin-top:6px">Each module has three short lessons and three questions. Travellers see your badges on your profile.</p>
+   <div class="sec"><div class="sech"><span class="h2">${mdone()} of ${MODS.length} badges</span></div><div class="meter"><i style="width:${mdone() / MODS.length * 100}%"></i></div>
+   ${MODS.map(m => { const d = (S.mods[m.k] || {}).done; return `<button class="mod ${d ? 'ok' : ''}" data-a="mod" data-v="${m.k}"><i>${ic(m.i)}</i><span><b>${m.n}</b><small>${d ? 'Badge earned' : '3 lessons · 3 questions · about 6 minutes'}</small></span>${d ? `<span class="tag">${ic('check')}Done</span>` : ic('chev')}</button>`; }).join('')}</div>
+   <p class="note">Training is paid time for buddies. The content follows Tubudd’s rules for visa, health, privacy and safety requests.</p></div>`; }
+function vModule(m){ const a = UI.ans, sub = UI.sub, sc = m.q.filter((q, j) => a[j] === q[2]).length, d = (S.mods[m.k] || {}).done;
+  return top(m.n) + `<div class="body">${m.les.map((l, j) => `<div class="lesson"><b>Lesson ${j + 1}</b>${esc(l)}</div>`).join('')}
+   ${m.q.map(([q, opts, ok], j) => `<div class="qz"><b>${j + 1}. ${esc(q)}</b>${opts.map((o, k) => `<button class="opt ${sub ? (k === ok ? 'right' : a[j] === k ? 'wrong' : '') : ''}" data-a="pick" data-v="${j}:${k}" aria-pressed="${a[j] === k}" ${sub ? 'disabled' : ''}>${esc(o)}</button>`).join('')}${sub ? `<p class="fb ${a[j] === ok ? 'ok' : 'no'}">${a[j] === ok ? 'Right.' : 'Not quite. The right answer is highlighted.'}</p>` : ''}</div>`).join('')}
+   ${sub ? (sc === m.q.length ? `<div class="badge"><i>${ic('check')}</i><span><b>Badge earned: ${esc(m.n)}</b><br><small>Travellers now see it on your profile.</small></span></div>` : `<p class="fb no" style="margin-top:14px">${sc} of ${m.q.length} right. Read the lessons again and retry.</p><button class="btn block l" style="margin-top:8px" data-a="retry">Try again</button>`) : `<button class="btn o block" style="margin-top:16px" data-a="submit" ${Object.keys(a).length < m.q.length ? 'disabled' : ''}>Check my answers</button>`}
+   ${d && !sub ? '<p class="note">You already hold this badge. Retaking it does not remove it.</p>' : ''}</div>`; }
+
+function vVerify(){ return `<div class="body"><h1 class="h1">Answers due for a check</h1><p class="sm mut" style="margin-top:6px">Each answer in Ask Vietnam is checked every 30 days. Your name and the date appear on the page and in AI assistants that quote it.</p>
+  ${VQ0.map(v => { const s = S.vq[v.id]; return `<div class="vq"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="tag ${s ? '' : 'p'}">${s ? (s.k === 'ok' ? 'Checked today' : 'Change sent') : 'Due, last checked ' + esc(v.last)}</span></div><b style="margin-top:8px">${esc(v.q)}</b><p>${esc(v.a)}</p><p class="src">Source: ${esc(v.src)}</p>
+   ${UI.edit === v.id ? `<form class="vedit" data-id="${v.id}" novalidate><textarea class="in" id="ve-t" style="margin-top:8px" aria-label="What should change">${esc(v.a)}</textarea><p class="note" id="ve-err" role="alert"></p><div class="row2"><button class="btn sm l" type="button" data-a="vcancel">Cancel</button><button class="btn sm o" type="submit">Send the change</button></div></form>` : s ? '' : `<div class="row2" style="margin-top:8px"><button class="btn sm" data-a="vok" data-v="${v.id}">Still right</button><button class="btn sm l" data-a="vedit" data-v="${v.id}">Needs a change</button></div>`}</div>`; }).join('')}
+  <p class="note">A change goes to a second buddy before it is published. Starter answers are sample content.</p></div>`; }
+
+function vPay(){ const oos = S.oos * 0.25, acc = S.rq.filter(r => r.st !== 'new').length;
+  const L = [['Bookings served', 41], ['Resident Pass hours', 6], ['Training in the Academy', 1.5], ['Waiting over 15 minutes', 1.5], ['Out of scope, handed to the Desk', 1 + oos], ['Late cancellations, half paid', 1]], tot = L.reduce((s, x) => s + x[1], 0);
+  return `<div class="body"><h1 class="h1">Paid hours in December</h1><p class="sm mut" style="margin-top:6px">Every kind of work shows up here, so nothing you do is left unpaid.</p>
+   <div class="sec kpi"><div><b>${tot.toFixed(1)}</b><small>paid hours</small></div><div><b>${18 + acc}</b><small>requests served</small></div><div><b>4.9</b><small>rating from travellers</small></div></div>
+   <div class="sec">${L.map(([t, h]) => `<div class="pay"><span>${t}</span><b>${fh(h)} h</b></div>`).join('')}<div class="pay t"><span>Total paid hours</span><b>${fh(tot)} h</b></div></div>
+   <div class="sec"><div class="h2">Fair pay rules</div>${['A booking pays at least one hour, however short.', 'Waiting is paid after 15 minutes.', 'A cancellation within 24 hours pays half.', 'Out-of-scope requests pay the time spent before the hand-over.', 'Academy time is paid.'].map(t => `<div class="rule">${ic('check')}<span>${t}</span></div>`).join('')}<p class="note">These rules are proposals for the pilot. Rates are agreed between each buddy and Tubudd and are not shown in the prototype. The hours are sample data.</p></div></div>`; }
+
+function vMe(){ return `<div class="body"><div class="hh"><img src="../app/img/lan.jpg" alt=""><span><b>Lan</b><small>History teacher on weekdays · English</small></span></div>
+  <div class="sec"><div class="h2">Badges travellers see</div><div class="bdg">${MODS.map(m => `<span class="${(S.mods[m.k] || {}).done ? 'on' : ''}"><i>${ic(m.i)}</i>${m.n}</span>`).join('')}</div><p class="note">A request type stays closed until you hold its badge. Hospital visits need the Hospital visits badge.</p></div>
+  <div class="sec"><div class="h2">Days you are free</div><div class="days">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d, i) => `<button data-a="day" data-v="${i}" aria-pressed="${!!S.days[i]}">${d}</button>`).join('')}</div><p class="note">Buddy Match in the traveller app counts these days against the day a traveller lands.</p></div>
+  <div class="sec"><button class="btn l block" data-a="reset">Reset the sample data</button></div></div>`; }
+
+const VIEW = {today:vToday, academy:vAcademy, verify:vVerify, pay:vPay, me:vMe};
+const GUIDE = [['today', 'today', 'Today', 'Requests with a summary, the source code and the consent'], ['academy', 'school', 'Buddy Academy', 'Five badges: visa, hospital, privacy, safety, answers'], ['verify', 'verify', 'Check answers', 'Re-check what travellers and AI assistants read'], ['pay', 'coin', 'Paid hours', 'Every kind of work counted, with fair-pay rules'], ['me', 'me', 'Profile', 'Badges travellers see and the days you are free']];
+function render(fresh){ const b = $('#scr .body'), keep = !fresh && b ? b.scrollTop : 0;
+  $('#scr').innerHTML = VIEW[UI.tab]();
+  const nb = $('#scr .body'); if (nb && keep) nb.scrollTop = keep;
+  $('#tabs').innerHTML = TABS.map(([k, i, n]) => `<button data-a="tab" data-v="${k}" aria-current="${UI.tab === k}">${ic(i)}${n}${k === 'verify' && due() ? `<span class="dot">${due()}</span>` : k === 'today' && S.rq.filter(r => r.st === 'new').length ? `<span class="dot">${S.rq.filter(r => r.st === 'new').length}</span>` : ''}</button>`).join('');
+  $('#tabs').hidden = !!(UI.tab === 'academy' && UI.mod);
+  $('#gl').innerHTML = GUIDE.map(([k, i, n, d]) => `<button data-a="tab" data-v="${k}" aria-current="${UI.tab === k}"><i>${ic(i)}</i><span><b>${n}</b><small>${d}</small></span></button>`).join(''); }
+const A = {
+ tab: v => { UI.tab = v; UI.mod = null; UI.ans = {}; UI.sub = 0; render(true); },
+ back: () => { UI.mod = null; UI.ans = {}; UI.sub = 0; render(true); },
+ acc: v => { S.rq[+v].st = 'accepted'; save(); render(); toast('Accepted. The traveller sees your name in the chat.'); },
+ fin: v => { S.rq[+v].st = 'done'; save(); render(); toast('Finished. The traveller can now share a proof card if they want to.'); },
+ oos: v => { S.rq[+v].st = 'done'; S.oos++; save(); render(); toast('Handed to the Buddy Desk lead. Your time is paid.'); },
+ mod: v => { UI.mod = v; UI.ans = {}; UI.sub = 0; render(true); },
+ pick: v => { const [j, k] = v.split(':').map(Number); UI.ans[j] = k; render(); },
+ submit: () => { const m = MODS.find(x => x.k === UI.mod); UI.sub = 1; const sc = m.q.filter((q, j) => UI.ans[j] === q[2]).length; if (sc === m.q.length) { S.mods[m.k] = {done:1, score:sc}; save(); } render(); },
+ retry: () => { UI.ans = {}; UI.sub = 0; render(true); },
+ vok: v => { S.vq[v] = {k:'ok', at:Date.now()}; save(); render(); toast('Checked. The page now shows your name and today’s date.'); },
+ vedit: v => { UI.edit = v; render(); }, vcancel: () => { UI.edit = null; render(); },
+ day: v => { S.days[+v] = S.days[+v] ? 0 : 1; save(); render(); },
+ reset: () => { try { localStorage.removeItem(LK); } catch(e){} location.reload(); }};
+document.addEventListener('click', e => { const t = e.target.closest('[data-a]'); if (!t || t.disabled) return; const f = A[t.dataset.a]; if (f) { e.preventDefault(); f(t.dataset.v); } });
+document.addEventListener('submit', e => { e.preventDefault(); const f = e.target; if (f.classList.contains('vedit')) { const v = $('#ve-t').value.trim(); if (v.length < 20) { $('#ve-err').textContent = 'Write the corrected answer in a full sentence or two.'; return; } S.vq[f.dataset.id] = {k:'edit', t:v, at:Date.now()}; UI.edit = null; save(); render(); toast('Sent to a second buddy to check before it is published.'); } });
+function fit(){ const k = innerWidth >= 960 ? Math.min(1, (innerHeight - 40) / 844) : 1; document.documentElement.style.setProperty('--k', Math.max(.6, k).toFixed(4)); }
+addEventListener('resize', fit); fit();
+const h = location.hash.slice(1); if (VIEW[h]) UI.tab = h;
+render(true);
+}
+</script></body></html>
