@@ -1,0 +1,47 @@
+{
+ "name": "Tubudd · local buddies (student demo)",
+ "short_name": "Tubudd",
+ "id": "./app/",
+ "start_url": "./app/",
+ "scope": "./",
+ "description": "Student concept demo of the Tubudd app: book a local buddy, Visa Clock, Live Scout, Local Answers, Proof Wall, Buddy Match and the Hanoi Food Map. Not an official Tubudd app.",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Book a buddy",
+   "url": "./app/#book"
+  },
+  {
+   "name": "Hanoi Food Map",
+   "url": "./foodmap/"
+  },
+  {
+   "name": "Visa Clock",
+   "url": "./app/#visa"
+  }
+ ]
+}

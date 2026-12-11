@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tubudd"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png"><style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Tubudd app</title>
 <meta name="claude:search" content="Tubudd app prototype: one phone app for a local-buddy travel service in Vietnam. A big Book a buddy card leads the home screen, and every tool ends in a find-a-buddy bar. Travellers check e-visa timing on the Visa Clock, book a Buddy Live Scout video viewing, search and ask Local Answers, post to a Proof Wall of finished trips, swipe Buddy Match cards and chat with the Buddy Desk, and a simulated buddy replies in the chat. Photo tiles of one young travelling couple on orange, green and lime mobile screens in a phone frame beside a feature guide.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -460,7 +460,7 @@ textarea.in{min-height:86px;resize:vertical}
     <p>Every tool saves what you do and ends in a chat with a named buddy, tagged with the tool that started it. The Hanoi Food Map stays its own app and opens from here.</p>
     <div class="bk-st" id="bkst"><i></i><span>Connecting to the backend…</span></div>
     <div class="gl" id="gl"></div>
-    <div class="glinks"><a href="../foodmap/#s-src-APP" target="_blank" rel="noopener">Open the Hanoi Food Map</a><a class="w" href="../#tools" target="_blank" rel="noopener">Tubudd website concept</a></div>
+    <div class="glinks"><a href="../foodmap/#s-src-APP">Open the Hanoi Food Map</a><a class="w" href="../#tools">Tubudd website concept</a></div>
     <p class="gnote">Student concept for Tubudd (RMIT WIL project, December 2026). Not an official Tubudd product. Buddy profiles, the starter answers and the sample proof cards are written for the concept. Photos of the traveller couple and the buddies are AI-generated. What you type stays in this browser, and nobody else can read it. Buddy replies in the chats are simulated. The app also records which link brought each visitor and which tools they open.</p>
   </aside>
   <div class="dev"><div class="phone" id="phone">
@@ -3112,7 +3112,7 @@ function vPartner(){ const T = PBT[PART.t] || PBT.HOS, code = pbCode(), link = A
 /* ================= Food Map ================= */
 function vFood(){ return top('Hanoi Food Map') + `<div class="body">${hero('food', 'Its own app', 'Eat Vietnam by the hour', 'What is good to eat now, where locals go, a fair price and how to order, with a buddy one tap away.')}
   <div class="sec">${[['clock', 'Dishes by the hour', 'Every dish shows when it is at its best and which stalls are open now.'], ['coin', 'Fair prices', 'Menu Lens reads a menu and checks each price against street prices.'], ['map', 'Routes you can walk', 'A route ordered by the hour, with live directions and street view.'], ['chat', 'A buddy when you want one', 'Every link carries its source code into the Buddy Desk.']].map(([i, t, d]) => `<div class="fl"><i>${ic(i)}</i><span><b>${t}</b>${d}</span></div>`).join('')}</div>
-  <a class="btn o block" style="margin-top:16px" href="${FM}" target="_blank" rel="noopener">Open the Hanoi Food Map</a><p class="note">It opens in a new tab with the code APP, so Tubudd sees the visit came from this app.</p>${findBar('FOOD', 'FM')}</div>`; }
+  <a class="btn o block" style="margin-top:16px" href="${FM}">Open the Hanoi Food Map</a><p class="note">It opens in a new tab with the code APP, so Tubudd sees the visit came from this app.</p>${findBar('FOOD', 'FM')}</div>`; }
 
 /* ================= home and me ================= */
 function vHome(){ const V = visaState(), arr = dpar(P.arrive), days = arr ? Math.round((arr - today()) / 864e5) : 7, u = unreadAll(), nm = P.name || UI.pname, open = r => !['done', 'cancelled', 'declined'].includes(r.status), sc = reqList().find(r => r.svc === 'SCOUT' && open(r)), next = reqList().find(open);
@@ -3330,4 +3330,29 @@ const cuse = n => (window.claude && typeof window.claude.use === 'function') ? P
 }
 </script>
 
+<style>
+#inst{position:absolute;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;display:grid;grid-template-columns:44px minmax(0,1fr) auto 36px;gap:10px;align-items:center;background:#0B3B2E;color:#fff;border-radius:18px;padding:10px 8px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 13px/1.35 Montserrat,system-ui,sans-serif}
+#inst img{width:44px;height:44px;border-radius:12px}
+#inst b{display:block;font-size:14px;font-weight:800}
+#inst .go{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:#E0F354;color:#015D47;font:800 13px Montserrat,system-ui,sans-serif}
+#inst .x{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1}
+#inst .how{grid-column:1/-1;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px;font-weight:600}
+@media(min-width:960px){#inst{display:none!important}}
+</style>
+<div id="inst" hidden role="dialog" aria-label="Add Tubudd to your home screen"><img src="../icons/icon-192.png" alt=""><span><b>Add Tubudd to your home screen</b>Full screen, like an app</span><button class="go" type="button" id="inst-go">Install</button><button class="x" type="button" id="inst-x" aria-label="Close">×</button><div class="how" id="inst-how" hidden></div></div>
+<script>
+(() => { const el = document.getElementById('inst'), how = document.getElementById('inst-how'), go = document.getElementById('inst-go'); let ask = null;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; let off = false; try { off = localStorage.getItem('tb-inst-off') === '1'; } catch(e){}
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const phone = matchMedia('(max-width: 959px)').matches;
+  const show = () => { if (!standalone && !off && phone) { document.querySelector('.phone').appendChild(el); el.hidden = false; } };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; show(); });
+  if (ios) setTimeout(show, 2500);
+  go.onclick = async () => { if (ask) { ask.prompt(); const r = await ask.userChoice.catch(() => null); ask = null; if (r && r.outcome === 'accepted') el.hidden = true; return; }
+    how.hidden = false; how.textContent = ios ? 'In Safari, tap the Share button, then “Add to Home Screen”.' : 'Open your browser menu, then choose “Install app” or “Add to Home screen”.'; };
+  document.getElementById('inst-x').onclick = () => { el.hidden = true; try { localStorage.setItem('tb-inst-off', '1'); } catch(e){} };
+  addEventListener('appinstalled', () => { el.hidden = true; });
+})();
+</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js', {scope:'../'}).catch(() => {}));</script>
 </body></html>
