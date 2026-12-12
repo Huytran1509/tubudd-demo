@@ -1,5 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tubudd"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Hanoi Food Map App</title><link rel="artifact-thumbnail" href="thumb.png"><meta name="claude:search" content="Hanoi Food Map: a street-food guide to Hanoi and other Vietnamese cities, with a daily Dish-dle, Menu Lens, dish ranking, Wrapped recap, Taste Match, Taster levels and a must-eat list.">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#EFF0EF"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tubudd"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hanoi Food Map</title><meta name="claude:search" content="Hanoi Food Map: a street-food guide to Hanoi and other Vietnamese cities, with a daily Dish-dle, Menu Lens, dish ranking, Wrapped recap, Taste Match, Taster levels and a must-eat list.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700;800&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2346,7 +2346,7 @@ window.FX = FX;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const use = n => (window.claude && window.claude.use) ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+const use = n => Promise.resolve(null);
 const pad2 = n => String(n).padStart(2,'0');
 
 const CAT = {noodle:['Noodles & soups','var(--noodle)'],snack:['Street snacks','var(--snack)'],sweet:['Coffee & sweets','var(--sweet)'],night:['Night bites','var(--night)'],season:['Seasonal','var(--season)']};
@@ -5651,7 +5651,7 @@ Object.assign(A, {
 /* ---- entry points, deep links, tour ---- */
 function vBiz(){ return vBiz_v17().replace('<div class="h2">Bridge monitor</div>', () => `<button class="tlv" data-a="desk" style="margin-bottom:18px"><span class="tlvn">${ic('chart', '')}</span><span class="tlvt"><small>Live, owner only</small><b>Lead Desk</b><small>Requests by source against the 30% goal</small></span><svg class="chev" viewBox="0 0 24 24">${UI_ICON.chev}</svg></button><div class="h2">Bridge monitor</div>`)
   .replace('e.g. <span class="code">FM-HAN-WALK-D3-DBS</span>', 'e.g. <span class="code">FM-HAN-WALK-D3-DBS-TT</span>; the last part is where the visit came from'); }
-function vYou(){ return vYou_v17().replace('<div class="ghead">Play</div>', () => `<div class="ghead">For the Tubudd team</div><div class="rows"><button class="rowi" data-a="desk">${ic('chart')}<span class="t">Lead Desk<small>Live requests by source, owner only</small></span><svg class="chev" viewBox="0 0 24 24">${UI_ICON.chev}</svg></button></div><div class="ghead">Play</div>`); }
+function vYou(){ return vYou_v17().replace(/<div class="ghead">For the Tubudd team<\/div><div class="rows">[\s\S]*?<\/div>/g, ''); }
 PV.desk = () => vDesk();
 function goRoute_v19(r){ const m = /^src-([A-Za-z0-9-]{1,24})$/.exec(r);
   if (m) { if (!TOUR.on) srcSet(m[1]); if (TOUR.on) return; if (UI.modal && UI.modal.s === 'splash') bootCity(); else render(); return; }
@@ -5977,9 +5977,9 @@ function pushMine_v16(){ if (!db || !uid || !canWrite) return; const real = S.st
 
 /* ---------- start ---------- */
 fit(); save();
-UI.modal = {s:'splash'}; render();
 const hr0 = (location.hash.match(/^#s-([\w-]+)$/) || [])[1];
-setTimeout(() => { if (TOUR.on) return; if (hr0 && /^src-/.test(hr0)) { goRoute(hr0); return; } if (hr0) { S.onb = 1; goRoute(hr0); return; } bootCity(); }, 800);
+if (!hr0 || /^src-/.test(hr0)) { if (hr0) srcSet(hr0.slice(4)); S.city = 'hanoi'; S.onb = 1; UI.modal = null; UI.tab = 'explore'; UI.view = 'list'; save(); render(); }
+else { UI.modal = {s:'splash'}; render(); setTimeout(() => { if (TOUR.on) return; S.onb = 1; goRoute(hr0); }, 800); }
 addEventListener('hashchange', () => { const r = (location.hash.match(/^#s-([\w-]+)$/) || [])[1]; if (r) goRoute(r); });
 }
 </script>

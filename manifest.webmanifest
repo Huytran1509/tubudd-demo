@@ -4,11 +4,11 @@
  "id": "./app/",
  "start_url": "./app/",
  "scope": "./",
- "description": "Student concept demo of the Tubudd app: book a local buddy, Visa Clock, Live Scout, Local Answers, Proof Wall, Buddy Match and the Hanoi Food Map. Not an official Tubudd app.",
+ "description": "Student concept demo of the Tubudd app: book a local buddy, Visa Clock, fair prices, Ask Vietnam, your host’s buddy, arrival day, phrase cards, a trip card and the Hanoi Food Map.",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#ffffff",
- "theme_color": "#ffffff",
+ "background_color": "#EFF0EF",
+ "theme_color": "#EFF0EF",
  "lang": "en",
  "icons": [
   {

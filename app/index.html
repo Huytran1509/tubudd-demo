@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tubudd"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png"><style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#EFF0EF"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tubudd"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png"><style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Tubudd app</title>
-<meta name="claude:search" content="Tubudd app prototype: one phone app for a local-buddy travel service in Vietnam. A big Book a buddy card leads the home screen, and every tool ends in a find-a-buddy bar. Travellers check e-visa timing on the Visa Clock, book a Buddy Live Scout video viewing, search and ask Local Answers, post to a Proof Wall of finished trips, swipe Buddy Match cards and chat with the Buddy Desk, and a simulated buddy replies in the chat. Photo tiles of one young travelling couple on orange, green and lime mobile screens in a phone frame beside a feature guide.">
+<meta name="claude:search" content="Tubudd app prototype for a local-buddy travel service in Vietnam. The home greets you with a two-tone headline, a search pill, Before, Arrive and Stay chips and a stacked photo card with what to do now, then glass lists of what comes next, buddy messages and all eight tools. Tools open prefilled from the trip: Visa Clock, fair prices, Ask Vietnam, the host’s buddy, arrival day, phrase cards, the full Hanoi Food Map inside the app and a trip card. Light grey glass screens, round buttons and a floating dock in a phone frame.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday travel brand, Tubudd's own: warm, plain, sure of itself
    IDEA the Tubudd super app a traveller keeps on their home screen; every tool ends in a chat with a named buddy, and a simulated buddy answers in this prototype
@@ -534,13 +534,536 @@ textarea.in{min-height:86px;resize:vertical}
 .rstep .rb{color:var(--g);font-weight:700;margin-top:2px}
 .rstep.done b{color:var(--mut)}
 .rstep .tag svg{width:13px;height:13px}
+/* One Local Away features */
+.stg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--grey)}
+.stg button{position:relative;min-height:38px;border:0;border-radius:11px;background:none;font-size:12.5px;font-weight:800;color:var(--mut);padding:0 4px}
+.stg button[aria-selected=true]{background:#fff;color:var(--g);box-shadow:0 1px 3px rgba(1,40,30,.12)}
+.stg button i{position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--o)}
+.tg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.tg2 .tt3{min-height:104px}
+.tg2 .tt3 b{font-size:14px}
+.tg2 .tt3.wide{grid-column:span 2;min-height:96px}
+.fpbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fpbar div{padding:10px 12px;border-radius:14px;background:var(--grey)}
+.fpbar b{display:block;font-size:20px;font-weight:800;color:var(--g)}
+.fpbar small{display:block;font-size:11.5px;color:var(--mut);line-height:1.3}
+.fprow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--ink)}
+.fprow>svg{width:18px;height:18px;color:var(--mut)}
+.fpt{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.fpi{display:grid;place-items:center;background:var(--ls);color:var(--g)}
+.fpi svg{width:20px;height:20px}
+.fprow b{display:block;font-size:14px;line-height:1.25}
+.fprow small{display:block;font-size:12px;color:var(--mut)}
+.fpr{text-align:right}
+.fpr b{white-space:nowrap}
+.fphero{width:100%;height:150px;object-fit:cover;border-radius:18px;margin-bottom:12px}
+.fpbig{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-top:2px}
+.fpstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border-radius:14px;background:var(--grey);overflow:hidden}
+.fpstrip div{padding:8px 10px;text-align:center}
+.fpstrip div+div{border-left:1px solid var(--line)}
+.fpstrip small{display:block;font-size:11px;color:var(--mut);font-weight:700}
+.fpstrip b{font-size:16px}
+.fpck{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--mut);font-weight:700}
+.fpck img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.fpin{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.fpin span{font-weight:800;color:var(--mut)}
+.fpv{margin-top:12px;padding:14px;border-radius:16px;background:var(--ls)}
+.fpv b{display:block;font-size:17px}
+.fpv span{display:block;font-size:13px;color:var(--mut);margin-top:3px;line-height:1.45}
+.fpv.warn{background:var(--ps)}
+.fpv.bad{background:#FDE2DE}
+.fpv.bad b{color:var(--red)}
+.fpv.low{background:var(--grey)}
+.fpgauge{position:relative;height:12px;margin-top:12px;border-radius:6px;background:linear-gradient(90deg,#d9e6df 0,#d9e6df 25%,#fff 25%,#fff 75%,#fbd3c2 75%)}
+.fpgauge span{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--g);opacity:.25}
+.fpgauge i{position:absolute;top:-4px;width:6px;height:20px;margin-left:-3px;border-radius:3px;background:var(--ink)}
+.fpsp{width:100%;height:70px;display:block}
+.fpm{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);padding:0 2px}
+.fpc{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.fpc i{width:32px;height:32px;border-radius:50%;background:var(--grey);display:grid;place-items:center;overflow:hidden}
+.fpc i img{width:32px;height:32px;object-fit:cover}
+.fpc i svg{width:16px;height:16px}
+.fpc small{display:block;font-size:11.5px;color:var(--mut)}
+.armeet{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:18px;background:var(--g);color:#fff}
+.armeet img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--l)}
+.armeet small{display:block;font-size:12px;color:#cfe3da}
+.armeet b{display:block;font-size:16px}
+.pmeter.ar{background:var(--grey);margin-bottom:8px}
+.arst{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:10px 12px;margin-top:6px;border-radius:14px;border:1px solid var(--line);background:#fff;text-align:left;color:var(--mut)}
+.arst i{width:36px;height:36px;border-radius:11px;background:var(--grey);display:grid;place-items:center}
+.arst i svg{width:18px;height:18px}
+.arst b{display:block;font-size:14px;color:var(--ink)}
+.arst small{display:block;font-size:12px}
+.arst.next{border-color:var(--o);box-shadow:0 0 0 2px var(--ps)}
+.arst.next i{background:var(--o);color:#fff}
+.arst.done{background:var(--ls);border-color:var(--ls)}
+.arst.done i{background:var(--g);color:#fff}
+.arst:disabled{cursor:default;opacity:1}
+.arst:disabled:not(.done){opacity:.55}
+.hscov{position:relative;border-radius:20px;overflow:hidden;min-height:170px;display:grid;align-content:end;color:#fff}
+.hscov>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hscov::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(1,32,24,.88));z-index:1}
+.hscov div{position:relative;z-index:2;padding:14px 16px}
+.hscov small{display:block;font-size:12px;font-weight:700;color:var(--l)}
+.hscov b{display:block;font-size:22px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.hscov span{font-size:12.5px;color:#e6efe9}
+.hsbud{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:18px;background:var(--ls)}
+.hsbud img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.hsbud b{display:block;font-size:15.5px}
+.hsbud small{display:block;font-size:12px;color:var(--mut)}
+.hsstep{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hsstep .n{width:30px;height:30px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.hsstep .n svg{width:16px;height:16px}
+.hsstep.done .n{background:var(--g)}
+.hsstep b{display:block;font-size:15px;margin-bottom:3px}
+.hsopt{display:grid;gap:6px;margin-top:8px}
+.hsopt button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;padding:9px 10px;border-radius:14px;border:1px solid var(--line);background:#fff;text-align:left;color:var(--ink)}
+.hsopt button i{width:34px;height:34px;border-radius:10px;background:var(--grey);display:grid;place-items:center}
+.hsopt button i svg{width:17px;height:17px}
+.hsopt button b{font-size:13.5px;margin:0}
+.hsopt button small{display:block;font-size:12px;color:var(--mut)}
+.hsopt button[aria-pressed=true]{border-color:var(--g);background:var(--ls)}
+.hsopt button[aria-pressed=true] i{background:var(--g);color:#fff}
+.hscall{padding-bottom:18px}
+.live.hscall>img.hscv{position:relative;inset:auto;flex:none;display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:12px auto 8px;box-shadow:0 0 0 4px var(--l);opacity:1;filter:none;z-index:2}
+.hslog{flex:1;overflow:auto;padding:8px 16px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
+.hslog p{max-width:85%;padding:9px 12px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.12);font-size:13.5px;line-height:1.45}
+.hslog p.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:var(--o)}
+.hsq{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px}
+.hsq .chip{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+.hscall .btn{margin:6px 16px 0;width:calc(100% - 32px)}
+.phaddr{display:grid;gap:3px;width:100%;margin-top:14px;padding:14px 16px;border-radius:18px;border:0;background:var(--g);color:#fff;text-align:left}
+.phaddr small{font-size:12px;font-weight:700;color:var(--l)}
+.phaddr b{font-size:17px;line-height:1.3}
+.phaddr span{font-size:12px;color:#cfe3da}
+.phc{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;align-items:stretch;margin-top:8px}
+.phc>button:first-child{display:grid;gap:2px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;text-align:left;color:var(--ink)}
+.phc b{font-size:16px;line-height:1.3}
+.phc small{font-size:12.5px;color:var(--mut)}
+.phs{border:0;border-radius:14px;background:var(--grey);display:grid;place-items:center;color:var(--mut)}
+.phs svg{width:20px;height:20px}
+.phs[aria-pressed=true]{background:var(--ps);color:var(--o2)}
+.phs[aria-pressed=true] svg{fill:currentColor}
+.phov{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:28px 24px;border:0;background:#fff;color:var(--ink);text-align:left}
+.phov small{font-size:13px;font-weight:800;color:var(--o2)}
+.phov b{font-size:34px;line-height:1.2;letter-spacing:-.01em}
+.phov b.pa{font-size:26px;color:var(--g)}
+.phov span{font-size:16px;color:var(--mut)}
+.phov em{font-style:normal;font-size:12.5px;color:var(--mut);margin-top:auto}
+.tcard{border-radius:22px;overflow:hidden;background:var(--g2);color:#fff;padding:16px;display:grid;gap:12px}
+.tch{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:var(--l)}
+.tch span:first-child{display:inline-flex;align-items:center;gap:6px;color:var(--o);font-size:14px}
+.tch svg{width:16px;height:16px;fill:currentColor}
+.tci{position:relative;width:100%;height:170px;border-radius:16px;object-fit:cover;overflow:hidden;display:block}
+.tci.blur img{width:100%;height:100%;object-fit:cover;filter:blur(14px) saturate(.8);transform:scale(1.15)}
+.tci.blur span{position:absolute;left:12px;bottom:10px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.45)}
+.tct{font-size:22px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.tcn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tcn div{padding:10px;border-radius:14px;background:rgba(255,255,255,.08)}
+.tcn b{display:block;font-size:26px;font-weight:800;color:var(--l);line-height:1}
+.tcn small{display:block;font-size:11.5px;color:#cfe3da;margin-top:4px;line-height:1.3}
+.tcl{display:flex;align-items:center;gap:8px;font-size:13px;color:#e6efe9}
+.tcl img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.tcq{font-size:15px;font-weight:700;line-height:1.4}
+.tcf{display:grid;gap:2px;padding:10px 12px;border-radius:14px;background:var(--o);color:#1E1611}
+.tcf span{font-size:12px;font-weight:700}
+.tcf b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;overflow-wrap:anywhere}
+.sw{margin-top:6px}
+.sw b{display:block}
+.sw small{display:block;font-size:12px;color:var(--mut)}
+/* ---------- Trip Pulse home ---------- */
+.body.pz{background:radial-gradient(120% 420px at 0% 0%,#FFD9C2 0,rgba(255,217,194,0) 62%),radial-gradient(90% 360px at 100% 0%,#EEF7B8 0,rgba(238,247,184,0) 64%),#FBFAF5}
+.pz-top{display:flex;align-items:center;gap:6px}
+.pz-top>img{width:32px;margin-right:2px}
+.pz-chip{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.75);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
+.pz-chip svg{width:15px;height:15px;color:var(--o2)}
+.pz-top>button{position:relative;margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);display:grid;place-items:center;color:var(--ink)}
+.pz-top>button svg{width:20px;height:20px}
+.pz-top>button .dot{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;border-radius:9px;background:var(--o);color:#fff;font-size:10.5px;font-weight:800;line-height:17px;padding:0 4px}
+.pz-hl{font-size:26px;line-height:1.16;letter-spacing:-.02em;font-weight:400;color:#6E7F78;margin-top:14px}
+.pz-hl b{font-weight:800;color:var(--ink)}
+.pz-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:14px;padding:4px;border-radius:999px;background:rgba(255,255,255,.8)}
+.pz-seg button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:800;color:var(--mut)}
+.pz-seg button svg{width:16px;height:16px}
+.pz-seg button.done{color:var(--g)}
+.pz-seg button[aria-selected=true]{background:var(--ink);color:#fff}
+.pz-seg .nw{width:7px;height:7px;border-radius:50%;background:var(--o);box-shadow:0 0 0 3px rgba(253,85,10,.25)}
+.pz-tk{position:relative;margin-top:14px;border-radius:26px;background:#012A20;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(1,42,32,.22)}
+.pz-tk.hot{background:#5A1C00}
+.pz-a{padding:16px 16px 14px}
+.pz-r1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700}
+.pz-r1 b{color:var(--l);font-weight:800}
+.pz-tk.hot .pz-r1 b{color:#ffc9b0}
+.pz-ok{display:inline-flex;align-items:center;gap:6px;color:#fff}
+.pz-ok::before{content:"";width:7px;height:7px;border-radius:50%;background:#53d18a}
+.pz-tk.hot .pz-ok::before{background:var(--o)}
+.pz-tk.st .pz-ok{margin-right:64px}
+.pz-r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.pz-tk.st .pz-r2{padding-right:56px}
+.pz-r2 small{display:block;font-size:11.5px;font-weight:700;color:#9fc0b4}
+.pz-r2 b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+.pz-r3{display:flex;align-items:center;gap:8px;margin-top:12px}
+.pz-r3 img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #012A20}
+.pz-you{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px dashed rgba(255,255,255,.4);font-size:11px;font-weight:800;color:#cfe3da;margin-left:-14px;background:#012A20}
+.pz-r3>span:last-child{font-size:12.5px;color:#cfe3da;font-weight:600}
+.pz-r3 b{color:#fff}
+.pz-perf{position:relative;height:0;border-top:2px dashed rgba(255,255,255,.22);margin:0 18px}
+.pz-perf::before,.pz-perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#FBFAF5}
+.pz-perf::before{left:-30px}.pz-perf::after{right:-30px}
+.pz-b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 16px 16px}
+.pz-v{font-size:44px;line-height:.95;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pz-v small{font-size:15px;font-weight:800;letter-spacing:0;margin-left:4px}
+.pz-u{font-size:12.5px;font-weight:700;color:#b9d3c9;margin-top:4px}
+.pz-cta{text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:48px;padding:0 14px 0 18px;border:0;border-radius:999px;background:var(--o);color:#fff;font-size:14px;font-weight:800;box-shadow:0 8px 18px rgba(253,85,10,.35);max-width:190px;text-align:left;line-height:1.2}
+.pz-cta svg{width:18px;height:18px;flex:none}
+.pz-tk.hot .pz-cta{background:#fff;color:var(--o2)}
+.pz-bar{grid-column:1/-1;display:flex;gap:4px;margin-top:6px}
+.pz-bar i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.18)}
+.pz-bar i.on{background:var(--l)}
+.pz-stamp{position:absolute;z-index:3;top:12px;right:12px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:9.5px;font-weight:900;line-height:1.15;transform:rotate(-12deg);background:var(--l);color:#012A20;box-shadow:0 0 0 3px var(--l),0 0 0 5px #012A20 inset}
+.pz-stamp span{padding:0 8px}
+.pz-tk.hot .pz-stamp{background:var(--o);color:#fff;box-shadow:0 0 0 3px var(--o),0 0 0 5px #5A1C00 inset}
+.pz-pc{position:relative;margin-top:16px;padding:10px 10px 0;background:#fff;border-radius:6px;box-shadow:0 18px 36px rgba(11,59,46,.18);transform:rotate(-1.6deg)}
+.pz-pc img{width:100%;height:190px;object-fit:cover;border-radius:3px}
+.pz-pc p{font-family:Caveat,cursive;font-size:26px;font-weight:700;color:var(--ink);text-align:center;padding:4px 0 8px;line-height:1.2}
+.pz-pc .pz-stamp{top:-16px;right:-6px;width:78px;height:78px;font-size:10px}
+.pz-pcb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-top:14px}
+.pz-pcb .pz-u{color:var(--mut)}
+.pz-qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:18px}
+.pz-qa button,.pz-qa a{text-decoration:none;display:grid;justify-items:center;gap:4px;border:0;background:none;padding:0;color:var(--ink);text-align:center}
+.pz-qa i{width:56px;height:56px;border-radius:20px;background:#fff;display:grid;place-items:center;color:var(--g);box-shadow:0 6px 16px rgba(11,59,46,.08)}
+.pz-qa i svg{width:24px;height:24px}
+.pz-qa b{font-size:12.5px;line-height:1.15}
+.pz-qa small{font-size:11px;font-weight:800;color:var(--mut);line-height:1.1;white-space:nowrap}
+.pz-qa .ok small{color:var(--g)}.pz-qa .warn small{color:var(--o2)}.pz-qa .warn i{background:var(--ps);color:var(--o2)}
+.pz .hstrip{margin-top:16px}
+.pz-sec{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
+.pz-sec b{font-size:17px;font-weight:800}
+.pz-sec span{font-size:12.5px;font-weight:700;color:var(--mut)}
+.pz-sec button{border:0;background:none;color:var(--g);font-weight:800;font-size:13px;padding:4px 0}
+.pz-tl{position:relative;margin-top:8px;padding:6px 12px;border-radius:22px;background:#fff;box-shadow:0 6px 16px rgba(11,59,46,.06)}
+.pz-tl::before{content:"";position:absolute;left:82px;top:24px;bottom:24px;width:2px;background:var(--line)}
+.pz-ti{position:relative;display:grid;grid-template-columns:52px 22px minmax(0,1fr);gap:4px 8px;align-items:center;width:100%;padding:8px 0;border:0;background:none;text-align:left;color:var(--ink)}
+.pz-ti time{font-size:12px;line-height:1.25;font-weight:800;color:var(--mut);text-align:right}
+.pz-ti>i{position:relative;z-index:1;width:14px;height:14px;margin-left:4px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--line)}
+.pz-ti.done>i{background:var(--g);box-shadow:0 0 0 2px var(--g)}
+.pz-ti.done b{color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(95,117,110,.5)}
+.pz-ti.now>i{background:var(--o);box-shadow:0 0 0 4px rgba(253,85,10,.22)}
+.pz-ti.now time{color:var(--o2)}
+.pz-ti b{display:block;font-size:14px;line-height:1.25}
+.pz-ti small{display:block;font-size:12px;color:var(--mut)}
+.pz-feed{display:grid;gap:8px;margin-top:8px}
+.pz-fd{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px;border:0;border-radius:20px;background:#fff;box-shadow:0 6px 16px rgba(11,59,46,.06);text-align:left;color:var(--ink)}
+.pz-fd img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.pz-fd b{display:block;font-size:13.5px;line-height:1.3}
+.pz-fd small{display:block;font-size:11.5px;color:var(--mut);margin-top:1px}
+.pz-fd em{font-style:normal;font-size:12px;font-weight:800;padding:7px 12px;border-radius:999px;background:var(--ink);color:#fff}
+.pz-tip{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border-radius:20px;background:var(--ls)}
+.pz-tip i{width:42px;height:42px;border-radius:50%;background:var(--g);color:var(--l);display:grid;place-items:center}
+.pz-tip i svg{width:20px;height:20px}
+.pz-tip small{display:block;font-size:11.5px;font-weight:800;color:var(--g)}
+.pz-tip span{font-size:13px;line-height:1.4}
+.pz-all{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.pz-all button,.pz-all a{text-decoration:none;display:grid;justify-items:center;gap:4px;padding:10px 2px;border-radius:16px;border:0;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:11.5px;font-weight:700;color:var(--ink);line-height:1.2;text-align:center}
+.pz-all i{width:34px;height:34px;border-radius:11px;background:var(--grey);display:grid;place-items:center;color:var(--g)}
+.pz-all i svg{width:18px;height:18px}
+.pz-clk,.pz-clkg{margin-top:14px;padding:14px;border-radius:18px;background:var(--ls)}
+.pz-clk b,.pz-clkg b{display:block;font-size:14.5px}
+.pz-clk>small,.pz-clkg>small{display:block;font-size:12px;color:var(--mut);margin-top:2px;line-height:1.4}
+.pz-clk div,.pz-clkg div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.pz-clk button,.pz-clkg button{display:grid;gap:1px;padding:8px 6px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:800;color:var(--ink);text-align:left;line-height:1.2}
+.pz-clk button small,.pz-clkg button small{font-size:10.5px;font-weight:600;color:var(--mut)}
+.pz-clk button[aria-pressed=true],.pz-clkg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pz-clk button[aria-pressed=true] small,.pz-clkg button[aria-pressed=true] small{color:#cfe3da}
+.pz-clkg{margin:14px 0 6px;background:rgba(255,255,255,.08);color:#fff}
+.pz-clkg>small{color:#b9d3c9}
+.pz-clkg button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
+.pz-clkg button small{color:#9fc0b4}
+.pz-clkg button[aria-pressed=true]{background:var(--l);border-color:var(--l);color:var(--g)}
+.pz-clkg button[aria-pressed=true] small{color:var(--g)}
+  /* ---------- v13 lean screens ---------- */
+  .ln-lead{font-size:13.5px;color:var(--mut);margin-top:10px}
+  .ln-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+  .ln-tile{position:relative;display:grid;align-content:end;min-height:132px;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--ls);text-align:left;color:var(--ink)}
+  .ln-tile>i{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:12px;background:#fff;color:var(--g);display:grid;place-items:center}
+  .ln-tile>i svg{width:20px;height:20px}
+  .ln-tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ln-tile.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.66))}
+  .ln-tile>span{position:relative;z-index:1;display:grid;gap:2px;padding:10px 12px 12px}
+  .ln-tile b{font-size:12.5px;line-height:1.25;font-weight:700}
+  .ln-tile em{font-style:normal;font-size:15px;font-weight:800;white-space:nowrap}
+  .ln-tile.ph{color:#fff}
+  .ln-more{margin-top:12px;border-radius:16px;background:var(--grey)}
+  .ln-more>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 14px;font-size:13.5px;font-weight:800;cursor:pointer}
+  .ln-more>summary::-webkit-details-marker{display:none}
+  .ln-more>summary>span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ln-more>summary>svg{width:16px;height:16px;flex:none;transform:rotate(90deg);transition:transform .2s;color:var(--mut)}
+  .ln-more[open]>summary>svg{transform:rotate(-90deg)}
+  .ln-in{padding:0 14px 14px}
+  .ln-in>.sec:first-child{margin-top:0}
+  .ln-amts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .ln-amts button{min-height:48px;min-width:72px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:800;color:var(--ink)}
+  .ln-amts button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+  .ln-ich{height:110px;border-radius:18px;margin-bottom:12px;background:var(--ls);color:var(--g);display:grid;place-items:center}
+  .ln-ich svg{width:44px;height:44px}
+  .ln-sum{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;margin-top:14px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:#fff;text-align:left;color:var(--ink)}
+  .ln-sum>svg{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--ps);color:var(--o2)}
+  .ln-sum small{display:block;font-size:11.5px;color:var(--mut);font-weight:700}
+  .ln-sum b{display:block;font-size:15px;line-height:1.25}
+  .ln-sum em{font-style:normal;font-size:13px;font-weight:800;color:var(--g)}
+  .ln-sum.vs{grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;margin-top:12px}
+  .ln-sum.vs b{font-size:13.5px}
+  .ln-form{margin-top:12px}
+  .ln-cta{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;margin-top:14px;padding:12px 14px;border-radius:18px;border:0;background:var(--g);color:#fff;text-align:left}
+  .ln-cta img{width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--l)}
+  .ln-cta b{display:block;font-size:15px}
+  .ln-cta small{display:block;font-size:12px;color:#cfe3da;line-height:1.35}
+  .ln-cta em{font-style:normal;font-weight:800;background:var(--o);padding:9px 14px;border-radius:12px}
+  .ln-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+  .ln-3>button,.ln-3>div{display:grid;justify-items:start;gap:4px;padding:12px 10px;border-radius:16px;border:1px solid var(--line);background:#fff;text-align:left;color:var(--ink)}
+  .ln-3 i{width:34px;height:34px;border-radius:10px;background:var(--ls);color:var(--g);display:grid;place-items:center}
+  .ln-3 i svg{width:18px;height:18px}
+  .ln-3 img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+  .ln-3 b{font-size:13px;line-height:1.25}
+  .ln-3 small{font-size:11.5px;color:var(--mut);line-height:1.3}
+  .ln-3.hl{margin-top:22px}
+  .ln-3.hl>div i{background:#FDE2DE;color:var(--red)}
+  .ln-sos{display:flex;gap:8px;align-items:center;margin-top:16px;padding:10px 12px;border-radius:14px;background:#FDE2DE;color:var(--red);font-size:12.5px;font-weight:700}
+  .ln-sos svg{width:18px;height:18px;flex:none}
+  .ln-search{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;margin-top:14px;padding:0 16px;border:0;border-radius:999px;background:var(--grey);font-size:15px;font-weight:700;color:var(--mut);text-align:left}
+  .ln-search svg{width:20px;height:20px;color:var(--g)}
+  .ln-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .ln-2 button{display:grid;justify-items:start;gap:4px;padding:14px 12px;border-radius:18px;border:1px solid var(--line);background:#fff;text-align:left;color:var(--ink)}
+  .ln-2 i{width:36px;height:36px;border-radius:10px;background:var(--ps);color:var(--o2);display:grid;place-items:center}
+  .ln-2 i svg{width:19px;height:19px}
+  .ln-2 b{font-size:13.5px;line-height:1.25}
+  .ln-2 small{font-size:12px;color:var(--mut)}
+  .ln-sv button{padding:10px 4px;font-size:12px}
+  .ln-sv button i{width:34px;height:34px}
+  .ln-match{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;margin-top:16px;padding:14px;border-radius:22px;background:#fff;box-shadow:0 0 0 2px var(--o)}
+  .ln-match>img{width:84px;height:84px;border-radius:20px;object-fit:cover}
+  .ln-mt{display:grid;gap:3px;justify-items:start}
+  .ln-mt b{font-size:20px;line-height:1.15;font-weight:800}
+  .ln-mt small{font-size:12px;color:var(--mut)}
+  .ln-match .why2{grid-column:1/-1;margin-top:0}
+  .ln-match .why2 span{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--ls);color:var(--g)}
+  .ln-match .why2 span.no{background:var(--grey);color:var(--mut);text-decoration:line-through}
+  .ln-match .btn{grid-column:1/-1}
+  .ln-link{grid-column:1/-1;justify-self:center;border:0;background:none;color:var(--g);font-weight:800;font-size:13px;padding:2px 6px;text-decoration:underline;text-underline-offset:3px}
+  .ln-alt{display:flex;align-items:center;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+  .ln-alt::-webkit-scrollbar{display:none}
+  .ln-alt>span{font-size:12.5px;font-weight:800;color:var(--mut);flex:none}
+  .ln-alt button{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .ln-alt img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+  .ln-alt b{font-size:13px}
+  .ln-alt small{font-size:11.5px;color:var(--mut);font-weight:700}
+  /* ================= v14 look: soft glass on light grey, round buttons, a floating dock (after the Wrinkles travel app on Behance) ================= */
+  :root{--ink:#17201C;--mut:#7B8480;--line:rgba(23,32,28,.07);--grey:#F4F5F4;--wbg:#EEF0EF;--gl:rgba(255,255,255,.56);--gl2:rgba(255,255,255,.9);--wsh:0 1px 2px rgba(23,32,28,.04),0 10px 28px rgba(23,32,28,.07);--wpu:#8960F4;--wye:#F2B035;--wbl:#3E8BF5;--wre:#F65938;--wte:#14A38B;--wpk:#E2577D}
+  html,body{background:radial-gradient(60% 70% at 85% 10%,rgba(224,243,84,.35),rgba(224,243,84,0) 70%),radial-gradient(50% 60% at 10% 90%,rgba(1,93,71,.12),rgba(1,93,71,0) 70%),#E9ECEA}
+  body{color:var(--ink)}
+  b,strong{font-weight:600}
+  .guide{color:var(--ink)}
+  .guide h1{font-weight:500;font-size:36px;letter-spacing:-.03em}
+  .guide>p{color:var(--mut)}
+  .bk-st{color:var(--mut)}
+  .bk-st.on i{background:var(--g);box-shadow:0 0 0 4px rgba(1,93,71,.15)}
+  .gl button{background:var(--gl);color:var(--ink);border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+  .gl button:hover,.gl button[aria-current=true]{background:#fff;box-shadow:var(--wsh)}
+  .gl button[aria-current=true] b{color:var(--g)}
+  .gl i{border-radius:50%;background:var(--g);color:#fff}
+  .gl small{color:var(--mut)}
+  .glinks a{background:var(--g);color:#fff}
+  .glinks a.w{background:var(--gl2);color:var(--ink);box-shadow:none}
+  .gnote{color:var(--mut)}
+  .pz-clk,.pz-clkg{background:var(--gl);color:var(--ink);border-radius:22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+  .pz-clk>small,.pz-clkg>small{color:var(--mut)}
+  .pz-clk button,.pz-clkg button{border:0;border-radius:14px;background:var(--gl2);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(23,32,28,.05)}
+  .pz-clk button small,.pz-clkg button small{color:var(--mut)}
+  .pz-clk button[aria-pressed=true],.pz-clkg button[aria-pressed=true]{background:var(--g);color:#fff}
+  .pz-clk button[aria-pressed=true] small,.pz-clkg button[aria-pressed=true] small{color:rgba(255,255,255,.78)}
+  .phone{background:radial-gradient(95% 300px at 100% 0%,rgba(224,243,84,.42),rgba(224,243,84,0) 72%),radial-gradient(80% 300px at 0% 100%,rgba(1,93,71,.10),rgba(1,93,71,0) 72%),var(--wbg)}
+  .sbar{background:transparent}
+  #scr{background:transparent}
+  .body,.body.pz{background:transparent;padding:6px 16px 118px}
+  .top{background:transparent;border:0;padding:6px 16px 8px;gap:10px}
+  .top>b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+  .bk{width:44px;height:44px;border-radius:50%;background:var(--gl2);box-shadow:var(--wsh)}
+  .h1{font-weight:600}
+  .h2{font-weight:600;font-size:18px}
+  .lab{font-weight:600}
+  .btn{border-radius:16px;font-weight:600}
+  .btn.sm{border-radius:12px}
+  .btn.l{background:var(--gl2);box-shadow:inset 0 0 0 1px var(--line)}
+  .chip{border:0;background:var(--gl2);box-shadow:0 1px 2px rgba(23,32,28,.05),inset 0 0 0 1px var(--line);font-weight:600}
+  .chip[aria-pressed=true]{background:var(--g);color:#fff;box-shadow:none}
+  .in{border:0;border-radius:16px;background:var(--gl2);box-shadow:inset 0 0 0 1px var(--line)}
+  .in:focus{outline:2px solid var(--g);outline-offset:1px}
+  .soft{background:var(--gl);border-radius:22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+  .tag.g{background:rgba(23,32,28,.06)}
+  .note{color:var(--mut)}
+  .empty{background:var(--gl);border-radius:22px}
+  /* tool heroes: an inset photo card with the title on the photo */
+  .hero{margin:4px 0 2px;padding:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto;border-radius:26px;overflow:hidden;background:#26302b;box-shadow:var(--wsh);isolation:isolate}
+  .hero .ph,.hero.sm .ph,.hero.xs .ph{grid-row:1/4;grid-column:1;margin:0;height:auto;min-height:176px}
+  .hero.sm .ph{min-height:160px}
+  .hero.xs .ph{min-height:150px}
+  .hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 25%,rgba(0,0,0,.66))}
+  .hero .ph .tag{top:14px;bottom:auto;left:14px;z-index:1;background:rgba(255,255,255,.78);color:var(--ink);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .hero h1{grid-row:2;grid-column:1;z-index:1;margin:0;padding:0 16px;color:#fff;font-size:20px;line-height:1.2;font-weight:600}
+  .hero h1:last-child{padding-bottom:16px}
+  .hero p{grid-row:3;grid-column:1;z-index:1;margin:5px 0 0;padding:0 16px 16px;color:rgba(255,255,255,.88);font-size:12.5px}
+  /* the floating dock */
+  .tabs{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;display:flex;gap:6px;width:auto;padding:6px;border:0;border-radius:999px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 12px 32px rgba(23,32,28,.14),inset 0 0 0 1px rgba(255,255,255,.8)}
+  .tabs button,.tabs button.bk2{width:52px;height:52px;padding:0;gap:0;border-radius:50%;display:grid;place-items:center;background:var(--gl2);color:var(--ink);font-size:0;box-shadow:0 1px 3px rgba(23,32,28,.08)}
+  .tabs button svg{width:22px;height:22px}
+  .tabs button[aria-current=true]{background:var(--g);color:#fff;box-shadow:0 6px 16px rgba(1,93,71,.35)}
+  .tabs .dot{top:-3px;left:auto;right:-3px;font-size:10.5px;background:var(--wre);box-shadow:0 0 0 2px #fff}
+  .tabs button.bk2{background:var(--o);color:#fff;box-shadow:0 6px 16px rgba(253,85,10,.35)}
+  .tabs button.bk2 .c{width:auto;height:auto;margin:0;border:0;background:none;box-shadow:none;color:#fff}
+  .tabs button.bk2 .c svg{width:24px;height:24px}
+  .toast{bottom:88px;border-radius:18px}
+  .fb{bottom:84px;border:0;border-radius:22px;background:var(--gl2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  /* lists and chats */
+  .cl{margin-top:8px;padding:10px 12px;border:0;border-radius:20px;background:var(--gl2);box-shadow:0 1px 2px rgba(23,32,28,.04)}
+  .cl img{border-radius:14px}
+  .ch{background:transparent}
+  .msg{border-radius:20px;background:var(--gl2)}
+  .msg.m-me{background:var(--g)}
+  .sys{background:var(--gl)}
+  .qk{background:transparent}
+  .qk button{border:0;background:var(--gl2);box-shadow:inset 0 0 0 1px var(--line)}
+  .cin{background:transparent;border:0}
+  .cin input{border:0;background:var(--gl2);box-shadow:var(--wsh)}
+  .cin button{background:var(--g)}
+  .avc{box-shadow:0 1px 2px rgba(23,32,28,.04);border-radius:20px}
+  .avc i{border-radius:50%}
+  .hstrip{background:var(--gl2);border-radius:20px;box-shadow:0 1px 2px rgba(23,32,28,.04)}
+  .lead{border-bottom-color:var(--line)}
+  .ln-more{background:var(--gl);border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+  .ln-sum,.ln-2 button,.ln-3>button,.ln-3>div,.ln-amts button,.ln-alt button,.ln-match{border:0;box-shadow:0 1px 2px rgba(23,32,28,.04),inset 0 0 0 1px var(--line)}
+  .ln-match{box-shadow:0 0 0 2px var(--o),var(--wsh)}
+  .ln-search{background:var(--gl2);box-shadow:var(--wsh)}
+  .ln-tile{border-radius:22px}
+
+  /* ---------- home ---------- */
+  .w-hd{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;gap:10px;align-items:center;margin-top:4px}
+  .w-hd>img{width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff}
+  .w-hd small{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
+  .w-hd b{display:block;font-size:16px;line-height:1.25}
+  .w-rb{position:relative;width:46px;height:46px;border-radius:50%;border:0;background:var(--gl2);color:var(--ink);display:grid;place-items:center;box-shadow:var(--wsh)}
+  .w-rb svg{width:20px;height:20px}
+  .w-rb em{position:absolute;top:10px;right:11px;width:9px;height:9px;border-radius:50%;background:var(--wre);box-shadow:0 0 0 2px #fff}
+  .w-hl{margin-top:18px;font-size:29px;line-height:1.16;letter-spacing:-.03em;font-weight:500;color:#9AA29E}
+  .w-hl b{color:var(--ink);font-weight:600}
+  .w-hl img{display:inline-block;width:62px;height:34px;border-radius:999px;object-fit:cover;vertical-align:-5px;margin:0 2px;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+  .w-sr{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px;margin-top:16px}
+  .w-sp{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px;border:0;border-radius:999px;background:var(--gl2);color:#9AA29E;font-size:14.5px;font-weight:500;text-align:left;box-shadow:var(--wsh)}
+  .w-sp svg{width:20px;height:20px;color:var(--ink)}
+  .w-fb{width:52px;height:52px;border-radius:50%;border:0;background:var(--g);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px rgba(1,93,71,.32)}
+  .w-fb svg{width:22px;height:22px}
+  .w-cats{display:flex;gap:8px;margin:14px -16px 0;padding:2px 16px 4px;overflow-x:auto;scrollbar-width:none}
+  .w-cats::-webkit-scrollbar{display:none}
+  .w-cats button{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:5px 16px 5px 5px;border:0;border-radius:999px;background:var(--gl2);color:var(--ink);font-size:14px;font-weight:600;box-shadow:0 1px 2px rgba(23,32,28,.05)}
+  .w-cats i{width:38px;height:38px;border-radius:50%;background:var(--grey);display:grid;place-items:center;color:var(--ink)}
+  .w-cats i svg{width:18px;height:18px}
+  .w-cats button[aria-pressed=true] i{background:var(--g);color:#fff}
+  .w-cats button.done i{color:var(--g)}
+  .w-cats em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--o2);background:var(--ps);padding:2px 7px;border-radius:999px}
+  .w-stack{position:relative;margin-top:30px}
+  .w-stack::before,.w-stack::after{content:"";position:absolute;left:24px;right:24px;top:-18px;height:40px;border-radius:22px;background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+  .w-stack::after{left:12px;right:12px;top:-9px;background:rgba(255,255,255,.7)}
+  .w-card{position:relative;z-index:1;padding:8px;border-radius:30px;background:var(--gl2);box-shadow:0 18px 40px rgba(23,32,28,.10)}
+  .w-ph{position:relative;height:262px;border-radius:24px;overflow:hidden;background:#26302b}
+  .w-ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .w-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.28))}
+  .w-st{position:absolute;top:12px;left:12px;z-index:2;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.82);color:var(--ink);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .w-st.hot{background:var(--wre);color:#fff}
+  .w-gc{position:absolute;left:12px;bottom:12px;z-index:2;width:min(196px,62%);padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 8px 22px rgba(0,0,0,.12);color:var(--ink)}
+  .w-gc>b{display:block;font-size:14.5px;line-height:1.25}
+  .w-gc>small{display:block;font-size:11.5px;color:#4C5551;margin-top:1px}
+  .w-big{display:flex;align-items:baseline;gap:3px;margin-top:8px;font-size:34px;font-weight:500;letter-spacing:-.03em;line-height:1}
+  .w-big small{font-size:13px;font-weight:500;color:#4C5551;letter-spacing:0}
+  .w-bar{display:flex;gap:3px;margin-top:8px}
+  .w-bar i{flex:1;height:4px;border-radius:2px;background:rgba(23,32,28,.15)}
+  .w-bar i.on{background:var(--g)}
+  .w-ctl{position:absolute;right:12px;top:12px;bottom:12px;z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+  .w-ctl button,.w-ctl a{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.82);color:var(--ink);display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+  .w-ctl img{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff}
+  .w-ctl svg{width:18px;height:18px}
+  .w-row{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;margin-top:8px;padding:10px 12px;border-radius:20px;background:var(--grey)}
+  .w-row>i{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--ink)}
+  .w-row>i svg{width:20px;height:20px}
+  .w-row small{display:block;font-size:11.5px;color:var(--mut)}
+  .w-row b{display:block;font-size:14.5px;line-height:1.25}
+  .w-row.one{grid-template-columns:48px minmax(0,1fr)}
+  .w-go{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;margin-top:8px;padding:0 8px 0 18px;border:0;border-radius:20px;background:var(--g);color:#fff;font-size:15px;font-weight:600;text-decoration:none}
+  .w-go svg{width:40px;height:40px;padding:11px;border-radius:13px;background:rgba(255,255,255,.18);color:#fff}
+  .w-go.o{background:var(--o)}
+  .w-qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+  .w-qa>*{display:grid;justify-items:center;gap:6px;padding:12px 4px 10px;border:0;border-radius:22px;background:var(--gl2);color:var(--ink);text-align:center;text-decoration:none;box-shadow:0 1px 2px rgba(23,32,28,.05)}
+  .w-qa i{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;background:var(--c,var(--g));box-shadow:inset 0 -6px 12px rgba(0,0,0,.12)}
+  .w-qa i svg{width:21px;height:21px}
+  .w-qa b{font-size:12px;line-height:1.2}
+  .w-qa small{font-size:10.5px;color:var(--mut);line-height:1.2}
+  .w-qa .ok small{color:var(--g);font-weight:600}
+  .w-qa .warn small{color:var(--wre);font-weight:600}
+  .w-grp{margin-top:16px;padding:14px 10px 10px;border-radius:28px;background:var(--gl);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+  .w-gh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px 10px}
+  .w-gh b{font-size:17px;font-weight:600}
+  .w-gh span,.w-gh button{font-size:12.5px;font-weight:600;color:var(--mut);border:0;background:none;padding:0}
+  .w-gh button{color:var(--g)}
+  .w-li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;margin-top:6px;padding:8px 10px 8px 8px;border:0;border-radius:20px;background:var(--gl2);color:var(--ink);text-align:left;text-decoration:none}
+  .w-li:first-of-type{margin-top:0}
+  .w-li>i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--grey);color:var(--ink)}
+  .w-li>i svg{width:20px;height:20px}
+  .w-li>img{width:44px;height:44px;border-radius:14px;object-fit:cover}
+  .w-li b{display:block;font-size:14px;line-height:1.3}
+  .w-li small{display:block;font-size:12px;color:var(--mut);line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .w-li>em{font-style:normal;font-size:12px;font-weight:600;color:var(--mut)}
+  .w-li>svg{width:16px;height:16px;color:var(--mut)}
+  .w-li.now{background:var(--g);color:#fff}
+  .w-li.now>i{background:rgba(255,255,255,.18);color:#fff}
+  .w-li.now small{color:rgba(255,255,255,.75)}
+  .w-li.now>svg{width:34px;height:34px;padding:9px;border-radius:50%;background:#fff;color:var(--g)}
+  .w-li.done b{color:var(--mut)}
+  .w-li.done>i{color:var(--g)}
+  .w-li .w-pill{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px 0 4px;border-radius:999px;background:var(--grey);font-size:12.5px;font-weight:600;color:var(--ink)}
+  .w-li .w-pill svg{width:26px;height:26px;padding:6px;border-radius:50%;background:#fff}
+  .w-li .w-new{font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:var(--wre);padding:2px 7px;border-radius:999px;margin-left:6px}
+  .w-tile{color:#fff!important;background:var(--c,var(--g))!important;box-shadow:inset 0 -6px 12px rgba(0,0,0,.12)}
+  .w-li .w-dot{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(23,32,28,.14)}
+  .w-li .w-dot.ok{box-shadow:inset 0 0 0 2px var(--g);background:radial-gradient(circle,var(--g) 0 4.5px,transparent 5px)}
+  .w-tip{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:8px 10px 8px 8px;border-radius:20px;background:var(--gl2);font-size:12.5px;color:var(--mut)}
+  .w-tip i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--ls);color:var(--g)}
+  .w-tip b{display:block;color:var(--ink);font-size:14px}
+  /* v15 minimal home */
+  .w-card{padding:8px}
+  .w-gc>b{font-size:14px}
+  .w-gc>small{margin-top:4px}
+  .w-next{display:grid;grid-template-columns:44px minmax(0,1fr) 36px;gap:12px;align-items:center;width:100%;margin-top:8px;padding:8px 8px 8px 8px;border:0;border-radius:20px;background:var(--g);color:#fff;text-align:left;text-decoration:none}
+  .w-next.o{background:var(--o)}
+  .w-next>i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+  .w-next>i svg{width:20px;height:20px}
+  .w-next b{display:block;font-size:15px;line-height:1.25}
+  .w-next small{display:block;font-size:12px;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .w-next>svg{width:36px;height:36px;padding:10px;border-radius:50%;background:#fff;color:var(--g)}
+  .w-next.o>svg{color:var(--o)}
+  .w-tools{display:flex;gap:8px;margin:16px -16px 0;padding:2px 16px 4px;overflow-x:auto;scrollbar-width:none}
+  .w-tools::-webkit-scrollbar{display:none}
+  .w-tools>*{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:5px 16px 5px 5px;border:0;border-radius:999px;background:var(--gl2);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 1px 2px rgba(23,32,28,.05)}
+  .w-tools i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c,var(--g))}
+  .w-tools i svg{width:18px;height:18px}
+  .w-one{margin-top:10px;padding:8px 12px 8px 8px;background:var(--gl2);box-shadow:0 1px 2px rgba(23,32,28,.05)}
+  .w-one>i{background:var(--grey)}
+  .w-one small{-webkit-line-clamp:1}
+  .w-one b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 
 <div class="stage">
   <aside class="guide" aria-label="Guide to the Tubudd app">
     <div class="lg"><img src="img/land0.png" alt="Tubudd"></div>
     <h1>The Tubudd app</h1>
-    <p>Every tool saves what you do and ends in a chat with a named buddy, tagged with the tool that started it. The Hanoi Food Map stays its own app and opens from here.</p>
+    <p>Every tool saves what you do and ends in a chat with a named buddy, tagged with the tool that started it. The full Hanoi Food Map opens inside the app, and its Tubudd home button brings you back.</p>
     <div class="bk-st" id="bkst"><i></i><span>Connecting to the backend…</span></div>
     <div class="gl" id="gl"></div>
     <div class="glinks"><a href="../foodmap/#s-src-APP">Open the Hanoi Food Map</a><a class="w" href="../#tools">Tubudd website concept</a></div>
@@ -3467,11 +3990,11 @@ function vPass(){ const p = P.pass && PASSP[P.pass.plan] ? P.pass : null;
 
 /* ---------- Tubudd Circle ---------- */
 const refCode = () => 'REF-' + (fold(P.name || UI.pname || '').replace(/[^a-z]/g, '').toUpperCase().slice(0, 6) || 'FRIEND') + '-' + P.refk;
-function vCircle(){ const code = refCode(), link = APPURL + '#src-' + code + '-SCOUT', mine = MYPROOF.cards.length, fin = reqList().filter(r => r.status === 'done');
+function vCircle(){ const code = friendCode(), link = APPURL + '#src-' + code, mine = MYPROOF.cards.length, fin = reqList().filter(r => r.status === 'done');
   return top('Tubudd Circle') + `<div class="body">${hero('proof', 'Tubudd Circle', 'Travellers who help the next one', 'Invite a friend, share a finished trip if you want to, and see proof that only comes from real bookings.')}
-   <div class="sec"><div class="refc"><div><small>Your invite code</small><b>${esc(code)}</b><span>Your friend gets a free 15-minute Live Scout. You get one buddy hour when their first booking is finished.</span></div><div class="qrb">${qrSVG(link) || ''}</div></div>
-    <div class="row2" style="margin-top:8px"><button class="btn" data-a="refcopy" data-v="${esc(link)}">Copy invite link</button><button class="btn l" data-a="refshow">${UI.refsh ? 'Hide preview' : 'Preview message'}</button></div>
-    ${UI.refsh ? `<div class="rmsg"><small>What your friend receives</small><p>“We used Tubudd in Hà Nội and a buddy met us at arrivals. Here is a free 15-minute video call with a local buddy before you fly.” The link opens Live Scout with your code.</p></div>` : ''}
+   <div class="sec"><div class="refc"><div><small>Your invite code</small><b>${esc(code)}</b><span>Your friend gets 10% off a first buddy booking. You get one buddy hour when their first booking is finished.</span></div><div class="qrb">${qrSVG(link) || ''}</div></div>
+    <div class="row2" style="margin-top:8px"><button class="btn" data-a="refcopy" data-v="${esc(link)}">Copy invite link</button><button class="btn l" data-a="refshow">${UI.refsh ? 'Hide preview' : 'Preview message'}</button></div><button class="btn o block" style="margin-top:8px" data-a="nav" data-v="card">Make your trip card</button>
+    ${UI.refsh ? `<div class="rmsg"><small>What your friend receives</small><p>“We used Tubudd in Hà Nội and a buddy met us at arrivals. Here is 10% off your first buddy booking.” The link opens our trip card with your code.</p></div>` : ''}
     <p class="note">Rewards are for finished bookings only, never for reviews. Your friend sees that the invite came from you. The rewards are proposals for the pilot.</p></div>
    <div class="sec"><div class="kpi"><div><b>${fin.length}</b><small>your finished trips</small></div><div><b>${mine}</b><small>cards you shared</small></div><div><b>0</b><small>friends’ trips finished</small></div></div></div>
    <div class="sec"><div class="sech"><span class="h2">Share a finished trip</span><button data-a="nav" data-v="proof">Proof Wall</button></div><p class="sm mut">After a booking is finished, you choose how much to share: counted only, your first name, or a short quote. You can take it down from Me at any time.</p>
@@ -3555,6 +4078,542 @@ document.addEventListener('submit', e => { const f = e.target;
     const r = newReq('RELOC', 'PASS', T.n, `I started the ${T.n} on ${dlab(dpar(d))}. Can we plan my first week?`, 'thao', {pass:plan}); deskPatch({reqs:{[r.ref]:{consent:true}}}); P.pass.ref = r.ref; savePriv();
     simReply(r.ref, 'Welcome! I’m Thảo, your buddy for the Pass. Send me your arrival time and the area you want to live in, and I’ll plan the first viewings.', 2500); render(true); toast('Pass started. Thảo will say hello in the chat.'); } });
 
+/* ================= One Local Away: Fair Price Index, arrival day, host stay, phrase cards, trip card ================= */
+Object.assign(BGI, {price:'img/bg-food.jpg', arrival:'img/bg-welcome.jpg', stay:'img/bg-button.jpg', phrases:'img/bg-chats.jpg', card:'img/bg-proof.jpg', circle:'img/bg-match.jpg', food:'img/bg-city.jpg'});
+Object.assign(TOOLN, {FPI:'Fair Price Index', ARRIVAL:'Arrival day', HOST:'Host Buddy', PHRASE:'Phrase cards', CARD:'Trip card', FRIEND:'Friend code'});
+const kfmt = v => v >= 1000 ? (v % 1000 ? (v / 1000).toFixed(1) : v / 1000) + 'k' : String(v);
+const vnd = v => Math.round(v).toLocaleString('en-US') + ' ₫';
+
+/* ---------- Fair Price Index ---------- */
+const FPC = [['all', 'All'], ['arrive', 'Arriving'], ['eat', 'Eat and drink'], ['move', 'Getting around'], ['money', 'Money and papers']];
+const FPI = [
+ {id:'ride', n:'Car from Nội Bài to the Old Quarter', c:'arrive', u:'ride app, one way', lo:250000, hi:350000, m:[260, 265, 270, 280, 300, 295], by:'lan', ic:'plane', tip:'Book a ride app at the arrivals exit and check the price on screen before you get in. Tolls are included.'},
+ {id:'sim', n:'Tourist SIM at the airport', c:'arrive', u:'30 days of data', lo:200000, hi:350000, m:[250, 250, 260, 260, 280, 280], by:'lan', ic:'coin', tip:'Kiosks sell bundles. Ask how much data is really included before you pay. Your passport is registered by law.'},
+ {id:'pho', n:'Bowl of phở bò', c:'eat', u:'street stall', lo:40000, hi:60000, m:[45, 45, 47, 48, 50, 52], by:'minh', img:'img/fp-pho.jpg', tip:'Some stalls raise prices for a few days after Tết.'},
+ {id:'buncha', n:'Bún chả with nem', c:'eat', u:'one portion', lo:50000, hi:80000, m:[55, 55, 58, 60, 60, 62], by:'minh', img:'img/fp-buncha.jpg', tip:'A spring roll is often added unless you say no.'},
+ {id:'banhmi', n:'Bánh mì', c:'eat', u:'street cart', lo:20000, hi:35000, m:[25, 25, 25, 27, 28, 28], by:'tuan', img:'img/fp-banhmi.jpg', tip:'Extra pâté or egg adds a little.'},
+ {id:'egg', n:'Egg coffee', c:'eat', u:'café', lo:35000, hi:55000, m:[40, 40, 42, 45, 45, 45], by:'quan', img:'img/fp-egg.jpg', tip:'Cafés with a lake view charge more for the view.'},
+ {id:'cafe', n:'Iced milk coffee', c:'eat', u:'street café', lo:20000, hi:35000, m:[25, 25, 25, 25, 28, 28], by:'quan', img:'img/fp-cafe.jpg', tip:'A small stool on the pavement is part of the price.'},
+ {id:'bia', n:'Glass of bia hơi', c:'eat', u:'corner bar', lo:10000, hi:20000, m:[12, 12, 13, 13, 15, 15], by:'tuan', img:'img/fp-bia.jpg', tip:'Busy corners charge more at weekends than side streets.'},
+ {id:'bike', n:'Motorbike ride, 3 km', c:'move', u:'ride app', lo:15000, hi:25000, m:[17, 17, 18, 18, 20, 20], by:'quan', ic:'walk', tip:'Prices rise in the rain and at rush hour. A helmet is included.'},
+ {id:'car5', n:'Car ride, 5 km', c:'move', u:'ride app', lo:50000, hi:80000, m:[55, 55, 58, 60, 65, 65], by:'quan', ic:'walk', tip:'Evening traffic can double the time but not the app price.'},
+ {id:'cyclo', n:'Cyclo, about an hour', c:'move', u:'Old Quarter loop', lo:150000, hi:250000, m:[180, 180, 190, 200, 200, 210], by:'tuan', ic:'walk', tip:'Agree the price and the route before you sit down. The price is per cyclo, not per person.'},
+ {id:'atm', n:'ATM fee for a foreign card', c:'money', u:'per withdrawal', lo:50000, hi:110000, m:[60, 60, 70, 70, 80, 80], by:'tuan', ic:'coin', tip:'Your own bank may charge on top. Take out larger amounts less often.'},
+ {id:'visa', n:'E-visa, government fee', c:'money', u:'single entry', lo:25, hi:25, cur:'US$', off:1, m:[25, 25, 25, 25, 25, 25], by:'lan', ic:'clock', tip:'US$25 for a single entry and US$50 for multiple entries up to 90 days. Pay only on evisa.gov.vn. Lookalike sites charge far more.'}];
+const FPM = ['Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan'];
+const FPS = {visa:[['Government portal, single entry', 25, 'lan', 3], ['Government portal, multiple entry', 50, 'lan', 3]], ride:[['Ride app at arrivals', 295000, 'lan', 2], ['Taxi rank, metered', 330000, 'lan', 6], ['Traveller report', 450000, '', 3]], pho:[['Stall on Hàng Trống', 48000, 'minh', 2], ['Stall near the cathedral', 55000, 'minh', 5], ['Traveller report', 67000, '', 1]]};
+const fpRange = it => it.cur ? 'US$' + it.lo + (it.hi !== it.lo ? '–' + it.hi : '') : kfmt(it.lo) + '–' + kfmt(it.hi) + ' ₫';
+const fpTrend = it => { const a = it.m[0], b = it.m[it.m.length - 1], p = Math.round((b - a) / a * 100); return p > 0 ? '+' + p + '% since Aug' : p < 0 ? p + '% since Aug' : 'No change'; };
+const FP = () => P.fp || (P.fp = {chk:[], rep:[]});
+function fpVerdict(it, v){ if (!v || v <= 0) return null; if (it.cur) return v <= it.hi ? {k:'ok', t:'That is the government fee', d:'Pay it only on evisa.gov.vn.'} : {k:'bad', t:'Far above the government fee', d:'The official fee is US$' + it.hi + '. Check the website before you pay anything more.'};
+  if (v < it.lo * 0.8) return {k:'low', t:'Below the usual range', d:'Cheap is fine, but check what is included before you pay.'};
+  if (v <= it.hi) return {k:'ok', t: v > (it.lo + it.hi) / 2 ? 'Fair, near the top of the range' : 'Fair', d:'Buddies paid between ' + kfmt(it.lo) + ' and ' + kfmt(it.hi) + ' ₫ this month.'};
+  if (v <= it.hi * 1.25) return {k:'warn', t:'A bit high', d:'About ' + Math.round((v / it.hi - 1) * 100) + '% above the top of the range. You can ask politely for the usual price.'};
+  return {k:'bad', t:'Too high', d:'About ' + Math.round((v / it.hi - 1) * 100) + '% above the top of the range. Walk on, or ask a buddy before you pay.'}; }
+function fpSpark(it){ const W = 300, H = 70, mn = Math.min(...it.m) * 0.95, mx = Math.max(...it.m) * 1.05, x = i => 8 + i * (W - 16) / (it.m.length - 1), y = v => H - 10 - (v - mn) / (mx - mn || 1) * (H - 22);
+  return `<svg viewBox="0 0 ${W} ${H}" class="fpsp" role="img" aria-label="Middle price over six months"><polyline fill="none" stroke="var(--o)" stroke-width="3" points="${it.m.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>${it.m.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${i === it.m.length - 1 ? 5 : 3}" fill="${i === it.m.length - 1 ? 'var(--o)' : '#fff'}" stroke="var(--o)" stroke-width="2"/>`).join('')}</svg><div class="fpm">${FPM.map(m => `<span>${m}</span>`).join('')}</div>`; }
+function fpThumb(it){ return it.img ? `<img class="fpt" src="${it.img}" alt="">` : `<span class="fpt fpi">${ic(it.ic || 'coin')}</span>`; }
+function vPrice(){ const c = UI.fpc || 'all', L2 = FPI.filter(it => c === 'all' || it.c === c), fp = FP();
+  return top('Fair Price Index') + `<div class="body">${hero('price', 'Before the trip', 'What things really cost in Hà Nội', 'A monthly range for everyday prices, checked by two buddies. Check any price before you pay.')}
+   <div class="sec fpbar"><div><b>${FPI.length}</b><small>prices this month</small></div><div><b>2</b><small>buddies check each one</small></div><div><b>${fp.chk.length}</b><small>prices you checked</small></div></div>
+   <div class="chips" style="margin-top:14px">${FPC.map(([k, n]) => `<button class="chip" data-a="fpcat" data-v="${k}" aria-pressed="${c === k}">${n}</button>`).join('')}</div>
+   <div class="sec" style="margin-top:10px">${L2.map(it => `<button class="fprow" data-a="fpitem" data-v="${it.id}">${fpThumb(it)}<span><b>${esc(it.n)}</b><small>${esc(it.u)}${it.off ? ' · official' : ''}</small></span><span class="fpr"><b>${fpRange(it)}</b><small>${it.off ? 'Government fee' : fpTrend(it)}</small></span></button>`).join('')}</div>
+   <div class="sec soft"><b>How the index works</b><div class="why">${ic('check')}<span>On the 1st of each month two buddies pay or ask for each item and write down the price.</span></div><div class="why">${ic('check')}<span>Travellers can report a price. A report is shown apart from buddy checks until a buddy confirms it.</span></div><div class="why">${ic('eye')}<span>The index names types of places, never a single stall or driver.</span></div></div>
+   <button class="hstrip" style="margin-top:14px" data-a="nav" data-v="food">${ic('food')}<span><b>Hungry now?</b><small>The Hanoi Food Map uses these fair prices</small></span>${ic('chev')}</button>
+   <p class="note">Sample ranges for the prototype. In the live service the index is checked by buddies each month.</p>${findBar('LOCAL', 'FPI')}</div>`; }
+function vPriceItem(p){ const it = FPI.find(x => x.id === p.i) || FPI[0], fp = FP(), mine = fp.rep.filter(r => r.item === it.id), v = UI.fpv && UI.fpv.i === it.id ? UI.fpv : null, V = v ? fpVerdict(it, v.v) : null, S0 = FPS[it.id] || [['Buddy check', Math.round((it.lo * 0.6 + it.hi * 0.4) / 1000) * 1000, it.by, 3], ['Buddy check', Math.round((it.lo * 0.3 + it.hi * 0.7) / 1000) * 1000, it.by, 6]];
+  const span = it.hi - it.lo || 1;
+  return top(it.n) + `<div class="body">${it.img ? `<img class="fphero" src="${it.img}" alt="">` : ''}
+   <small class="xs bb mut">${esc(it.u)} · Fair range this month</small><div class="fpbig">${fpRange(it)}</div>
+   ${it.cur ? '' : `<div class="fpstrip"><div><small>Lowest</small><b>${kfmt(it.lo)}</b></div><div><small>Spread</small><b>${kfmt(it.hi - it.lo)}</b></div><div><small>Highest</small><b>${kfmt(it.hi)}</b></div></div>`}
+   <div class="fpck"><img src="${bimg(it.by)}" alt=""><span>Checked by ${esc(bn(it.by))} and one more buddy · this month</span></div>
+   <form id="fpf" class="sec" novalidate><label class="lab" for="fp-v">Were you quoted a price? Check it</label><div class="fpin"><input class="in" id="fp-v" inputmode="numeric" placeholder="${it.cur ? 'e.g. 80' : 'e.g. ' + kfmt(it.hi * 1.4).replace('k', '000')}" value="${v ? v.v : ''}"><span>${it.cur ? 'US$' : '₫'}</span><button class="btn" type="submit">Check</button></div></form>
+   ${V ? `<div class="fpv ${V.k}"><b>${esc(V.t)}</b><span>${esc(V.d)}</span>${it.cur ? '' : `<div class="fpgauge"><i style="left:${Math.max(0, Math.min(100, (v.v - it.lo) / span * 50 + 25))}%"></i><span style="left:25%;width:50%"></span></div>`}
+    <div class="row2" style="margin-top:10px">${it.off ? `<button class="btn sm l" data-a="nav" data-v="sitecheck">Check a visa website</button>` : `<button class="btn sm l" data-a="fprep" data-v="${it.id}">Report this price</button>`}<button class="btn sm o" data-a="fpask" data-v="${it.id}">Ask ${esc(bn(it.by))}</button></div></div>` : ''}
+   ${it.off ? '' : `<div class="sec"><div class="h2">Middle price, last six months</div>${fpSpark(it)}</div>`}
+   <div class="sec"><div class="sech"><span class="h2">Latest checks</span><span class="tag g">${S0.length + mine.length}</span></div>
+    ${mine.map(r => `<div class="fpc"><i>${ic('me')}</i><span><b>Your report</b><small>${esc(r.where)} · not yet confirmed</small></span><b>${it.cur ? 'US$' + r.v : kfmt(r.v)}</b></div>`).join('')}
+    ${S0.map(([w, pr, by, d]) => `<div class="fpc"><i>${by ? `<img src="${bimg(by)}" alt="">` : ic('me')}</i><span><b>${esc(w)}</b><small>${by ? 'Buddy check by ' + esc(bn(by)) : 'Traveller report, not confirmed'} · ${d} days ago</small></span><b>${it.cur ? 'US$' + pr : kfmt(pr)}</b></div>`).join('')}</div>
+   <div class="sec soft"><b>Local tip</b><p class="sm" style="margin-top:4px">${esc(it.tip)}</p></div>
+   <p class="note">Sample checks for the prototype.</p>${findBar('LOCAL', 'FPI')}</div>`; }
+
+/* ---------- Arrival day ---------- */
+const ARS = [['landed', 'I have landed', 'plane', 'Lan starts walking to Exit B.'], ['immig', 'Through immigration', 'check', 'Usually 20 to 45 minutes at Nội Bài.'], ['bags', 'Got my bags', 'walk', 'Head for the green exit signs.'], ['out', 'At the arrivals hall', 'eye', 'Look for your name on an orange sign.'], ['met', 'Met my buddy', 'heart', 'SIM, cash and a ride with Lan.']];
+const AR = () => P.arr || (P.arr = {fl:'', t:'21:40', st:{}});
+function arrivalReq(){ return reqList().find(r => r.svc === 'FAST' && !['cancelled', 'declined'].includes(r.status)); }
+function vArrival(){ const a = AR(), r = arrivalReq(), arr = dpar(P.arrive), n = ARS.filter(([k]) => a.st[k]).length, nextI = ARS.findIndex(([k]) => !a.st[k]), ride = FPI.find(x => x.id === 'ride'), sim = FPI.find(x => x.id === 'sim');
+  return top('Arrival day') + `<div class="body">${hero('arrival', 'When you land', 'Landing day, one step at a time', 'Your buddy waits at arrivals with your name. Each tap tells them where you are, so nobody waits in the wrong place.')}
+   ${r ? `<div class="armeet"><img src="${bimg(r.bud)}" alt=""><span><small>Your airport buddy · ${esc(r.status)}</small><b>${esc(bn(r.bud))} meets you at Exit B</b><small>${esc((P.port || '').split(',')[0])} · ${arr ? dlab(arr) : 'arrival day'}${a.t ? ' · ' + esc(a.t) : ''}</small></span><button class="chip" data-a="openchat" data-v="${esc(r.ref)}">Chat</button></div>` : `<div class="sec soft"><b>No airport buddy yet</b><p class="sm" style="margin-top:4px">A buddy meets you at arrivals with your name, a SIM and dong for the ride. You can still use the steps on your own.</p><button class="btn o block" style="margin-top:10px" data-a="book" data-v="FAST|ARRIVAL">Book an airport buddy</button></div>`}
+   <form id="arf" class="sec" novalidate><div class="row2"><div><label class="lab" for="ar-f">Flight number</label><input class="in" id="ar-f" value="${esc(a.fl)}" placeholder="e.g. VN 781" maxlength="10" autocomplete="off"></div><div><label class="lab" for="ar-t">Landing time</label><input class="in" type="time" id="ar-t" value="${esc(a.t)}"></div></div><button class="btn l block" style="margin-top:8px" type="submit">Save my flight</button></form>
+   <div class="sec"><div class="sech"><span class="h2">Where are you now?</span><span class="tag ${n === ARS.length ? '' : 'o'}">${n} of ${ARS.length}</span></div><div class="pmeter ar"><i style="width:${n / ARS.length * 100}%"></i></div>
+    ${ARS.map(([k, t, i, d], j) => `<button class="arst ${a.st[k] ? 'done' : j === nextI ? 'next' : ''}" data-a="arstep" data-v="${k}" ${a.st[k] || j !== nextI ? 'disabled' : ''}><i>${a.st[k] ? ic('check') : ic(i)}</i><span><b>${t}</b><small>${a.st[k] ? 'Sent at ' + new Date(a.st[k]).toTimeString().slice(0, 5) : d}</small></span></button>`).join('')}
+    ${n ? '<button class="chip" style="margin-top:8px" data-a="arreset">Start again</button>' : ''}</div>
+   <div class="sec"><div class="h2">Your first hour</div>
+    <button class="fprow" data-a="fpitem" data-v="ride">${fpThumb(ride)}<span><b>Ride to the Old Quarter</b><small>Fair price from the index</small></span><span class="fpr"><b>${fpRange(ride)}</b></span></button>
+    <button class="fprow" data-a="fpitem" data-v="sim">${fpThumb(sim)}<span><b>Tourist SIM</b><small>Ask how much data is included</small></span><span class="fpr"><b>${fpRange(sim)}</b></span></button>
+    <button class="fprow" data-a="nav" data-v="phrases"><span class="fpt fpi">${ic('chat')}</span><span><b>Show the driver your address</b><small>A phrase card in Vietnamese</small></span>${ic('chev')}</button></div>
+   <div class="sec soft"><b>If something goes wrong</b><div class="why">${ic('warn')}<span>Police 113, fire 114, ambulance 115. Free from any phone.</span></div><div class="why">${ic('chat')}<span>Your buddy answers in the chat from 08:00 to 22:00, and stays on until you are out on arrival day.</span></div></div>
+   <p class="note">Prototype: each step sends a message in your chat, and the buddy’s replies are simulated.</p></div>`; }
+
+/* ---------- Host stay: meet before, meet on arrival ---------- */
+const HOSTD = {code:'HOST-MAI-OQ', host:'Mai', flat:'Mai’s Old Quarter flat', area:'Hàng Bạc, Hoàn Kiếm', addr:'Số 12 phố Hàng Bạc, phường Hoàn Kiếm, Hà Nội', bud:'ha', inn:'14:00', out:'11:00'};
+const ST = () => P.stay || (P.stay = {});
+const stayReq = () => { const s = ST(); return s.ref ? D.reqs[s.ref] : null; };
+function staySlots(){ const arr = dpar(P.arrive) || addD(today(), 7), t = today(), L2 = [[-2, '19:00'], [-1, '09:00'], [-1, '20:00']].map(([o, h]) => ({d:addD(arr, o), h})).filter(x => x.d >= t); return L2.length ? L2 : [{d:addD(t, 1), h:'19:00'}, {d:addD(t, 2), h:'09:00'}]; }
+function vStay(){ const s = ST(), H = HOSTD, arr = dpar(P.arrive) || addD(today(), 7), out = addD(arr, 7), r = stayReq(), sl = staySlots(), viaHost = /^HOST-/.test(P.src.last || P.src.first || '');
+  const step = (n, t, done, body) => `<div class="hsstep ${done ? 'done' : ''}"><span class="n">${done ? ic('check') : n}</span><div><b>${t}</b>${body}</div></div>`;
+  const callDone = s.call && s.call.done, callBooked = s.call && !callDone;
+  return top('Your stay') + `<div class="body"><div class="hscov"><img src="${BGI.stay}" alt=""><div><small>Welcome${P.name ? ', ' + esc(P.name) : ''} · ${dlab(arr)} to ${dlab(out)}</small><b>${esc(H.flat)}</b><span>Check in after ${H.inn} · leave before ${H.out}</span></div></div>
+   ${viaHost ? '' : `<p class="note">You opened this without a host’s link, so it shows a sample stay. A host’s guide opens it with the code ${H.code}.</p>`}
+   <div class="hsbud"><img src="${bimg(H.bud)}" alt=""><span><small>Recommended by ${esc(H.host)}, your host</small><b>${esc(bn(H.bud))}, your local buddy</b><small>${esc(BUD[H.bud].langs.join(', '))} · free 15-minute call before you land</small></span></div>
+   <div class="sec">
+   ${step(1, 'Meet ' + esc(bn(H.bud)) + ' before you land', callDone, callDone ? `<p class="sm mut">You met on ${esc(s.call.lab)}. ${esc(bn(H.bud))} knows your flight, your plans and what worries you.</p>` : callBooked ? `<p class="sm mut">Video call booked for ${esc(s.call.lab)}, Vietnam time.</p><div class="row2" style="margin-top:8px"><button class="btn sm o" data-a="stjoin">Join the call</button><button class="btn sm l" data-a="openchat" data-v="${esc(s.ref)}">Chat</button></div>` :
+    `<p class="sm mut">A free 15-minute video call. Ask anything before you fly, from the SIM to where to eat on night one.</p><div class="chips" style="margin-top:8px">${sl.map((x, i) => `<button class="chip" data-a="stslot" data-v="${i}" aria-pressed="${(UI.sts || 0) === i}">${dlab(x.d)} · ${x.h}</button>`).join('')}</div>
+    <label class="cons"><input type="checkbox" id="st-ok" ${UI.stok ? 'checked' : ''}><span>Keep this chat so ${esc(bn(H.bud))} can reply. It is deleted 90 days after your stay.</span></label><p class="err" id="st-err" role="alert">${esc(UI.sterr || '')}</p><button class="btn o block" style="margin-top:8px" data-a="stbook">Book the free call</button>`)}
+   ${step(2, 'Choose how ' + esc(bn(H.bud)) + ' helps on day one', !!s.day1, `<div class="hsopt">${[['flat', 'flat', 'Meet me at the flat', 'At check-in for the door code, a SIM and the first meal'], ['airport', 'plane', 'Meet me at the airport', 'Books an airport buddy at arrivals'], ['msg', 'chat', 'Just message me', 'Only if I need help']].map(([k, i, t, d]) => `<button data-a="stday" data-v="${k}" aria-pressed="${s.day1 === k}"><i>${ic(i)}</i><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`)}
+   ${step(3, 'Tell ' + esc(bn(H.bud)) + ' when you arrive', !!s.arrived, s.arrived ? `<p class="sm mut">${esc(bn(H.bud))} knows you are at the flat${s.day1 === 'flat' ? ' and is on the way' : ''}.</p><button class="btn sm l" style="margin-top:8px" data-a="openchat" data-v="${esc(s.ref || '')}">Open the chat</button>` : `<p class="sm mut">One tap on arrival day sends your location in words, not on a map.</p><button class="btn block" style="margin-top:8px" data-a="starrived">I have arrived at the flat</button>`)}
+   </div>
+   <div class="sec"><div class="h2">Get help</div>
+    <button class="avc" data-a="${s.ref ? 'openchat' : 'stchat'}" data-v="${esc(s.ref || '')}"><img src="${bimg(H.bud)}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><span><b>Talk to ${esc(bn(H.bud))}, a real local</b><small>Replies within 30 minutes, 08:00–22:00</small></span>${ic('chev')}</button>
+    <button class="avc" data-a="sthost"><i>${ic('home')}</i><span><b>Contact ${esc(H.host)} directly</b><small>Keys, Wi-Fi and anything about the flat</small></span>${ic('chev')}</button>
+    <div class="avc" style="cursor:default"><i>${ic('warn')}</i><span><b>Emergency in Vietnam</b><small>Police 113 · fire 114 · ambulance 115</small></span></div></div>
+   <div class="sec soft"><b>What ${esc(H.host)} sees</b><div class="why">${ic('eye')}<span>${esc(H.host)} sees that you asked for help and whether it is booked, never your chat.</span></div><div class="why">${ic('coin')}<span>${esc(H.host)} earns 8% of your first booking from Tubudd. Your price does not change.</span></div></div>
+   <button class="hstrip" style="margin-top:14px" data-a="nav" data-v="phrases">${ic('chat')}<span><b>Your address in Vietnamese</b><small>Show it to any driver</small></span>${ic('chev')}</button>
+   <p class="note">Mai and the flat are samples. Replies and the call are simulated in the prototype.</p></div>${UI.stcall ? vStayCall() : ''}`; }
+const STQ = ['How do I get from the airport?', 'Where should we eat on night one?', 'Which SIM should I buy?', 'Is it safe to walk at night?'];
+const STA = {'How do I get from the airport?':'Book a ride app at Exit B. It should be 250k to 350k dong to the Old Quarter. I’ll send you the address in Vietnamese for the driver.', 'Where should we eat on night one?':'Bún chả near the flat is open until 21:00 and phở is open late. I’ll pin both on the Food Map for you.', 'Which SIM should I buy?':'A 30-day tourist SIM at the airport is fine. Ask how much data is included and pay 200k to 350k dong.', 'Is it safe to walk at night?':'Yes, the Old Quarter is busy until late. Watch the motorbikes more than anything else, and keep your phone in a front pocket.'};
+function vStayCall(){ const c = UI.stcall, sec = Math.floor((Date.now() - c.t0) / 1000);
+  return `<div class="live hscall"><div class="lvt"><span>${esc(bn(HOSTD.bud))} · free welcome call</span><span>${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</span></div><img class="hscv" src="${bimg(HOSTD.bud)}" alt="">
+   <div class="hslog" id="lvc">${c.log.map(l => `<p class="${l.me ? 'me' : ''}">${esc(l.t)}</p>`).join('')}</div>
+   <div class="hsq">${STQ.filter(q => !c.asked.includes(q)).map(q => `<button class="chip" data-a="stq" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+   <button class="btn r block" data-a="stend">End the call</button><p class="note" style="color:#cfe3da;text-align:center">Simulated call for the prototype</p></div>`; }
+
+/* ---------- Phrase cards ---------- */
+const PHC = [['taxi', 'Rides'], ['food', 'Food'], ['shop', 'Shops'], ['help', 'Help'], ['polite', 'Polite basics']];
+const PHR = {
+ taxi:[['Cho tôi đến địa chỉ này.', 'Please take me to this address.'], ['Anh đi theo đường trên ứng dụng giúp tôi.', 'Please follow the route in the app.'], ['Dừng ở đây được không?', 'Can you stop here?'], ['Bao nhiêu tiền?', 'How much is it?']],
+ food:[['Cho tôi một bát phở bò.', 'One bowl of beef phở, please.'], ['Không cay.', 'Not spicy.'], ['Tôi bị dị ứng lạc.', 'I am allergic to peanuts.'], ['Tính tiền giúp tôi.', 'The bill, please.']],
+ shop:[['Cái này bao nhiêu?', 'How much is this?'], ['Đắt quá, bớt được không?', 'That is too much. Can you lower it?'], ['Tôi chỉ xem thôi.', 'I am just looking.'], ['Có nhận thẻ không?', 'Do you take cards?']],
+ help:[['Tôi bị lạc đường.', 'I am lost.'], ['Gọi xe cấp cứu giúp tôi.', 'Please call an ambulance for me.'], ['Hiệu thuốc gần nhất ở đâu?', 'Where is the nearest pharmacy?'], ['Tôi cần nói chuyện với người nói tiếng Anh.', 'I need to speak to someone who speaks English.']],
+ polite:[['Xin chào.', 'Hello.'], ['Cảm ơn ạ.', 'Thank you. The “ạ” makes it polite.'], ['Xin lỗi.', 'Sorry, or excuse me.'], ['Không, cảm ơn.', 'No, thank you.']]};
+const PH = () => P.phr || (P.phr = {saved:[]});
+function vPhrases(){ const c = UI.phc || 'taxi', ph = PH(), sv = ph.saved.map(k => { const [g, i] = k.split(':'); return PHR[g] && PHR[g][+i] ? [k].concat(PHR[g][+i]) : null; }).filter(Boolean);
+  return top('Phrase cards') + `<div class="body">${hero('phrases', 'When you land', 'Say it in Vietnamese', 'Phrases buddies use every day. Tap one to show it full screen to a driver or a stall owner.')}
+   <button class="phaddr" data-a="phshow" data-v="addr"><small>Your address · show the driver</small><b>${esc(HOSTD.addr)}</b><span>${esc(HOSTD.flat)} · tap to show full screen</span></button>
+   <div class="chips" style="margin-top:14px">${PHC.map(([k, n]) => `<button class="chip" data-a="phcat" data-v="${k}" aria-pressed="${c === k}">${n}</button>`).join('')}</div>
+   <div class="sec" style="margin-top:10px">${PHR[c].map(([vn, en], i) => { const k = c + ':' + i, on = ph.saved.includes(k); return `<div class="phc"><button data-a="phshow" data-v="${k}"><b lang="vi">${esc(vn)}</b><small>${esc(en)}</small></button><button class="phs" data-a="phsave" data-v="${k}" aria-pressed="${on}" aria-label="${on ? 'Remove from saved' : 'Save'}">${ic('heart')}</button></div>`; }).join('')}</div>
+   ${sv.length ? `<div class="sec"><div class="h2">Saved</div>${sv.map(([k, vn, en]) => `<div class="phc"><button data-a="phshow" data-v="${k}"><b lang="vi">${esc(vn)}</b><small>${esc(en)}</small></button><button class="phs" data-a="phsave" data-v="${k}" aria-pressed="true" aria-label="Remove from saved">${ic('heart')}</button></div>`).join('')}</div>` : ''}
+   <form id="phf" class="sec soft" novalidate><b>Need a phrase that is not here?</b><label class="lab" for="ph-q">What do you want to say?</label><input class="in" id="ph-q" maxlength="120" placeholder="e.g. Can you keep our bags until 6 pm?"><p class="err" id="ph-err" role="alert"></p><button class="btn block" style="margin-top:8px" type="submit">Ask a buddy to write it</button></form>
+   <p class="note">Checked by buddies Minh and Lan. In the live service buddies also record each phrase so you can play it aloud.</p></div>${UI.phs ? vPhShow() : ''}`; }
+function vPhShow(){ const k = UI.phs; let vn, en; if (k === 'addr') { vn = HOSTD.addr; en = 'Please take me to this address.'; } else { const [g, i] = k.split(':'); [vn, en] = (PHR[g] || PHR.taxi)[+i] || PHR.taxi[0]; }
+  return `<button class="phov" data-a="phclose"><small>Show this screen</small><b lang="vi">${esc(k === 'addr' ? 'Cho tôi đến địa chỉ này:' : vn)}</b>${k === 'addr' ? `<b lang="vi" class="pa">${esc(vn)}</b>` : ''}<span>${esc(en)}</span><em>Tap anywhere to close</em></button>`; }
+
+/* ---------- Trip card and friend code ---------- */
+const friendCode = () => 'FRIEND-' + (fold(P.name || UI.pname || '').replace(/[^a-z]/g, '').toUpperCase().slice(0, 6) || 'TRIP') + '-' + P.refk;
+const CD = () => P.card || (P.card = {photo:false, nums:true, buddy:true, quote:''});
+function cardStats(){ const R = reqList(), fin = R.filter(r => r.status === 'done'), buds = [...new Set(R.map(r => r.bud))], arr = dpar(P.arrive), days = arr && arr <= today() ? Math.max(1, Math.round((today() - arr) / 864e5) + 1) : 0, prices = (FP().chk || []).length;
+  const sample = !fin.length; return sample ? {sample, a:[3, 'problems solved'], b:[11, 'places a buddy showed you'], c:[0, 'scams'], bud:'lan', line:'Met Lan at Exit B at 21:52'} : {sample, a:[fin.length, fin.length === 1 ? 'problem solved' : 'problems solved'], b:[days || buds.length, days ? 'days in ' + CITY[P.city][0] : buds.length === 1 ? 'buddy met' : 'buddies met'], c:[prices, 'prices checked'], bud:fin[0].bud, line:fin[0].title + ' with ' + bn(fin[0].bud)}; }
+function cardHTML(nm, st, c){ return `<div class="tcard"><div class="tch"><span>${ic('heart')} tubudd</span><span>Your Vietnam, with a local</span></div>${c.photo ? `<img class="tci" src="${BGI.card}" alt="">` : `<div class="tci blur"><img src="${BGI.card}" alt=""><span>Faces hidden</span></div>`}
+   <b class="tct">${nm === 'Your' ? 'Your week' : esc(nm) + '’s week'} in ${esc(CITY[P.city][0])}</b>${c.nums ? `<div class="tcn">${[st.a, st.b, st.c].map(([n, l]) => `<div><b>${n}</b><small>${esc(l)}</small></div>`).join('')}</div>` : ''}
+   ${c.buddy ? `<p class="tcl"><img src="${bimg(st.bud)}" alt="">${esc(st.line)}</p>` : ''}${c.quote ? `<p class="tcq">“${esc(c.quote)}”</p>` : ''}
+   <div class="tcf"><span>10% off a first buddy booking</span><b>${esc(friendCode())}</b></div></div>`; }
+function vCard(){ const c = CD(), st = cardStats(), nm = P.name || UI.pname || 'Your', link = APPURL + '#src-' + friendCode();
+  return top('Trip card') + `<div class="body">${hero('card', 'After the trip', 'Your trip, in one card', 'Made from what happened on your trip. You choose what shows, and a friend gets 10% off a first buddy booking.')}
+   ${st.sample ? '<p class="note" style="margin-top:12px">Sample numbers until your first booking is finished. Then the card fills itself in.</p>' : ''}
+   <div class="sec">${cardHTML(nm, st, c)}</div>
+   <div class="sec"><div class="h2">What the card shows</div>${[['photo', 'Our photo', 'Off by default so faces stay private'], ['nums', 'Trip numbers', 'Counted from your bookings and checks'], ['buddy', 'Our buddy’s name', 'Shows the first buddy you met']].map(([k, t, d]) => `<label class="sw"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" data-cd="${k}" ${c[k] ? 'checked' : ''}></label>`).join('')}
+    <label class="lab" for="cd-q">A line in your words, optional</label><input class="in" id="cd-q" maxlength="80" value="${esc(c.quote)}" placeholder="e.g. Lan found us the best bún chả"></div>
+   <div class="sec"><div class="refc"><div><small>Your friend code</small><b>${esc(friendCode())}</b><span>A friend who claims it gets 10% off a first buddy booking and meets the same buddy if they want.</span></div><div class="qrb">${qrSVG(link) || ''}</div></div>
+    <div class="row2" style="margin-top:8px"><button class="btn" data-a="refcopy" data-v="${esc(link)}">Copy share link</button><button class="btn l" data-a="cdprev">What a friend sees</button></div>
+    <p class="note">No reward ever depends on a rating, so a card can never be a paid review. You can turn the code off from Me.</p></div></div>`; }
+function vClaim(p){ const code = /^FRIEND-/.test(P.src.last || '') ? P.src.last : friendCode(), who = code.split('-')[1] || 'TRIP', nm = who === 'TRIP' ? 'Your friend' : who.charAt(0) + who.slice(1).toLowerCase(), cl = P.claim && P.claim.code === code, prev = p && p.prev;
+  const st = {a:[3, 'problems solved'], b:[11, 'places a buddy showed'], c:[0, 'scams'], bud:'lan', line:'Met Lan at Exit B at 21:52'};
+  return top(prev ? 'What a friend sees' : 'From a friend') + `<div class="body"><p class="sm mut" style="margin-top:4px">${esc(nm)} shared a Tubudd trip card with you${prev ? ' (preview)' : ''}.</p>
+   <div class="sec">${cardHTML(nm, st, {photo:false, nums:true, buddy:true, quote:''}).replace(esc(friendCode()), esc(code))}</div>
+   ${cl ? `<div class="sec soft"><b>Claimed</b><p class="sm" style="margin-top:4px">10% off is saved to your first buddy booking with the code ${esc(code)}.</p><button class="btn o block" style="margin-top:10px" data-a="book" data-v="LOCAL|FRIEND">Book a buddy</button></div>` :
+    `<div class="sec"><button class="btn o block" data-a="clclaim" data-v="${esc(code)}" ${prev ? 'disabled' : ''}>Claim 10% off my first buddy booking</button><button class="btn l block" style="margin-top:8px" data-a="bmopen" data-v="lan">Meet ${esc(bn('lan'))}, ${esc(nm)}’s buddy</button></div>`}
+   <p class="note">${prev ? 'This is a preview of your own code, so it cannot be claimed here.' : 'The code works once, for a first booking. Tubudd sees which card brought you and never sees your friend’s chats.'}</p></div>`; }
+
+/* ---------- home by trip stage ---------- */
+const STG = [['before', 'Before you fly', [['visa', 'Visa Clock'], ['price', 'Fair prices'], ['askvn', 'Ask Vietnam'], ['scout', 'Live Scout']]], ['arrive', 'When you land', [['arrival', 'Arrival day'], ['stay', 'Your stay'], ['phrases', 'Phrase cards'], ['food', 'Hanoi Food Map']]], ['after', 'Stay and share', [['card', 'Trip card'], ['circle', 'Tubudd Circle'], ['pass', 'Resident Pass']]]];
+function stageTag(k){ const V = visaState(), s = P.stay || {}, a = P.arr || {st:{}}, n = ARS.filter(([x]) => (a.st || {})[x]).length;
+  if (k === 'visa' && V) return `<span class="tag ${V.k === 'ok' || V.k === 'done' ? '' : V.k === 'tight' ? 'o' : 'r'}">${V.lab}</span>`;
+  if (k === 'scout') { const sc = reqList().find(r => r.svc === 'SCOUT' && !['done', 'cancelled', 'declined'].includes(r.status)); return sc ? `<span class="tag">${esc(sc.status)}</span>` : ''; }
+  if (k === 'pass' && P.pass && PASSP[P.pass.plan]) return '<span class="tag">' + passLeft() + ' h</span>';
+  if (k === 'food') return '<span class="tag w">App</span>';
+  if (k === 'stay' && s.call) return `<span class="tag">${s.call.done ? 'Met Hà' : 'Call booked'}</span>`;
+  if (k === 'arrival' && n) return `<span class="tag o">${n}/${ARS.length}</span>`;
+  if (k === 'card') return '<span class="tag w">10% for a friend</span>';
+  return ''; }
+function stagesHTML(){ const arr = dpar(P.arrive), days = arr ? Math.round((arr - today()) / 864e5) : 7, def = days > 1 ? 'before' : days >= -7 ? 'arrive' : 'after', cur = UI.stg || def, S = STG.find(x => x[0] === cur);
+  return `<div class="sec" style="margin-top:14px"><div class="sech" style="margin-bottom:8px"><span class="h2">Your trip, step by step</span><button data-a="tab" data-v="match">Browse buddies</button></div>
+   <div class="stg" role="tablist">${STG.map(([k, n]) => `<button role="tab" data-a="stg" data-v="${k}" aria-selected="${cur === k}">${n}${k === def ? '<i></i>' : ''}</button>`).join('')}</div>
+   <div class="tg2">${S[2].map(([k, n], i) => `<button class="tt3${S[2].length === 3 && i === 2 ? ' wide' : ''}" data-a="nav" data-v="${k}"><img src="${BGI[k]}" alt="">${stageTag(k) ? `<span class="st">${stageTag(k)}</span>` : ''}<b>${n}</b></button>`).join('')}</div></div>`; }
+const _vHome = vHome;
+ROOT.home = function(){ const h = _vHome(), i = h.indexOf('<div class="sec" style="margin-top:14px">'), j = h.indexOf('<div class="sec"><div class="sech"><span class="h2">Asked this week'); return i < 0 || j < 0 ? h : h.slice(0, i) + stagesHTML() + h.slice(j); };
+const _homeStrip = homeStrip;
+homeStrip = function(){ const s = P.src.last || P.src.first || '';
+  if (/^FRIEND-/.test(s) && !(P.claim && P.claim.code === s)) return `<button class="hstrip" data-a="nav" data-v="claim">${ic('heart')}<span><b>A friend shared a trip card with you</b><small>Claim 10% off your first buddy booking</small></span>${ic('chev')}</button>`;
+  if (/^HOST-/.test(s) || P.stay && (P.stay.call || P.stay.day1)) return `<button class="hstrip" data-a="nav" data-v="stay">${ic('home')}<span><b>Your stay at ${esc(HOSTD.flat)}</b><small>${P.stay && P.stay.call ? (P.stay.call.done ? 'You met ' + esc(bn(HOSTD.bud)) : 'Call with ' + esc(bn(HOSTD.bud)) + ' ' + esc(P.stay.call.lab)) : 'Meet ' + esc(bn(HOSTD.bud)) + ', the buddy your host recommends'}</small></span>${ic('chev')}</button>`;
+  return _homeStrip(); };
+
+/* ---------- wiring ---------- */
+Object.assign(PUSH, {price:vPrice, priceitem:vPriceItem, arrival:vArrival, stay:vStay, phrases:vPhrases, card:vCard, claim:vClaim});
+ROUTES.push('price', 'arrival', 'stay', 'phrases', 'card', 'claim');
+Object.assign(LANDS, {price:['price'], arrival:['arrival'], stay:['stay'], phrases:['phrases'], card:['card'], claim:['claim']});
+Object.assign(SUFFIX, {FPI:'price', PRICE:'price', PRICES:'price', ARRIVE:'arrival', AIRPORT:'arrival', LAND:'arrival', PHRASE:'phrases', SAY:'phrases', CARD:'card', WRAP:'card', GUIDE:'stay'});
+const _landFor = landFor;
+landFor = function(code){ const c = String(code || ''); if (/^FRIEND-/.test(c)) return ['claim']; if (/^HOST-/.test(c) && !SUFFIX[c.split('-').pop()]) return ['stay']; return _landFor(code); };
+GUIDE.splice(0, GUIDE.length,
+ ['home', 'home', 'Home', 'Book a buddy first, then your trip step by step'],
+ ['book', 'plus', 'Book a buddy', 'Pick a service and a day, see who is free, book in the chat'],
+ ['visa', 'clock', 'Visa Clock', 'Before: working days, holidays, a status log and plan B'],
+ ['price', 'coin', 'Fair Price Index', 'Before: what things cost, checked by buddies each month'],
+ ['askvn', 'answer', 'Ask Vietnam', 'Before: checked answers in four languages, signed and dated'],
+ ['scout', 'video', 'Live Scout', 'Before: a video call to see a flat or a clinic'],
+ ['arrival', 'plane', 'Arrival day', 'On arrival: tap each step so your buddy knows where you are'],
+ ['stay', 'home', 'Your stay', 'On arrival: meet the host’s buddy before you land, then on day one'],
+ ['phrases', 'chat', 'Phrase cards', 'On arrival: show a driver or a stall what you need'],
+ ['food', 'map', 'Hanoi Food Map', 'During: eat by the hour, with fair prices'],
+ ['card', 'heart', 'Trip card', 'After: a card you share, with 10% off for a friend'],
+ ['circle', 'proof', 'Tubudd Circle', 'After: invite friends and see proof from real trips'],
+ ['pass', 'flat', 'Resident Pass', 'Staying longer: buddy hours for your first months'],
+ ['chats', 'chat', 'Buddy Desk chats', 'The AI says it is AI, then a named buddy takes over']);
+const _drawGuide = drawGuide;
+drawGuide = function(){ const t = UI.stack[UI.stack.length - 1]; if (t && (t.s === 'priceitem' || t.s === 'claim')) { const g = $('#gl'); if (!g || getComputedStyle(g.parentNode).display === 'none') return; const cur = t.s === 'priceitem' ? 'price' : 'card'; g.innerHTML = GUIDE.map(([k, i, n, d]) => `<button data-a="nav" data-v="${k}" aria-current="${cur === k}"><i>${ic(i)}</i><span><b>${n}</b><small>${d}</small></span></button>`).join(''); return; } _drawGuide(); };
+Object.assign(A, {
+ stg: v => { UI.stg = v; render(); },
+ fpcat: v => { UI.fpc = v; render(); }, fpitem: v => { UI.fpv = null; go('priceitem', {i:v}); },
+ fpask: v => { const it = FPI.find(x => x.id === v); if (!it) return; const pr = UI.fpv && UI.fpv.i === v ? UI.fpv.v : 0;
+   const r = newReq('LOCAL', 'FPI', 'Price check', `${pr ? 'I was quoted ' + (it.cur ? 'US$' + pr : vnd(pr)) + ' for' : 'A question about'} “${it.n}” (${it.u}). The index says ${fpRange(it)}. Is this fair?`, it.by, {item:v, price:pr}); openChat(r.ref); },
+ fprep: v => { const it = FPI.find(x => x.id === v), pr = UI.fpv && UI.fpv.i === v ? UI.fpv.v : 0; if (!it || !pr) return; const fp = FP(); fp.rep = fp.rep.concat({item:v, v:pr, where:it.u, at:Date.now()}).slice(-30); savePriv(); render(); toast('Reported. A buddy checks it in the next round.'); },
+ arstep: v => { const a = AR(); if (a.st[v]) return; a.st[v] = Date.now(); savePriv(); const r = arrivalReq(), s = ARS.find(x => x[0] === v);
+   if (r) { sendMsg(r.ref, 'Status: ' + s[1].toLowerCase() + '.'); } render(); toast(r ? 'Sent to ' + bn(r.bud) + '.' : 'Saved. Book an airport buddy to share this live.'); },
+ arreset: () => { AR().st = {}; savePriv(); render(); },
+ stslot: v => { UI.sts = +v; render(); },
+ stbook: () => { if (!UI.stok) { UI.sterr = 'Tick “Keep this chat” so ' + bn(HOSTD.bud) + ' is allowed to reply.'; render(); return; } UI.sterr = '';
+   const x = staySlots()[UI.sts || 0], lab = dlab(x.d) + ' at ' + x.h, s = ST(); if (!/^HOST-/.test(P.src.last || P.src.first || '')) { UI.src = HOSTD.code; applySrc(); trSrc(HOSTD.code); }
+   const r = newReq('LOCAL', 'HOST', 'Welcome call', `Hi ${bn(HOSTD.bud)}! ${HOSTD.host} recommended you. I’m staying at ${HOSTD.flat} from ${dlab(dpar(P.arrive) || addD(today(), 7))}. Can we do the free 15-minute call on ${lab}?`, HOSTD.bud, {host:HOSTD.code, call:lab});
+   deskPatch({reqs:{[r.ref]:{consent:true}}}); s.ref = r.ref; s.call = {lab, at:Date.now()}; savePriv(); simReply(r.ref, `Hi! Thanks for booking. ${lab} works for me. I’ll send the video link here an hour before. Tell me anything you are unsure about.`, 2500); render(); toast('Call booked with ' + bn(HOSTD.bud) + '.'); },
+ stjoin: () => { UI.stcall = {t0:Date.now(), asked:[], log:[{t:`Hi${P.name ? ' ' + P.name : ''}! I’m ${bn(HOSTD.bud)}. ${HOSTD.host} told me you arrive on ${dlab(dpar(P.arrive) || addD(today(), 7))}. What would help most?`}]}; render(); },
+ stq: v => { const c = UI.stcall; if (!c) return; c.asked.push(v); c.log.push({t:v, me:1}); c.log.push({t:STA[v] || 'Good question. I’ll write it down for day one.'}); render(); },
+ stend: () => { const s = ST(); if (s.call) s.call.done = 1; UI.stcall = null; savePriv(); if (s.ref) deskPatch({msgs:{[mid()]:{ref:s.ref, f:'b', t:'Lovely to meet you! I wrote down your flight and your questions. See you on day one.', at:Date.now(), sim:1}}}); render(); toast('Call finished. Now choose how ' + bn(HOSTD.bud) + ' helps on day one.'); },
+ stday: v => { const s = ST(); s.day1 = v; savePriv(); if (v === 'airport') { A.book('FAST|HOST'); return; } if (s.ref) sendMsg(s.ref, v === 'flat' ? `Please meet me at the flat at check-in (${HOSTD.inn}) on arrival day.` : 'I’ll message you if I need help on day one.'); render(); toast(v === 'flat' ? bn(HOSTD.bud) + ' will meet you at the flat.' : 'Saved.'); },
+ starrived: () => { const s = ST(); s.arrived = Date.now(); savePriv(); if (s.ref) { sendMsg(s.ref, `I have arrived at ${HOSTD.flat} (${HOSTD.area}).`); render(); toast('Sent to ' + bn(HOSTD.bud) + '.'); } else { A.stchat(); } },
+ stchat: () => { const s = ST(); const r = newReq('LOCAL', 'HOST', 'Help during my stay', `Hi ${bn(HOSTD.bud)}! I’m staying at ${HOSTD.flat}. ${s.arrived ? 'I have just arrived.' : 'I have a question.'}`, HOSTD.bud, {host:HOSTD.code}); s.ref = r.ref; savePriv(); openChat(r.ref); },
+ sthost: () => toast('In the live service this opens ' + HOSTD.host + '’s own channel, such as WhatsApp. Tubudd does not see it.'),
+ phcat: v => { UI.phc = v; render(); }, phshow: v => { UI.phs = v; render(); }, phclose: () => { UI.phs = null; render(); },
+ phsave: v => { const ph = PH(), i = ph.saved.indexOf(v); if (i > -1) ph.saved.splice(i, 1); else ph.saved.unshift(v); savePriv(); render(); toast(i > -1 ? 'Removed.' : 'Saved to your phrases.'); },
+ cdprev: () => go('claim', {prev:1}),
+ clclaim: v => { P.claim = {code:v, at:Date.now()}; savePriv(); render(); toast('10% off is saved to your first buddy booking.'); }});
+const _book = A.book;
+A.book = v => { _book(v); if (P.claim && UI.bk && !reqList().some(r => r.status === 'done')) { UI.bk.note = (UI.bk.note ? UI.bk.note + ' ' : '') + `Friend code ${P.claim.code}: 10% off my first booking.`; render(); } };
+document.addEventListener('change', e => { const t = e.target; if (t.id === 'st-ok') { UI.stok = t.checked; if (t.checked) UI.sterr = ''; } else if (t.dataset && t.dataset.cd) { CD()[t.dataset.cd] = t.checked; savePriv(); render(); } else if (t.id === 'cd-q') { CD().quote = t.value.trim().slice(0, 80); savePriv(); render(); } });
+document.addEventListener('submit', e => { const f = e.target;
+  if (f.id === 'fpf') { const t = UI.stack[UI.stack.length - 1], it = FPI.find(x => x.id === (t && t.i)) || FPI[0], raw = $('#fp-v').value.replace(/[^0-9.k]/gi, '').toLowerCase(), v = raw.endsWith('k') ? parseFloat(raw) * 1000 : parseFloat(raw);
+    if (!v) { toast('Type the price you were quoted.'); return; } UI.fpv = {i:it.id, v}; const fp = FP(); fp.chk = fp.chk.concat({item:it.id, v, at:Date.now()}).slice(-50); savePriv(); trEv('view', 'fpi:check'); render(); }
+  else if (f.id === 'arf') { const a = AR(); a.fl = $('#ar-f').value.trim().toUpperCase().slice(0, 10); a.t = $('#ar-t').value; savePriv(); const r = arrivalReq(); if (r && a.fl) sendMsg(r.ref, `My flight is ${a.fl}, landing at ${a.t || 'the planned time'}.`); render(); toast(r && a.fl ? 'Flight sent to ' + bn(r.bud) + '.' : 'Saved.'); }
+  else if (f.id === 'phf') { const q = $('#ph-q').value.trim(), err = $('#ph-err'); if (q.length < 6) { err.textContent = 'Write what you want to say in a few words.'; return; }
+    const r = newReq('LOCAL', 'PHRASE', 'Phrase request', `Can you write this in Vietnamese for me? “${q}”`, 'minh', {q}); deskPatch({reqs:{[r.ref]:{consent:true}}}); simReply(r.ref, 'Here you go. I wrote it the way people in Hà Nội say it, and I added it to the phrase cards. (Simulated reply.)', 3000); openChat(r.ref); } });
+setInterval(() => { if (UI.stcall) { const el = $('.hscall .lvt span:last-child'); if (el) { const sec = Math.floor((Date.now() - UI.stcall.t0) / 1000); el.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); } } }, 1000);
+
+/* ================= Trip Pulse home: one trip, three stages, eight tools ================= */
+const pad2 = n => String(n).padStart(2, '0');
+const nowH = () => UI.dh != null ? UI.dh : new Date().getHours();
+const tripDays = () => { const arr = dpar(P.arrive) || addD(today(), 7); return Math.round((arr - today()) / 864e5); };
+const stageNow = () => { const d = tripDays(); return d > 0 ? 0 : d === 0 ? 1 : 2; };
+/* the eight tools the app keeps; Food Map is the full Hanoi Food Map app */
+const PZT = {visa:['clock', 'Visa Clock'], price:['coin', 'Fair prices'], askvn:['answer', 'Ask Vietnam'], stay:['home', 'Meet your host’s buddy'], arrival:['plane', 'Arrival day'], phrases:['chat', 'Phrase cards'], food:['map', 'Hanoi Food Map'], card:['heart', 'Trip card']};
+const PZS = [['Before', 'clock', ['visa', 'price', 'askvn', 'stay']], ['Arrive', 'plane', ['arrival', 'phrases', 'price', 'stay']], ['Stay', 'food', ['food', 'phrases', 'price', 'card']]];
+const fmLink = (cls, inner) => `<a class="${cls}" href="${FM}">${inner}</a>`;
+function pzHello(){ const h = nowH(); return (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + (P.name ? ', ' + P.name : '') + '.'; }
+function pzBtn(cls, label, a, v){ return a === 'food' ? fmLink(cls, esc(label) + ic('chev')) : `<button class="${cls}" data-a="${a}" data-v="${esc(v || '')}">${esc(label)}${ic('chev')}</button>`; }
+function pzTicket(t){ const b = BUD[t.bud] ? t.bud : 'lan';
+  return `<section class="pz-tk${t.hot ? ' hot' : ''}${t.stamp ? ' st' : ''}">${t.stamp ? `<span class="pz-stamp"><span>${esc(t.stamp)}</span></span>` : ''}
+   <div class="pz-a"><div class="pz-r1"><b>${esc(t.label)}</b><span class="pz-ok">${esc(t.status)}</span></div>
+    <div class="pz-r2">${t.f.map(r => `<div><small>${esc(r[0])}</small><b>${esc(r[1])}</b></div>`).join('')}</div>
+    <div class="pz-r3"><img src="${bimg(b)}" alt=""><span class="pz-you">You</span><span><b>${esc(bn(b))}</b> · ${esc(t.line)}</span></div></div>
+   <div class="pz-perf"></div>
+   <div class="pz-b"><div><div class="pz-v">${esc(t.v)}<small>${esc(t.u || '')}</small></div><div class="pz-u">${esc(t.sm)}</div></div>${pzBtn('pz-cta', t.cta[0], t.cta[1], t.cta[2])}
+    ${t.bar != null ? `<div class="pz-bar">${ARS.map((x, i) => `<i class="${i < t.bar ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div></section>`; }
+function pzPost(c){ return `<div class="pz-pc"><span class="pz-stamp"><span>${esc(c.stamp)}</span></span><img src="${c.img}" alt=""><p>${esc(c.cap)}</p></div>
+   <div class="pz-pcb"><div><div class="pz-v">${esc(c.v)}<small>${esc(c.u || '')}</small></div><div class="pz-u">${esc(c.sm)}</div></div>${pzBtn('pz-cta', c.cta[0], c.cta[1], c.cta[2])}</div>`; }
+/* status under each round tool, from the saved trip */
+function pzStatus(k){ const V = visaState(), a = AR(), n = ARS.filter(([x]) => a.st[x]).length, s = ST(), fp = FP(), ph = PH();
+  return {visa:V ? [V.lab, V.k === 'done' || V.k === 'ok' ? 'ok' : 'warn'] : ['Check', ''], price:fp.chk.length ? [fp.chk.length + ' checked', 'ok'] : [FPI.length + ' prices', ''], askvn:[allQA().length + ' answers', ''], stay:s.call ? [s.call.done ? 'Met' : 'Call booked', 'ok'] : ['Free call', ''],
+   arrival:[n + ' of ' + ARS.length, n ? 'ok' : ''], phrases:ph.saved.length ? [ph.saved.length + ' saved', 'ok'] : ['Offline', ''], food:['Full app', ''], card:[P.claim ? 'Claimed' : '10% for a friend', '']}[k]; }
+function pzTool(k, cls){ const t = PZT[k], st = pzStatus(k), inner = `<i>${ic(t[0])}</i><b>${esc(k === 'stay' ? 'Your stay' : t[1].replace('Hanoi ', ''))}</b><small>${st[1] === 'ok' ? '✓ ' : ''}${esc(st[0])}</small>`;
+  return k === 'food' ? fmLink(cls + ' ' + st[1], inner) : `<button class="${cls} ${st[1]}" data-a="nav" data-v="${k}">${inner}</button>`; }
+/* the big card for a stage */
+function pzHero(s, live){ const V = visaState(), d = tripDays(), arr = dpar(P.arrive) || addD(today(), 7), a = AR(), n = ARS.filter(([k]) => a.st[k]).length, nx = ARS.find(([k]) => !a.st[k]), ar = arrivalReq(), stay = ST(), h = nowH();
+  if (s === 0) {
+    if (!live) return [{label:'E-visa and plans', status:'Done', f:[['E-visa', V && V.k === 'done' ? 'Approved' : 'Saved'], ['Call', stay.call ? 'Done' : 'Skipped']], bud:HOSTD.bud, line:'got you ready', v:'✓', sm:'before the trip', cta:['Visa Clock', 'nav', 'visa'], stamp:'Done'}, 'Before is done.'];
+    if (V && V.k !== 'done') return [{label:'E-visa · single entry', status:V.lab, hot:V.k === 'tight' || V.k === 'risk', f:[['Applied', dlab(V.a)], ['Likely by', dlab(V.due)]], bud:'lan', line:V.k === 'ok' ? 'watches it with you' : 'can help with plan B', v:String(Math.max(0, Math.round((V.f - today()) / 864e5))), u:'days', sm:'until your flight', cta:['Visa Clock', 'nav', 'visa'], stamp:V.k === 'ok' ? '' : V.lab}, V.k === 'ok' ? `Hà Nội in ${d} days.` : 'Your e-visa needs a look.'];
+    if (stay.call && !stay.call.done) return [{label:'Video call · free', status:'Booked', f:[['When', stay.call.lab], ['Length', '15 min']], bud:HOSTD.bud, line:'has your flat and SIM plan', v:String(d), u:'days', sm:'until you land', cta:['Join the call', 'pzcall'], stamp:'Free call'}, `${bn(HOSTD.bud)} is ready for your call.`];
+    return [{label:'Arrival · ' + (a.fl || 'your flight'), status:ar ? ar.status : 'Planned', f:[['Lands', dlab(arr).replace(/ \w+$/, '') + (a.t ? ' ' + a.t : '')], ['Buddy', ar ? bn(ar.bud) : 'Not yet']], bud:ar ? ar.bud : 'lan', line:ar ? 'meets you at Exit B' : 'can meet you at arrivals', v:String(d), u:d === 1 ? 'day' : 'days', sm:'until you land', cta:ar ? ['Arrival plan', 'nav', 'arrival'] : ['Book a pickup', 'book', 'FAST|PULSE'], stamp:V && V.k === 'done' ? 'Visa OK' : ''}, `Hà Nội in ${d} ${d === 1 ? 'day' : 'days'}.`];
+  }
+  if (s === 1) {
+    if (!live) return d > 0 ? [{label:'Arrival · ' + (a.fl || 'your flight'), status:dlab(arr), f:[['Lands', a.t || '–'], ['Meet at', 'Exit B']], bud:ar ? ar.bud : 'lan', line:ar ? 'will meet you' : 'can meet you', v:String(d), u:'days', sm:'until you land', cta:['Arrival plan', 'nav', 'arrival'], stamp:'Coming up'}, 'Arrival is ready.']
+      : [{label:'Arrival · ' + (a.fl || 'your flight'), status:'Landed', f:[['Met', ar ? bn(ar.bud) : 'Your buddy'], ['Then', 'Your flat']], bud:ar ? ar.bud : 'lan', line:'met you at Exit B', v:'✓', sm:'arrived safely', cta:['Arrival day', 'nav', 'arrival'], stamp:'Done'}, 'You arrived safely.'];
+    const who = bn(ar ? ar.bud : 'lan');
+    if (n >= ARS.length) return [{label:'Arrival · ' + (a.fl || 'your flight'), status:'Arrived', f:[['Met', ar ? bn(ar.bud) : 'Your buddy'], ['Next', 'Your flat']], bud:ar ? ar.bud : 'lan', line:'is with you', v:'✓', sm:'welcome to Hà Nội', cta:['Your stay', 'nav', 'stay'], bar:n, stamp:'Landed'}, 'Welcome to Hà Nội.'];
+    return [{label:'Arrival · ' + (a.fl || 'your flight'), status:n ? n + ' of ' + ARS.length : 'On the way', f:[['Lands', a.t || 'Tonight'], ['Meet at', 'Exit B']], bud:ar ? ar.bud : 'lan', line:ar ? (n ? 'sees each step you tap' : 'waits with your name') : 'book a pickup to share this live', v:n ? n + '/' + ARS.length : (a.t || '–'), u:'', sm:nx ? 'Next: ' + nx[1] : '', cta:[nx[1], 'arstep', nx[0]], bar:n}, n ? `${who} sees each step.` : `Landing soon. ${who} meets you.`];
+  }
+  if (!live) return [null, 'Your stay is planned.', {img:'img/land3.jpg', cap:'Hà Nội, soon', stamp:'7 nights', v:String(Math.max(1, d)), u:'days', sm:'until Hà Nội', cta:['Open the Food Map', 'food']}];
+  if (d < -7) return [null, 'Share your trip card.', {img:'img/bg-proof.jpg', cap:'Hà Nội, we’ll be back', stamp:'10% for a friend', v:'7', u:'nights', sm:'your trip card is ready', cta:['Trip card', 'nav', 'card']}];
+  if (d === -7 && h < 12) return [null, 'Check-out at ' + HOSTD.out + '.', {img:'img/bg-trip.jpg', cap:'See you again, Hà Nội', stamp:'Out at ' + HOSTD.out, v:String(Math.max(0, 11 - h)), u:'h', sm:'to check-out', cta:['Book the airport car', 'book', 'FAST|PULSE']}];
+  const slot = h < 11 ? ['breakfast', 'Phở at sunrise', 'Phở and bánh mì'] : h < 15 ? ['lunch', 'Hà Nội, first bún chả', 'Bún chả at lunch'] : h < 17 ? ['coffee', 'Egg coffee break', 'Egg coffee'] : h < 22 ? ['dinner', 'Hà Nội, dinner on a stool', 'Dinner on a stool'] : ['late', 'Hà Nội after dark', 'Late phở and bia hơi'];
+  return [null, `It’s ${slot[0]} time in Hà Nội.`, {img:h >= 17 ? 'img/bg-food.jpg' : 'img/bg-city.jpg', cap:slot[1], stamp:'Eat by the hour', v:String(1 - d), u:'of 8 days', sm:slot[2] + ' near your flat', cta:['Open the Food Map', 'food']}];
+}
+/* what comes next, from the saved trip */
+function pzPlan(){ const V = visaState(), arr = dpar(P.arrive) || addD(today(), 7), a = AR(), stay = ST(), t0 = today(), out = [];
+  if (V) out.push([V.k === 'done' ? (V.last && V.last.at ? new Date(V.last.at) : V.due) : V.due, V.k === 'done' ? 'E-visa approved' : 'E-visa likely approved', V.k === 'done' ? 'Saved offline' : 'Visa Clock · ' + V.lab, 'visa', '', V.k === 'done']);
+  if (stay.call) out.push([stay.call.at ? new Date(stay.call.at) : t0, 'Call with ' + bn(HOSTD.bud), stay.call.lab, 'stay', '', !!stay.call.done]);
+  reqList().filter(r => !['cancelled', 'declined'].includes(r.status) && r.extra && r.extra.day).slice(0, 3).forEach(r => out.push([dpar(r.extra.day), r.title, bn(r.bud) + ' · ' + r.status, 'openchat', r.ref, r.status === 'done']));
+  out.push([arr, 'Land in Hà Nội', (a.fl || 'Your flight') + (a.t ? ' · ' + a.t : ''), 'arrival', '', ARS.every(([k]) => a.st[k])]);
+  out.push([addD(arr, 7), 'Check out and fly home', HOSTD.flat + ' · ' + HOSTD.out, 'stay', '', false]);
+  const L2 = out.filter(x => x[0]).sort((x, y) => x[0] - y[0]).map(x => Object.assign([], x, {st:x[5] || x[0] < t0 ? 'done' : ''}));
+  const lastDone = L2.map(x => x.st).lastIndexOf('done'), nxt = L2.findIndex(x => x.st !== 'done'); if (nxt > -1) L2[nxt].st = 'now';
+  return L2.filter((x, i) => x.st !== 'done' || i === lastDone).slice(0, 4); }
+function pzFeed(){ const ms = Object.values(D.msgs || {}).filter(m => m.f === 'b' && D.reqs[m.ref]).sort((a, b) => b.at - a.at).slice(0, 2);
+  if (!ms.length) return `<div class="pz-tip"><i>${ic('spark')}</i><span><small>Your buddies talk to you here</small>Book a buddy or ask a question. Their replies show up on this screen.</span></div>`;
+  return ms.map(m => { const r = D.reqs[m.ref]; return `<button class="pz-fd" data-a="openchat" data-v="${esc(m.ref)}"><img src="${bimg(r.bud)}" alt=""><span><b>${esc(bn(r.bud))}: “${esc(m.t.length > 70 ? m.t.slice(0, 68) + '…' : m.t)}”</b><small>${esc(ago(m.at))} · ${esc(r.title)}</small></span>${unreadOf(m.ref) ? '<em>New</em>' : ''}</button>`; }).join(''); }
+function vPulse(){ const s0 = stageNow(), s = UI.pzv != null ? UI.pzv : s0, live = s === s0, [tk, bold, pc] = pzHero(s, live), plan = pzPlan(), d = tripDays();
+  return `<div class="body pz">
+   <div class="pz-top"><img src="img/land0.png" alt="Tubudd"><span class="pz-chip">${ic('clock')}<span id="pzclk">${pad2(nowH())}:${pad2(new Date().getMinutes())}</span> Hà Nội</span><span class="pz-chip">${ic('plane')}${d > 0 ? d + (d === 1 ? ' day' : ' days') + ' to go' : d === 0 ? 'Arrival day' : d >= -7 ? 'Day ' + (1 - d) + ' of 8' : 'Back home'}</span></div>
+   <p class="pz-hl">${esc(pzHello())} <b>${esc(bold)}</b></p>
+   <div class="pz-seg" role="tablist">${PZS.map(([nm, i], k) => `<button role="tab" data-a="pzv" data-v="${k}" class="${k < s0 ? 'done' : ''}" aria-selected="${k === s}">${k < s0 ? ic('check') : ic(i)}${nm}${k === s0 ? '<i class="nw" aria-label="now"></i>' : ''}</button>`).join('')}</div>
+   ${tk ? pzTicket(tk) : pzPost(pc)}
+   <div class="pz-qa">${PZS[s][2].map(k => pzTool(k, 'pz-q')).join('')}</div>
+   ${homeStrip()}
+   <div class="pz-sec"><b>Coming up</b><span>${esc(dlab(today()))}</span></div>
+   <div class="pz-tl">${plan.map(x => `<button class="pz-ti ${x.st}" data-a="${x[3] === 'openchat' ? 'openchat' : 'nav'}" data-v="${esc(x[3] === 'openchat' ? x[4] : x[3])}"><time>${esc(dlab(x[0]).replace(/ \w+$/, ''))}</time><i></i><span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span></button>`).join('')}</div>
+   <div class="pz-sec"><b>From your buddies</b><button data-a="tab" data-v="chats">All chats</button></div>
+   <div class="pz-feed">${pzFeed()}</div>
+   <div class="pz-sec"><b>All tools</b><span>8</span></div>
+   <div class="pz-all">${Object.keys(PZT).map(k => k === 'food' ? fmLink('', `<i>${ic(PZT[k][0])}</i>Food Map`) : `<button data-a="nav" data-v="${k}"><i>${ic(PZT[k][0])}</i>${esc(k === 'stay' ? 'Your stay' : PZT[k][1])}</button>`).join('')}</div>
+  </div>`; }
+/* ---------- the full Hanoi Food Map, opened from the app ---------- */
+function vFoodLaunch(){ return top('Hanoi Food Map') + `<div class="body">${hero('food', 'Full app', 'Eat Hà Nội by the hour', 'The whole Hanoi Food Map: dishes at their best hour, stalls open now on a live map, Menu Lens for prices, walking routes and a buddy one tap away.')}
+  ${fmLink('btn o block', ic('map') + 'Open the Hanoi Food Map').replace('class="btn o block"', 'class="btn o block" style="margin-top:16px"')}
+  <div class="sec">${[['clock', 'Dishes by the hour', 'Every dish shows when it is at its best and which stalls are open now.'], ['map', 'A real map and routes', 'Pins for stalls and sights, a route ordered by the hour and street view.'], ['coin', 'Menu Lens and fair prices', 'Point at a menu and check each price against street prices.'], ['chat', 'A buddy when you want one', 'The visit carries the code APP, so the Buddy Desk knows it came from here.']].map(([i, t, d]) => `<div class="fl"><i>${ic(i)}</i><span><b>${t}</b>${d}</span></div>`).join('')}</div>
+  <p class="note">The Food Map opens inside this app. Its Tubudd home button brings you back here.</p></div>`; }
+/* ---------- trip clock for demos ---------- */
+const PZCLK = [['Planning', '11 days before', 11, 9, 'fresh'], ['Visa tight', 'a few days before', 'tight', 20, 'fresh'], ['Arrival night', 'arrival day', 0, 21, 'ok'], ['Day 2 dinner', 'in Hà Nội', -1, 19, 'ok'], ['Last morning', 'check-out day', -7, 9, 'ok'], ['Back home', 'after the trip', -10, 20, 'ok']];
+function pzClockHTML(cls){ return `<div class="${cls}"><b>Trip clock</b><small>Move through a sample trip. It changes your arrival date, the hour and the e-visa everywhere in the app.</small><div>${PZCLK.map((c, i) => `<button data-a="pzclk" data-v="${i}" aria-pressed="${UI.pzc === i}">${c[0]}<small>${c[1]}</small></button>`).join('')}</div></div>`; }
+function pzClk(){ if (UI.dh == null) return; const t = `${UI.dh}:${pad2(new Date().getMinutes())}`, el = $('#clk'), h = $('#pzclk'); if (el) el.textContent = t; if (h) h.textContent = pad2(UI.dh) + t.slice(-3); }
+setInterval(pzClk, 2000);
+/* ---------- wiring: the home, a leaner guide and Me ---------- */
+ROOT.home = vPulse;
+PUSH.food = vFoodLaunch;
+const _vMeP = ROOT.me;
+ROOT.me = function(){ let h = _vMeP(); const i = h.indexOf('<label class="lab" for="m-n">'); if (i > -1) h = h.slice(0, i) + pzClockHTML('pz-clk') + h.slice(i);
+  const j = h.indexOf('<div class="sec"><button class="tool" style="width:100%;min-height:110px" data-a="nav" data-v="partner">'); if (j > -1) { const k = h.indexOf('</div>', h.indexOf('</button>', j)); h = h.slice(0, j) + h.slice(k + 6); } return h; };
+GUIDE.splice(0, GUIDE.length,
+ ['home', 'home', 'Home', 'A photo card for each stage of the trip, with what to do now'],
+ ['book', 'plus', 'Book a buddy', 'Pick a service and a day, see who is free, book in the chat'],
+ ['visa', 'clock', 'Visa Clock', 'Before: working days, holidays, a status log and plan B'],
+ ['price', 'coin', 'Fair prices', 'Before and during: what things cost, checked each month'],
+ ['askvn', 'answer', 'Ask Vietnam', 'Before: checked answers, a visa site check and AI hand-over'],
+ ['stay', 'home', 'Meet your host’s buddy', 'Before you land: a free call, then help on day one'],
+ ['arrival', 'plane', 'Arrival day', 'On arrival: tap each step so your buddy knows where you are'],
+ ['phrases', 'chat', 'Phrase cards', 'On arrival: show a driver or a stall what you need'],
+ ['food', 'map', 'Hanoi Food Map', 'During: the full Food Map app, eat by the hour'],
+ ['card', 'heart', 'Trip card', 'After: a card you share, with 10% off for a friend'],
+ ['match', 'match', 'Buddies', 'Swipe 20-second intros and pick your buddy'],
+ ['chats', 'chat', 'Chats', 'The AI says it is AI, then a named buddy takes over']);
+const _drawGuideP = drawGuide;
+drawGuide = function(){ _drawGuideP(); const g = $('#pzclkg'); if (g) g.innerHTML = pzClockHTML('pz-clkg'); };
+{ const gl = $('#gl'); if (gl) gl.insertAdjacentHTML('beforebegin', '<div id="pzclkg"></div>'); }
+Object.assign(A, {
+ pzv: v => { UI.pzv = +v === stageNow() ? null : +v; render(); },
+ pzcall: () => { nav('stay'); A.stjoin(); },
+ pzclk: v => { const c = PZCLK[+v]; if (!c) return; const t = today();
+   if (c[2] === 'tight') { const f = addD(addW(t, 3), 1); P.arrive = dstr(f); P.visa.ap = dstr(t); P.visa.fl = dstr(f); P.visa.log = []; }
+   else { P.arrive = dstr(addD(t, c[2])); if (c[4] === 'fresh') { P.visa.ap = dstr(t); P.visa.fl = P.arrive; P.visa.log = []; } else { P.visa.ap = dstr(addD(t, c[2] - 9)); P.visa.fl = P.arrive; P.visa.log = [{s:'approved', at:addD(t, c[2] - 3).getTime()}]; } }
+   const a = AR(); if (c[2] === 'tight' || c[2] > 0) a.st = {};
+   if (c[2] === 0) { a.st = {}; a.fl = a.fl || 'VN 781'; a.t = a.t || '21:40'; }
+   if (c[2] < 0) ARS.forEach(([k]) => { a.st[k] = a.st[k] || Date.now(); });
+   UI.dh = c[3]; UI.pzc = +v; UI.pzv = null; savePriv(); nav('home'); pzClk(); toast('Trip clock: ' + c[0].toLowerCase() + '.'); }});
+
+/* ================= v13 lean screens: one main action each, prefilled from the trip, taps instead of typing ================= */
+  UI.lnOpen = UI.lnOpen || {};
+  const lnHero = (k, small, h) => hero(k, small, h, '', 'xs');
+  const lnMore = (k, sum, inner) => `<details class="ln-more" data-k="${k}"${UI.lnOpen[k] ? ' open' : ''}><summary><span>${sum}</span>${ic('chev')}</summary><div class="ln-in">${inner}</div></details>`;
+  document.addEventListener('toggle', e => { const d = e.target; if (d && d.matches && d.matches('details.ln-more[data-k]')) UI.lnOpen[d.dataset.k] = d.open; }, true);
+
+  /* ---- Fair prices: a photo grid, then tap what you were asked ---- */
+  function vPriceL(){ return top('Fair prices') + `<div class="body">${lnHero('price', 'Checked this month', 'What things cost in Hà Nội')}
+    <p class="ln-lead">Tap anything you are about to pay for.</p>
+    <div class="ln-grid">${FPI.map(it => `<button class="ln-tile${it.img ? ' ph' : ''}" data-a="fpitem" data-v="${it.id}">${it.img ? `<img src="${it.img}" alt="">` : `<i>${ic(it.ic || 'coin')}</i>`}<span><b>${esc(it.n)}</b><em>${fpRange(it)}</em></span></button>`).join('')}</div>
+    ${lnMore('fpi-how', 'How buddies check these prices', `<div class="why">${ic('check')}<span>On the 1st of each month two buddies pay or ask for each item and write down the price.</span></div><div class="why">${ic('check')}<span>A traveller’s report shows apart from buddy checks until a buddy confirms it.</span></div><div class="why">${ic('eye')}<span>The index names types of places, never a single stall or driver.</span></div>`)}
+    <p class="note">Sample ranges for the prototype.</p>${findBar('LOCAL', 'FPI')}</div>`; }
+  function lnAmts(it){ if (it.cur) return [it.hi, it.hi * 2, Math.round(it.hi * 3.2)];
+    const r = x => Math.round(x / 5000) * 5000 || Math.round(x / 1000) * 1000;
+    return [...new Set([it.lo, r((it.lo + it.hi) / 2), it.hi, r(it.hi * 1.4), r(it.hi * 2)])]; }
+  function vPriceItemL(p){ const it = FPI.find(x => x.id === p.i) || FPI[0], fp = FP(), mine = fp.rep.filter(r => r.item === it.id), v = UI.fpv && UI.fpv.i === it.id ? UI.fpv : null, V = v ? fpVerdict(it, v.v) : null;
+    const S0 = FPS[it.id] || [['Buddy check', Math.round((it.lo * 0.6 + it.hi * 0.4) / 1000) * 1000, it.by, 3], ['Buddy check', Math.round((it.lo * 0.3 + it.hi * 0.7) / 1000) * 1000, it.by, 6]];
+    const span = it.hi - it.lo || 1, pos = x => Math.max(2, Math.min(98, (x - it.lo) / span * 50 + 25)), money = x => it.cur ? 'US$' + x : kfmt(x);
+    const checks = `${it.off ? '' : fpSpark(it)}${mine.map(r => `<div class="fpc"><i>${ic('me')}</i><span><b>Your report</b><small>${esc(r.where)} · not yet confirmed</small></span><b>${money(r.v)}</b></div>`).join('')}
+      ${S0.map(([w, pr, by, d]) => `<div class="fpc"><i>${by ? `<img src="${bimg(by)}" alt="">` : ic('me')}</i><span><b>${esc(w)}</b><small>${by ? 'Buddy check by ' + esc(bn(by)) : 'Traveller report, not confirmed'} · ${d} days ago</small></span><b>${money(pr)}</b></div>`).join('')}`;
+    return top(it.n) + `<div class="body">${it.img ? `<img class="fphero" src="${it.img}" alt="">` : `<div class="ln-ich">${ic(it.ic || 'coin')}</div>`}
+     <small class="xs mut">${esc(it.u)} · fair range this month</small><div class="fpbig">${fpRange(it)}</div>
+     <div class="fpck"><img src="${bimg(it.by)}" alt=""><span>Checked by ${esc(bn(it.by))} and one more buddy</span></div>
+     <div class="sec"><div class="h2">What were you asked?</div><div class="ln-amts">${lnAmts(it).map(a => `<button data-a="fpq" data-v="${a}" aria-pressed="${!!(v && v.v === a)}">${money(a)}</button>`).join('')}</div>
+      ${lnMore('fpi-other', 'Another amount', `<form id="fpf" novalidate><div class="fpin"><input class="in" id="fp-v" inputmode="numeric" aria-label="Price you were asked" placeholder="${it.cur ? 'e.g. 80' : 'e.g. ' + kfmt(it.hi * 1.4).replace('k', '000')}"><span>${it.cur ? 'US$' : '₫'}</span><button class="btn" type="submit">Check</button></div></form>`)}</div>
+     ${V ? `<div class="fpv ${V.k}"><b>${esc(V.t)}</b><span>${esc(V.d)}</span>${it.cur ? '' : `<div class="fpgauge"><i style="left:${pos(v.v)}%"></i><span style="left:25%;width:50%"></span></div>`}
+      <div class="row2" style="margin-top:10px">${it.off ? `<button class="btn sm l" data-a="nav" data-v="sitecheck">Check a visa website</button>` : `<button class="btn sm l" data-a="fprep" data-v="${it.id}">Report this price</button>`}<button class="btn sm o" data-a="fpask" data-v="${it.id}">Ask ${esc(bn(it.by))}</button></div></div>` : ''}
+     <div class="sec soft"><b>Local tip</b><p class="sm" style="margin-top:4px">${esc(it.tip)}</p></div>
+     <div class="sec">${lnMore('fpi-checks', `Latest checks <span class="tag g">${S0.length + mine.length}</span>`, checks)}</div>
+     <p class="note">Sample checks for the prototype.</p>${findBar('LOCAL', 'FPI')}</div>`; }
+
+  /* ---- Arrival day: the flight is already filled in, one tap per step ---- */
+  function vArrivalL(){ const a = AR(), r = arrivalReq(), arr = dpar(P.arrive), n = ARS.filter(([k]) => a.st[k]).length, nextI = ARS.findIndex(([k]) => !a.st[k]), ride = FPI.find(x => x.id === 'ride'), sim = FPI.find(x => x.id === 'sim'), port = (P.port || '').split(',')[0];
+    const flight = UI.aredit || !a.fl
+      ? (UI.aredit ? `<form id="arf" class="ln-form" novalidate><div class="row2"><div><label class="lab" for="ar-f">Flight number</label><input class="in" id="ar-f" value="${esc(a.fl)}" placeholder="e.g. VN 781" maxlength="10" autocomplete="off"></div><div><label class="lab" for="ar-t">Landing time</label><input class="in" type="time" id="ar-t" value="${esc(a.t)}"></div></div><button class="btn block" style="margin-top:10px" type="submit">Save my flight</button></form>`
+        : `<button class="ln-sum" data-a="aredit">${ic('plane')}<span><small>Your flight</small><b>Add your flight number</b><small>${esc(port)} · ${arr ? dlab(arr) : 'arrival day'}</small></span><em>Add</em></button>`)
+      : `<button class="ln-sum" data-a="aredit">${ic('plane')}<span><small>Your flight</small><b>${esc(a.fl)} · lands ${esc(a.t || 'on time')}</b><small>${esc(port)} · ${arr ? dlab(arr) : 'arrival day'}</small></span><em>Edit</em></button>`;
+    return top('Arrival day') + `<div class="body">${lnHero('arrival', 'When you land', 'Landing day, one tap at a time')}
+     ${r ? `<div class="armeet"><img src="${bimg(r.bud)}" alt=""><span><small>Your airport buddy · ${esc(r.status)}</small><b>${esc(bn(r.bud))} meets you at Exit B</b><small>With your name on an orange sign</small></span><button class="chip" data-a="openchat" data-v="${esc(r.ref)}">Chat</button></div>`
+       : `<button class="ln-cta" data-a="book" data-v="FAST|ARRIVAL"><img src="${bimg('lan')}" alt=""><span><b>Get met at arrivals</b><small>A buddy with your name, a SIM and dong for the ride</small></span><em>Book</em></button>`}
+     ${flight}
+     <div class="sec"><div class="sech"><span class="h2">Where are you now?</span><span class="tag ${n === ARS.length ? '' : 'o'}">${n} of ${ARS.length}</span></div><div class="pmeter ar"><i style="width:${n / ARS.length * 100}%"></i></div>
+      ${ARS.map(([k, t, i, d], j) => `<button class="arst ${a.st[k] ? 'done' : j === nextI ? 'next' : ''}" data-a="arstep" data-v="${k}" ${a.st[k] || j !== nextI ? 'disabled' : ''}><i>${a.st[k] ? ic('check') : ic(i)}</i><span><b>${t}</b><small>${a.st[k] ? 'Sent at ' + new Date(a.st[k]).toTimeString().slice(0, 5) : d}</small></span></button>`).join('')}
+      ${n ? '<button class="chip" style="margin-top:8px" data-a="arreset">Start again</button>' : ''}</div>
+     <div class="sec"><div class="h2">Your first hour</div><div class="ln-3">
+      <button data-a="fpitem" data-v="ride"><i>${ic('plane')}</i><b>${fpRange(ride)}</b><small>Ride to town</small></button>
+      <button data-a="fpitem" data-v="sim"><i>${ic('coin')}</i><b>${fpRange(sim)}</b><small>Tourist SIM</small></button>
+      <button data-a="nav" data-v="phrases"><i>${ic('chat')}</i><b>Address card</b><small>Show the driver</small></button></div></div>
+     <p class="ln-sos">${ic('warn')}<span>Police 113, fire 114, ambulance 115. Free from any phone.</span></p>
+     <p class="note">Each step sends a message in your chat. Buddy replies are simulated in the prototype.</p></div>`; }
+
+  /* ---- Your stay: pick a time, one button books the call ---- */
+  function vStayL(){ const s = ST(), H = HOSTD, arr = dpar(P.arrive) || addD(today(), 7), out = addD(arr, 7), sl = staySlots(), viaHost = /^HOST-/.test(P.src.last || P.src.first || '');
+    const step = (n, t, done, body) => `<div class="hsstep ${done ? 'done' : ''}"><span class="n">${done ? ic('check') : n}</span><div><b>${t}</b>${body}</div></div>`;
+    const callDone = s.call && s.call.done, callBooked = s.call && !callDone, hb = esc(bn(H.bud));
+    return top('Your stay') + `<div class="body"><div class="hscov"><img src="${BGI.stay}" alt=""><div><small>${dlab(arr)} to ${dlab(out)}</small><b>${esc(H.flat)}</b><span>Check in after ${H.inn} · leave before ${H.out}</span></div></div>
+     <div class="hsbud"><img src="${bimg(H.bud)}" alt=""><span><small>Recommended by ${esc(H.host)}, your host</small><b>${hb}, your local buddy</b><small>${esc(BUD[H.bud].langs.join(', '))}</small></span></div>
+     <div class="sec">
+     ${step(1, 'Meet ' + hb + ' before you land', callDone, callDone ? `<p class="sm mut">You met on ${esc(s.call.lab)}.</p>` : callBooked ? `<p class="sm mut">Video call on ${esc(s.call.lab)}, Vietnam time.</p><div class="row2" style="margin-top:8px"><button class="btn sm o" data-a="stjoin">Join the call</button><button class="btn sm l" data-a="openchat" data-v="${esc(s.ref)}">Chat</button></div>` :
+      `<p class="sm mut">Free, 15 minutes. Pick a time.</p><div class="chips" style="margin-top:8px">${sl.map((x, i) => `<button class="chip" data-a="stslot" data-v="${i}" aria-pressed="${(UI.sts || 0) === i}">${dlab(x.d)} · ${x.h}</button>`).join('')}</div>
+       <p class="note">Booking keeps this chat until 90 days after your stay so ${hb} can reply.</p><button class="btn o block" style="margin-top:8px" data-a="stbook" data-v="ok">Book the free call</button>`)}
+     ${step(2, 'How ' + hb + ' helps on day one', !!s.day1, `<div class="hsopt">${[['flat', 'flat', 'At the flat', 'Door code, SIM, first meal'], ['airport', 'plane', 'At the airport', 'Books an airport buddy'], ['msg', 'chat', 'Just message me', 'Only if I need help']].map(([k, i, t, d]) => `<button data-a="stday" data-v="${k}" aria-pressed="${s.day1 === k}"><i>${ic(i)}</i><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`)}
+     ${step(3, 'Tell ' + hb + ' you arrived', !!s.arrived, s.arrived ? `<p class="sm mut">${hb} knows you are at the flat.</p><button class="btn sm l" style="margin-top:8px" data-a="openchat" data-v="${esc(s.ref || '')}">Open the chat</button>` : `<button class="btn block" style="margin-top:8px" data-a="starrived">I have arrived at the flat</button>`)}
+     </div>
+     <div class="ln-3 hl">
+      <button data-a="${s.ref ? 'openchat' : 'stchat'}" data-v="${esc(s.ref || '')}"><img src="${bimg(H.bud)}" alt=""><b>Talk to ${hb}</b><small>A real local</small></button>
+      <button data-a="sthost"><i>${ic('home')}</i><b>Message ${esc(H.host)}</b><small>Keys and Wi-Fi</small></button>
+      <div><i>${ic('warn')}</i><b>113 · 114 · 115</b><small>Police, fire, ambulance</small></div></div>
+     ${lnMore('stay-host', 'What ' + esc(H.host) + ' sees', `<div class="why">${ic('eye')}<span>${esc(H.host)} sees that you asked for help and whether it is booked, never your chat.</span></div><div class="why">${ic('coin')}<span>${esc(H.host)} earns 8% of your first booking from Tubudd. Your price does not change.</span></div>`)}
+     <p class="note">${viaHost ? '' : 'A sample stay. A host’s guide opens it with the code ' + H.code + '. '}Mai, the flat and the replies are samples.</p></div>${UI.stcall ? vStayCall() : ''}`; }
+
+  /* ---- Phrase cards: no form, a buddy writes new phrases in the chat ---- */
+  function vPhrasesL(){ const c = UI.phc || 'taxi', ph = PH(), sv = ph.saved.map(k => { const [g, i] = k.split(':'); return PHR[g] && PHR[g][+i] ? [k].concat(PHR[g][+i]) : null; }).filter(Boolean);
+    const card = (k, vn, en, on) => `<div class="phc"><button data-a="phshow" data-v="${k}"><b lang="vi">${esc(vn)}</b><small>${esc(en)}</small></button><button class="phs" data-a="phsave" data-v="${k}" aria-pressed="${on}" aria-label="${on ? 'Remove from saved' : 'Save'}">${ic('heart')}</button></div>`;
+    return top('Phrase cards') + `<div class="body">${lnHero('phrases', 'Tap to show full screen', 'Say it in Vietnamese')}
+     <button class="phaddr" data-a="phshow" data-v="addr"><small>Your address · show the driver</small><b>${esc(HOSTD.addr)}</b><span>Tap to show full screen</span></button>
+     <div class="chips" style="margin-top:14px">${PHC.map(([k, n]) => `<button class="chip" data-a="phcat" data-v="${k}" aria-pressed="${c === k}">${n}</button>`).join('')}</div>
+     <div class="sec" style="margin-top:10px">${PHR[c].map(([vn, en], i) => card(c + ':' + i, vn, en, ph.saved.includes(c + ':' + i))).join('')}</div>
+     ${sv.length ? `<div class="sec"><div class="h2">Saved</div>${sv.map(([k, vn, en]) => card(k, vn, en, true)).join('')}</div>` : ''}
+     <button class="avc" style="margin-top:18px" data-a="phask"><img src="${bimg('minh')}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><span><b>Need another phrase?</b><small>Minh writes it for you in the chat</small></span>${ic('chev')}</button>
+     <p class="note">Checked by buddies Minh and Lan.</p></div>${UI.phs ? vPhShow() : ''}`; }
+
+  /* ---- Trip card: tap what shows, no switches ---- */
+  function vCardL(){ const c = CD(), st = cardStats(), nm = P.name || UI.pname || 'Your', link = APPURL + '#src-' + friendCode();
+    return top('Trip card') + `<div class="body">${st.sample ? '<p class="note" style="margin-top:0">Sample numbers until your first booking is finished.</p>' : ''}
+     <div class="sec" style="margin-top:8px">${cardHTML(nm, st, c)}</div>
+     <div class="sec"><div class="h2">Show on the card</div><div class="chips" style="margin-top:8px">${[['photo', 'Our photo'], ['nums', 'Trip numbers'], ['buddy', 'Our buddy']].map(([k, t]) => `<button class="chip" data-a="cdt" data-v="${k}" aria-pressed="${!!c[k]}">${c[k] ? '✓ ' : ''}${t}</button>`).join('')}</div>
+      ${lnMore('card-line', c.quote ? 'Your line: “' + esc(c.quote) + '”' : 'Add a line in your words', `<input class="in" id="cd-q" maxlength="80" value="${esc(c.quote)}" aria-label="A line in your words" placeholder="e.g. Lan found us the best bún chả">`)}</div>
+     <div class="sec"><div class="refc"><div><small>Your friend code</small><b>${esc(friendCode())}</b><span>A friend who claims it gets 10% off a first buddy booking.</span></div><div class="qrb">${qrSVG(link) || ''}</div></div>
+      <div class="row2" style="margin-top:8px"><button class="btn" data-a="refcopy" data-v="${esc(link)}">Copy share link</button><button class="btn l" data-a="cdprev">What a friend sees</button></div>
+      <p class="note">No reward ever depends on a rating, so a card can never be a paid review.</p></div></div>`; }
+
+  /* ---- Ask Vietnam: one search, two tools, the rest folded ---- */
+  function vAskVNL(){ const n = allQA().length, k = UI.avl || 'en', L = AVL[k];
+    return top('Ask Vietnam') + `<div class="body">${lnHero('answers', 'Checked by buddies', 'Answers you can trust')}
+     <button class="ln-search" data-a="nav" data-v="answers">${ic('search')}<span>Search ${n} checked answers</span></button>
+     <div class="ln-2"><button data-a="nav" data-v="sitecheck"><i>${ic('warn')}</i><b>Is this visa site real?</b><small>Check an address</small></button><button data-a="nav" data-v="aiask"><i>${ic('spark')}</i><b>Ask your AI assistant</b><small>See the hand-over</small></button></div>
+     <div class="kpi" style="margin-top:14px"><div><b>${n}</b><small>checked answers</small></div><div><b>30</b><small>days between checks</small></div><div><b>4</b><small>languages</small></div></div>
+     ${lnMore('ask-how', 'How an answer earns its tick', `<div class="steps"><div>A buddy answers a real question from a traveller.</div><div>A second buddy checks it against the official source and adds the link.</div><div>The page shows both names, the date and the source.</div><div>It is checked again every 30 days, or on the day a rule changes.</div></div>`)}
+     ${lnMore('ask-lang', 'One answer in four languages', `<div class="chips">${Object.entries(AVL).map(([c, x]) => `<button class="chip" data-a="avl" data-v="${c}" aria-pressed="${k === c}">${x[0]}</button>`).join('')}</div><div class="avlang" lang="${k}"><b>${esc(L[1])}</b><p>${esc(L[2])}</p></div>`)}
+     ${findBar('VISA', 'ASKVN')}</div>`; }
+
+  /* ---- Book: service and day are already picked, one big match, the rest folded ---- */
+  function vBookL(){ const K = UI.bk || (UI.bk = freshBk()), days = bkDays(), arr = dpar(P.arrive), all = bkMatch(), m = all.find(x => x.id === K.pick) || all[0], p = BUD[m.id], alt = all.filter(x => x.id !== m.id).slice(0, 4), d = dpar(K.day);
+    return top('Book a buddy') + `<div class="body">
+     <div class="sv6 ln-sv">${SVC.map(([k, nm, i]) => `<button data-a="bksvc" data-v="${k}" aria-pressed="${K.svc === k}"><i>${ic(i)}</i>${nm}</button>`).join('')}</div>
+     <div class="days">${days.map(x => `<button data-a="bkday" data-v="${dstr(x)}" aria-pressed="${K.day === dstr(x)}">${arr && +x === +arr ? '<em>You land</em>' : ''}${DOW[x.getDay()]}<b>${x.getDate()}</b>${MON[x.getMonth()]}</button>`).join('')}</div>
+     <div class="ln-match"><img src="${bimg(m.id)}" alt=""><div class="ln-mt"><span class="tag o">${m.s}% match</span><b>${esc(p.n)}</b><small>${esc(p.langs.join(', '))} · buddy since ${p.since}</small></div>
+      <div class="why2">${m.r.map(([ok, t]) => `<span class="${ok ? '' : 'no'}">${esc(t)}</span>`).join('')}</div>
+      <button class="btn o block" data-a="bkgo" data-v="${m.id}">Ask ${esc(p.n)} for ${d ? dlab(d) : 'that day'}</button><button class="ln-link" data-a="bmopen2" data-v="${m.id}">Watch ${esc(p.n)}’s intro</button></div>
+     <div class="ln-alt"><span>Or pick</span>${alt.map(x => `<button data-a="bkpick" data-v="${x.id}"><img src="${bimg(x.id)}" alt=""><b>${esc(BUD[x.id].n)}</b><small>${x.s}%</small></button>`).join('')}</div>
+     ${lnMore('book-more', `${esc(K.part)} · ${K.people} ${K.people === 1 ? 'person' : 'people'} · ${esc(K.lang)}${K.note ? ' · note added' : ''}`, `<div class="chips">${PARTS.map(x => `<button class="chip" data-a="bkpart" data-v="${x}" aria-pressed="${K.part === x}">${x}</button>`).join('')}</div>
+      <div class="row2"><div><label class="lab" for="bk-lang">Language</label><select class="in" id="bk-lang">${['English', 'Korean', 'Japanese', 'French', 'Chinese'].map(l => `<option ${K.lang === l ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div><span class="lab">People</span><div class="step"><button data-a="bkppl" data-v="-1" aria-label="Fewer people">−</button><b>${K.people}</b><button data-a="bkppl" data-v="1" aria-label="More people">+</button></div></div></div>
+      <label class="lab" for="bk-note">Anything your buddy should know?</label><textarea class="in" id="bk-note" maxlength="400" placeholder="Food you can’t eat, the hotel name…">${esc(K.note)}</textarea>`)}
+     <p class="note">No payment now. Your buddy confirms the price in the chat before you pay. Buddy profiles are samples.</p></div>`; }
+
+  /* ---- Visa Clock: the dates sit in one line until you change them; the checklist folds away ---- */
+  const _vVisaL = PUSH.visa;
+  PUSH.visa = function(t){ let h = _vVisaL(t); if (!/^\s*<div class="top"/.test(h)) h = top('Visa Clock') + h;
+    const a = h.indexOf('<div class="row2" style="margin-top:6px"><div><label class="lab" for="v-ap">'), b = a > -1 ? h.indexOf('</select>', a) : -1;
+    if (a > -1 && b > -1) { const ap = dpar(P.visa.ap), fl = dpar(P.visa.fl), port = (P.port || '').split(',')[0];
+      h = UI.vedit ? h.slice(0, b + 9) + '<button class="chip" style="margin-top:10px" data-a="vedit">Done</button>' + h.slice(b + 9)
+        : h.slice(0, a) + `<button class="ln-sum vs" data-a="vedit"><span><small>Applied</small><b>${ap ? dlab(ap) : 'Not set'}</b></span><span><small>Flight</small><b>${fl ? dlab(fl) : 'Not set'}</b></span><span><small>Into</small><b>${esc(port)}</b></span><em>Change</em></button>` + h.slice(b + 9); }
+    const c = h.indexOf('<div class="sec"><div class="sech"><span class="h2">Before you submit</span>'), dd = h.indexOf('<div class="sec"><label class="sw"><span><b>Remind me each morning'), e2 = dd > -1 ? h.indexOf('</label></div>', dd) : -1;
+    if (c > -1 && dd > c && e2 > -1) { const miss = VCK.filter(([k]) => !P.visa.ck[k]).length, inner = h.slice(c, e2 + 14);
+      h = h.slice(0, c) + `<div class="sec">${lnMore('visa-ck', `Checklist and reminder ${miss ? `<span class="tag o">${miss} to check</span>` : '<span class="tag">All checked</span>'}`, inner)}</div>` + h.slice(e2 + 14); }
+    return h; };
+
+  /* ---- wiring ---- */
+  Object.assign(PUSH, {price:vPriceL, priceitem:vPriceItemL, arrival:vArrivalL, stay:vStayL, phrases:vPhrasesL, card:vCardL, askvn:vAskVNL, book:vBookL});
+  Object.assign(A, {
+    fpq: v => { const t = UI.stack[UI.stack.length - 1], it = FPI.find(x => x.id === (t && t.i)) || FPI[0], n = +v; if (!n) return; UI.fpv = {i:it.id, v:n}; const fp = FP(); fp.chk = fp.chk.concat({item:it.id, v:n, at:Date.now()}).slice(-50); savePriv(); trEv('view', 'fpi:check'); render(); },
+    aredit: () => { UI.aredit = !UI.aredit; render(); },
+    vedit: () => { UI.vedit = !UI.vedit; render(); },
+    cdt: v => { const c = CD(); c[v] = !c[v]; savePriv(); render(); },
+    bkpick: v => { if (UI.bk) UI.bk.pick = v; render(); },
+    phask: () => { const r = newReq('LOCAL', 'PHRASE', 'Phrase request', 'Hi Minh! Can you write a phrase in Vietnamese for me?', 'minh', {}); deskPatch({reqs:{[r.ref]:{consent:true}}}); simReply(r.ref, 'Of course. Tell me what you want to say and I will write it the way people in Hà Nội say it. (Simulated reply.)', 2500); openChat(r.ref); }
+  });
+  A.stbook = (o => v => { if (v === 'ok') { UI.stok = true; UI.sterr = ''; } return o(v); })(A.stbook);
+  A.bksvc = (o => v => { if (UI.bk) UI.bk.pick = null; return o(v); })(A.bksvc);
+  A.nav = (o => v => { if (v === 'food') { stopTimers(); location.href = FM; return; } return o(v); })(A.nav);
+  document.addEventListener('submit', e => { if (e.target && e.target.id === 'arf') UI.aredit = false; }, true);
+
+/* ================= v14 home: greeting, two-tone line, search, stage chips, a stacked photo card, glass lists ================= */
+  const WTC = {visa:'#FD550A', price:'#F2B035', askvn:'#8960F4', stay:'#3E8BF5', arrival:'#015D47', phrases:'#14A38B', food:'#F65938', card:'#E2577D'};
+  const WTN = {visa:'Visa Clock', price:'Fair prices', askvn:'Ask Vietnam', stay:'Your stay', arrival:'Arrival day', phrases:'Phrase cards', food:'Food Map', card:'Trip card'};
+  const WTD = {visa:'Working days, a status log and plan B', price:'What things cost this month', askvn:'Checked answers and a visa site check', stay:'Meet your host’s buddy before you land', arrival:'One tap per step at the airport', phrases:'Show a driver or a vendor', food:'The full map, inside the app', card:'Share your trip, 10% for a friend'};
+  const wTool = k => { const st = pzStatus(k), inner = `<i style="--c:${WTC[k]}">${ic(PZT[k][0])}</i><b>${esc(WTN[k])}</b><small>${st[1] === 'ok' ? '✓ ' : ''}${esc(st[0])}</small>`;
+    return k === 'food' ? fmLink(st[1], inner) : `<button class="${st[1]}" data-a="nav" data-v="${k}">${inner}</button>`; };
+  const wPhoto = t => t.cta[2] === 'visa' ? BGI.visa : t.cta[1] === 'pzcall' || t.cta[2] === 'stay' ? BGI.stay : t.cta[1] === 'arstep' || t.cta[1] === 'book' || t.cta[2] === 'arrival' ? BGI.arrival : BGI.trip;
+  function wCard(t, c){ const ctl = (bud) => `<div class="w-ctl"><button data-a="tab" data-v="chats" aria-label="Your chats"><img src="${bimg(bud)}" alt=""></button><button data-a="help" aria-label="Ask a quick question">${ic('chat')}</button></div>`;
+    const cta = t ? t.cta : c.cta, icn = t ? (cta[2] === 'visa' ? 'clock' : cta[1] === 'pzcall' ? 'video' : cta[1] === 'book' ? 'plus' : 'plane') : (cta[1] === 'food' ? 'map' : cta[1] === 'book' ? 'plus' : 'heart');
+    const sub = t ? t.f.map(r => r[0] + ' ' + r[1]).join(' · ') : c.sm, inner = `<i>${ic(icn)}</i><span><b>${esc(cta[0])}</b><small>${esc(sub)}</small></span>${ic('chev')}`;
+    const next = cta[1] === 'food' ? fmLink('w-next', inner) : `<button class="w-next${t && t.hot ? ' o' : ''}" data-a="${cta[1]}" data-v="${esc(cta[2] || '')}">${inner}</button>`;
+    const b = t ? (BUD[t.bud] ? t.bud : 'lan') : HOSTD.bud;
+    const gc = t ? `<b>${esc(t.label)}</b><div class="w-big">${esc(t.v)}<small>${esc(t.u || '')}</small></div><small>${esc(t.sm)}</small>${t.bar != null ? `<div class="w-bar">${ARS.map((x, i) => `<i class="${i < t.bar ? 'on' : ''}"></i>`).join('')}</div>` : ''}`
+      : `<b>${esc(c.cap)}</b><div class="w-big">${esc(c.v)}<small>${esc(c.u || '')}</small></div><small>${esc(c.sm)}</small>`;
+    return `<div class="w-stack"><div class="w-card"><div class="w-ph"><img src="${t ? wPhoto(t) : c.img}" alt=""><span class="w-st${t && t.hot ? ' hot' : ''}">${esc(t ? t.stamp || t.status : c.stamp)}</span><div class="w-gc">${gc}</div>${ctl(b)}</div>${next}</div></div>`; }
+  function vHomeW(){ const s0 = stageNow(), s = UI.pzv != null ? UI.pzv : s0, live = s === s0, [tk, bold, pc] = pzHero(s, live), plan = pzPlan(), d = tripDays(), h = nowH(), u = unreadAll();
+    const lead = d > 0 ? `${d} ${d === 1 ? 'day' : 'days'} to go,` : d === 0 ? 'Arrival day,' : d >= -7 ? `Day ${1 - d} of 8,` : 'Back home,';
+    const icn = x => x[3] === 'visa' ? 'clock' : x[3] === 'stay' ? 'home' : x[3] === 'arrival' ? 'plane' : 'chat';
+    const order = PZS[s][2].concat(Object.keys(PZT).filter(k => !PZS[s][2].includes(k)));
+    const nx = plan.find(x => x.st === 'now') || plan[plan.length - 1];
+    const ms = Object.values(D.msgs || {}).filter(m => m.f === 'b' && D.reqs[m.ref]).sort((a, b) => b.at - a.at)[0];
+    return `<div class="body pz">
+     <div class="w-hd"><img src="${BGI.trip}" alt=""><span><small>${h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'} · <span id="pzclk">${pad2(h)}:${pad2(new Date().getMinutes())}</span></small><b>${esc(P.name || UI.pname || 'Traveller')}</b></span>
+      <button class="w-rb" data-a="tab" data-v="chats" aria-label="Chats${u ? ', ' + u + ' new' : ''}">${ic('bell')}${u ? '<em></em>' : ''}</button><button class="w-rb" data-a="nav" data-v="phrases" aria-label="Phrase cards">${ic('answer')}</button></div>
+     <p class="w-hl">${esc(lead)} <img src="${[BGI.visa, BGI.arrival, BGI.food][s]}" alt=""> <b>${esc(bold)}</b></p>
+     <div class="w-sr"><button class="w-sp" data-a="nav" data-v="answers">${ic('search')}<span>Search checked answers</span></button><button class="w-fb" data-a="book" data-v="LOCAL|HOME" aria-label="Book a buddy">${ic('plus')}</button></div>
+     <div class="w-cats" role="tablist">${PZS.map(([nm, i], k) => `<button role="tab" data-a="pzv" data-v="${k}" class="${k < s0 ? 'done' : ''}" aria-pressed="${k === s}" aria-selected="${k === s}"><i>${k < s0 ? ic('check') : ic(i)}</i>${nm}${k === s0 ? '<em>Now</em>' : ''}</button>`).join('')}</div>
+     ${wCard(tk, pc)}
+     <div class="w-tools">${order.map(k => { const inner = `<i style="--c:${WTC[k]}">${ic(PZT[k][0])}</i>${esc(WTN[k])}`; return k === 'food' ? fmLink('', inner) : `<button data-a="nav" data-v="${k}">${inner}</button>`; }).join('')}</div>
+     ${homeStrip()}
+     ${nx ? `<button class="w-li w-one" data-a="${nx[3] === 'openchat' ? 'openchat' : 'nav'}" data-v="${esc(nx[3] === 'openchat' ? nx[4] : nx[3])}"><i>${ic(icn(nx))}</i><span><small>Coming up · ${esc(dlab(nx[0]))}</small><b>${esc(nx[1])}</b></span>${ic('chev')}</button>` : ''}
+     ${ms ? `<button class="w-li w-one" data-a="openchat" data-v="${esc(ms.ref)}"><img src="${bimg(D.reqs[ms.ref].bud)}" alt=""><span><small>${esc(bn(D.reqs[ms.ref].bud))} · ${esc(ago(ms.at))}${unreadOf(ms.ref) ? '<i class="w-new">New</i>' : ''}</small><b>${esc(ms.t.length > 60 ? ms.t.slice(0, 58) + '…' : ms.t)}</b></span>${ic('chev')}</button>` : ''}
+    </div>`; }
+  ROOT.home = vHomeW;
+
 fit(); setBanner();
 route(readHash());
 addEventListener('hashchange', () => route(readHash()));
@@ -3594,7 +4653,7 @@ const cuse = n => (window.claude && typeof window.claude.use === 'function') ? P
 </script>
 
 <style>
-#inst{position:absolute;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;display:grid;grid-template-columns:44px minmax(0,1fr) auto 36px;gap:10px;align-items:center;background:#0B3B2E;color:#fff;border-radius:18px;padding:10px 8px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 13px/1.35 Montserrat,system-ui,sans-serif}
+#inst{position:absolute;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:45;display:grid;grid-template-columns:44px minmax(0,1fr) auto 36px;gap:10px;align-items:center;background:#015D47;color:#fff;border-radius:24px;padding:10px 8px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 13px/1.35 Montserrat,system-ui,sans-serif}
 #inst img{width:44px;height:44px;border-radius:12px}
 #inst b{display:block;font-size:14px;font-weight:800}
 #inst .go{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:#E0F354;color:#015D47;font:800 13px Montserrat,system-ui,sans-serif}
