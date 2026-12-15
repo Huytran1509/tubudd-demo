@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#EFF0EF"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tubudd"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Hanoi Food Map</title><meta name="claude:search" content="Hanoi Food Map: a street-food guide to Hanoi and other Vietnamese cities, with a daily Dish-dle, Menu Lens, dish ranking, Wrapped recap, Taste Match, Taster levels and a must-eat list.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5980,8 +5980,53 @@ fit(); save();
 const hr0 = (location.hash.match(/^#s-([\w-]+)$/) || [])[1];
 if (!hr0 || /^src-/.test(hr0)) { if (hr0) srcSet(hr0.slice(4)); S.city = 'hanoi'; S.onb = 1; UI.modal = null; UI.tab = 'explore'; UI.view = 'list'; save(); render(); }
 else { UI.modal = {s:'splash'}; render(); setTimeout(() => { if (TOUR.on) return; S.onb = 1; goRoute(hr0); }, 800); }
+
+/* ---------- live location: find you when the map opens, and show you on it ---------- */
+const ME = {w:null, acc:0};
+const meCity = () => (CBY[dataRID] || CBY.hanoi).vn;
+function meSet(p){ setGeo({la:p.coords.latitude, ln:p.coords.longitude}); ME.acc = Math.round(p.coords.accuracy || 0); }
+function meWatch(){ if (ME.w != null || !navigator.geolocation) return;
+  try { ME.w = navigator.geolocation.watchPosition(p => { meSet(p); meDot(); }, () => {}, {enableHighAccuracy:true, maximumAge:10000, timeout:30000}); } catch (e) {} }
+function meStart(cb){ if (!navigator.geolocation) { cb(null, 'none'); return; }
+  let done = 0; const fin = (g, w) => { if (done) return; done = 1; clearTimeout(t); cb(g, w); }, t = setTimeout(() => fin(null, 'timeout'), 16000);
+  try { navigator.geolocation.getCurrentPosition(p => { meSet(p); meWatch(); fin(UI.geo); }, e => fin(null, e && e.code === 1 ? 'denied' : 'error'), {enableHighAccuracy:true, timeout:15000, maximumAge:30000}); } catch (e) { fin(null, 'error'); } }
+function meDot(){ const el = $('#emap'); if (!el) return; let g = el.querySelector('#medot');
+  if (!meHN()) { if (g) g.remove(); return; } const q = geoXY(UI.geo.la, UI.geo.ln); if (!q) return;
+  const s = (EM.V && EM.V.s) || 1, ar = Math.max((ME.acc || 0) / mU(), 18 * s);
+  if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'medot'; el.appendChild(g); }
+  g.innerHTML = `<circle cx="${q.x}" cy="${q.y}" r="${ar}" fill="#1A73E8" fill-opacity=".14" stroke="#1A73E8" stroke-opacity=".45" stroke-width="${1.2 * s}"/><circle class="mepulse" cx="${q.x}" cy="${q.y}" r="${15 * s}" fill="#1A73E8" fill-opacity=".25"/><circle cx="${q.x}" cy="${q.y}" r="${8.5 * s}" fill="#1A73E8" stroke="#fff" stroke-width="${3.5 * s}"/>`; }
+const ME_IC = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5"/></svg>';
+function meBtn(){ const c = $('#mapx .mctl') || $('.mzoom'); if (!c || c.querySelector('[data-a="meloc"]')) return;
+  c.insertAdjacentHTML('afterbegin', `<button class="circ meloc${meHN() ? ' on' : ''}" data-a="meloc" aria-label="Show where I am">${ME_IC}</button>`); }
+{ const EA0 = emApply; emApply = function(){ const r = EA0.apply(this, arguments); try { meBtn(); meDot(); } catch (e) {} return r; }; }
+function meBan(g){ const c = CBY[g.city]; if (!c || $('#meban')) return;
+  document.body.insertAdjacentHTML('beforeend', `<div id="meban" class="meban" role="status"><span>${ME_IC}You are in ${esc(c.vn)}</span><button type="button" id="meban-go">Show food here</button><button type="button" id="meban-x" aria-label="Close">×</button></div>`);
+  $('#meban-go').onclick = () => { $('#meban').remove(); A.cityset(g.city); render(); };
+  $('#meban-x').onclick = () => $('#meban').remove(); }
+const meWhy = w => w === 'denied' ? 'Location is blocked for this page. Allow it in the browser’s site settings, then tap the target button again.' : 'Could not find you just now. Try again near a window or outside.';
+A.meloc = () => { const go = g => { if (!g) return;
+    if (!meHN()) { if (g.city && g.city !== S.city) meBan(g); toast(g.city ? `You are in ${CBY[g.city].vn}, not ${meCity()}.` : `You are about ${Number(g.km).toLocaleString('en-US')} km from ${CBY[g.near].vn}. The blue dot shows once you are in a city of the app.`); return; }
+    const q = geoXY(g.la, g.ln); if (!q || !EM.V) return; EM.V.cx = q.x; EM.V.cy = q.y; EM.V.s = Math.min(EM.V.s, 0.55);
+    if (S.near !== 'me') { S.near = 'me'; save(); } emApply(); toast('You are here. Walking times now start from you.'); };
+  if (UI.geo && ME.w != null) { go(UI.geo); return 'skip'; }
+  toast('Finding you…'); meStart((g, why) => { if (!g) { toast(meWhy(why)); return; } go(g); }); return 'skip'; };
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .meloc{color:#1A73E8}.meloc.on{background:#1A73E8;color:#fff}
+  #medot .mepulse{transform-box:fill-box;transform-origin:center;animation:mepulse 1.8s ease-out infinite}
+  @keyframes mepulse{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(2.2)}}
+  @media (prefers-reduced-motion:reduce){#medot .mepulse{animation:none}}
+  .meban{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);z-index:9999;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 24px);padding:6px 6px 6px 14px;border-radius:20px;background:#0B3B2E;color:#fff;font:600 13.5px/1.3 Montserrat,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+  .meban span{display:flex;align-items:center;gap:6px;min-width:0}.meban span svg{flex:none}.meban svg{width:18px;height:18px}
+  .meban button{min-height:36px;border:0;border-radius:999px;padding:0 14px;background:#E0F354;color:#0B3B2E;font:inherit;font-weight:800;white-space:nowrap}
+  .meban #meban-x{padding:0 12px;background:transparent;color:#fff;font-size:20px}
+</style>`);
+/* when the app opens: ask once, quietly, and use the answer for walking times and the blue dot */
+setTimeout(() => { if (TOUR.on) return; meStart(g => { if (!g) return;
+  if (meHN()) { if (S.near !== 'me') { S.near = 'me'; save(); } toast(`Found you in ${meCity()}. Walking times now start from where you are.`); if (!UI.sheet && !UI.modal) render(); }
+  else if (g.city && g.city !== S.city) meBan(g); }); }, 1200);
+
 addEventListener('hashchange', () => { const r = (location.hash.match(/^#s-([\w-]+)$/) || [])[1]; if (r) goRoute(r); });
 }
 </script>
 
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js', {scope:'../'}).catch(() => {}));</script></body></html>
+</body></html>

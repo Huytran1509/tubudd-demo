@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#EFF0EF"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tubudd"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png"><style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Tubudd app</title>
 <meta name="claude:search" content="Tubudd app prototype for a local-buddy travel service in Vietnam. The home shows a two-tone headline, a search pill, Before, Arrive and Stay chips and a photo card with what to do now. Eight tools open prefilled from the trip, including Visa Clock, fair prices, arrival day and the full Hanoi Food Map. Light grey glass screens with round buttons and a floating dock; on a laptop or a phone turned sideways it becomes a 16:9 web app with a sidebar or rail and the photo beside the controls.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1120,6 +1120,339 @@ textarea.in{min-height:86px;resize:vertical}
     .fb{position:static}
     .toast{bottom:16px}
   }
+
+  /* ================= v17 purposes ================= */
+  .body.pz .w-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 0;padding:0;overflow:visible}
+  .body.pz .w-cats button{position:relative;gap:6px;min-height:46px;padding:4px 8px 4px 4px;font-size:13px;white-space:nowrap}
+  .body.pz .w-cats i{width:32px;height:32px}
+  .body.pz .w-cats em{position:absolute;top:-7px;right:6px;font-size:10px;padding:1px 6px;box-shadow:0 0 0 2px var(--wbg,#EEF0EF)}
+  .pu-al{background:var(--ps)!important}
+  .pu-al>i{background:var(--o)!important;color:#fff!important}
+  .pu-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:14px;padding:4px;border-radius:24px;background:var(--gl2);box-shadow:0 1px 2px rgba(23,32,28,.05)}
+  .pu-bar button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:58px;padding:8px 2px 7px;border:0;border-radius:20px;background:none;color:var(--mut);font-size:12.5px;font-weight:600;line-height:1.15;text-align:center}
+  .pu-bar i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--grey);color:var(--ink)}
+  .pu-bar i svg{width:18px;height:18px}
+  .pu-bar button[aria-selected=true]{background:var(--ink);color:#fff}
+  .pu-bar button[aria-selected=true] i{background:var(--l);color:var(--g)}
+  .pu-bar button:focus-visible,.pu-side button:focus-visible,.hdb:focus-visible,.bzn:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+  .w-tools .pu-tn{display:grid;text-align:left;line-height:1.15}
+  .w-tools .pu-tn b{font-size:13.5px;font-weight:600}
+  .w-tools .pu-tn small{font-size:11px;color:var(--mut);font-weight:500;white-space:nowrap}
+  .pu-side{margin:14px 0 6px}
+  .pu-side>b{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-bottom:6px}
+  .pu-side>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .pu-side button{display:flex;align-items:center;gap:6px;min-height:38px;padding:0 10px;border:0;border-radius:12px;background:var(--gl2);color:var(--ink);font-size:12.5px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line);text-align:left}
+  .pu-side button svg{width:16px;height:16px;flex:none}
+  .pu-side button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .btn svg{flex:none}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:var(--grey)}
+  .seg button{min-height:40px;border:0;border-radius:12px;background:none;font-size:13.5px;font-weight:600;color:var(--mut)}
+  .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(23,32,28,.12)}
+  .stepr{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--grey)}
+  .stepr button{width:36px;height:36px;border:0;border-radius:50%;background:#fff;font-size:20px;font-weight:600;color:var(--ink);box-shadow:0 1px 2px rgba(23,32,28,.1)}
+  .stepr b{min-width:26px;text-align:center;font-size:17px}
+  /* fast track */
+  .ft-in{display:grid;grid-template-columns:24px minmax(0,1fr) 124px;gap:10px;align-items:center;padding:6px 8px 6px 14px;border-radius:20px;background:var(--gl2);box-shadow:0 1px 2px rgba(23,32,28,.06),inset 0 0 0 1px var(--line)}
+  .ft-in i svg{width:22px;height:22px;color:var(--o)}
+  .ft-in input{border:0;background:none;min-height:46px;font-size:18px;font-weight:700;outline:none;min-width:0}
+  .ft-in input[type=time]{font-size:15px;font-weight:600;padding:0 6px;border-radius:12px;background:var(--grey)}
+  .ft-in span{font-size:12px;color:var(--mut)}
+  .ft-how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+  .ft-how div{position:relative;display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:16px;background:var(--gl2);text-align:center}
+  .ft-how em{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#fff;font-style:normal;font-size:12px;font-weight:700}
+  .ft-how b{font-size:11.5px;font-weight:600;line-height:1.2}
+  .ft-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:12px 12px 12px 16px;border-radius:20px;background:var(--gl2)}
+  .ft-row b{display:block;font-size:15px;font-weight:600}.ft-row small{display:block;font-size:12px;color:var(--mut)}
+  .ft-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+  .ft-tiles button{position:relative;display:grid;justify-items:center;gap:8px;padding:16px 6px 12px;border:0;border-radius:20px;background:var(--gl2);color:var(--ink);font-size:12.5px;box-shadow:inset 0 0 0 1px var(--line)}
+  .ft-tiles i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--grey)}
+  .ft-tiles i svg{width:22px;height:22px}
+  .ft-tiles b{font-weight:600;line-height:1.2}
+  .ft-tiles button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--g);background:var(--ls,#F4F9D2)}
+  .ft-tiles button[aria-pressed=true] i{background:var(--g);color:#fff}
+  .ft-tiles em{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center}
+  .ft-tiles em svg{width:12px;height:12px}
+  .ft-pay small{display:block;font-size:11px;color:var(--mut);line-height:1.3}
+  .ft-pay b{display:block;font-size:20px;font-weight:700;line-height:1.1}
+  .wpass{border-radius:26px;background:var(--g);color:#fff;padding:16px 18px 18px;box-shadow:0 18px 40px rgba(1,69,54,.28)}
+  .wp-h{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+  .wp-h img{height:22px;width:auto;filter:brightness(0) invert(1)}
+  .wp-h b{margin-left:auto;text-transform:none;letter-spacing:0;color:#fff}
+  .wp-r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:8px;margin-top:16px}
+  .wp-r small{display:block;font-size:11px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.04em}
+  .wp-r strong{display:block;font-size:clamp(30px,9vw,40px);font-weight:800;line-height:1;letter-spacing:-.02em}
+  .wp-r i{color:var(--l);padding-bottom:8px}.wp-r i svg{width:26px;height:26px}
+  .wp-r .r{text-align:right}
+  .wp-n{margin-top:14px;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+  .wp-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+  .wp-f small{display:block;font-size:10.5px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.04em}
+  .wp-f b{display:block;font-size:17px;font-weight:700}
+  .wp-q{display:grid;justify-items:center;gap:6px;margin:18px auto 0;width:min(190px,64%);padding:12px;border-radius:18px;background:#fff}
+  .wp-q svg{width:100%;height:auto;display:block}
+  .wp-q small{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:700;color:var(--ink);overflow-wrap:anywhere;text-align:center}
+  .wp-t{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .wp-t button{display:grid;gap:4px;justify-items:start;padding:12px;border:0;border-radius:18px;background:var(--gl2);color:var(--ink);text-align:left;box-shadow:inset 0 0 0 1px var(--line)}
+  .wp-t i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#fff}
+  .wp-t i svg{width:16px;height:16px}
+  .wp-t b{font-size:13.5px;font-weight:600;line-height:1.25}.wp-t small{font-size:11.5px;color:var(--mut)}
+  .ftmap{display:block;width:100%;height:auto;margin:4px 0 6px}
+  .ftmap .l{stroke:#DDE3DF;stroke-width:4;stroke-linecap:round;fill:none}
+  .ftmap .d{stroke:var(--g);stroke-width:4;stroke-linecap:round;fill:none}
+  .ftmap circle{fill:#fff;stroke:#C9D1CC;stroke-width:2.5}
+  .ftmap .dn circle{fill:var(--g);stroke:var(--g)}
+  .ftmap .cu circle{fill:var(--o);stroke:#fff;stroke-width:4}
+  .ftmap text{font-size:11.5px;font-weight:600;fill:var(--mut)}
+  .ftmap .cu text,.ftmap .dn text{fill:var(--ink)}
+  .ft-now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 12px 12px 16px;border-radius:20px;background:var(--gl2);box-shadow:inset 0 0 0 2px var(--o)}
+  .ft-now small{display:block;font-size:11.5px;color:var(--mut)}.ft-now b{display:block;font-size:17px;font-weight:700}
+  /* business buddy */
+  .bz-days{margin-top:-4px}
+  .bz-lang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .bz-lang button{display:grid;justify-items:center;gap:3px;padding:10px 4px;border:0;border-radius:18px;background:var(--gl2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .bz-lang img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+  .bz-lang b{font-size:12.5px;font-weight:600}.bz-lang small{font-size:11px;color:var(--mut)}
+  .bz-lang button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--g);background:var(--ls,#F4F9D2)}
+  .bz-lang button[aria-pressed=true] img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--g)}
+  .tl{position:relative;display:grid;gap:2px;padding-left:2px}
+  .tl::before{content:"";position:absolute;left:73px;top:18px;bottom:18px;width:2px;background:#D6DDD8}
+  .tl-n,.tl-g{position:relative;display:grid;grid-template-columns:52px 40px minmax(0,1fr);gap:8px;align-items:start}
+  .tl-n{padding:6px 0}
+  .tl-n time{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;line-height:1.2;padding-top:8px}
+  .tl-n time small{display:block;font-size:10.5px;color:var(--mut);font-weight:500}
+  .tl-n>i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#5F756E;color:#fff;box-shadow:0 0 0 4px var(--wbg,#EEF0EF)}
+  .tl-n>i.m{background:var(--g)}
+  .tl-n>i svg{width:19px;height:19px}
+  .tl-n b{display:block;font-size:15px;font-weight:600;padding-top:2px}
+  .tl-n>span>small{display:block;font-size:12.5px;color:var(--mut)}
+  .tl-a{display:flex;align-items:center;gap:6px;margin-top:6px}
+  .tl-a button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px 0 4px;border:0;border-radius:999px;background:var(--grey);font-size:12.5px;font-weight:600;color:var(--ink)}
+  .tl-a button[aria-pressed=false]{padding:0 12px}
+  .tl-a button[aria-pressed=true]{background:var(--ls,#F4F9D2);color:var(--g);box-shadow:inset 0 0 0 1px #C9DB5A}
+  .tl-a img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+  .tl-a .tl-x{margin-left:auto;width:32px;padding:0;justify-content:center;background:none;color:var(--mut)}
+  .tl-a .tl-x svg{width:15px;height:15px}
+  .tl-g{padding:2px 0;font-size:12.5px;font-style:italic;color:var(--mut)}
+  .tl-g>i{grid-column:2;justify-self:center;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--wbg,#EEF0EF);color:var(--mut)}
+  .tl-g>i svg{width:15px;height:15px}
+  .tl-g>span{grid-column:3;padding-top:3px}
+  .tl-g.warn>span{color:#8A2E00;font-weight:600;font-style:normal}
+  .tl-g.warn>i{background:var(--o);color:#fff}
+  .bz-sheet{margin-top:10px;padding:12px;border-radius:20px;background:var(--gl2);box-shadow:inset 0 0 0 1px var(--line)}
+  .bz-sheet .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .bz-sheet .chips::-webkit-scrollbar{display:none}
+  .bz-sheet .chip{flex:none}
+  .bz-pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:6px;margin-top:8px}
+  .bz-pl button{display:grid;gap:1px;text-align:left;padding:10px 12px;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .bz-pl b{font-size:13px;font-weight:600;line-height:1.25}.bz-pl small{font-size:11.5px;color:var(--mut)}
+  .bz-pl button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--g);background:var(--ls,#F4F9D2)}
+  .bz-sheet textarea{font-size:14px;line-height:1.5}
+  .bz-inv .sw b{display:block;font-weight:600}.bz-inv .sw small{display:block;font-size:12px;color:var(--mut)}
+  /* area match */
+  .hd-off{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .hd-off::-webkit-scrollbar{display:none}.hd-off .chip{flex:none}
+  .hdmap{display:block;width:100%;height:auto;margin-top:12px;border-radius:18px}
+  .hdmap text{font-size:11px;font-weight:700;fill:var(--ink);pointer-events:none}
+  .hdmap text.p{font-size:12px}
+  .hdmap text.w{fill:#fff}
+  .hdmap text.ring{font-size:10px;font-weight:700;fill:var(--o2);paint-order:stroke;stroke:#F3F1EA;stroke-width:3px}
+  .hdb{cursor:pointer}
+  .hdb ellipse{transition:transform .2s}
+  .hdb.on ellipse{stroke:var(--o);stroke-width:4}
+  .hd-card{margin-top:-28px;position:relative;padding:14px;border-radius:22px;background:var(--gl2);box-shadow:var(--wsh)}
+  .hd-h{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center}
+  .hd-h em{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#fff;font-style:normal;font-weight:700;font-size:13px}
+  .hd-h b{display:block;font-size:17px;font-weight:700}.hd-h small{display:block;font-size:12px;color:var(--mut)}
+  .hd-h strong{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--g)}
+  .hd-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+  .hd-k div{display:grid;gap:2px;padding:10px;border-radius:14px;background:var(--grey)}
+  .hd-k i svg{width:17px;height:17px;color:var(--g)}
+  .hd-k b{font-size:15px;font-weight:700;white-space:nowrap}.hd-k small{font-size:11px;color:var(--mut);line-height:1.3}
+  .hd-card p{margin-top:10px;font-size:13px;line-height:1.45}
+  .hd-card .row2{margin-top:10px}.hd-card .btn svg{width:16px;height:16px}
+  .hd-rg{width:100%;height:28px;accent-color:var(--g)}
+  .hd-hh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+  .hd-hh button{display:grid;justify-items:center;gap:4px;padding:10px 4px;border:0;border-radius:16px;background:var(--gl2);font-size:12.5px;font-weight:600;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .hd-hh i svg{width:24px;height:24px}
+  .hd-hh button[aria-pressed=true]{background:var(--ink);color:#fff}
+  /* doctor card */
+  .md-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:12px}
+  .body-map{width:100%;max-height:300px}
+  .bzn path,.bzn rect,.bzn circle{fill:#E3E9E5;stroke:#fff;stroke-width:3;cursor:pointer;transition:fill .15s}
+  .bzn:hover path,.bzn:hover rect,.bzn:hover circle{fill:#CFE0D6}
+  .bzn.on path,.bzn.on rect,.bzn.on circle{fill:var(--o)}
+  .md-list{display:grid;gap:6px;align-content:center}
+  .md-list>small{font-size:12px;font-weight:600;color:var(--mut)}
+  .md-list button{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:14px;background:var(--gl2);font-size:13.5px;font-weight:600;color:var(--ink);text-align:left;box-shadow:inset 0 0 0 1px var(--line)}
+  .md-list button svg{width:16px;height:16px;flex:none}
+  .md-list button[aria-pressed=true]{background:var(--g);color:#fff;box-shadow:none}
+  .md-sos{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;padding:10px 12px;border-radius:14px;background:#FDECEA;color:#7A1A12;font-size:12.5px;line-height:1.4}
+  .md-sos svg{width:18px;height:18px;color:var(--red)}
+  .since{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+  .since::before{content:"";position:absolute;left:10%;right:10%;top:13px;height:3px;border-radius:2px;background:#DDE3DF}
+  .since button{position:relative;display:grid;justify-items:center;gap:6px;border:0;background:none;padding:4px 0;font-size:12px;font-weight:600;color:var(--mut)}
+  .since i{width:18px;height:18px;margin-top:4px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #C9D1CC}
+  .since button[aria-pressed=true]{color:var(--ink)}
+  .since button[aria-pressed=true] i{width:26px;height:26px;margin-top:0;background:var(--o);box-shadow:0 0 0 4px rgba(253,85,10,.18)}
+  .md-pn{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.md-pn small{font-size:13px;color:var(--mut);font-weight:600}
+  .faces5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;margin-top:4px}
+  .faces5 span{opacity:.45;transition:opacity .15s,transform .15s}
+  .faces5 span.on{opacity:1;transform:scale(1.18)}
+  .fc{width:36px;height:36px;display:block}
+  .painr{-webkit-appearance:none;appearance:none;width:100%;height:12px;margin-top:10px;border-radius:6px;background:linear-gradient(90deg,#7CC77A,#D8E26A,#F6C445,#F39A52,#E5604D);outline:none}
+  .painr::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .painr::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+  .painr:focus-visible{outline:2px solid var(--o);outline-offset:4px}
+  .dpass{border-radius:24px;background:#fff;box-shadow:var(--wsh);overflow:hidden}
+  .dp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 16px;background:#8960F4;color:#fff;font-weight:700}
+  .dp-h small{font-size:12px;opacity:.85;font-weight:600}
+  .dpass p{margin:0 16px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .dpass p b{display:block;font-size:16px;font-weight:600;line-height:1.35}
+  .dpass p small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+  .dp-k{margin:12px;padding:10px 12px;border-radius:14px;background:var(--grey)}
+  .dp-k small{display:block;font-size:11.5px;color:var(--mut)}.dp-k b{display:block;font-size:18px;font-weight:800}
+  .dc-fs{position:absolute;inset:0;z-index:40;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 22px 32px;background:#fff;color:var(--ink)}
+  .dc-fs p{font-size:clamp(22px,6vw,34px);font-weight:700;line-height:1.25;margin-top:16px;max-width:900px}
+  .dc-fs .dp-k{margin:20px 0 0;max-width:900px}.dc-fs .dp-k b{font-size:clamp(24px,6.5vw,36px)}
+  .dc-x{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--grey);color:var(--ink);font-weight:600;font-size:14px}
+  .dc-x svg{width:16px;height:16px}
+  /* hospital visit */
+  .appt{padding:14px;border-radius:24px;background:var(--g);color:#fff;box-shadow:0 14px 30px rgba(1,69,54,.25)}
+  .ap-h{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center}
+  .ap-h img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--l)}
+  .ap-h b{display:block;font-size:16px;font-weight:700}.ap-h small{display:block;font-size:12.5px;color:rgba(255,255,255,.78)}
+  .ap-d{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+  .ap-d span{display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:600}
+  .ap-d svg{width:16px;height:16px;flex:none;color:var(--l)}
+  .appt .btn{background:#fff;color:var(--g)}.appt .btn.l{background:rgba(255,255,255,.14);color:#fff}
+  .md-ring{position:relative;display:grid;place-items:center}
+  .md-ring svg{width:min(220px,62vw);height:auto}
+  .mr-c{position:absolute;display:grid;justify-items:center;gap:2px;text-align:center}
+  .mr-c i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ls,#F4F9D2);color:var(--g)}
+  .mr-c i svg{width:22px;height:22px}
+  .mr-c small{font-size:11.5px;color:var(--mut)}.mr-c b{font-size:20px;font-weight:800}
+  .sign{margin-top:12px;display:grid;justify-items:center;gap:4px;padding:14px;border-radius:16px;background:#1D4E9E;color:#fff;text-align:center;box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),0 6px 16px rgba(29,78,158,.25)}
+  .sign small{font-size:11px;opacity:.8}.sign b{font-size:clamp(22px,6.5vw,28px);font-weight:800;letter-spacing:.01em}.sign span{font-size:12.5px;opacity:.9}
+  .desks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:14px}
+  .desks button{display:grid;justify-items:center;gap:4px;border:0;background:none;padding:2px 0;color:var(--mut)}
+  .desks i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--grey)}
+  .desks i svg{width:18px;height:18px}
+  .desks small{font-size:10.5px;font-weight:600;line-height:1.15;text-align:center}
+  .desks .dn i{background:var(--g);color:#fff}.desks .cu i{background:var(--o);color:#fff;box-shadow:0 0 0 4px rgba(253,85,10,.18)}.desks .cu{color:var(--ink)}
+  @media (prefers-reduced-motion:reduce){.hdb ellipse,.faces5 span,.bzn path,.bzn rect,.bzn circle{transition:none}}
+  @media (max-width:380px){.pu-bar button{font-size:11.5px}.ft-in{grid-template-columns:22px minmax(0,1fr) 112px}.wp-f b{font-size:15px}}
+  .ft-col{max-width:500px;margin-inline:auto}
+  @media (min-width:1024px) and (min-aspect-ratio:5/4),(orientation:landscape) and (min-width:700px){.hd-duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:center}.hd-duo .hdmap{margin-top:12px}.hd-duo .hd-card{margin-top:12px}}
+
+  /* ---------- v18 live: scan, location, read aloud ---------- */
+  .w-sr{grid-template-columns:minmax(0,1fr) 52px 52px}
+  .w-cam{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--g);display:grid;place-items:center;box-shadow:var(--wsh)}
+  .w-cam svg{width:23px;height:23px}
+  .sc-entry{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:14px 16px;border:0;border-radius:20px;background:var(--g);color:#fff;text-align:left;box-shadow:0 10px 24px rgba(1,93,71,.22)}
+  .sc-entry>svg:first-child{width:28px;height:28px;flex:none;color:var(--l)}
+  .sc-entry span{flex:1;min-width:0}.sc-entry b{display:block;font-size:15px}.sc-entry small{display:block;font-size:12.5px;opacity:.86;margin-top:2px}
+  .sc-entry>svg:last-child{width:18px;height:18px;flex:none;opacity:.8}
+  .sc-entry.loc{background:#fff;color:var(--ink);box-shadow:var(--wsh)}.sc-entry.loc>svg:first-child{color:var(--g)}
+  .sc-seg{margin-top:2px}.sc-seg svg{width:17px;height:17px;vertical-align:-3px;margin-right:6px}
+  .sc-err{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:var(--ps);color:var(--ink);font-size:13.5px}
+  .sc-err svg{width:18px;height:18px;flex:none;color:var(--o2)}
+  .sc-cam{position:relative;margin-top:12px;width:100%;aspect-ratio:3/4;max-height:56vh;border-radius:26px;overflow:hidden;background:#0D1713;display:grid;place-items:center;isolation:isolate}
+  .sc-cam video,.sc-cam .sc-shotimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .sc-fr{position:absolute;inset:8% 7%;pointer-events:none}
+  .sc-cam.qr .sc-fr{inset:24% 16%}
+  .sc-fr i{position:absolute;width:36px;height:36px;border:4px solid var(--l)}
+  .sc-fr i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:16px}
+  .sc-fr i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:16px}
+  .sc-fr i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:16px}
+  .sc-fr i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:16px}
+  .sc-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:7px 14px;border-radius:999px;background:rgba(13,23,19,.74);color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sc-off{display:grid;justify-items:center;gap:8px;padding:24px;text-align:center;color:#fff}
+  .sc-off>svg{width:46px;height:46px;color:var(--l)}
+  .sc-off b{font-size:17px}.sc-off small{max-width:30ch;color:rgba(255,255,255,.74);font-size:13px;line-height:1.45}
+  .sc-off .btn{margin-top:8px;background:var(--o)}
+  .sc-busy{position:absolute;inset:0;background:rgba(13,23,19,.42);display:grid;align-items:end;justify-items:center;padding-bottom:22px}
+  .sc-line{position:absolute;left:6%;right:6%;top:12%;height:3px;border-radius:2px;background:var(--l);box-shadow:0 0 18px 2px rgba(224,243,84,.8);animation:scl 1.5s ease-in-out infinite alternate}
+  @keyframes scl{to{top:86%}}
+  @media (prefers-reduced-motion:reduce){.sc-line{animation:none;top:50%}}
+  .sc-pg{position:relative;width:min(80%,320px);padding:11px 14px;border-radius:16px;background:rgba(255,255,255,.96);color:var(--ink);font-size:13px}
+  .sc-pg b{display:block;font-size:14px}.sc-pg i{display:block;height:6px;margin-top:8px;border-radius:3px;background:var(--grey);overflow:hidden}.sc-pg i span{display:block;height:100%;border-radius:3px;background:var(--g);transition:width .25s}
+  .sc-ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:14px}
+  .sc-ctl>:last-child{justify-self:end}.sc-ctl.one{grid-template-columns:auto}
+  .sc-pick{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;box-shadow:var(--wsh)}
+  .sc-pick svg{width:18px;height:18px;color:var(--g)}
+  #sc-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .sc-shot{width:76px;height:76px;padding:6px;border-radius:50%;border:5px solid var(--g);background:#fff;display:grid;box-shadow:0 10px 24px rgba(1,93,71,.25)}
+  .sc-shot i{display:block;border-radius:50%;background:var(--o)}
+  .sc-shot:disabled{opacity:.38}
+  .sc-phone{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;padding:16px;border-radius:24px;background:#fff;box-shadow:var(--wsh)}
+  .sc-phone .qrb svg{display:block;width:128px;height:128px;padding:8px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+  .sc-phone b{font-size:16px}.sc-phone p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+  .sc-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+  .sc-how div{padding:14px 10px;border-radius:18px;background:var(--gl2);box-shadow:var(--wsh);text-align:center}
+  .sc-how i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 6px;border-radius:50%;background:var(--g);color:#fff}.sc-how i svg{width:20px;height:20px}
+  .sc-how b{display:block;font-size:14px}.sc-how small{display:block;font-size:12px;color:var(--mut)}
+  .sc-res{margin-top:12px}
+  .sc-ph{position:relative;border-radius:22px;overflow:hidden;background:#0D1713}
+  .sc-ph img{display:block;width:100%}
+  .sc-ph b{position:absolute;border:2.5px solid #fff;border-radius:7px}
+  .sc-ph b.k-ok,.sc-ph b.k-low{border-color:#2FB36B;background:rgba(47,179,107,.16)}
+  .sc-ph b.k-warn{border-color:#F2A20C;background:rgba(242,162,12,.18)}
+  .sc-ph b.k-bad{border-color:#E5483A;background:rgba(229,72,58,.2)}
+  .sc-ph b.k-unk{border:2px dashed rgba(255,255,255,.9)}
+  .sc-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+  .sc-sum span{padding:10px 4px;border-radius:16px;background:#fff;box-shadow:var(--wsh);text-align:center;font-size:11.5px;color:var(--mut);line-height:1.25}
+  .sc-sum b{display:block;font-size:24px;line-height:1.1;color:var(--ink)}
+  .sc-sum .ok b{color:#1E8A4F}.sc-sum .warn b{color:#B87700}.sc-sum .bad b{color:#C93A2D}
+  .sc-rows{padding-top:2px}
+  .sc-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+  .sc-row:last-child{border-bottom:0}
+  .sc-row i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--grey);color:var(--mut)}.sc-row i svg{width:17px;height:17px}
+  .sc-row b{display:block;font-size:15px;line-height:1.3}.sc-row small{display:block;font-size:12.5px;color:var(--mut)}
+  .sc-row em{font-style:normal;font-weight:800;font-size:12.5px;white-space:nowrap;color:var(--mut)}
+  .sc-row.k-ok i,.sc-row.k-low i{background:#2FB36B;color:#fff}.sc-row.k-ok em,.sc-row.k-low em{color:#1E8A4F}
+  .sc-row.k-warn i{background:#F2A20C;color:#fff}.sc-row.k-warn em{color:#B87700}
+  .sc-row.k-bad i{background:#E5483A;color:#fff}.sc-row.k-bad em{color:#C93A2D}
+  .sc-raw{margin-top:12px;font-size:13px;color:var(--mut)}.sc-raw summary{cursor:pointer;font-weight:700}
+  .sc-raw pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--grey);padding:10px;border-radius:12px;max-height:220px;overflow:auto}
+  .qr-card{margin-top:12px;padding:18px;border-radius:24px;background:#fff;box-shadow:var(--wsh)}
+  .qr-h{display:flex;align-items:center;gap:12px}
+  .qr-h i{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:15px;background:var(--g);color:#fff}.qr-h i svg{width:22px;height:22px}
+  .qr-h small{display:block;font-size:12.5px;color:var(--mut)}.qr-h b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+  .qr-amt{margin:16px 0 4px;font-size:clamp(30px,8vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .qr-amt small{display:block;margin-top:4px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--mut)}
+  .qr-amt.sm{font-size:20px}
+  .qr-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:12px 0 0;font-size:14px}
+  .qr-f dt{color:var(--mut)}.qr-f dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+  .qr-pw{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px}
+  .qr-ok,.qr-bad{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;border-radius:14px;font-size:13.5px;font-weight:600}
+  .qr-ok{background:var(--ls);color:var(--g)}.qr-bad{background:var(--ps);color:#8A2E0B}
+  .qr-ok svg,.qr-bad svg{width:18px;height:18px;flex:none}
+  .qr-p{margin:12px 0;font-size:13.5px;color:var(--mut)}
+  .qr-u{margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--grey);font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+  .qr-card .btn+.btn{margin-top:8px}
+  .rt-ov{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:41;display:flex;gap:10px;max-width:calc(100% - 32px)}
+  .rt-ov button,.rt-ov a{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border:0;border-radius:999px;background:var(--g);color:#fff;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap;box-shadow:0 10px 26px rgba(1,93,71,.32)}
+  .rt-ov a{background:#fff;color:var(--ink);box-shadow:0 10px 26px rgba(23,32,28,.18)}
+  .rt-ov svg{width:20px;height:20px}
+  .phc .rt-sp svg{color:var(--g)}
+  .rt-near{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+  .rt-near span{flex:1 1 180px;font-size:12.5px;color:var(--mut)}
+  .rt-km{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:700;color:var(--g)}
+  .chip[aria-pressed=true] .rt-km{color:inherit;opacity:.85}
+  .rt-cal{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:var(--wsh)}
+  .rt-cal span{flex:1;min-width:0}.rt-cal b{display:block;font-size:14.5px}.rt-cal small{display:block;font-size:12.5px;color:var(--mut)}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .row3 .btn{padding:0 8px}
+  .btn.sm svg{width:16px;height:16px}
+  .cin.rt3{grid-template-columns:46px minmax(0,1fr) 46px}
+  .cin .cin-loc{background:var(--grey);color:var(--g)}
+  .rt-mlink{display:inline-block;margin-top:4px;padding:4px 10px;border-radius:999px;background:var(--ls);color:var(--g);font-weight:700;text-decoration:none}
+  @media (min-width:1024px) and (min-aspect-ratio:5/4), (orientation:landscape) and (min-width:560px) and (max-height:600px){
+    .sc-body{max-width:1100px!important}
+    .sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start}
+    .sc-cam{max-height:70vh}
+    .sc-res.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+    .sc-res.two .sc-ph{position:sticky;top:0}.sc-res.two .sc-sum{margin-top:0}
+  }
 </style>
 
 <div class="stage">
@@ -1129,7 +1462,7 @@ textarea.in{min-height:86px;resize:vertical}
     <p>Every tool saves what you do and ends in a chat with a named buddy, tagged with the tool that started it. The full Hanoi Food Map opens inside the app, and its Tubudd home button brings you back.</p>
     <div class="bk-st" id="bkst"><i></i><span>Connecting to the backend…</span></div>
     <div class="gl" id="gl"></div>
-    <div class="glinks"><a href="../foodmap/#s-src-APP">Open the Hanoi Food Map</a><a class="w" href="../#tools">Tubudd website concept</a></div>
+    <div class="glinks"><a href="../foodmap/#s-src-APP">Open the Hanoi Food Map</a><a class="w" href="../#tools" target="_blank" rel="noopener">Tubudd website concept</a></div>
     <p class="gnote">Student concept for Tubudd (RMIT WIL project, December 2026). Not an official Tubudd product. Buddy profiles, the starter answers and the sample proof cards are written for the concept. Photos of the traveller couple and the buddies are AI-generated. What you type stays in this browser, and nobody else can read it. Buddy replies in the chats are simulated. The app also records which link brought each visitor and which tools they open.</p>
   </aside>
   <div class="dev"><div class="phone" id="phone">
@@ -3781,7 +4114,7 @@ function vPartner(){ const T = PBT[PART.t] || PBT.HOS, code = pbCode(), link = A
 /* ================= Food Map ================= */
 function vFood(){ return top('Hanoi Food Map') + `<div class="body">${hero('food', 'Its own app', 'Eat Vietnam by the hour', 'What is good to eat now, where locals go, a fair price and how to order, with a buddy one tap away.')}
   <div class="sec">${[['clock', 'Dishes by the hour', 'Every dish shows when it is at its best and which stalls are open now.'], ['coin', 'Fair prices', 'Menu Lens reads a menu and checks each price against street prices.'], ['map', 'Routes you can walk', 'A route ordered by the hour, with live directions and street view.'], ['chat', 'A buddy when you want one', 'Every link carries its source code into the Buddy Desk.']].map(([i, t, d]) => `<div class="fl"><i>${ic(i)}</i><span><b>${t}</b>${d}</span></div>`).join('')}</div>
-  <a class="btn o block" style="margin-top:16px" href="${FM}">Open the Hanoi Food Map</a><p class="note">It opens in a new tab with the code APP, so Tubudd sees the visit came from this app.</p>${findBar('FOOD', 'FM')}</div>`; }
+  <a class="btn o block" style="margin-top:16px" href="${FM}" target="_blank" rel="noopener">Open the Hanoi Food Map</a><p class="note">It opens in a new tab with the code APP, so Tubudd sees the visit came from this app.</p>${findBar('FOOD', 'FM')}</div>`; }
 
 /* ================= home and me ================= */
 function vHome(){ const V = visaState(), arr = dpar(P.arrive), days = arr ? Math.round((arr - today()) / 864e5) : 7, u = unreadAll(), nm = P.name || UI.pname, open = r => !['done', 'cancelled', 'declined'].includes(r.status), sc = reqList().find(r => r.svc === 'SCOUT' && open(r)), next = reqList().find(open);
@@ -4650,13 +4983,13 @@ Object.assign(A, {
     return k === 'food' ? fmLink(st[1], inner) : `<button class="${st[1]}" data-a="nav" data-v="${k}">${inner}</button>`; };
   const wPhoto = t => t.cta[2] === 'visa' ? BGI.visa : t.cta[1] === 'pzcall' || t.cta[2] === 'stay' ? BGI.stay : t.cta[1] === 'arstep' || t.cta[1] === 'book' || t.cta[2] === 'arrival' ? BGI.arrival : BGI.trip;
   function wCard(t, c){ const ctl = (bud) => `<div class="w-ctl"><button data-a="tab" data-v="chats" aria-label="Your chats"><img src="${bimg(bud)}" alt=""></button><button data-a="help" aria-label="Ask a quick question">${ic('chat')}</button></div>`;
-    const cta = t ? t.cta : c.cta, icn = t ? (cta[2] === 'visa' ? 'clock' : cta[1] === 'pzcall' ? 'video' : cta[1] === 'book' ? 'plus' : 'plane') : (cta[1] === 'food' ? 'map' : cta[1] === 'book' ? 'plus' : 'heart');
+    const cta = t ? t.cta : c.cta, icn = t && t.ic ? t.ic : t ? (cta[2] === 'visa' ? 'clock' : cta[1] === 'pzcall' ? 'video' : cta[1] === 'book' ? 'plus' : 'plane') : (cta[1] === 'food' ? 'map' : cta[1] === 'book' ? 'plus' : 'heart');
     const sub = t ? t.f.map(r => r[0] + ' ' + r[1]).join(' · ') : c.sm, inner = `<i>${ic(icn)}</i><span><b>${esc(cta[0])}</b><small>${esc(sub)}</small></span>${ic('chev')}`;
     const next = cta[1] === 'food' ? fmLink('w-next', inner) : `<button class="w-next${t && t.hot ? ' o' : ''}" data-a="${cta[1]}" data-v="${esc(cta[2] || '')}">${inner}</button>`;
     const b = t ? (BUD[t.bud] ? t.bud : 'lan') : HOSTD.bud;
     const gc = t ? `<b>${esc(t.label)}</b><div class="w-big">${esc(t.v)}<small>${esc(t.u || '')}</small></div><small>${esc(t.sm)}</small>${t.bar != null ? `<div class="w-bar">${ARS.map((x, i) => `<i class="${i < t.bar ? 'on' : ''}"></i>`).join('')}</div>` : ''}`
       : `<b>${esc(c.cap)}</b><div class="w-big">${esc(c.v)}<small>${esc(c.u || '')}</small></div><small>${esc(c.sm)}</small>`;
-    return `<div class="w-stack"><div class="w-card"><div class="w-ph"><img src="${t ? wPhoto(t) : c.img}" alt=""><span class="w-st${t && t.hot ? ' hot' : ''}">${esc(t ? t.stamp || t.status : c.stamp)}</span><div class="w-gc">${gc}</div>${ctl(b)}</div>${next}</div></div>`; }
+    return `<div class="w-stack"><div class="w-card"><div class="w-ph"><img src="${t ? (t.img || wPhoto(t)) : c.img}" alt=""><span class="w-st${t && t.hot ? ' hot' : ''}">${esc(t ? t.stamp || t.status : c.stamp)}</span><div class="w-gc">${gc}</div>${ctl(b)}</div>${next}</div></div>`; }
   function vHomeW(){ const s0 = stageNow(), s = UI.pzv != null ? UI.pzv : s0, live = s === s0, [tk, bold, pc] = pzHero(s, live), plan = pzPlan(), d = tripDays(), h = nowH(), u = unreadAll();
     const lead = d > 0 ? `${d} ${d === 1 ? 'day' : 'days'} to go,` : d === 0 ? 'Arrival day,' : d >= -7 ? `Day ${1 - d} of 8,` : 'Back home,';
     const icn = x => x[3] === 'visa' ? 'clock' : x[3] === 'stay' ? 'home' : x[3] === 'arrival' ? 'plane' : 'chat';
@@ -4676,6 +5009,652 @@ Object.assign(A, {
      ${ms ? `<button class="w-li w-one" data-a="openchat" data-v="${esc(ms.ref)}"><img src="${bimg(D.reqs[ms.ref].bud)}" alt=""><span><small>${esc(bn(D.reqs[ms.ref].bud))} · ${esc(ago(ms.at))}${unreadOf(ms.ref) ? '<i class="w-new">New</i>' : ''}</small><b>${esc(ms.t.length > 60 ? ms.t.slice(0, 58) + '…' : ms.t)}</b></span>${ic('chev')}</button>` : ''}
     </div>`; }
   ROOT.home = vHomeW;
+
+/* ================= v17 purposes: holiday, work trip, moving, health. Lean tools, visual screens ================= */
+  Object.assign(IC, {
+   brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12.5h18"/>',
+   pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+   pill:'<rect x="3.2" y="8.6" width="17.6" height="6.8" rx="3.4" transform="rotate(-40 12 12)"/><path d="M9.4 9.1l5.5 5.8"/>',
+   ticket:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 8v1.5M14 11.3v1.4M14 14.5V16"/>',
+   car:'<path d="M5 16v-4.5L7 7h10l2 4.5V16"/><path d="M4 16h16v2.5H4zM7.5 18.5V20M16.5 18.5V20M5 11.5h14"/>',
+   sim:'<path d="M7 3h7l4 4v14H7z"/><rect x="9.5" y="11" width="6" height="6" rx="1"/>',
+   wheel:'<circle cx="10" cy="15" r="5"/><circle cx="10" cy="4.5" r="1.5"/><path d="M10 7v5h5l2 6"/>',
+   desk:'<path d="M3 10h18M5 10v10M19 10v10M8 6h8v4H8z"/>',
+   shield:'<path d="M12 3l7 3v5c0 5-3.2 8.3-7 10-3.8-1.7-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+   steth:'<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>',
+   flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/>',
+   doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 15.5h5M14 3v4h4"/>',
+   paste:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 13.5h6M9 17h4"/>',
+   share:'<path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/>',
+   one:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/>',
+   two:'<circle cx="8.5" cy="8.5" r="3"/><circle cx="16" cy="9.5" r="2.6"/><path d="M3 20c.6-3.6 2.8-5.4 5.5-5.4S13.4 16.4 14 20M14.5 14.6c2.6 0 4.5 1.6 5.5 5.4"/>',
+   fam:'<circle cx="7.5" cy="7.5" r="2.6"/><circle cx="16.5" cy="7.5" r="2.6"/><circle cx="12" cy="13.2" r="2"/><path d="M2.5 19.5c.5-3.6 2.4-5.5 5-5.5M21.5 19.5c-.5-3.6-2.4-5.5-5-5.5M8.5 20.5c.4-2 1.7-3.3 3.5-3.3s3.1 1.3 3.5 3.3"/>'});
+
+  /* each tool: icon, name, one line, colour, pilot step */
+  const TM = {
+   visa:['clock', 'Visa Clock', 'Working days, a status log and plan B', '#FD550A', 'Live'],
+   price:['coin', 'Fair prices', 'What things cost this month', '#F2B035', 'Core'],
+   askvn:['answer', 'Ask Vietnam', 'Checked answers and a visa site check', '#8960F4', 'Core'],
+   stay:['home', 'Your stay', 'Meet your host’s buddy before you land', '#3E8BF5', 'Core'],
+   arrival:['plane', 'Arrival day', 'One tap per step at the airport', '#015D47', 'Core'],
+   phrases:['chat', 'Phrase cards', 'Show a driver, a vendor or a doctor', '#14A38B', 'Core'],
+   food:['map', 'Food Map', 'The full map, inside the app', '#F65938', 'Live'],
+   card:['heart', 'Trip card', 'Share your trip, 10% for a friend', '#E2577D', 'Core'],
+   fast:['ticket', 'Fast track', 'A pass for the priority lane at Nội Bài', '#FD550A', 'Package A'],
+   bizb:['brief', 'Business buddy', 'Your meetings, an interpreter and the invoice', '#3E8BF5', 'Package A'],
+   hood:['pin', 'Area match', 'See which districts fit your office and budget', '#14A38B', 'Package B'],
+   scout:['video', 'Live Scout', 'A buddy shows you a flat on video', '#3E8BF5', 'Live'],
+   relo:['flat', 'Your move', 'Every step of the move, with a buddy', '#015D47', 'Live'],
+   pass:['proof', 'Resident Pass', 'Buddy hours for your first months', '#F2B035', 'Live'],
+   medprep:['health', 'Doctor card', 'Point to where it hurts, show it in Vietnamese', '#8960F4', 'Package B'],
+   medday:['pill', 'Hospital visit', 'Desk by desk, with Hà beside you', '#E2577D', 'Live']};
+  const PUR = {
+   tour:{n:'Holiday', i:'heart', st:['Before', 'Arrive', 'Stay'], si:['clock', 'plane', 'food'], t:[['visa', 'price', 'askvn', 'stay'], ['arrival', 'fast', 'phrases', 'stay'], ['food', 'price', 'phrases', 'card']], svc:'LOCAL', ph:'taxi'},
+   biz:{n:'Work trip', i:'brief', st:['Before', 'Arrive', 'Work days'], si:['clock', 'plane', 'brief'], t:[['visa', 'fast', 'bizb', 'askvn'], ['fast', 'arrival', 'phrases', 'bizb'], ['bizb', 'phrases', 'food', 'price']], svc:'BIZ', ph:'work'},
+   relo:{n:'Moving', i:'flat', st:['Before', 'Arrive', 'Settle in'], si:['clock', 'plane', 'flat'], t:[['hood', 'scout', 'visa', 'askvn'], ['fast', 'arrival', 'relo', 'phrases'], ['relo', 'pass', 'price', 'food']], svc:'RELOC', ph:'taxi'},
+   med:{n:'Health', i:'health', st:['Before', 'Arrive', 'Visit day'], si:['clock', 'plane', 'health'], t:[['medprep', 'visa', 'fast', 'askvn'], ['fast', 'arrival', 'medprep', 'phrases'], ['medday', 'medprep', 'phrases', 'price']], svc:'HEALTH', ph:'health'}};
+  const pur = () => PUR[P.pur] ? P.pur : 'tour';
+  Object.assign(BGI, {fast:'img/bg-welcome.jpg', hood:'img/bg-trip.jpg', relo:'img/bg-trip.jpg'});
+  Object.assign(TOOLN, {FTPASS:'Fast track', MEET:'Business buddy', HOOD:'Area match', DOCCARD:'Doctor card', HVISIT:'Hospital visit'});
+  if (!SVC.find(x => x[0] === 'BIZ')) SVC.splice(5, 0, ['BIZ', 'Business buddy', 'brief']);
+  SVCN.BIZ = 'Business buddy'; SVC_HELP.BIZ = 'Business meetings'; WDESC.BIZ = 'An interpreter for meetings and dinners';
+  ['minh', 'ha', 'quan', 'lan'].forEach(id => { if (BUD[id] && !BUD[id].help.includes('Business meetings')) BUD[id].help.push('Business meetings'); });
+  /* phrase cards for work and health */
+  if (!PHR.work) { PHC.unshift(['work', 'Work'], ['health', 'Health']);
+    PHR.work = [['Rất vui được gặp anh chị.', 'Nice to meet you.'], ['Anh chị có thể gửi báo giá qua email cho tôi không?', 'Could you send me the quotation by email?'], ['Giá này đã bao gồm VAT chưa?', 'Does this price include VAT?'], ['Vui lòng xuất hóa đơn VAT cho công ty chúng tôi.', 'Please issue a VAT invoice to our company.']];
+    PHR.health = [['Tôi cần gặp bác sĩ.', 'I need to see a doctor.'], ['Tôi phải thanh toán ở đâu?', 'Where do I pay?'], ['Bảo hiểm của tôi có dùng được ở đây không?', 'Can I use my insurance here?'], ['Nhà thuốc ở đâu?', 'Where is the pharmacy?']]; }
+  if (!UI.phc) UI.phc = PUR[pur()].ph;
+  const fmtUS = n => 'US$' + Number(n).toLocaleString('en-US');
+  const hm = s => { const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); }, hmf = m => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+  const face = (k, c) => { const m = ['M8.5 15.5c2 1.8 5 1.8 7 0', 'M8.5 15.2c2 1 5 1 7 0', 'M9 15h6', 'M8.5 16.4c2-1 5-1 7 0', 'M8.5 17c2-2 5-2 7 0'][k]; return `<svg viewBox="0 0 24 24" class="fc"><circle cx="12" cy="12" r="10" fill="${c}"/><circle cx="9" cy="10" r="1.2" fill="#17201C"/><circle cx="15" cy="10" r="1.2" fill="#17201C"/><path d="${m}" fill="none" stroke="#17201C" stroke-width="1.5" stroke-linecap="round"/></svg>`; };
+
+  /* ---------- Fast track: a wallet-style pass for Tubudd's fast-track service ---------- */
+  const FTS = [['door', 'Aircraft door', 'An officer holds your name'], ['lane', 'Priority lane', 'Sign: Làn ưu tiên'], ['bags', 'Bags', 'Sign: Nhận hành lý'], ['exit', 'Exit B', 'Your buddy waits here']];
+  const FT = () => P.ft || (P.ft = {fl:'', t:'', pax:1, car:false, sim:true, wc:false, ref:'', st:{}});
+  const ftDone = f => FTS.filter(([k]) => f.st[k]).length;
+  const ftBud = () => ({tour:'lan', biz:'lan', relo:'thao', med:'ha'})[pur()];
+  function ftMap(n){ const xs = [36, 128, 220, 312];
+    return `<svg class="ftmap" viewBox="0 0 348 84" role="img" aria-label="Through Nội Bài, ${n} of 4 steps done"><path class="l" d="M36 30H312"/>${n > 1 ? `<path class="d" d="M36 30H${xs[n - 1]}"/>` : ''}${FTS.map((x, i) => `<g class="${i < n ? 'dn' : i === n ? 'cu' : ''}"><circle cx="${xs[i]}" cy="30" r="${i === n ? 12 : 9}"/><text x="${xs[i]}" y="70" text-anchor="middle">${x[1]}</text></g>`).join('')}</svg>`; }
+  function vFast(){ const f = FT(), a = AR(), n = ftDone(f), b = ftBud(), arr = dpar(P.arrive) || addD(today(), 7);
+    if (!f.ref) return top('Fast track') + `<div class="body"><form id="ftf" novalidate>
+      <span class="lab" style="margin-top:0">Your flight and landing time</span><div class="ft-in"><i>${ic('plane')}</i><input id="ft-fl" placeholder="VN 781" value="${esc(f.fl || a.fl || '')}" autocomplete="off" maxlength="8" aria-label="Flight number"><input type="time" id="ft-t" value="${esc(f.t || a.t || '21:40')}" aria-label="Landing time"></div>
+      <p class="err" id="ft-err" role="alert"></p>
+      <div class="ft-how">${FTS.map(([k, t], i) => `<div><em>${i + 1}</em><b>${t}</b></div>`).join('')}</div>
+      <div class="ft-row"><span><b>Travellers</b><small>Everyone in the lane together</small></span><div class="stepr"><button type="button" data-a="ftpax" data-v="-1" aria-label="One fewer">−</button><b>${f.pax}</b><button type="button" data-a="ftpax" data-v="1" aria-label="One more">+</button></div></div>
+      <div class="ft-tiles">${[['car', 'car', 'Car to the hotel'], ['sim', 'sim', 'SIM ready'], ['wc', 'wheel', 'Wheelchair']].map(([k, i, t]) => `<button type="button" data-a="ftadd" data-v="${k}" aria-pressed="${!!f[k]}"><i>${ic(i)}</i><b>${t}</b>${f[k] ? `<em>${ic('check')}</em>` : ''}</button>`).join('')}</div>
+      <div class="fb ft-pay"><span><small>From</small><b>US$${15 * f.pax}</b><small>${f.pax} × US$15, final price in the chat</small></span><button class="btn o" type="submit">Book fast track</button></div>
+      <p class="note">Prototype: no payment is taken. US$15 is the starting price in Tubudd’s brief.</p></form></div>`;
+    return top('Fast track') + `<div class="body"><div class="ft-col">
+     <div class="wpass"><div class="wp-h"><img src="img/land0.png" alt="Tubudd"><span>Fast track</span><b>${esc(dlab(arr))}</b></div>
+      <div class="wp-r"><div><small>Flight</small><strong>${esc(f.fl)}</strong></div><i>${ic('plane')}</i><div class="r"><small>Nội Bài</small><strong>HAN</strong><small>${esc(f.t)}</small></div></div>
+      <div class="wp-n">${esc(P.name || UI.pname || 'Traveller')}${f.pax > 1 ? ' +' + (f.pax - 1) : ''}</div>
+      <div class="wp-f"><div><small>Terminal</small><b>T2</b></div><div><small>Lane</small><b>Priority</b></div><div><small>Exit</small><b>B</b></div><div><small>Buddy</small><b>${esc(bn(b))}</b></div></div>
+      <div class="wp-q">${qrSVG(f.ref) || ''}<small>${esc(f.ref)}</small></div></div>
+     <button class="btn l block" style="margin-top:12px" data-a="ftshare">${ic('share')}Share live status</button>
+     <div class="wp-t"><button data-a="nav" data-v="arrival"><i>${ic('pin')}</i><b>Meet ${esc(bn(b))} at Exit B</b><small>Open Arrival day</small></button><button data-a="openchat" data-v="${esc(f.ref)}"><i>${ic(f.car ? 'car' : 'chat')}</i><b>${f.car ? 'Your car' : 'Message ' + esc(bn(b))}</b><small>${f.car ? 'Plate shown 20 min before' : 'Replies in minutes'}</small></button></div>
+     <div class="sec"><div class="sech"><span class="h2">Live at Nội Bài</span><span class="tag ${n === 4 ? '' : 'o'}">${n} of 4</span></div>${ftMap(n)}
+      ${n < 4 ? `<div class="ft-now"><span><small>${n ? 'Now' : 'When you land'}</small><b>${esc(FTS[n][1])}</b><small>${esc(FTS[n][2])}</small></span><button class="btn o" data-a="ftstep">${n ? 'Done' : 'I’m off the plane'}</button></div>` : `<div class="empty"><b>Welcome to Hà Nội</b>${esc(bn(b))} has you.</div>`}
+      <button class="chip" style="margin-top:10px" data-a="ftreset">Start the demo again</button></div>
+     <p class="note">Prototype: flight status, the officer and the Wallet pass are simulated. Each step you tap tells ${esc(bn(b))} where you are.</p></div></div>`; }
+
+  /* ---------- Business buddy: the day as a timeline, an interpreter and a company invoice ---------- */
+  const PL = {hotel:['Your hotel', 'Hoàn Kiếm'], kn:['Keangnam Landmark 72', 'Nam Từ Liêm'], lotte:['Lotte Center', 'Ba Đình'], cap:['Capital Place', 'Ba Đình'], tl:['Thăng Long Industrial Park', 'Đông Anh'], vh:['Vinhomes Ocean Park', 'Gia Lâm'], other:['Address in the chat', 'Hà Nội']};
+  const PLK = [['kn', /keangnam/i], ['lotte', /lotte/i], ['cap', /capital/i], ['tl', /th[aă]ng ?long|industrial/i], ['vh', /ocean ?park|vinhomes/i], ['hotel', /hotel|kh[aá]ch s[aạ]n/i]];
+  const RIDE = {hotel:{kn:30, lotte:20, cap:15, tl:40, vh:35}, kn:{lotte:20, cap:20, tl:40, vh:45}, lotte:{cap:10, tl:35, vh:40}, cap:{tl:35, vh:35}, tl:{vh:45}};
+  const ride = (a, b, at) => { if (a === b) return 5; const m = (RIDE[a] || {})[b] || (RIDE[b] || {})[a] || 30, h = at / 60; return Math.round(m * ((h >= 7 && h < 9) || (h >= 16.5 && h < 19) ? 1.5 : 1)); };
+  const LANGS = [['minh', 'Korean'], ['ha', 'Chinese'], ['quan', 'French'], ['lan', 'English']];
+  const BZ = () => { if (!P.bz) { const arr = dpar(P.arrive) || addD(today(), 7); P.bz = {day:dstr(addD(arr, 1)), sample:true, bud:'minh', inv:false, co:'', mst:'', ref:'', items:[{id:'m1', t:'09:30', p:'kn', w:'Supplier meeting', len:60, int:true}, {id:'m2', t:'10:45', p:'lotte', w:'Bank visit', len:60, int:false}, {id:'m3', t:'15:30', p:'tl', w:'Factory tour', len:90, int:true}]}; } return P.bz; };
+  const mstOK = s => /^\d{10}(-\d{3})?$/.test(String(s || ''));
+  function bzLegs(){ const its = BZ().items.slice().sort((a, b) => hm(a.t) - hm(b.t)); let prev = 'hotel', end = null;
+    return its.map(x => { const st = hm(x.t), r = ride(prev, x.p, st - 30), gap = end == null ? null : st - end, o = {x, r, leave:st - r - 10, gap, tight:gap != null && gap < r + 10, from:prev}; prev = x.p; end = st + (x.len || 60); return o; }); }
+  function bzNext(){ const L = bzLegs(), now = nowH() * 60 + new Date().getMinutes(); return L.find(o => hm(o.x.t) >= now) || L[0] || null; }
+  function vBiz(){ const Z = BZ(), L = bzLegs(), arr = dpar(P.arrive) || addD(today(), 7), days = [0, 1, 2, 3, 4].map(k => addD(arr, k)), ni = Z.items.filter(x => x.int).length, r = Z.ref && D.reqs[Z.ref], tight = L.filter(o => o.tight).length;
+    const times = []; for (let m = 7 * 60; m <= 20 * 60; m += 30) times.push(hmf(m));
+    return top('Business buddy') + `<div class="body">
+     <div class="days bz-days">${days.map(dd => { const s = dstr(dd); return `<button data-a="bzday" data-v="${s}" aria-pressed="${Z.day === s}">${DOW[dd.getDay()]}<b>${dd.getDate()}</b>${s === Z.day && Z.items.length ? `<em>${Z.items.length}</em>` : ''}</button>`; }).join('')}</div>
+     <div class="sec"><div class="sech"><span class="h2">Who interprets</span><span class="mut xs">with English</span></div>
+      <div class="bz-lang">${LANGS.map(([id, l]) => `<button data-a="bzbud" data-v="${id}" aria-pressed="${Z.bud === id}"><img src="${bimg(id)}" alt=""><b>${l}</b><small>${esc(bn(id))}</small></button>`).join('')}</div></div>
+     <div class="sec"><div class="sech"><span class="h2">${esc(dlab(dpar(Z.day) || addD(arr, 1)))}</span>${Z.sample ? '<button data-a="bzclear">Clear the sample</button>' : tight ? `<span class="tag o">${tight} tight</span>` : ''}</div>
+      <div class="tl">${L.length ? `<div class="tl-n"><time>${hmf(L[0].leave)}</time><i>${ic('home')}</i><span><b>Leave your hotel</b></span></div>` + L.map(o => `<div class="tl-g${o.tight ? ' warn' : ''}"><i>${ic(o.tight ? 'warn' : 'car')}</i><span>${o.tight ? `Only ${o.gap} min, the ride takes ${o.r}` : `About ${o.r} min by car`}</span></div><div class="tl-n"><time>${esc(o.x.t)}<small>${o.x.len || 60} min</small></time><i class="m">${ic('brief')}</i><span><b>${esc(o.x.w || 'Meeting')}</b><small>${esc(PL[o.x.p][0])}</small><span class="tl-a"><button data-a="bzint" data-v="${o.x.id}" aria-pressed="${!!o.x.int}">${o.x.int ? `<img src="${bimg(Z.bud)}" alt="">${esc(bn(Z.bud))} interprets` : '+ Interpreter'}</button><button class="tl-x" data-a="bzdel" data-v="${o.x.id}" aria-label="Remove ${esc(o.x.w || 'meeting')}">${ic('x')}</button></span></span></div>`).join('') : '<div class="empty"><b>No meetings yet</b>Add one, or paste your agenda.</div>'}</div>
+      <div class="row2" style="margin-top:10px"><button class="btn l" data-a="bzsheet" data-v="add">${ic('plus')}Add a meeting</button><button class="btn l" data-a="bzsheet" data-v="paste">${ic('paste')}Paste agenda</button></div>
+      ${UI.bzs === 'add' ? `<form id="bzf" class="bz-sheet" novalidate><div class="chips">${times.map(t => `<button type="button" class="chip" data-a="bzt" data-v="${t}" aria-pressed="${(UI.bzt || '14:00') === t}">${t}</button>`).join('')}</div>
+        <div class="bz-pl">${Object.entries(PL).filter(([k]) => !['hotel', 'other'].includes(k)).map(([k, p]) => `<button type="button" data-a="bzp" data-v="${k}" aria-pressed="${(UI.bzp || 'cap') === k}"><b>${esc(p[0])}</b><small>${esc(p[1])}</small></button>`).join('')}</div>
+        <input class="in" id="bz-w" placeholder="What is it? Supplier meeting" maxlength="40" autocomplete="off" aria-label="Meeting name" style="margin-top:8px"><button class="btn block" style="margin-top:8px" type="submit">Add at ${esc(UI.bzt || '14:00')}</button></form>` : ''}
+      ${UI.bzs === 'paste' ? `<form id="bzpf" class="bz-sheet" novalidate><textarea class="in" id="bz-txt" rows="4" aria-label="Your agenda">09:00 Keangnam supplier meeting\n13:30 Capital Place bank visit\n19:00 Dinner with the team</textarea><small class="mut xs">One meeting a line, starting with the time. Places we know are matched for you.</small><button class="btn block" style="margin-top:8px" type="submit">${ic('paste')}Build my day</button></form>` : ''}</div>
+     <div class="sec bz-inv"><label class="sw"><span><b>Invoice my company</b><small>A VAT e-invoice with your tax code</small></span><input type="checkbox" id="bz-inv" ${Z.inv ? 'checked' : ''}></label>
+      ${Z.inv ? `<div class="row2" style="margin-top:8px"><input class="in" id="bz-co" value="${esc(Z.co)}" placeholder="Company name" maxlength="60" aria-label="Company name"><input class="in" id="bz-mst" value="${esc(Z.mst)}" placeholder="Tax code" inputmode="numeric" maxlength="14" aria-label="Tax code"></div><p class="err" id="bz-err" role="alert">${Z.mst && !mstOK(Z.mst) ? 'A tax code has 10 digits, or 13 with a branch.' : ''}</p>` : ''}</div>
+     ${r ? `<div class="fb"><span class="av"><img src="${bimg(r.bud)}" alt=""></span><span><b>${esc(bn(r.bud))} is booked</b><small>${esc(r.status)} · ${esc(r.ref)}</small></span><button class="btn sm" data-a="openchat" data-v="${esc(r.ref)}">Chat</button></div>`
+       : `<div class="fb"><span class="av"><img src="${bimg(Z.bud)}" alt=""></span><span><b>${esc(bn(Z.bud))} · ${ni} ${ni === 1 ? 'meeting' : 'meetings'}</b><small>US$50–120 a day</small></span><button class="btn o sm" data-a="bzbook" ${ni ? '' : 'disabled'}>Book</button></div>`}
+     <p class="note">Ride times are sample estimates, 1.5 times longer at rush hour. Business buddy prices are Tubudd’s day ranges.</p></div>`; }
+
+  /* ---------- Area match: a district map for people moving here ---------- */
+  const AREAS = [
+   {k:'tayho', n:'Tây Hồ', en:'West Lake', r:[900, 2000], tags:['lake', 'expat', 'green', 'schools'], vibe:'Lake walks, cafés and the biggest expat community', cons:'rents are highest near the water', x:168, y:58, rx:64, ry:40, ly:22},
+   {k:'badinh', n:'Ba Đình', en:'Embassies and parks', r:[700, 1500], tags:['quiet', 'green', 'central'], vibe:'Leafy streets and quiet nights', cons:'fewer new towers', x:152, y:132, rx:40, ry:32},
+   {k:'hoankiem', n:'Hoàn Kiếm', en:'Old Quarter', r:[600, 1400], tags:['buzz', 'walk', 'local', 'central'], vibe:'Walk everywhere, street food at the door', cons:'noise at night and few lifts', x:222, y:146, rx:32, ry:30},
+   {k:'caugiay', n:'Cầu Giấy', en:'Offices and universities', r:[500, 1100], tags:['local', 'value'], vibe:'Good value, young and local', cons:'busy roads at rush hour', x:84, y:132, rx:36, ry:34},
+   {k:'namtuliem', n:'Nam Từ Liêm', en:'New towers', r:[600, 1300], tags:['modern', 'value'], vibe:'Towers with pools and gyms near Keangnam', cons:'less street life', x:56, y:206, rx:44, ry:36},
+   {k:'longbien', n:'Long Biên', en:'Across the river', r:[800, 2500], tags:['green', 'family', 'quiet', 'schools'], vibe:'Houses, gardens and space for children', cons:'a bridge between you and the centre', x:300, y:122, rx:34, ry:56}];
+  const HW = [['lake', 'Lake and green'], ['commute', 'Short commute'], ['expat', 'Expat friends'], ['local', 'Local life'], ['quiet', 'Quiet nights'], ['schools', 'Schools'], ['walk', 'Walk everywhere']];
+  const CMT = {tayho:{badinh:15, hoankiem:20, caugiay:25, namtuliem:30, longbien:30}, badinh:{hoankiem:15, caugiay:20, namtuliem:25, longbien:25}, hoankiem:{caugiay:25, namtuliem:35, longbien:20}, caugiay:{namtuliem:15, longbien:40}, namtuliem:{longbien:45}};
+  const cmt = (a, b) => a === b ? 10 : (CMT[a] || {})[b] || (CMT[b] || {})[a] || 30;
+  const HD = () => P.hood || (P.hood = {off:'namtuliem', bud:1200, hh:'couple', w:['lake', 'commute'], done:false, sel:''});
+  function hoodRank(){ const H = HD();
+    return AREAS.map(a => { const c = cmt(H.off, a.k); let sc = 52 + (40 - c) * (H.w.includes('commute') ? 0.9 : 0.45);
+      sc += H.bud < a.r[0] ? -22 : H.bud >= (a.r[0] + a.r[1]) / 2 ? 6 : 2;
+      H.w.forEach(w => { if (w !== 'commute' && a.tags.includes(w)) sc += 9; if (w === 'lake' && a.tags.includes('green')) sc += 4; });
+      if (H.hh === 'family') sc += a.tags.includes('family') || a.tags.includes('schools') ? 9 : a.tags.includes('buzz') ? -9 : 0;
+      if (H.hh === 'single' && (a.tags.includes('buzz') || a.tags.includes('expat'))) sc += 5;
+      return Object.assign({}, a, {c, sc:Math.max(35, Math.min(97, Math.round(sc)))}); }).sort((a, b) => b.sc - a.sc); }
+  function hoodMap(R, sel){ const H = HD(), o = AREAS.find(a => a.k === H.off) || AREAS[0], col = s => s >= 85 ? '#015D47' : s >= 72 ? '#3F8F6F' : s >= 60 ? '#9CC7A8' : '#D9E6DC';
+    return `<svg class="hdmap" viewBox="0 0 340 260" role="img" aria-label="Map of six Hà Nội districts coloured by how well they fit you">
+     <rect width="340" height="260" rx="18" fill="#F3F1EA"/><path d="M262 0C250 60 268 110 262 160S282 230 300 260" fill="none" stroke="#BFDDE8" stroke-width="16" stroke-linecap="round"/>
+     <circle cx="${o.x}" cy="${o.y}" r="112" fill="none" stroke="#FD550A" stroke-opacity=".35" stroke-dasharray="4 5"/><circle cx="${o.x}" cy="${o.y}" r="58" fill="#FD550A" fill-opacity=".07" stroke="#FD550A" stroke-opacity=".5" stroke-dasharray="4 5"/>
+     ${R.map(a => `<g class="hdb${sel === a.k ? ' on' : ''}" data-a="hdsel" data-v="${a.k}" role="button" tabindex="0" aria-label="${esc(a.n)}, ${a.sc}% match"><ellipse cx="${a.x}" cy="${a.y}" rx="${a.rx}" ry="${a.ry}" fill="${col(a.sc)}" stroke="#fff" stroke-width="3"/><text x="${a.x}" y="${a.y - 3 + (a.ly || 0)}" text-anchor="middle" class="${a.sc >= 72 ? 'w' : ''}">${esc(a.n)}</text><text x="${a.x}" y="${a.y + 13 + (a.ly || 0)}" text-anchor="middle" class="p ${a.sc >= 72 ? 'w' : ''}">${a.sc}%</text></g>`).join('')}
+     <ellipse cx="168" cy="52" rx="24" ry="14" fill="#BFDDE8"/>
+     <g transform="translate(${o.x - 9} ${o.y - 34})"><path d="M9 0a9 9 0 0 1 9 9c0 6.5-9 15-9 15S0 15.5 0 9a9 9 0 0 1 9-9z" fill="#FD550A"/><circle cx="9" cy="9" r="3.4" fill="#fff"/></g>
+     <text x="${Math.min(o.x + 44, 318)}" y="${Math.min(o.y + 48, 252)}" class="ring" text-anchor="middle">15 min</text><text x="${Math.min(o.x + 82, 318)}" y="${Math.min(o.y + 88, 252)}" class="ring" text-anchor="middle">30 min</text></svg>`; }
+  function vHood(){ const H = HD(), R = hoodRank(), sel = H.sel && R.find(a => a.k === H.sel) ? H.sel : R[0].k, A0 = R.find(a => a.k === sel), rank = R.indexOf(A0) + 1;
+    return top('Area match') + `<div class="body">
+     <div class="hd-top"><span class="lab" style="margin-top:0">Your office</span><div class="chips hd-off">${AREAS.map(a => `<button class="chip" data-a="hdoff" data-v="${a.k}" aria-pressed="${H.off === a.k}">${esc(a.n)}</button>`).join('')}</div></div>
+     <div class="hd-duo">${hoodMap(R, sel)}
+     <div class="hd-card"><div class="hd-h"><em>${rank}</em><span><b>${esc(A0.n)}</b><small>${esc(A0.en)}</small></span><strong>${A0.sc}%</strong></div>
+      <div class="hd-k"><div><i>${ic('car')}</i><b>${A0.c} min</b><small>to your office</small></div><div><i>${ic('coin')}</i><b>${fmtUS(A0.r[0])}+</b><small>a month, 2 bedrooms</small></div><div><i>${ic('heart')}</i><b>${A0.tags.filter(t => H.w.includes(t)).length || '–'}</b><small>of your wishes</small></div></div>
+      <p>${esc(A0.vibe)}. <span class="mut">Watch for ${esc(A0.cons)}.</span></p>
+      <div class="row2"><button class="btn sm" data-a="scoutin" data-v="${A0.k}">${ic('video')}Video tour</button><button class="btn sm l" data-a="hdask" data-v="${A0.k}">Ask Thảo</button></div></div></div>
+     <div class="sec"><span class="lab">Rent up to <b id="hd-bv">${fmtUS(H.bud)}</b> a month</span><input type="range" id="hd-b" class="hd-rg" min="400" max="3000" step="100" value="${H.bud}" aria-label="Rent a month">
+      <div class="hd-hh">${[['single', 'one', 'Just me'], ['couple', 'two', 'Two of us'], ['family', 'fam', 'With children']].map(([k, i, n]) => `<button data-a="hdhh" data-v="${k}" aria-pressed="${H.hh === k}"><i>${ic(i)}</i>${n}</button>`).join('')}</div>
+      <div class="chips" style="margin-top:10px">${HW.map(([k, n]) => `<button class="chip" data-a="hdw" data-v="${k}" aria-pressed="${H.w.includes(k)}">${n}</button>`).join('')}</div></div>
+     <p class="note">Rents and commutes are sample estimates. In the live app, buddies would check rents each month in the price round.</p></div>`; }
+
+  /* ---------- Doctor card: point to where it hurts; kept on this device only ---------- */
+  const MZ = [['head', 'Head'], ['throat', 'Throat'], ['chest', 'Chest'], ['belly', 'Stomach'], ['arm', 'Skin'], ['leg', 'Legs']];
+  const MS = [['headache', 'head', 'Headache', 'Tôi bị đau đầu', 'I have a headache', 'Khoa Nội', 'Internal medicine'], ['fever', 'head', 'Fever', 'Tôi bị sốt', 'I have a fever', 'Khoa Nội', 'Internal medicine'], ['tooth', 'head', 'Toothache', 'Tôi bị đau răng', 'I have a toothache', 'Nha khoa', 'Dentist'],
+   ['throat', 'throat', 'Sore throat', 'Tôi bị đau họng', 'I have a sore throat', 'Khoa Tai Mũi Họng', 'Ear, nose and throat'], ['cough', 'chest', 'Cough', 'Tôi bị ho', 'I have a cough', 'Khoa Nội', 'Internal medicine'],
+   ['stomach', 'belly', 'Stomach pain', 'Tôi bị đau bụng', 'I have stomach pain', 'Khoa Tiêu hóa', 'Digestive clinic'], ['diarr', 'belly', 'Diarrhoea', 'Tôi bị tiêu chảy', 'I have diarrhoea', 'Khoa Tiêu hóa', 'Digestive clinic'], ['nausea', 'belly', 'Nausea', 'Tôi bị buồn nôn', 'I feel sick', 'Khoa Tiêu hóa', 'Digestive clinic'],
+   ['rash', 'arm', 'Rash or itching', 'Tôi bị phát ban và ngứa', 'I have a rash and itching', 'Khoa Da liễu', 'Skin clinic'], ['bite', 'arm', 'Insect bite', 'Tôi bị côn trùng cắn', 'I was bitten by an insect', 'Khoa Da liễu', 'Skin clinic'],
+   ['ankle', 'leg', 'Sprained ankle', 'Tôi bị trật mắt cá chân', 'I sprained my ankle', 'Khoa Chấn thương chỉnh hình', 'Orthopaedics'], ['legpain', 'leg', 'Leg pain', 'Tôi bị đau chân', 'My leg hurts', 'Khoa Chấn thương chỉnh hình', 'Orthopaedics']];
+  const MCHK = ['check', 'all', 'A check-up', 'Tôi muốn khám sức khỏe tổng quát', 'I would like a general check-up', 'Khám sức khỏe tổng quát', 'General check-up'];
+  const MSN = [['today', 'Today', 'từ hôm nay', 'since today'], ['yday', 'Yesterday', 'từ hôm qua', 'since yesterday'], ['few', '2–3 days', 'khoảng hai, ba ngày nay', 'for two or three days'], ['week', 'A week', 'khoảng một tuần nay', 'for about a week'], ['long', 'Longer', 'hơn một tuần nay', 'for more than a week']];
+  const MALG = [['penicillin', 'Penicillin', 'penicillin'], ['aspirin', 'Aspirin', 'aspirin'], ['peanut', 'Peanuts', 'lạc'], ['seafood', 'Seafood', 'hải sản']];
+  const MMED = [['bp', 'Blood pressure', 'thuốc huyết áp'], ['asthma', 'Asthma inhaler', 'thuốc xịt hen'], ['pill', 'Birth control', 'thuốc tránh thai'], ['diab', 'Diabetes', 'thuốc tiểu đường']];
+  const MDH = [['vinmec', 'Vinmec Times City', 'Hai Bà Trưng'], ['hongngoc', 'Hồng Ngọc Hospital', 'Ba Đình'], ['vietphap', 'Hanoi French Hospital', 'Đống Đa'], ['fmp', 'Family Medical Practice', 'Ba Đình']];
+  const MLS = 'tubudd-health';
+  let MDX = null; const MD = () => { if (!MDX) { try { MDX = JSON.parse(localStorage.getItem(MLS) || 'null'); } catch (e) { MDX = null; } if (!MDX || typeof MDX !== 'object') MDX = {mode:'body', zone:'belly', sym:'stomach', since:'yday', pain:5, alg:[], algx:'', meds:[], medx:'', ins:true, hosp:'vinmec', set:false, desk:0, dt:{}}; } return MDX; };
+  const saveMed = () => { try { localStorage.setItem(MLS, JSON.stringify(MD())); } catch (e) {} };
+  if (P.med || P.mday) { delete P.med; delete P.mday; savePriv(); }
+  const msym = () => { const m = MD(); return m.mode === 'check' ? MCHK : MS.find(x => x[0] === m.sym) || MS[5]; };
+  function dcLines(){ const m = MD(), s = msym(), sn = MSN.find(x => x[0] === m.since) || MSN[1], p = +m.pain || 0;
+    const L = [['Xin chào bác sĩ. Tôi là người nước ngoài và không nói được tiếng Việt.', 'Hello doctor. I am a foreigner and I don’t speak Vietnamese.']];
+    if (s[0] === 'check') L.push([s[3] + '.', s[4] + '.']);
+    else { L.push([`${s[3]} ${sn[2]}.`, `${s[4]} ${sn[3]}.`]); L.push([`Mức độ đau: ${p}/10. ${p <= 3 ? 'Không nghiêm trọng lắm.' : p <= 6 ? 'Khá khó chịu.' : 'Rất khó chịu và ngày càng nặng hơn.'}`, `Pain: ${p} out of 10. ${p <= 3 ? 'It is not very serious.' : p <= 6 ? 'It is quite uncomfortable.' : 'It is very uncomfortable and getting worse.'}`]); }
+    const al = MALG.filter(x => m.alg.includes(x[0])), alv = al.map(x => x[2]).concat(m.algx ? [m.algx] : []), ale = al.map(x => x[1].toLowerCase()).concat(m.algx ? [m.algx] : []);
+    L.push(alv.length ? ['Tôi bị dị ứng với: ' + alv.join(', ') + '.', 'I am allergic to: ' + ale.join(', ') + '.'] : ['Tôi không bị dị ứng thuốc.', 'I have no drug allergies.']);
+    const md = MMED.filter(x => m.meds.includes(x[0])), mdv = md.map(x => x[2]).concat(m.medx ? [m.medx] : []), mde = md.map(x => x[1].toLowerCase() + ' medicine').concat(m.medx ? [m.medx] : []);
+    L.push(mdv.length ? ['Thuốc tôi đang dùng: ' + mdv.join(', ') + '.', 'Medicine I take: ' + mde.join(', ') + '.'] : ['Hiện tôi không dùng thuốc gì.', 'I am not taking any medicine.']);
+    if (m.ins) L.push(['Tôi có bảo hiểm du lịch.', 'I have travel insurance.']);
+    return [L, s]; }
+  function bodySVG(z){ const g = (k, d) => `<g class="bzn${z === k ? ' on' : ''}" data-a="mdzone" data-v="${k}" role="button" tabindex="0" aria-label="${MZ.find(x => x[0] === k)[1]}">${d}</g>`;
+    return `<svg class="body-map" viewBox="0 0 200 300" role="group" aria-label="Tap where it hurts">
+     ${g('leg', '<path d="M74 196h24l-4 92H78zM102 196h24l-4 92h-16z"/>')}
+     ${g('arm', '<path d="M52 82l-12 10-10 70 12 2 12-56zM148 82l12 10 10 70-12 2-12-56z"/>')}
+     ${g('belly', '<path d="M64 140h72l-6 58H70z"/>')}
+     ${g('chest', '<path d="M60 84c10-8 70-8 80 0l-4 56H64z"/>')}
+     ${g('throat', '<rect x="88" y="64" width="24" height="20" rx="6"/>')}
+     ${g('head', '<circle cx="100" cy="38" r="26"/>')}</svg>`; }
+  function vMedPrep(){ const m = MD(), [L, s] = dcLines(), zs = MS.filter(x => x[1] === m.zone), fc = ['#C7EBC1', '#E2F0A8', '#FBE29A', '#F9C08A', '#F49B85'], fi = Math.min(4, Math.floor((+m.pain || 0) / 2.2));
+    return top('Doctor card') + `<div class="body">
+     <div class="seg"><button data-a="mdmode" data-v="body" aria-pressed="${m.mode !== 'check'}">Point on the body</button><button data-a="mdmode" data-v="check" aria-pressed="${m.mode === 'check'}">A check-up</button></div>
+     ${m.mode === 'check' ? '' : `<div class="md-pick">${bodySVG(m.zone)}<div class="md-list"><small>${esc(MZ.find(x => x[0] === m.zone)[1])}</small>${zs.map(x => `<button data-a="mdsym" data-v="${x[0]}" aria-pressed="${m.sym === x[0]}">${esc(x[2])}${m.sym === x[0] ? ic('check') : ''}</button>`).join('')}${m.zone === 'chest' ? '<div class="md-sos">' + ic('warn') + '<span><b>Chest pain or trouble breathing?</b> Call 115 now.</span></div>' : ''}</div></div>
+      <div class="sec"><span class="lab">Since when</span><div class="since">${MSN.map(x => `<button data-a="mdsince" data-v="${x[0]}" aria-pressed="${m.since === x[0]}"><i></i>${x[1]}</button>`).join('')}</div></div>
+      <div class="sec"><div class="sech"><span class="lab" style="margin:0">How bad</span><b class="md-pn">${m.pain}<small>/10</small></b></div><div class="faces5">${[0, 1, 2, 3, 4].map(k => `<span class="${k === fi ? 'on' : ''}">${face(k, fc[k])}</span>`).join('')}</div><input type="range" id="md-pain" class="painr" min="0" max="10" step="1" value="${m.pain}" aria-label="Pain from 0 to 10"></div>`}
+     <div class="sec"><span class="lab">Allergies</span><div class="chips">${MALG.map(x => `<button class="chip" data-a="mdalg" data-v="${x[0]}" aria-pressed="${m.alg.includes(x[0])}">${x[1]}</button>`).join('')}</div><input class="in" id="md-algx" value="${esc(m.algx)}" placeholder="Other allergy" maxlength="30" autocomplete="off" aria-label="Other allergy" style="margin-top:8px">
+      <span class="lab">Medicine you take</span><div class="chips">${MMED.map(x => `<button class="chip" data-a="mdmed" data-v="${x[0]}" aria-pressed="${m.meds.includes(x[0])}">${x[1]}</button>`).join('')}<button class="chip" data-a="mdins" aria-pressed="${!!m.ins}">${m.ins ? '✓ ' : ''}Travel insurance</button></div><input class="in" id="md-medx" value="${esc(m.medx)}" placeholder="Other medicine" maxlength="30" autocomplete="off" aria-label="Other medicine" style="margin-top:8px"></div>
+     <div class="sec"><div class="dpass"><div class="dp-h"><span lang="vi">Thông tin cho bác sĩ</span><small>Doctor card</small></div>${L.map(([vi, en]) => `<p><b lang="vi">${esc(vi)}</b><small>${esc(en)}</small></p>`).join('')}<div class="dp-k"><small>Ask the front desk for</small><b lang="vi">${esc(s[5])}</b><small>${esc(s[6])}</small></div></div>
+      <div class="row2" style="margin-top:10px"><button class="btn" data-a="mdshow" data-v="1">${ic('eye')}Show the doctor</button><button class="btn o" data-a="mdbook">Book Hà</button></div>
+      <div class="chips" style="margin-top:10px">${MDH.map(x => `<button class="chip" data-a="mdhosp" data-v="${x[0]}" aria-pressed="${m.hosp === x[0]}">${esc(x[1])}</button>`).join('')}</div>
+      <p class="note">Your doctor card stays on this phone. Only the clinic and the hospital go to Hà. Buddies translate; the hospital decides who sees you. Hospitals are a sample list, not partners.</p></div></div>
+     ${UI.mfs ? `<div class="dc-fs" role="dialog" aria-label="Doctor card, full screen"><button class="dc-x" data-a="mdshow" data-v="0">${ic('x')}Close</button>${L.map(([vi]) => `<p lang="vi">${esc(vi)}</p>`).join('')}<div class="dp-k"><small lang="vi">Khám tại</small><b lang="vi">${esc(s[5])}</b></div></div>` : ''}`; }
+
+  /* ---------- Hospital visit: the Health Buddy appointment, desk by desk ---------- */
+  const MDS = [['reg', 'desk', 'Front desk', 'Quầy đăng ký', 'Register with your passport'], ['ins', 'shield', 'Insurance', 'Bảo hiểm', 'Ask about direct billing'], ['doc', 'steth', 'Doctor', 'Phòng khám', 'Show your doctor card'], ['test', 'flask', 'Tests', 'Xét nghiệm', 'Only if the doctor asks'], ['res', 'doc', 'Results', 'Trả kết quả', 'Hà reads them with you'], ['rx', 'pill', 'Pharmacy', 'Nhà thuốc', 'Pick up your medicine']];
+  const MQ = [['pay', 'Where do I pay?'], ['cover', 'Is this covered by my insurance?'], ['dose', 'Can you check my medicine doses?']];
+  const healthReq = () => reqList().find(x => x.svc === 'HEALTH' && !['cancelled', 'declined', 'done'].includes(x.status));
+  function vMedDay(){ const m = MD(), n = Math.min(m.desk || 0, MDS.length), cur = MDS[n], r = healthReq(), h = MDH.find(x => x[0] === m.hosp) || MDH[0], d = addD(today(), 1), C = 2 * Math.PI * 52;
+    return top('Hospital visit') + `<div class="body">
+     <div class="appt"><div class="ap-h"><img src="${bimg('ha')}" alt=""><span><b>Hà · Health Buddy</b><small>${esc(h[1])} · ${esc(h[2])}</small></span></div>
+      <div class="ap-d"><span>${ic('clock')}${esc(dlab(d))}</span><span>${ic('pin')}Front entrance · 08:15</span></div>
+      <div class="row2"><button class="btn sm" data-a="${r ? 'openchat' : 'mdbook'}" data-v="${r ? esc(r.ref) : ''}">${r ? 'Message Hà' : 'Book Hà'}</button><button class="btn sm l" data-a="mddir">Directions</button></div></div>
+     <div class="sec md-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#E5EAE6" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#015D47" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C * n / MDS.length} ${C}" transform="rotate(-90 60 60)"/></svg>
+      <div class="mr-c">${cur ? `<i>${ic(cur[1])}</i><small>Desk ${n + 1} of ${MDS.length}</small><b>${esc(cur[2])}</b>` : `<i>${ic('check')}</i><small>All ${MDS.length} desks</small><b>Done</b>`}</div></div>
+     ${cur ? `<div class="sign"><small>Look for this sign</small><b lang="vi">${esc(cur[3])}</b><span>${esc(cur[4])}</span></div><button class="btn o block" style="margin-top:12px" data-a="mdnext">Done, next desk</button>` : '<div class="empty" style="margin-top:12px"><b>All done</b>Rest well. Hà will check on you tomorrow.</div>'}
+     <div class="desks">${MDS.map((x, i) => `<button data-a="mdgo" data-v="${i}" class="${i < n ? 'dn' : i === n ? 'cu' : ''}" aria-label="${esc(x[2])}"><i>${ic(i < n ? 'check' : x[1])}</i><small>${esc(x[2])}</small></button>`).join('')}</div>
+     <div class="sec"><span class="lab">Ask Hà</span><div class="chips">${MQ.map(([k, q]) => `<button class="chip" data-a="mdq" data-v="${k}">${esc(q)}</button>`).join('')}</div></div>
+     <div class="sec soft"><b>Private by default</b><div class="why">${ic('eye')}<span>Hospital visits never show on a trip card or to an employer.</span></div></div>
+     <p class="note">Prototype: the appointment is a sample. Always follow your doctor and the pharmacist.</p></div>`; }
+
+  /* ---------- the hero card for each purpose and stage ---------- */
+  function purStatus(k){ if (PZT[k]) return pzStatus(k);
+    const f = FT(), Z = BZ(), H = HD(), m = MD();
+    return ({fast:f.ref ? [ftDone(f) + ' of 4', 'ok'] : ['From US$15', ''], bizb:[Z.ref ? 'Booked' : Z.items.length + ' meetings', Z.ref ? 'ok' : ''], hood:[H.done ? 'Top: ' + hoodRank()[0].n : '6 areas', H.done ? 'ok' : ''], scout:['Video viewing', ''],
+      relo:[RELO.items.filter(x => (P.relo || {})[x[0]] === 'done').length + ' of ' + RELO.items.length, ''], pass:[P.pass ? 'Active' : 'Monthly', P.pass ? 'ok' : ''], medprep:[m.set ? 'Ready' : '1 minute', m.set ? 'ok' : ''], medday:[(m.desk || 0) + ' of ' + MDS.length, m.desk ? 'ok' : '']})[k] || ['', '']; }
+  function purHero(pk, s, live){ const d = tripDays(), f = FT(), n = ftDone(f), b = ftBud(), days = Math.max(d, 0), du = days === 1 ? 'day' : 'days';
+    const ftH = () => [{label:'Fast track · Nội Bài T2', status:f.ref ? (n ? n + ' of 4' : 'Booked') : 'Not booked', f:[['Flight', f.fl || 'Add yours'], ['Exit B', bn(b)]], bud:b, line:f.ref ? 'waits at Exit B' : 'can wait at Exit B', v:s === 1 && f.ref ? n + '/4' : String(days), u:s === 1 && f.ref ? '' : du, sm:s === 1 && f.ref ? (n < 4 ? 'Next: ' + FTS[n][1].toLowerCase() : 'through the airport') : 'until you land', cta:[f.ref ? 'Your fast track pass' : 'Book fast track', 'nav', 'fast'], stamp:f.ref ? 'Pass ready' : 'From US$15', img:BGI.fast, ic:'ticket', bar:null, hot:false}, f.ref ? (s === 1 ? 'Straight through the priority lane.' : 'Your fast track pass is ready.') : 'Skip the queue at Nội Bài.'];
+    if (s === 1) return ftH();
+    if (pk === 'biz') { const nx = bzNext(), Z = BZ();
+      if (s === 0 && !f.ref) return ftH();
+      if (!nx) return [{label:'Business buddy', status:'Empty', f:[['Meetings', 'None yet'], ['Interpreter', bn(Z.bud)]], bud:Z.bud, line:'interprets with English', v:'0', u:'meetings', sm:'add one or paste your agenda', cta:['Plan your meetings', 'nav', 'bizb'], stamp:'Work trip', img:bimg(Z.bud), ic:'brief'}, 'Plan your meeting day.'];
+      const p = PL[nx.x.p], dd = dpar(Z.day);
+      return [{label:'Next meeting · ' + (nx.x.p === 'other' ? (nx.x.w || 'Meeting') : p[0]), status:nx.x.int ? 'Interpreter on' : 'No interpreter', hot:nx.tight, f:[['Leave at', hmf(nx.leave)], ['Ride', nx.r + ' min']], bud:Z.bud, line:nx.x.int ? 'interprets this one' : 'can interpret this one', v:nx.x.t, u:'', sm:(nx.x.w || 'Meeting') + (dd ? ' · ' + dlab(dd) : ''), cta:['Business buddy', 'nav', 'bizb'], stamp:nx.tight ? 'Tight gap' : Z.items.length + ' meetings', img:bimg(Z.bud), ic:'brief'}, s === 0 ? 'Your meetings are planned.' : 'Your next meeting is at ' + nx.x.t + '.'];
+    }
+    if (pk === 'relo') {
+      if (s === 0) { const H = HD(), t = hoodRank()[0];
+        return H.done ? [{label:'Area match', status:'Top: ' + t.n, f:[['To work', t.c + ' min'], ['Rent', fmtUS(t.r[0]) + '+']], bud:'thao', line:'can show you flats there', v:t.sc + '%', u:'match', sm:t.n + ' fits you best', cta:['See your map', 'nav', 'hood'], stamp:'Matched', img:BGI.hood, ic:'pin'}, t.n + ' fits you best.']
+          : [{label:'Area match', status:'1 minute', f:[['Areas', '6 districts'], ['Then', 'A video viewing']], bud:'thao', line:'knows every district', v:'6', u:'areas', sm:'mapped for your office and budget', cta:['Find your area', 'nav', 'hood'], stamp:'Start here', img:BGI.hood, ic:'pin'}, 'Find your part of Hà Nội first.']; }
+      const st = P.relo || {}, done = RELO.items.filter(x => st[x[0]] === 'done').length, nx = RELO.items.find(x => st[x[0]] !== 'done') || RELO.items[0];
+      return [{label:'Your move', status:done + ' of ' + RELO.items.length, f:[['Next', nx[1].replace(/ before you fly$/, '')], ['Buddy', bn(nx[2])]], bud:nx[2], line:'books the next step with you', v:done + '/' + RELO.items.length, u:'', sm:'steps done', cta:['Your move', 'nav', 'relo'], stamp:'Settling in', img:BGI.relo, ic:'flat'}, done ? done + ' steps of the move are done.' : 'Settle in, one step at a time.'];
+    }
+    if (pk === 'med') { const m = MD(), sy = msym();
+      if (s === 0) return [{label:'Doctor card', status:m.set ? 'Ready' : 'Not written', f:[['For', sy[2]], ['Clinic', sy[5]]], bud:'ha', line:'sits with you at the desk', v:m.set ? '✓' : '1', u:m.set ? '' : 'min', sm:m.set ? 'ready to show the doctor' : 'to tell the doctor in Vietnamese', cta:[m.set ? 'Your doctor card' : 'Make your doctor card', 'nav', 'medprep'], stamp:'Health visit', img:bimg('ha'), ic:'health'}, m.set ? 'Your doctor card is ready.' : 'Tell the doctor in Vietnamese.'];
+      const k = Math.min(m.desk || 0, MDS.length), cur = MDS[k];
+      return [{label:'Hospital visit', status:k + ' of ' + MDS.length, f:[['Now', cur ? cur[2] : 'Done'], ['Sign', cur ? cur[3] : '–']], bud:'ha', line:'is at the desk with you', v:k + '/' + MDS.length, u:'', sm:cur ? 'Next: ' + cur[2].toLowerCase() : 'all desks done', cta:['Hospital visit', 'nav', 'medday'], stamp:'Visit day', img:bimg('ha'), ic:'pill'}, cur ? 'Hà is with you at every desk.' : 'All done. Rest well.'];
+    }
+    return pzHero(s, live); }
+
+  /* ---------- home ---------- */
+  function vHomeP(){ const pk = pur(), Pu = PUR[pk], s0 = stageNow(), s = UI.pzv != null ? UI.pzv : s0, live = s === s0;
+    const [tk, bold, pc] = pk === 'tour' ? pzHero(s, live) : purHero(pk, s, live), plan = pzPlan(), d = tripDays(), h = nowH(), u = unreadAll();
+    const lead = d > 0 ? `${d} ${d === 1 ? 'day' : 'days'} to go,` : d === 0 ? 'Arrival day,' : d >= -7 ? `Day ${1 - d} of 8,` : 'Back home,';
+    const icn = x => x[3] === 'visa' ? 'clock' : x[3] === 'stay' ? 'home' : x[3] === 'arrival' ? 'plane' : 'chat';
+    const order = [...new Set(Pu.t[s].concat(Pu.t[0], Pu.t[1], Pu.t[2]))];
+    const nx = plan.find(x => x.st === 'now') || plan[plan.length - 1];
+    const ms = Object.values(D.msgs || {}).filter(m => m.f === 'b' && D.reqs[m.ref]).sort((a, b) => b.at - a.at)[0];
+    const pic = tk ? (tk.img || [BGI.visa, BGI.arrival, BGI.food][s]) : pc.img, V0 = visaState(), vAl = V0 && (V0.k === 'tight' || V0.k === 'risk') ? V0 : null;
+    return `<div class="body pz">
+     <div class="w-hd"><img src="${BGI.trip}" alt=""><span><small>${h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'} · <span id="pzclk">${pad2(h)}:${pad2(new Date().getMinutes())}</span></small><b>${esc(P.name || UI.pname || 'Traveller')}</b></span>
+      <button class="w-rb" data-a="tab" data-v="chats" aria-label="Chats${u ? ', ' + u + ' new' : ''}">${ic('bell')}${u ? '<em></em>' : ''}</button><button class="w-rb" data-a="nav" data-v="phrases" aria-label="Phrase cards">${ic('answer')}</button></div>
+     <div class="pu-bar" role="tablist" aria-label="What brings you to Việt Nam">${Object.entries(PUR).map(([k, x]) => `<button role="tab" data-a="pur" data-v="${k}" aria-selected="${k === pk}"><i>${ic(x.i)}</i><span>${x.n}</span></button>`).join('')}</div>
+     <p class="w-hl">${esc(lead)} <img src="${pic}" alt=""> <b>${esc(bold)}</b></p>
+     <div class="w-sr"><button class="w-sp" data-a="nav" data-v="answers">${ic('search')}<span>Search checked answers</span></button><button class="w-fb" data-a="book" data-v="${Pu.svc}|HOME" aria-label="Book a buddy">${ic('plus')}</button></div>
+     <div class="w-cats" role="tablist">${Pu.st.map((nm, k) => `<button role="tab" data-a="pzv" data-v="${k}" class="${k < s0 ? 'done' : ''}" aria-pressed="${k === s}" aria-selected="${k === s}"><i>${k < s0 ? ic('check') : ic(Pu.si[k])}</i>${nm}${k === s0 ? '<em>Now</em>' : ''}</button>`).join('')}</div>
+     ${wCard(tk, pc)}
+     ${pk !== 'tour' && s0 === 0 && vAl ? `<button class="w-li w-one pu-al" data-a="nav" data-v="visa"><i>${ic('clock')}</i><span><small>Visa Clock · ${esc(vAl.lab)}</small><b>Your e-visa needs a look</b></span>${ic('chev')}</button>` : ''}
+     <div class="w-tools">${order.map(k => { const st = purStatus(k), inner = `<i style="--c:${TM[k][3]}">${ic(TM[k][0])}</i><span class="pu-tn"><b>${esc(TM[k][1])}</b><small>${st[1] === 'ok' ? '✓ ' : ''}${esc(st[0])}</small></span>`; return k === 'food' ? fmLink('', inner) : `<button data-a="nav" data-v="${k}">${inner}</button>`; }).join('')}</div>
+     ${homeStrip()}
+     ${nx ? `<button class="w-li w-one" data-a="${nx[3] === 'openchat' ? 'openchat' : 'nav'}" data-v="${esc(nx[3] === 'openchat' ? nx[4] : nx[3])}"><i>${ic(icn(nx))}</i><span><small>Coming up · ${esc(dlab(nx[0]))}</small><b>${esc(nx[1])}</b></span>${ic('chev')}</button>` : ''}
+     ${ms ? `<button class="w-li w-one" data-a="openchat" data-v="${esc(ms.ref)}"><img src="${bimg(D.reqs[ms.ref].bud)}" alt=""><span><small>${esc(bn(D.reqs[ms.ref].bud))} · ${esc(ago(ms.at))}${unreadOf(ms.ref) ? '<i class="w-new">New</i>' : ''}</small><b>${esc(ms.t.length > 60 ? ms.t.slice(0, 58) + '…' : ms.t)}</b></span>${ic('chev')}</button>` : ''}
+    </div>`; }
+
+  /* ---------- sidebar ---------- */
+  function purGuide(){ const Pu = PUR[pur()], ks = [...new Set(Pu.t[0].concat(Pu.t[1], Pu.t[2]))];
+    GUIDE.splice(0, GUIDE.length, ['home', 'home', 'Home', 'The card for where you are in the trip'], ['book', 'plus', 'Book a buddy', 'Pick a service and a day, book in the chat'], ...ks.map(k => [k, TM[k][0], TM[k][1], (TM[k][4] === 'Package A' || TM[k][4] === 'Package B' ? TM[k][4] + ' · ' : '') + TM[k][2]]), ['chats', 'chat', 'Chats', 'The AI says it is AI, then a named buddy takes over']); }
+  { const g = $('#pzclkg'); if (g) g.insertAdjacentHTML('beforebegin', '<div id="purg"></div>'); }
+  const _drawGuideU = drawGuide;
+  drawGuide = function(){ purGuide(); _drawGuideU(); const g = $('#purg'); if (g) g.innerHTML = `<div class="pu-side"><b>Why you are coming</b><div>${Object.entries(PUR).map(([k, x]) => `<button data-a="pur" data-v="${k}" aria-pressed="${k === pur()}">${ic(x.i)}${x.n}</button>`).join('')}</div></div>`; };
+
+  /* ---------- actions ---------- */
+  const healthAsk = q => { const r = healthReq(); if (r) { deskPatch({msgs:{[mid()]:{ref:r.ref, f:'me', t:q, at:Date.now()}}}); simReply(r.ref, 'On it. Give me two minutes and I’ll show you. (Simulated reply.)', 2000); openChat(r.ref); } else mdBookNow(); };
+  const mdBookNow = () => { const m = MD(), s = msym(), h = MDH.find(x => x[0] === m.hosp) || MDH[0]; m.set = true; saveMed();
+    const r = newReq('HEALTH', 'DOCCARD', 'Hospital visit with Hà', `I need a Health Buddy at ${h[1]} for ${s[6].toLowerCase()} (${s[5]}).`, 'ha', {day:dstr(addD(today(), 1)), part:'Morning'});
+    simReply(r.ref, `I’ll meet you at the front entrance of ${h[1]} at 08:15 and register you with your passport. Bring your insurance card. (Simulated reply.)`, 2600); openChat(r.ref); };
+  Object.assign(A, {
+   pur: v => { if (!PUR[v]) return; P.pur = v; UI.pzv = null; UI.phc = PUR[v].ph; savePriv(); trEv('view', 'pur:' + v); UI.tab = 'home'; UI.stack = []; render(true); },
+   ftpax: v => { const f = FT(); f.pax = Math.max(1, Math.min(6, f.pax + (+v || 0))); savePriv(); render(); },
+   ftadd: v => { const f = FT(); if (['car', 'sim', 'wc'].includes(v)) { f[v] = !f[v]; savePriv(); render(); } },
+   ftshare: () => toast('Prototype: the live app shares a link that shows each step to your family.'),
+   ftstep: () => { const f = FT(), n = ftDone(f); if (n >= 4) return; f.st[FTS[n][0]] = Date.now(); savePriv(); if (f.ref && D.reqs[f.ref]) deskPatch({msgs:{[mid()]:{ref:f.ref, f:'me', t:'Fast track: ' + FTS[n][1].toLowerCase() + ' done.', at:Date.now()}}}); render(); },
+   ftreset: () => { const f = FT(); f.st = {}; f.ref = ''; savePriv(); render(true); },
+   bzday: v => { BZ().day = v; savePriv(); render(); },
+   bzbud: v => { BZ().bud = v; savePriv(); render(); },
+   bzint: v => { const x = BZ().items.find(y => y.id === v); if (x) { x.int = !x.int; savePriv(); render(); } },
+   bzdel: v => { const Z = BZ(); Z.items = Z.items.filter(y => y.id !== v); Z.sample = false; savePriv(); render(); },
+   bzclear: () => { const Z = BZ(); Z.items = []; Z.sample = false; savePriv(); render(); },
+   bzsheet: v => { UI.bzs = UI.bzs === v ? '' : v; render(); },
+   bzt: v => { UI.bzt = v; render(); },
+   bzp: v => { UI.bzp = v; render(); },
+   bzbook: () => { const Z = BZ(), its = Z.items.filter(x => x.int).sort((a, b) => hm(a.t) - hm(b.t)); if (!its.length) return;
+     if (Z.inv && (!Z.co || !mstOK(Z.mst))) { toast('Add the company name and a 10-digit tax code, or turn the invoice off.'); return; }
+     const lang = (LANGS.find(x => x[0] === Z.bud) || LANGS[0])[1];
+     const r = newReq('BIZ', 'MEET', `${lang} interpreter on ${dlab(dpar(Z.day))}`, `${lang}–English interpreter for ${its.length} ${its.length === 1 ? 'meeting' : 'meetings'} on ${dlab(dpar(Z.day))}: ` + its.map(x => `${x.t} ${x.w || 'meeting'} at ${PL[x.p][0]}`).join('; ') + '.' + (Z.inv ? ` VAT e-invoice to ${Z.co}, tax code ${Z.mst}.` : ''), Z.bud, {day:Z.day, part:'Morning', n:its.length});
+     Z.ref = r.ref; savePriv(); simReply(r.ref, `I can interpret all ${its.length}. I’ll meet you at ${PL[its[0].p][0]} 15 minutes early with the agenda printed in Vietnamese.${Z.inv ? ' The e-invoice goes to your company after the day.' : ''} (Simulated reply.)`, 2600); openChat(r.ref); },
+   hdoff: v => { const H = HD(); H.off = v; H.done = true; savePriv(); render(); },
+   hdsel: v => { HD().sel = v; savePriv(); render(); },
+   hdhh: v => { const H = HD(); H.hh = v; H.done = true; savePriv(); render(); },
+   hdw: v => { const H = HD(); H.w = H.w.includes(v) ? H.w.filter(x => x !== v) : H.w.concat(v); H.done = true; savePriv(); render(); },
+   scoutin: v => { const a = AREAS.find(x => x.k === v); nav('scout'); if (UI.sc && a) { UI.sc.addr = a.n + ', Hà Nội'; render(); } },
+   hdask: v => { const H = HD(), a = AREAS.find(x => x.k === v) || AREAS[0], off = (AREAS.find(x => x.k === H.off) || AREAS[0]).n;
+     const r = newReq('RELOC', 'HOOD', 'Where to live: ' + a.n, `I’m moving to Hà Nội. My office is in ${off}, my rent budget is about ${fmtUS(H.bud)} a month and we are ${({single:'one person', couple:'two people', family:'a family with children'})[H.hh]}. Is ${a.n} a good fit?`, 'thao', {});
+     simReply(r.ref, `${a.n} could work. I’d start with three streets there. Shall I book a Live Scout so you see the flats on video before you fly? (Simulated reply.)`, 2600); openChat(r.ref); },
+   mdmode: v => { MD().mode = v === 'check' ? 'check' : 'body'; MD().set = true; saveMed(); render(); },
+   mdzone: v => { const m = MD(); m.zone = v; const f = MS.find(x => x[1] === v); if (f && !MS.find(x => x[0] === m.sym && x[1] === v)) m.sym = f[0]; m.set = true; saveMed(); render(); },
+   mdsym: v => { MD().sym = v; MD().set = true; saveMed(); render(); },
+   mdsince: v => { MD().since = v; saveMed(); render(); },
+   mdalg: v => { const m = MD(); m.alg = m.alg.includes(v) ? m.alg.filter(x => x !== v) : m.alg.concat(v); saveMed(); render(); },
+   mdmed: v => { const m = MD(); m.meds = m.meds.includes(v) ? m.meds.filter(x => x !== v) : m.meds.concat(v); saveMed(); render(); },
+   mdins: () => { MD().ins = !MD().ins; saveMed(); render(); },
+   mdhosp: v => { MD().hosp = v; saveMed(); render(); },
+   mdshow: v => { UI.mfs = v === '1'; if (UI.mfs) { MD().set = true; saveMed(); } render(); },
+   mdbook: () => mdBookNow(),
+   mdnext: () => { const m = MD(), n = m.desk || 0; if (n >= MDS.length) return; m.dt[MDS[n][0]] = Date.now(); m.desk = n + 1; saveMed(); const r = healthReq(); if (r) deskPatch({msgs:{[mid()]:{ref:r.ref, f:'me', t:'Done: ' + MDS[n][2].toLowerCase() + '.', at:Date.now()}}}); render(); },
+   mdgo: v => { const m = MD(); m.desk = Math.max(0, Math.min(MDS.length, +v || 0)); saveMed(); render(); },
+   mdq: v => { const q = MQ.find(x => x[0] === v); if (q) healthAsk(q[1]); },
+   mddir: () => toast('Prototype: the live app opens Google Maps with the hospital entrance.')
+  });
+  /* fields and forms */
+  document.addEventListener('change', e => { const t = e.target, id = t.id;
+    if (id === 'ft-fl') { FT().fl = t.value.trim().toUpperCase().slice(0, 8); savePriv(); }
+    else if (id === 'ft-t') { FT().t = t.value; savePriv(); }
+    else if (id === 'hd-b') { const H = HD(); H.bud = +t.value || 1200; H.done = true; savePriv(); render(); }
+    else if (id === 'md-pain') { MD().pain = +t.value || 0; MD().set = true; saveMed(); render(); }
+    else if (id === 'md-algx' || id === 'md-medx') { MD()[id === 'md-algx' ? 'algx' : 'medx'] = t.value.trim().slice(0, 30); saveMed(); render(); }
+    else if (id === 'bz-inv') { BZ().inv = t.checked; savePriv(); render(); }
+    else if (id === 'bz-co' || id === 'bz-mst') { const Z = BZ(); Z[id === 'bz-co' ? 'co' : 'mst'] = t.value.replace(id === 'bz-mst' ? /\s/g : /^\s+|\s+$/g, ''); savePriv(); render(); } });
+  document.addEventListener('input', e => { const id = e.target.id; if (id === 'hd-b') { const b = $('#hd-bv'); if (b) b.textContent = fmtUS(e.target.value); } else if (id === 'md-pain') { const b = $('.md-pn'); if (b) b.innerHTML = e.target.value + '<small>/10</small>'; } });
+  document.addEventListener('submit', e => { const f = e.target, id = f && f.id; if (!['ftf', 'bzf', 'bzpf'].includes(id)) return; e.preventDefault();
+    if (id === 'ftf') { const fl = ($('#ft-fl').value || '').trim().toUpperCase().replace(/\s+/g, ' '), t = $('#ft-t').value, err = $('#ft-err');
+      if (!/^[A-Z0-9]{2} ?\d{1,4}$/.test(fl)) { err.textContent = 'Type the flight number, like VN 781.'; $('#ft-fl').focus(); return; }
+      if (!t) { err.textContent = 'Add the landing time.'; return; }
+      const fo = FT(), arr = dpar(P.arrive) || addD(today(), 7), b = ftBud(); fo.fl = fl; fo.t = t; const a = AR(); if (!a.fl) a.fl = fl; a.t = t;
+      const adds = [fo.car ? 'a car to the hotel' : '', fo.sim ? 'a SIM card' : '', fo.wc ? 'wheelchair help' : ''].filter(Boolean);
+      const r = newReq('FAST', 'FTPASS', 'Fast track at Nội Bài', `Fast track for ${fo.pax} ${fo.pax === 1 ? 'person' : 'people'} on ${fl}, landing ${t} on ${dlab(arr)}.${adds.length ? ' Please add ' + adds.join(', ') + '.' : ''}`, b, {day:P.arrive, part:'Evening', fl, t, pax:fo.pax});
+      fo.ref = r.ref; fo.st = {}; savePriv(); simReply(r.ref, `Booked in. An officer will meet you at the aircraft door with your name, and I’ll be at Exit B${fo.sim ? ' with your SIM' : ''}. (Simulated reply.)`, 2500); render(true); toast('Fast track booked. Your pass is ready.'); }
+    else if (id === 'bzf') { const Z = BZ(), w = ($('#bz-w').value || '').trim().slice(0, 40); if (Z.sample) { Z.items = []; Z.sample = false; }
+      Z.items.push({id:'m' + Date.now().toString(36), t:UI.bzt || '14:00', p:UI.bzp || 'cap', w:w || 'Meeting', len:60, int:true}); UI.bzs = ''; savePriv(); render(); toast('Added at ' + (UI.bzt || '14:00') + '.'); }
+    else if (id === 'bzpf') { const Z = BZ(), lines = ($('#bz-txt').value || '').split(/\n+/), out = [];
+      lines.forEach((ln, i) => { const mt = ln.match(/^\s*(\d{1,2})[:.hH](\d{2})\s*[-–]?\s*(.+)$/); if (!mt) return; const t = pad(Math.min(23, +mt[1])) + ':' + pad(Math.min(59, +mt[2])), txt = mt[3].trim(), pk = (PLK.find(([, re]) => re.test(txt)) || ['other'])[0];
+        out.push({id:'p' + Date.now().toString(36) + i, t, p:pk === 'hotel' ? 'other' : pk, w:txt.replace(/^(keangnam|lotte center|lotte|capital place)\s*/i, '').replace(/^\w/, c => c.toUpperCase()).slice(0, 40) || 'Meeting', len:60, int:!/dinner|lunch/i.test(txt)}); });
+      if (!out.length) { toast('Start each line with a time, like 09:00.'); return; }
+      Z.items = out; Z.sample = false; UI.bzs = ''; savePriv(); render(); toast(out.length + (out.length === 1 ? ' meeting' : ' meetings') + ' added to your day.'); } }, true);
+  document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('g[data-a]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); act(g.dataset.a, g.dataset.v); } });
+
+  /* ---------- wiring ---------- */
+  Object.assign(PUSH, {fast:vFast, bizb:vBiz, hood:vHood, medprep:vMedPrep, medday:vMedDay});
+  ROUTES.push('fast', 'bizb', 'hood', 'medprep', 'medday');
+  ROOT.home = vHomeP;
+
+/* ================= v18: live on the phone ================
+   Camera scan (menus, price lists, QR codes), your location, Vietnamese read aloud, sharing and calendar files.
+   The website build sets RTWEB to true. Camera, location and downloads need a page of its own on https,
+   so inside the Claude preview each feature says where it works instead. */
+{
+  const RTWEB = true;
+  const OCRB = 'ocr/';
+  const QRJS = RTWEB ? OCRB + 'jsQR.js' : 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
+  const absU = p => new URL(p, location.href).href;
+  const curV = () => { const t = UI.stack[UI.stack.length - 1]; return t ? t.s : UI.tab; };
+  Object.assign(IC, {
+    scan:'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M7.5 12h9"/>',
+    cam:'<path d="M4 8.5h3.2l1.8-2.5h6l1.8 2.5H20V19H4z"/><circle cx="12" cy="13.2" r="3.4"/>',
+    vol:'<path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>',
+    loc:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5"/>',
+    cal:'<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+    img:'<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9.5" cy="10" r="1.7"/><path d="m5 18 5-5 3 3 2.5-2.5L20 18"/>',
+    qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 19.5h1.5M19.5 14H20"/>',
+    wifi:'<path d="M3.5 9.5a12 12 0 0 1 17 0M6.5 12.5a8 8 0 0 1 11 0M9.5 15.5a4 4 0 0 1 5 0"/><circle cx="12" cy="18.6" r=".9"/>',
+    bank:'<path d="M3.5 9 12 4.5 20.5 9M5.5 10v7.5M9.8 10v7.5M14.2 10v7.5M18.5 10v7.5M3.5 19.5h17"/>',
+    link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'
+  });
+  Object.assign(TOOLN, {SCAN:'Price scan', LOC:'Location'});
+
+  /* ---------- small helpers: scripts on demand, location, maps, read aloud, share, calendar ---------- */
+  const LIB = {};
+  const loadJS = src => LIB[src] || (LIB[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = () => ok(); s.onerror = () => { delete LIB[src]; s.remove(); no(new Error('load ' + src)); }; document.head.appendChild(s); }));
+  const HN = {la:21.0287, ln:105.8524};
+  const kmTo = (a, b) => { const r = x => x * Math.PI / 180, dLa = r(b.la - a.la), dLn = r(b.ln - a.ln), h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.la)) * Math.cos(r(b.la)) * Math.sin(dLn / 2) ** 2; return 12742 * Math.asin(Math.min(1, Math.sqrt(h))); };
+  const kmf = k => k < 1 ? Math.max(50, Math.round(k * 20) * 50) + ' m' : k < 20 ? k.toFixed(1) + ' km' : Math.round(k).toLocaleString('en-US') + ' km';
+  const webOnly = what => toast(what + ' works in the website version on your phone.');
+  const whyOff = w => w === 'denied' ? 'Location is blocked for this page. Allow it in the browser’s site settings, then try again.' : w === 'timeout' ? 'Finding you took too long. Try again near a window or outside.' : w === 'none' ? 'This browser cannot share a location.' : 'Your location is not available right now.';
+  function where(cb){ if (!RTWEB) { webOnly('Location'); return; } if (!navigator.geolocation) { cb(null, 'none'); return; }
+    let done = 0; const fin = (q, w) => { if (done) return; done = 1; clearTimeout(t); cb(q, w); }, t = setTimeout(() => fin(null, 'timeout'), 16000);
+    try { navigator.geolocation.getCurrentPosition(p => { const q = {la:p.coords.latitude, ln:p.coords.longitude, acc:Math.round(p.coords.accuracy || 0), at:Date.now()}; UI.rtpos = q; fin(q); }, e => fin(null, e && e.code === 1 ? 'denied' : 'error'), {enableHighAccuracy:true, timeout:15000, maximumAge:30000}); } catch (e) { fin(null, 'error'); } }
+  const gDir = (dest, mode) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest) + (mode ? '&travelmode=' + mode : '');
+  const gAt = q => 'https://www.google.com/maps/search/?api=1&query=' + q.la.toFixed(5) + '%2C' + q.ln.toFixed(5);
+  const aMap = (href, label, cls) => `<a class="${cls || 'btn sm l'}" href="${esc(href)}" target="_blank" rel="noopener">${ic('route')}${label}</a>`;
+
+  /* read aloud: the phone’s own Vietnamese voice, nothing leaves the phone */
+  let VOX = null;
+  const vox = () => { try { const v = speechSynthesis.getVoices(); if (v.length) VOX = v.find(x => /^vi([-_]|$)/i.test(x.lang)) || false; } catch (e) { VOX = false; } return VOX; };
+  try { if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = vox; vox(); } } catch (e) {}
+  function say(t){ if (!('speechSynthesis' in window)) { toast('This browser cannot read aloud. Show the screen instead.'); return; }
+    const v = vox(); if (v === false) { toast('This device has no Vietnamese voice yet. Add one in the phone’s speech settings, or show the screen.'); return; }
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'vi-VN'; if (v) u.voice = v; u.rate = 0.88; speechSynthesis.speak(u); } catch (e) { toast('Reading aloud did not start. Show the screen instead.'); } }
+  async function shareIt(o){ if (RTWEB && navigator.share) { try { await navigator.share(o); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    const t = [o.text, o.url].filter(Boolean).join('\n');
+    try { await navigator.clipboard.writeText(t); toast('Copied. Paste it into a message.'); } catch (e) { toast('Sharing is not available here. Press and hold the text to copy it.'); } }
+  /* calendar files: times are Hà Nội time, which is UTC+7 all year */
+  const icsEsc = s => String(s || '').replace(/[\\;,]/g, m => '\\' + m).replace(/\r?\n/g, '\\n');
+  const icsT = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const hnAt = (ds, t) => { const [y, m, d] = String(ds).split('-').map(Number), [h, mi] = String(t || '09:00').split(':').map(Number); return new Date(Date.UTC(y, m - 1, d, h - 7, mi || 0)); };
+  function icsFile(name, evs){ if (!RTWEB) { webOnly('Adding to your calendar'); return; } if (!evs.length) return;
+    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tubudd demo//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'], st = icsT(new Date());
+    evs.forEach((e, i) => { L.push('BEGIN:VEVENT', 'UID:' + Date.now().toString(36) + '-' + i + '@tubudd-demo', 'DTSTAMP:' + st);
+      if (e.day) L.push('DTSTART;VALUE=DATE:' + e.day.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + dstr(addD(dpar(e.day), 1)).replace(/-/g, ''));
+      else L.push('DTSTART:' + icsT(e.s), 'DTEND:' + icsT(e.e));
+      L.push('SUMMARY:' + icsEsc(e.t)); if (e.loc) L.push('LOCATION:' + icsEsc(e.loc)); if (e.d) L.push('DESCRIPTION:' + icsEsc(e.d));
+      if (!e.day) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(e.t), 'TRIGGER:-PT' + (e.al || 30) + 'M', 'END:VALARM');
+      L.push('END:VEVENT'); });
+    L.push('END:VCALENDAR');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n') + '\r\n'], {type:'text/calendar;charset=utf-8'})); a.download = name + '.ics'; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000); toast('Calendar file ready. Open it to add ' + (evs.length === 1 ? 'the event.' : 'the ' + evs.length + ' events.')); }
+  const calBtn = (v, label) => `<button class="btn sm l" data-a="rtcal" data-v="${v}">${ic('cal')}${label || 'Add to calendar'}</button>`;
+
+  /* ---------- the hospitals in the Health list, with addresses for directions ---------- */
+  const HOSP = {vinmec:['Vinmec Times City', '458 Minh Khai, Hai Bà Trưng, Hà Nội', 20.9958, 105.8681], hongngoc:['Hồng Ngọc Hospital', '55 Yên Ninh, Ba Đình, Hà Nội', 21.0436, 105.8446], vietphap:['Hanoi French Hospital', '1 Phương Mai, Đống Đa, Hà Nội', 21.0031, 105.8389], fmp:['Family Medical Practice Hanoi', '298I Kim Mã, Ba Đình, Hà Nội', 21.0316, 105.8189]};
+  const medNow = () => { try { return JSON.parse(localStorage.getItem('tubudd-health') || 'null') || {}; } catch (e) { return {}; } };
+  const hospNow = () => HOSP[medNow().hosp] ? medNow().hosp : 'vinmec';
+
+  /* ================= Scan: point the camera at a menu, a price list or a QR code ================= */
+  const SC = () => UI.scn || (UI.scn = {m:'price'});
+  const CAM = {st:null, qi:0};
+  function camStop(){ if (CAM.st) { try { CAM.st.getTracks().forEach(t => t.stop()); } catch (e) {} CAM.st = null; } clearInterval(CAM.qi); CAM.qi = 0; }
+  async function camStart(){ const S = SC(); if (!RTWEB) { webOnly('The camera'); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { S.err = 'This browser cannot open the camera. Choose a photo instead.'; render(); return; }
+    S.err = ''; S.opening = true; render();
+    try { CAM.st = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:'environment'}, width:{ideal:1920}, height:{ideal:1440}}}); S.cam = 1; }
+    catch (e) { S.err = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'The camera is blocked for this page. Allow it in the browser’s site settings, or choose a photo.' : e && e.name === 'NotFoundError' ? 'No camera was found. Choose a photo instead.' : 'The camera did not open. Choose a photo instead.'; }
+    S.opening = false; if (curV() !== 'scan') { camStop(); return; } render(); }
+  function rtAfter(){ if (curV() !== 'scan') { if (CAM.st) camStop(); return; }
+    const v = $('#sc-v'); if (v && CAM.st) { if (v.srcObject !== CAM.st) { v.srcObject = CAM.st; const p = v.play(); if (p && p.catch) p.catch(() => {}); } if (SC().m === 'qr' && !SC().q && !CAM.qi) qrLoop(); } }
+  document.addEventListener('visibilitychange', () => { if (document.hidden && CAM.st) { camStop(); if (curV() === 'scan') render(); } });
+
+  /* ---- QR codes: Tubudd links, VietQR bank codes, Wi-Fi, web links ---- */
+  const BINS = {'970436':'Vietcombank', '970415':'VietinBank', '970418':'BIDV', '970405':'Agribank', '970422':'MB Bank', '970407':'Techcombank', '970416':'ACB', '970432':'VPBank', '970423':'TPBank', '970403':'Sacombank', '970437':'HDBank', '970441':'VIB', '970443':'SHB', '970426':'MSB', '970448':'OCB', '970431':'Eximbank', '970440':'SeABank'};
+  function tlv(s){ const o = {}; let i = 0; while (i < s.length) { const id = s.slice(i, i + 2), ln = s.slice(i + 2, i + 4); if (!/^\d\d$/.test(id) || !/^\d\d$/.test(ln)) return null; o[id] = s.slice(i + 4, i + 4 + +ln); i += 4 + +ln; } return i === s.length ? o : null; }
+  function crc16(s){ let c = 0xFFFF; for (let i = 0; i < s.length; i++) { c ^= (s.charCodeAt(i) & 0xFF) << 8; for (let j = 0; j < 8; j++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; } return c.toString(16).toUpperCase().padStart(4, '0'); }
+  function wifiP(s){ const o = {}; let k = '', v = '', inV = 0; for (let i = 5; i < s.length; i++) { const ch = s[i]; if (ch === '\\' && i + 1 < s.length) { (inV ? (v += s[++i]) : (k += s[++i])); continue; } if (!inV && ch === ':') { inV = 1; continue; } if (ch === ';') { if (k) o[k.toUpperCase()] = v; k = ''; v = ''; inV = 0; continue; } inV ? (v += ch) : (k += ch); } if (k) o[k.toUpperCase()] = v; return o; }
+  function parseQR(raw){ const s = String(raw || '').trim();
+    const tb = s.match(/#src-([A-Za-z0-9-]{2,24})(?:$|[^A-Za-z0-9-])/);
+    if (tb && /huytran1509\.github\.io|claude\.ai|tubudd/i.test(s)) return {k:'tb', code:tb[1].toUpperCase(), raw:s};
+    if (/^(HOST|FRIEND|REF)-[A-Z0-9-]{2,20}$/i.test(s)) return {k:'tb', code:s.toUpperCase(), raw:s};
+    if (/^000201/.test(s)) { const t = tlv(s); if (t) { let bank = '', acct = '', card = 0, kind = 'Payment code';
+        for (let n = 26; n <= 51; n++) { const sub = t[String(n)] && tlv(t[String(n)]); if (!sub) continue; if ((sub['00'] || '').toUpperCase() === 'A000000727') { const ben = sub['01'] && tlv(sub['01']); if (ben) { bank = ben['00'] || ''; acct = ben['01'] || ''; } card = sub['02'] === 'QRIBFTTC'; kind = 'VietQR bank transfer'; break; } if (!bank) kind = 'Payment code (e-wallet or bank)'; }
+        const g62 = t['62'] && tlv(t['62']), amt = t['54'] ? Number(t['54']) : 0;
+        return {k:'pay', kind, bin:bank, bank:BINS[bank] || (bank ? 'Bank code ' + bank : ''), acct, card, amt:isFinite(amt) ? amt : 0, cur:t['53'] || '', name:t['59'] || '', city:t['60'] || '', note:(g62 && g62['08']) || '', ok:!!t['63'] && crc16(s.slice(0, -4)) === String(t['63']).toUpperCase(), raw:s}; } }
+    if (/^WIFI:/i.test(s)) { const w = wifiP(s); return {k:'wifi', ssid:w.S || '', pw:w.P || '', sec:(w.T || '').toUpperCase(), hidden:/^true$/i.test(w.H || ''), raw:s}; }
+    if (/^https?:\/\//i.test(s)) { let u = null; try { u = new URL(s); } catch (e) {} if (u) return {k:'url', host:u.hostname.replace(/^www\./, ''), https:u.protocol === 'https:', sv:typeof siteVerdict === 'function' && /visa|immigration|xuatnhapcanh|thithuc|evisa/i.test(s) ? siteVerdict(s) : null, raw:s}; }
+    return {k:'text', raw:s}; }
+  async function qrLoop(){ try { await loadJS(QRJS); } catch (e) { SC().err = 'The QR reader did not load. Check the connection and try again.'; render(); return; }
+    const c = document.createElement('canvas'), x = c.getContext('2d', {willReadFrequently:true});
+    clearInterval(CAM.qi); CAM.qi = setInterval(() => { const v = $('#sc-v'), S = SC(); if (!v || !CAM.st || S.m !== 'qr' || S.q || v.readyState < 2 || !v.videoWidth) return;
+      const k = Math.min(1, 800 / Math.max(v.videoWidth, v.videoHeight)); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k); x.drawImage(v, 0, 0, c.width, c.height);
+      let r = null; try { r = jsQR(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height, {inversionAttempts:'dontInvert'}); } catch (e) {}
+      if (r && r.data) { clearInterval(CAM.qi); CAM.qi = 0; try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} qrGot(r.data); } }, 200); }
+  function qrGot(data){ const S = SC(); S.q = parseQR(data); S.err = ''; trEv('view', 'scan:qr-' + S.q.k); camStop(); render(); }
+  const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('img')); i.src = src; });
+  async function qrFromImg(src){ try { await loadJS(QRJS); } catch (e) { toast('The QR reader did not load. Check the connection.'); return; }
+    try { const img = await loadImg(src), k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); const x = c.getContext('2d'); x.drawImage(img, 0, 0, c.width, c.height);
+      const r = jsQR(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height, {inversionAttempts:'attemptBoth'}); if (!r || !r.data) { toast('No QR code found in that photo. Try a closer, sharper one.'); return; } qrGot(r.data); }
+    catch (e) { toast('That photo could not be opened. Try another.'); } }
+
+  /* ---- menus and price lists: the phone reads the text, then each price is checked against the Fair Price Index ---- */
+  let TW = null, PROG = null;
+  function ocrW(){ if (TW) return TW;
+    TW = (async () => { await loadJS(OCRB + 'tesseract.min.js'); return Tesseract.createWorker('vie', 1, {workerPath:absU(OCRB + 'worker.min.js'), corePath:absU(OCRB + 'core'), langPath:absU(OCRB + 'lang'), logger:m => PROG && PROG(m)}); })();
+    TW.catch(() => { TW = null; }); return TW; }
+  const SCK = [['egg', /ca ?phe ?trung|cafe ?trung|egg ?coffee/], ['cafe', /(ca ?phe|cafe|\bcf)\s*(sua|nau)|bac ?xiu|nau ?da|milk ?coffee/], ['pho', /\bpho\b/], ['buncha', /\bbun ?cha\b/], ['banhmi', /\bbanh ?mi\b/], ['bia', /bia ?hoi|draught|draft ?beer/], ['sim', /\bsim\b/], ['bike', /xe ?om|grab ?bike|motorbike/], ['cyclo', /xich ?lo|cyclo/], ['car5', /\btaxi\b|grab ?car/]];
+  const scItem = n => { const f = fold(n); const k = SCK.find(([, re]) => re.test(f)); return k ? FPI.find(x => x.id === k[0]) : null; };
+  function priceOf(t0){ let t = String(t0).replace(/(\d)[Oo]/g, '$10').replace(/(\d)[Oo]/g, '$10').replace(/[Oo](\d)/g, '0$1'), m, b = null;
+    const r1 = /(\d{1,3}(?:[.,]\s?\d{3})+)(?![\d.,])/g; while ((m = r1.exec(t))) b = {v:+m[1].replace(/\D/g, ''), i:m.index, sure:1};
+    if (!b) { const r2 = /(\d{1,4}(?:[.,]\d)?)\s?[kK](?![a-zA-Z])/g; while ((m = r2.exec(t))) b = {v:Math.round(parseFloat(m[1].replace(',', '.')) * 1000), i:m.index, sure:1}; }
+    if (!b) { const r3 = /(\d{4,7})(?!\d)/g; while ((m = r3.exec(t))) if (+m[1] >= 1000 && +m[1] % 500 === 0) b = {v:+m[1], i:m.index, sure:1}; }
+    if (!b) { const m4 = t.match(/(\d{2,3})\s*(?:đ|d|₫)?\s*$/); if (m4) b = {v:+m4[1] * 1000, i:t.length - m4[0].length, sure:0}; }
+    if (!b || b.v < 1000 || b.v > 9000000) return null;
+    const name = t.slice(0, b.i).replace(/[.…·•_\-–—:]{2,}.*$/, '').replace(/^[\s\d.)\-–•*·]+/, '').replace(/[\s.…:·•_\-–—|]+$/, '').trim();
+    return {v:b.v, sure:b.sure, name}; }
+  const USD = 25910;
+  const usd = v => 'US$' + (v / USD).toFixed(v / USD < 10 ? 2 : 0);
+  const LET = /[A-Za-zÀ-ỹĐđ]/g;
+  function cleanName(l, p){ const ws = l.ws || []; if (!ws.length) return p.name; const k = ws.findIndex(w => /\d{2}/.test(w.text || '')); if (k < 1) return p.name;
+    const nm = ws.slice(0, k).filter(w => !/^[.…·•_\-–—:]{2,}$/.test(String(w.text)));
+    while (nm.length > 1) { const w = nm[nm.length - 1], n = (String(w.text).match(LET) || []).length; if (!n || (w.confidence < 72 && n <= 3)) nm.pop(); else break; }
+    const out = nm.map(w => String(w.text).replace(/[.…·•_]{2,}.*$/, '')).join(' ').replace(/^[\s\d.)\-–•*·]+/, '').replace(/[\s.…:·•_\-–—|]+$/, '').trim(); return out.length >= 2 ? out : p.name; }
+  function scParse(data, W, H, url, sample){ let L = (data.lines || []).map(l => ({t:String(l.text || '').replace(/\s+/g, ' ').trim(), b:l.bbox, ws:l.words})).filter(l => l.t.length > 1);
+    if (!L.length && data.blocks) data.blocks.forEach(bk => (bk.paragraphs || []).forEach(pg => (pg.lines || []).forEach(l => L.push({t:String(l.text || '').replace(/\s+/g, ' ').trim(), b:l.bbox}))));
+    let rows = L.map(l => { const p = priceOf(l.t); if (p) p.name = cleanName(l, p); return {...l, p}; }).filter(r => r.p && r.p.name.length >= 2 && /[a-zà-ỹđ]/i.test(r.p.name));
+    const sure = rows.filter(r => r.p.sure); rows = sure.length ? sure : rows.length >= 2 ? rows : [];
+    const out = rows.map(r => { const it = scItem(r.p.name), V = it ? fpVerdict(it, r.p.v) : null; return {n:r.p.name, v:r.p.v, it, V, k:V ? V.k : 'unk', b:r.b}; });
+    return {url, W, H, rows:out, thou:!sure.length && out.length > 0, raw:String(data.text || L.map(l => l.t).join('\n')).trim(), sample:!!sample, at:Date.now()}; }
+  async function readImg(src, sample){ const S = SC(); S.r = null; S.q = null; S.err = ''; S.busy = 1; S.shot = src; S.pg = ['Getting ready', 0]; S.wasCam = !!CAM.st || S.wasCam; camStop(); render();
+    try { const img = await loadImg(src), k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const url = c.toDataURL('image/jpeg', 0.86); S.shot = url;
+      PROG = m => { const st = m && m.status || '', lab = /core/.test(st) ? 'Loading the reader' : /traineddata/.test(st) ? 'Loading Vietnamese' : /initializ/.test(st) ? 'Getting ready' : /recogniz/.test(st) ? 'Reading the prices' : ''; if (!lab) return; S.pg = [lab, Math.round((m.progress || 0) * 100)];
+        const el = $('#sc-pg'); if (el) { el.querySelector('b').textContent = lab; el.querySelector('span').style.width = S.pg[1] + '%'; } };
+      const w = await ocrW(), res = await w.recognize(c); S.r = scParse(res.data, c.width, c.height, url, sample); trEv('view', 'scan:price-' + S.r.rows.length); }
+    catch (e) { S.err = 'Reading did not work this time. Try again with a closer, brighter photo.'; }
+    S.busy = 0; PROG = null; render(); }
+  function camShot(){ const v = $('#sc-v'); if (!v || !v.videoWidth) { toast('The camera is still starting. Try again in a second.'); return; }
+    const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); try { navigator.vibrate && navigator.vibrate(20); } catch (e) {} readImg(c.toDataURL('image/jpeg', 0.9), false); }
+
+  const KCOL = {ok:['check', 'Fair'], low:['coin', 'Low'], warn:['warn', 'A bit high'], bad:['warn', 'Too high'], unk:['eye', 'Not in the index']};
+  function scResHTML(r){ const n = k => r.rows.filter(x => x.k === k || (k === 'ok' && x.k === 'low')).length;
+    const box = x => x.b ? `<b class="k-${x.k}" style="left:${(x.b.x0 / r.W * 100).toFixed(2)}%;top:${(x.b.y0 / r.H * 100).toFixed(2)}%;width:${((x.b.x1 - x.b.x0) / r.W * 100).toFixed(2)}%;height:${((x.b.y1 - x.b.y0) / r.H * 100).toFixed(2)}%"></b>` : '';
+    if (!r.rows.length) return `<div class="sc-res"><div class="sc-ph"><img src="${r.url}" alt="Your photo"></div><div class="empty" style="margin-top:12px"><b>No prices found</b>Get closer so the numbers fill the frame, and tilt the menu away from the light.</div>
+      <button class="btn block" style="margin-top:12px" data-a="scagain">${ic('scan')}Scan again</button>${r.raw ? `<details class="sc-raw"><summary>What the camera read</summary><pre>${esc(r.raw)}</pre></details>` : ''}</div>`;
+    return `<div class="sc-res two"><div class="sc-ph"><img src="${r.url}" alt="Your photo with each price marked">${r.rows.map(box).join('')}</div><div class="sc-side">
+     <div class="sc-sum"><span class="ok"><b>${n('ok')}</b>fair</span><span class="warn"><b>${n('warn')}</b>a bit high</span><span class="bad"><b>${n('bad')}</b>too high</span><span class="unk"><b>${n('unk')}</b>not checked</span></div>
+     ${r.thou ? '<p class="note">The numbers look like thousands of đồng, so 55 is read as 55,000 ₫.</p>' : ''}
+     <div class="sec sc-rows">${r.rows.map(x => `<div class="sc-row k-${x.k}"><i>${ic(KCOL[x.k][0])}</i><span><b>${esc(x.n)}</b><small>${vnd(x.v)} · ${usd(x.v)}${x.it ? ' · buddies paid ' + fpRange(x.it) : ''}</small></span><em>${x.V ? esc(x.k === 'ok' ? 'Fair' : x.V.t) : 'Not checked'}</em></div>`).join('')}</div>
+     <div class="row2" style="margin-top:12px"><button class="btn o" data-a="scask">Ask Minh about it</button><button class="btn l" data-a="screp">Report prices</button></div>
+     <button class="btn l block" style="margin-top:8px" data-a="scagain">${ic('scan')}Scan another</button>
+     <details class="sc-raw"><summary>What the camera read</summary><pre>${esc(r.raw)}</pre></details>
+     <p class="note">${r.sample ? 'Sample menu photo made for this demo; the reading is real. ' : ''}Read on this phone. The photo is not uploaded. Prices in US$ at ${USD.toLocaleString('en-US')} ₫ a dollar.</p></div></div>`; }
+  function qrResHTML(q){ const again = `<button class="btn l block" style="margin-top:10px" data-a="scagain">${ic('qr')}Scan another code</button>`;
+    if (q.k === 'tb') return `<div class="qr-card"><div class="qr-h"><i>${ic('link')}</i><span><small>Tubudd code</small><b>${esc(q.code)}</b></span></div><p class="qr-p">${/^HOST-/.test(q.code) ? 'From your host’s welcome card. It opens your stay and the buddy who meets you.' : /^(FRIEND|REF)-/.test(q.code) ? 'A friend’s code: 10% off a first buddy booking.' : 'Opens the right screen in this app.'}</p><button class="btn block" data-a="scopen" data-v="${esc(q.code)}">Open it</button>${again}</div>`;
+    if (q.k === 'pay') return `<div class="qr-card"><div class="qr-h"><i>${ic('bank')}</i><span><small>${esc(q.kind)}</small><b>${esc(q.bank || 'Payment code')}</b></span></div>
+      ${q.amt ? `<div class="qr-amt">${q.cur && q.cur !== '704' ? esc(String(q.amt)) : vnd(q.amt)}<small>${q.cur && q.cur !== '704' ? '' : '≈ ' + usd(q.amt)}</small></div>` : '<div class="qr-amt sm">No amount set<small>You type the amount in your banking app</small></div>'}
+      <dl class="qr-f">${q.name ? `<dt>Name</dt><dd>${esc(q.name)}</dd>` : ''}${q.acct ? `<dt>${q.card ? 'Card' : 'Account'}</dt><dd>${esc(q.acct)}</dd>` : ''}${q.note ? `<dt>Note</dt><dd>${esc(q.note)}</dd>` : ''}${q.city ? `<dt>City</dt><dd>${esc(q.city)}</dd>` : ''}</dl>
+      <p class="${q.ok ? 'qr-ok' : 'qr-bad'}">${ic(q.ok ? 'check' : 'warn')}${q.ok ? 'The code is complete.' : 'The code’s check digits do not match. Ask for a fresh code.'}</p>
+      <p class="qr-p">Pay in your own banking app and check the name it shows before you confirm. Tubudd never takes payments through a QR code.</p>${again}</div>`;
+    if (q.k === 'wifi') return `<div class="qr-card"><div class="qr-h"><i>${ic('wifi')}</i><span><small>Wi-Fi network</small><b>${esc(q.ssid || 'Hidden network')}</b></span></div>
+      <dl class="qr-f"><dt>Password</dt><dd class="qr-pw">${q.pw ? esc(q.pw) : 'None'}</dd><dt>Security</dt><dd>${esc(q.sec || 'Open')}</dd></dl>
+      ${q.pw ? `<button class="btn block" data-a="scopy" data-v="${esc(q.pw)}">Copy the password</button>` : ''}<p class="qr-p">Open Wi-Fi settings, pick the network and paste the password.</p>${again}</div>`;
+    if (q.k === 'url') { const v = q.sv, bad = v && !['ok', 'gov'].includes(v.k);
+      return `<div class="qr-card"><div class="qr-h"><i>${ic('link')}</i><span><small>Web link</small><b>${esc(q.host)}</b></span></div><p class="qr-u">${esc(q.raw)}</p>
+      ${v ? `<p class="${bad ? 'qr-bad' : 'qr-ok'}">${ic(bad ? 'warn' : 'check')}${bad ? 'This is not the government e-visa site. The only official one is evisa.gov.vn.' : 'This is an official Vietnamese government site.'}</p>` : ''}
+      ${!q.https ? `<p class="qr-bad">${ic('warn')}Not a secure link. Do not type passwords or card numbers there.</p>` : ''}
+      ${q.https && !bad ? `<a class="btn block" href="${esc(q.raw)}" target="_blank" rel="noopener">Open the link</a>` : `<button class="btn l block" data-a="scopy" data-v="${esc(q.raw)}">Copy the link</button>`}${again}</div>`; }
+    return `<div class="qr-card"><div class="qr-h"><i>${ic('qr')}</i><span><small>Text</small><b>What the code says</b></span></div><p class="qr-u">${esc(q.raw)}</p><button class="btn l block" data-a="scopy" data-v="${esc(q.raw)}">Copy</button>${again}</div>`; }
+  function vScan(){ const S = SC(), qr = S.m === 'qr';
+    const seg = `<div class="seg sc-seg"><button data-a="scmode" data-v="price" aria-pressed="${!qr}">${ic('coin')}Prices and menus</button><button data-a="scmode" data-v="qr" aria-pressed="${qr}">${ic('qr')}QR codes</button></div>`;
+    const pick = `<label class="sc-pick" for="sc-file">${ic('img')}<span>Photo</span></label><input type="file" id="sc-file" accept="image/*" tabindex="-1" aria-label="Choose a photo">`;
+    if (!RTWEB) return top('Scan') + `<div class="body sc-body">${seg}
+      <div class="sc-phone"><div class="qrb">${qrSVG(NET + 'app/#scan') || ''}</div><div><b>Open the scanner on your phone</b><p>The camera works in the website version. Scan this code with your phone camera, then point it at ${qr ? 'a QR code' : 'a menu or price list'}.</p></div></div>
+      ${qr ? `<div class="sc-ctl one">${pick}</div><p class="note">You can also choose a photo of a QR code here.</p>${S.q ? qrResHTML(S.q) : ''}` : `<div class="sc-how">${[['cam', 'Point', 'Fit the prices in the frame'], ['scan', 'Read', 'The phone reads every line'], ['check', 'Check', 'Each price gets a mark']].map(([i, b, t]) => `<div><i>${ic(i)}</i><b>${b}</b><small>${t}</small></div>`).join('')}</div>`}</div>`;
+    const res = qr ? (S.q ? qrResHTML(S.q) : '') : (S.r && !S.busy ? scResHTML(S.r) : '');
+    const showCam = !res;
+    const cam = S.busy ? `<img class="sc-shotimg" src="${S.shot}" alt=""><div class="sc-busy"><i class="sc-line"></i><div class="sc-pg" id="sc-pg"><b>${esc(S.pg[0])}</b><i><span style="width:${S.pg[1]}%"></span></i></div></div>`
+      : CAM.st ? `<video id="sc-v" playsinline muted autoplay></video><div class="sc-fr"><i></i><i></i><i></i><i></i></div><span class="sc-hint">${qr ? 'Hold the code inside the frame' : 'Fit the prices in the frame, then tap the button'}</span>`
+      : `<div class="sc-off">${ic(qr ? 'qr' : 'cam')}<b>${qr ? 'Point at a QR code' : 'Point at a menu or price list'}</b><small>${qr ? 'Bank codes, Wi-Fi, links and Tubudd codes are read on this phone.' : 'Every price gets a fair or too-high mark from this month’s buddy checks.'}</small><button class="btn" data-a="sccam" ${S.opening ? 'disabled' : ''}>${S.opening ? 'Opening the camera…' : 'Turn on the camera'}</button></div>`;
+    return top('Scan') + `<div class="body sc-body">${seg}
+      ${S.err ? `<p class="sc-err" role="alert">${ic('warn')}${esc(S.err)}</p>` : ''}
+      <div class="sc-grid">${showCam || S.busy ? `<div><div class="sc-cam${CAM.st ? ' on' : ''}${qr ? ' qr' : ''}">${cam}</div>
+        <div class="sc-ctl">${pick}${qr ? '<span></span>' : `<button class="sc-shot" data-a="scshot" aria-label="Read the prices" ${CAM.st && !S.busy ? '' : 'disabled'}><i></i></button>`}${qr ? '<span></span>' : `<button class="sc-pick" data-a="scsample">${ic('doc')}<span>Sample</span></button>`}</div></div>` : ''}
+      ${res ? `<div>${res}</div>` : ''}</div>
+      ${!res && !S.busy ? `<p class="note">${qr ? 'Nothing is sent anywhere until you open or copy what the code says.' : 'The photo stays on this phone. Only what you send to a buddy leaves it.'}</p>` : ''}</div>`; }
+
+  /* ---------- add the live parts to the screens that need them ---------- */
+  const wrapP = (k, f) => { const o = PUSH[k]; if (typeof o === 'function') PUSH[k] = function(){ return f(o.apply(this, arguments), arguments[0]); }; };
+  const before = (h, needle, add) => { const i = h.lastIndexOf(needle); return i < 0 ? h : h.slice(0, i) + add + h.slice(i); };
+  { const H0 = ROOT.home; ROOT.home = function(){ return H0.apply(this, arguments).replace('<span>Search checked answers</span>', '<span>Search answers</span>').replace('<button class="w-fb" data-a="book"', `<button class="w-cam" data-a="nav" data-v="scan" aria-label="Scan a menu, a price list or a QR code">${ic('scan')}</button><button class="w-fb" data-a="book"`); }; }
+  wrapP('price', h => h.replace('<p class="ln-lead">Tap anything you are about to pay for.</p>', `<button class="sc-entry" data-a="nav" data-v="scan">${ic('scan')}<span><b>Scan a menu or price list</b><small>Point the camera and every price gets a mark</small></span>${ic('chev')}</button><p class="ln-lead">Or tap anything you are about to pay for.</p>`));
+  /* phrase cards: a speaker on every phrase, and the address opens in Maps */
+  const phText = k => { if (k === 'addr') return 'Cho tôi đến địa chỉ này: ' + HOSTD.addr; const [g, i] = String(k).split(':'); return ((PHR[g] || [])[+i] || [])[0] || ''; };
+  wrapP('phrases', h => { h = h.replace(/<button class="phs" data-a="phsave" data-v="([^"]+)"/g, (m, k) => `<button class="phs rt-sp" data-a="rtsay" data-v="${k}" aria-label="Play it in Vietnamese">${ic('vol')}</button>` + m);
+    if (UI.phs) h += `<div class="rt-ov"><button data-a="rtsay" data-v="${esc(UI.phs)}">${ic('vol')}Play it</button>${UI.phs === 'addr' ? aMap(gDir(HOSTD.addr), 'Open in Maps', '') : ''}</div>`;
+    return h; });
+  /* doctor card: read it aloud, send it, find the nearest hospital */
+  wrapP('medprep', h => { const p = UI.rtpos, far = p && kmTo(p, HN) > 60;
+    if (p) h = h.replace(/data-a="mdhosp" data-v="(\w+)" aria-pressed="(true|false)">([^<]*)<\/button>/g, (m, id, pr, nm) => HOSP[id] ? `data-a="mdhosp" data-v="${id}" aria-pressed="${pr}">${nm}${far ? '' : `<small class="rt-km">${kmf(kmTo(p, {la:HOSP[id][2], ln:HOSP[id][3]}))}</small>`}</button>` : m);
+    h = h.replace('<p class="note">Your doctor card stays on this phone.', `<div class="rt-near"><button class="btn sm l" data-a="rthosp">${ic('loc')}${p ? 'Update my location' : 'Nearest to me'}</button>${p ? `<span>${far ? 'You are about ' + kmf(kmTo(p, HN)) + ' from Hà Nội. Distances show once you are in the city.' : 'Straight-line distance from you.'}</span>` : '<span>Sorts the hospitals by distance from where you are.</span>'}</div><p class="note">Your doctor card stays on this phone.`);
+    if (UI.mfs) h += `<div class="rt-ov"><button data-a="rtsay" data-v="dc">${ic('vol')}Read it aloud</button><button data-a="rtshdc">${ic('share')}Send</button></div>`;
+    return h; });
+  wrapP('medday', h => { const k = hospNow(), x = HOSP[k];
+    return h.replace('<button class="btn sm l" data-a="mddir">Directions</button>', aMap(gDir(x[0] + ', ' + x[1]), 'Directions') + calBtn('med', 'Calendar')).replace('<div class="row2"><a', '<div class="row3"><a').replace(/<div class="row2">(<button class="btn sm" data-a="(?:openchat|mdbook)"[^>]*>[^<]*<\/button><a class="btn sm l")/, '<div class="row3">$1'); });
+  /* fast track: a real share, and the landing in your calendar */
+  wrapP('fast', h => h.replace(/(<button class="btn l block" style="margin-top:12px" data-a="ftshare">[\s\S]*?<\/button>)/, `<div class="row2" style="margin-top:12px"><button class="btn l" data-a="ftshare">${ic('share')}Share status</button>${calBtn('fast', 'Calendar')}</div>`));
+  /* business day: every meeting in your calendar, and the day’s route in Maps */
+  const PLN = {kn:'Keangnam Landmark 72, Hà Nội', lotte:'Lotte Center Hanoi', cap:'Capital Place Hanoi', tl:'Thang Long Industrial Park, Đông Anh, Hà Nội', vh:'Vinhomes Ocean Park, Gia Lâm, Hà Nội'};
+  const bzDay = () => { const Z = P.bz || {}; return (Z.items || []).slice().sort((a, b) => a.t < b.t ? -1 : 1); };
+  wrapP('bizb', h => { const it = bzDay(), st = it.filter(x => PLN[x.p]);
+    if (!it.length) return h;
+    const rt = st.length ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(PLN[st[st.length - 1].p]) + (st.length > 1 ? '&waypoints=' + st.slice(0, -1).map(x => encodeURIComponent(PLN[x.p])).join('%7C') : '') + '&travelmode=driving' : '';
+    return h.replace('<div class="row2" style="margin-top:10px"><button class="btn l" data-a="bzsheet" data-v="add">', `<div class="row2" style="margin-top:10px">${calBtn('biz', 'Add the day')}${rt ? aMap(rt, 'Route in Maps') : ''}</div><div class="row2" style="margin-top:8px"><button class="btn l" data-a="bzsheet" data-v="add">`); });
+  /* Visa Clock: a reminder on the likely approval day */
+  wrapP('visa', h => { const V = visaState(); if (!V || V.k === 'done') return h;
+    return before(h, '<p class="note"', `<div class="rt-cal"><span><b>Remind me on ${esc(dlab(V.due))}</b><small>The likely approval day. Check the status on evisa.gov.vn then.</small></span>${calBtn('visa', 'Add')}</div>`); });
+  /* arrival day: send the buddy your exact spot */
+  wrapP('arrival', h => { const r = typeof arrivalReq === 'function' ? arrivalReq() : null; if (!r) return h;
+    return before(h, '<p class="ln-sos">', `<button class="sc-entry loc" data-a="rtloc" data-v="${esc(r.ref)}">${ic('loc')}<span><b>Send ${esc(bn(r.bud))} my exact spot</b><small>One message with a map link, only when you tap</small></span>${ic('chev')}</button>`); });
+  /* trip card: the phone’s own share sheet */
+  wrapP('card', h => h.replace(/<button class="btn" data-a="refcopy" data-v="([^"]*)">Copy share link<\/button>/, `<button class="btn" data-a="rtshcard" data-v="$1">${ic('share')}Share the card</button>`));
+  /* chats: send your location from any chat; map links open Maps */
+  wrapP('chat', (h, p) => { const r = p && D.reqs[p.ref]; if (!r) return h;
+    h = h.replace('<form class="cin" id="cinf"><input id="cin"', `<form class="cin rt3" id="cinf"><button type="button" class="cin-loc" data-a="rtloc" data-v="${esc(r.ref)}" aria-label="Send my location">${ic('loc')}</button><input id="cin"`);
+    return h.replace(/https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=(-?[\d.]+)%2C(-?[\d.]+)/g, (m, a, b) => `<a class="rt-mlink" href="https://www.google.com/maps/search/?api=1&amp;query=${a}%2C${b}" target="_blank" rel="noopener">Open in Maps</a>`); });
+  { const C0 = chatInner; chatInner = function(){ return C0.apply(this, arguments).replace(/https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=(-?[\d.]+)%2C(-?[\d.]+)/g, (m, a, b) => `<a class="rt-mlink" href="https://www.google.com/maps/search/?api=1&amp;query=${a}%2C${b}" target="_blank" rel="noopener">Open in Maps</a>`); }; }
+  /* the sidebar on a laptop */
+  { const G0 = drawGuide; drawGuide = function(){ G0.apply(this, arguments); const g = $('#gl'); if (!g || g.querySelector('[data-v="scan"]')) return; const b = g.querySelector('[data-v="book"]');
+      const html = `<button data-a="nav" data-v="scan" aria-current="${curV() === 'scan'}"><i>${ic('scan')}</i><span><b>Scan</b><small>Menus, price lists and QR codes, read by the camera</small></span></button>`;
+      if (b) b.insertAdjacentHTML('afterend', html); else g.insertAdjacentHTML('beforeend', html); }; }
+  { const R0 = render; render = function(){ const out = R0.apply(this, arguments); try { rtAfter(); } catch (e) {} return out; }; }
+
+  /* ---------- actions ---------- */
+  const toChat = (ref, t) => { sendMsg(ref, t); openChat(ref); };
+  Object.assign(A, {
+    scmode: v => { const S = SC(); S.m = v === 'qr' ? 'qr' : 'price'; S.q = null; S.err = ''; if (S.m === 'qr' && S.r) S.r = null; render(); },
+    sccam: () => camStart(),
+    scshot: () => camShot(),
+    scsample: () => readImg('img/sample-menu.jpg', true),
+    scagain: () => { const S = SC(), back = S.wasCam || S.cam; S.r = null; S.q = null; S.err = ''; render(); if (back && RTWEB) camStart(); },
+    scopen: v => { const c = String(v || '').replace(/[^A-Za-z0-9-]/g, ''); if (!c) return; camStop(); UI.scn = null; history.replaceState(null, '', '#src-' + c); route(readHash()); },
+    scopy: v => { try { navigator.clipboard.writeText(String(v || '')).then(() => toast('Copied.'), () => toast('Press and hold to copy it.')); } catch (e) { toast('Press and hold to copy it.'); } },
+    scask: () => { const r = SC().r; if (!r) return; const flag = r.rows.filter(x => ['warn', 'bad'].includes(x.k)), unk = r.rows.filter(x => x.k === 'unk');
+      const txt = 'I scanned a menu. ' + (flag.length ? 'These look high: ' + flag.map(x => `${x.n} ${vnd(x.v)}`).join(', ') + '. ' : 'Nothing looks high. ') + (unk.length ? 'Not in the index: ' + unk.slice(0, 4).map(x => `${x.n} ${vnd(x.v)}`).join(', ') + '. ' : '') + 'Is this a fair place to eat?';
+      const q = newReq('LOCAL', 'SCAN', 'Menu check', txt, 'minh', {n:r.rows.length}); simReply(q.ref, flag.length ? `${flag[0].n} at ${vnd(flag[0].v)} is above what we paid this month. Ask if it comes with extras, or I can send you two places nearby at the usual price. (Simulated reply.)` : 'Those prices are in line with what we paid this month. Enjoy it! (Simulated reply.)', 2400); openChat(q.ref); },
+    screp: () => { const r = SC().r; if (!r) return; const its = r.rows.filter(x => x.it); if (!its.length) { toast('None of these prices are in the index yet, so there is nothing to report.'); return; }
+      const fp = FP(); fp.rep = fp.rep.concat(its.map(x => ({item:x.it.id, v:x.v, where:'menu scan', at:Date.now()}))).slice(-30); savePriv(); toast(its.length + (its.length === 1 ? ' price' : ' prices') + ' reported. A buddy checks them in the next round.'); },
+    rtsay: v => { if (v === 'dc') { const L = typeof dcLines === 'function' ? dcLines()[0] : []; say(L.map(x => x[0]).join(' ')); return; } const t = phText(v); if (t) say(t); },
+    rtshdc: () => { const L = typeof dcLines === 'function' ? dcLines()[0] : []; shareIt({title:'Doctor card', text:L.map(x => x[0]).join('\n') + '\n\n' + L.map(x => x[1]).join('\n')}); },
+    rtshcard: v => shareIt({title:'Our trip with Tubudd', text:'A friend’s code for 10% off a first buddy booking in Việt Nam: ' + friendCode(), url:v}),
+    ftshare: () => { const f = P.ft || {}, b = typeof ftBud === 'function' ? ftBud() : 'lan', arr = dpar(P.arrive) || addD(today(), 7);
+      shareIt({title:'My arrival in Hà Nội', text:`I land at Nội Bài${f.fl ? ' on ' + f.fl : ''}${f.t ? ' at ' + f.t : ''} on ${dlab(arr)}. ${bn(b)} from Tubudd meets me at Exit B.`}); },
+    rtcal: v => { const arr = P.arrive || dstr(addD(today(), 7));
+      if (v === 'visa') { const V = visaState(); if (V) icsFile('evisa-check', [{day:dstr(V.due), t:'Check my Vietnam e-visa (likely approval day)', d:'Likely between ' + dlab(V.lo) + ' and ' + dlab(V.hi) + '. Check the status only on https://evisa.gov.vn.'}]); }
+      else if (v === 'fast') { const f = P.ft || {}, t = f.t || '21:40', s = hnAt(arr, t), b = typeof ftBud === 'function' ? ftBud() : 'lan'; icsFile('arrival-noi-bai', [{s, e:new Date(s.getTime() + 90 * 6e4), t:'Land at Nội Bài' + (f.fl ? ' · ' + f.fl : ''), loc:'Noi Bai International Airport, Terminal 2', d:bn(b) + ' from Tubudd meets you at Exit B.', al:60}]); }
+      else if (v === 'biz') { const Z = P.bz || {}, day = Z.day || arr; icsFile('meetings-' + day, bzDay().map(x => { const s = hnAt(day, x.t); return {s, e:new Date(s.getTime() + (x.len || 60) * 6e4), t:(x.w || 'Meeting') + (x.int ? ' · interpreter' : ''), loc:PLN[x.p] || 'Hà Nội', d:x.int ? 'Your Tubudd business buddy interprets this meeting.' : ''}; })); }
+      else if (v === 'med') { const x = HOSP[hospNow()], d = dstr(addD(today(), 1)), s = hnAt(d, '08:15'); icsFile('hospital-visit', [{s, e:new Date(s.getTime() + 120 * 6e4), t:'Hospital visit with Hà (Tubudd)', loc:x[0] + ', ' + x[1], d:'Meet Hà at the front entrance. Bring your passport and insurance card.', al:45}]); } },
+    rtloc: v => { const r = D.reqs[v]; if (!r) return; toast('Finding you…'); where((q, why) => { if (!q) { toast(whyOff(why)); return; } const far = kmTo(q, HN) > 60;
+      toChat(r.ref, `My location now${q.acc ? ', within about ' + q.acc + ' m' : ''}${far ? ' (about ' + kmf(kmTo(q, HN)) + ' from Hà Nội)' : ''}: ${gAt(q)}`); }); },
+    rthosp: () => { toast('Finding you…'); where((q, why) => { if (!q) { toast(whyOff(why)); return; }
+      if (kmTo(q, HN) <= 60) { const best = Object.entries(HOSP).sort((a, b) => kmTo(q, {la:a[1][2], ln:a[1][3]}) - kmTo(q, {la:b[1][2], ln:b[1][3]}))[0]; A.mdhosp(best[0]); toast('Nearest: ' + best[1][0] + ', ' + kmf(kmTo(q, {la:best[1][2], ln:best[1][3]})) + ' away.'); }
+      else render(); }); }
+  });
+  document.addEventListener('change', e => { const t = e.target; if (t.id !== 'sc-file' || !t.files || !t.files[0]) return; const f = t.files[0], rd = new FileReader();
+    rd.onload = () => { if (SC().m === 'qr') qrFromImg(rd.result); else if (RTWEB) readImg(rd.result, false); }; rd.readAsDataURL(f); t.value = ''; });
+  Object.assign(PUSH, {scan:vScan});
+  ROUTES.push('scan');
+}
 
 fit(); setBanner();
 route(readHash());
@@ -4715,29 +5694,4 @@ const cuse = n => (window.claude && typeof window.claude.use === 'function') ? P
 }
 </script>
 
-<style>
-#inst{position:absolute;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:45;display:grid;grid-template-columns:44px minmax(0,1fr) auto 36px;gap:10px;align-items:center;background:#015D47;color:#fff;border-radius:24px;padding:10px 8px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 13px/1.35 Montserrat,system-ui,sans-serif}
-#inst img{width:44px;height:44px;border-radius:12px}
-#inst b{display:block;font-size:14px;font-weight:800}
-#inst .go{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:#E0F354;color:#015D47;font:800 13px Montserrat,system-ui,sans-serif}
-#inst .x{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1}
-#inst .how{grid-column:1/-1;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px;font-weight:600}
-@media(min-width:960px){#inst{display:none!important}}
-</style>
-<div id="inst" hidden role="dialog" aria-label="Add Tubudd to your home screen"><img src="../icons/icon-192.png" alt=""><span><b>Add Tubudd to your home screen</b>Full screen, like an app</span><button class="go" type="button" id="inst-go">Install</button><button class="x" type="button" id="inst-x" aria-label="Close">×</button><div class="how" id="inst-how" hidden></div></div>
-<script>
-(() => { const el = document.getElementById('inst'), how = document.getElementById('inst-how'), go = document.getElementById('inst-go'); let ask = null;
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; let off = false; try { off = localStorage.getItem('tb-inst-off') === '1'; } catch(e){}
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const phone = matchMedia('(max-width: 959px)').matches;
-  const show = () => { if (!standalone && !off && phone) { document.querySelector('.phone').appendChild(el); el.hidden = false; } };
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; show(); });
-  if (ios) setTimeout(show, 2500);
-  go.onclick = async () => { if (ask) { ask.prompt(); const r = await ask.userChoice.catch(() => null); ask = null; if (r && r.outcome === 'accepted') el.hidden = true; return; }
-    how.hidden = false; how.textContent = ios ? 'In Safari, tap the Share button, then “Add to Home Screen”.' : 'Open your browser menu, then choose “Install app” or “Add to Home screen”.'; };
-  document.getElementById('inst-x').onclick = () => { el.hidden = true; try { localStorage.setItem('tb-inst-off', '1'); } catch(e){} };
-  addEventListener('appinstalled', () => { el.hidden = true; });
-})();
-</script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js', {scope:'../'}).catch(() => {}));</script>
 </body></html>
