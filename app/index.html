@@ -1453,6 +1453,15 @@ textarea.in{min-height:86px;resize:vertical}
     .sc-res.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
     .sc-res.two .sc-ph{position:sticky;top:0}.sc-res.two .sc-sum{margin-top:0}
   }
+
+  .sc-row{cursor:pointer;border-radius:12px}
+  .sc-row:hover,.sc-row.open{background:rgba(255,255,255,.65)}
+  .sc-row small.sc-blur{color:#B26500;font-weight:700}
+  .sc-tip{margin:10px 0 0;font-size:12.5px;color:var(--mut)}
+  .sc-edit{margin:2px 0 10px;padding:12px 14px 14px;border-radius:18px;background:#fff;box-shadow:var(--wsh)}
+  .sc-edit .lab:first-child{margin-top:0}
+  .sc-edit .row2 > span{display:block;min-width:0}
+  .sc-edit select.in{appearance:auto;-webkit-appearance:auto}
 </style>
 
 <div class="stage">
@@ -5487,58 +5496,210 @@ Object.assign(A, {
       const r = jsQR(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height, {inversionAttempts:'attemptBoth'}); if (!r || !r.data) { toast('No QR code found in that photo. Try a closer, sharper one.'); return; } qrGot(r.data); }
     catch (e) { toast('That photo could not be opened. Try another.'); } }
 
-  /* ---- menus and price lists: the phone reads the text, then each price is checked against the Fair Price Index ---- */
+  /* ---- menus and price lists: straighten the photo, read every word, pair each dish with its price, then check it ---- */
+  /* SCANCORE: reads menu words from the OCR result and pairs each dish with its price.
+     Shared by the app (pasted into live_v18.js) and the Node tests. */
+  function makeScanCore(fold){
+    /* usual prices. fpi = linked to a Fair Price Index row (buddy-checked);
+       src = a public price guide; est = a demo estimate, not yet checked by a buddy */
+    const CATS = [
+     ['egg', 'Egg coffee', 0, 0, 'fpi', ['ca phe trung', 'cafe trung', 'egg coffee']],
+     ['cfden', 'Black iced coffee', 15000, 25000, 'src', ['ca phe den', 'cafe den', 'cf den', 'den da', 'black coffee']],
+     ['cafe', 'Iced milk coffee', 0, 0, 'fpi', ['ca phe sua', 'cafe sua', 'cf sua', 'bac xiu', 'nau da', 'ca phe nau', 'milk coffee', 'ca phe', 'cafe', 'coffee']],
+     ['phocuon', 'Phở cuốn', 40000, 60000, 'src', ['pho cuon']],
+     ['pho', 'Bowl of phở', 0, 0, 'fpi', ['pho bo', 'pho ga', 'pho']],
+     ['bunbo', 'Bún bò', 40000, 60000, 'src', ['bun bo']],
+     ['buncha', 'Bún chả', 0, 0, 'fpi', ['bun cha']],
+     ['bundau', 'Bún đậu mắm tôm', 35000, 55000, 'src', ['bun dau']],
+     ['banhcuon', 'Bánh cuốn', 25000, 50000, 'src', ['banh cuon']],
+     ['banhmi', 'Bánh mì', 0, 0, 'fpi', ['banh mi', 'banhmi']],
+     ['nemran', 'Nem rán, one plate', 30000, 50000, 'src', ['nem ran', 'cha gio', 'spring roll']],
+     ['chaca', 'Chả cá', 80000, 150000, 'src', ['cha ca']],
+     ['xoi', 'Xôi', 15000, 25000, 'src', ['xoi']],
+     ['nuocmia', 'Sugarcane juice', 10000, 20000, 'src', ['nuoc mia', 'sugarcane']],
+     ['dua', 'Fresh coconut', 15000, 35000, 'src', ['dua tuoi', 'nuoc dua', 'coconut']],
+     ['trasua', 'Milk tea', 15000, 60000, 'src', ['tra sua', 'milk tea', 'tran chau']],
+     ['trachanh', 'Lime tea', 15000, 30000, 'est', ['tra chanh', 'lime tea']],
+     ['trada', 'Iced tea', 2000, 5000, 'src', ['tra da', 'iced tea']],
+     ['chanh', 'Lime juice or lemonade', 15000, 30000, 'est', ['nuoc chanh', 'chanh day', 'chanh muoi', 'lemonade']],
+     ['sinhto', 'Smoothie', 25000, 45000, 'est', ['sinh to', 'smoothie']],
+     ['nuocep', 'Fresh juice', 20000, 40000, 'est', ['nuoc ep', 'nuoc cam', 'cam vat', 'juice']],
+     ['kem', 'Ice cream', 15000, 50000, 'est', ['kem', 'ice cream']],
+     ['che', 'Chè', 10000, 20000, 'src', ['che', 'tao pho']],
+     ['flan', 'Flan', 10000, 25000, 'est', ['banh flan', 'caramen', 'flan']],
+     ['garan', 'Fried chicken, one portion', 25000, 60000, 'est', ['ga ran', 'ga chien', 'canh ga', 'dui ga', 'ga gion', 'ran chien', 'tam bot', 'fried chicken', 'garan']],
+     ['khoai', 'French fries', 20000, 40000, 'est', ['khoai tay', 'khoai chien', 'french fries', 'fries']],
+     ['com', 'Rice plate or fried rice', 35000, 60000, 'est', ['com rang', 'com chien', 'com tam', 'com ga', 'com suon', 'com bo', 'com']],
+     ['mixao', 'Fried noodles', 35000, 60000, 'est', ['mi xao', 'mien xao', 'pho xao', 'my xao']],
+     ['ngot', 'Soft drink', 10000, 20000, 'est', ['coca', 'pepsi', '7up', 'sprite', 'nuoc ngot', 'sting', 'bo huc']],
+     ['suoi', 'Bottled water', 5000, 15000, 'est', ['nuoc suoi', 'nuoc loc', 'lavie', 'aquafina', 'water']],
+     ['bia', 'Glass of bia hơi', 0, 0, 'fpi', ['bia hoi', 'draught', 'draft beer']],
+     ['beer', 'Bottle or can of beer', 15000, 35000, 'est', ['bia', 'beer', 'tiger', 'heineken', 'saigon', 'hanoi beer']],
+     ['sim', 'Tourist SIM', 0, 0, 'fpi', ['sim']],
+     ['bike', 'Motorbike ride, 3 km', 0, 0, 'fpi', ['xe om', 'grab bike', 'motorbike']],
+     ['cyclo', 'Cyclo, about an hour', 0, 0, 'fpi', ['xich lo', 'cyclo']],
+     ['car5', 'Car ride, 5 km', 0, 0, 'fpi', ['taxi', 'grab car']]];
+    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    CATS.forEach(c => { c.res = c[5].map(k => new RegExp('(^|[^a-z0-9])' + esc(k) + '($|[^a-z0-9])')); c.ns = c[5].filter(k => k.replace(/ /g, '').length >= 5).map(k => k.replace(/ /g, '')); });
+    /* OCR often reads 6 for G, 0 for o and so on inside words: fix that only for matching */
+    const mfold = n => fold(n).replace(/[^a-z0-9 ]+/g, ' ').replace(/\b([0-9]*[a-z][a-z0-9]*)\b/g, w => w.replace(/6/g, 'g').replace(/0/g, 'o').replace(/1/g, 'l').replace(/5/g, 's')).replace(/\s+/g, ' ').trim();
+    function matchCat(name){ const f = mfold(name), ns = f.replace(/ /g, '');
+      for (const c of CATS) if (c.res.some(r => r.test(f))) return c;
+      for (const c of CATS) if (c.ns.some(k => ns.includes(k))) return c;
+      /* one wrong letter is common (Nước en for Nước ép): allow it for words of six letters or more */
+      const near = (k) => { if (k.length < 6 || ns.length < k.length - 1) return false; for (let i = 0; i + k.length - 1 <= ns.length; i++) { for (const L of [k.length, k.length - 1, k.length + 1]) { const sub = ns.slice(i, i + L); if (sub.length >= k.length - 1 && lev1(sub, k)) return true; } } return false; };
+      for (const c of CATS) if (c.ns.some(near)) return c;
+      return null; }
+    function lev1(a, b){ if (Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, e = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } } return e + (a.length - i) + (b.length - j) <= 1; }
+
+    /* ---- price tokens, with the usual OCR slips: 4UK = 40K, 3nK = 30K, 2U« = 20K ---- */
+    const ZL = /^[0OoUuDQnC]+$/;
+    function tokPrice(t0, kMajor){ let t = String(t0 || '').trim().replace(/\/.*$/, '').replace(/^[^0-9]+/, '').replace(/[“”"'`’‘,.:;!)\]]+$/, ''); let m;
+      if (!t || !/^[0-9]/.test(t)) return null;
+      if ((m = t.match(/^(\d{1,3}(?:[.,]\d{3})+)\s*(?:đ|d|₫|vnd|vnđ)?$/i))) return {v:+m[1].replace(/\D/g, ''), sure:1};
+      if ((m = t.match(/^(\d{1,4})(?:[.,](5))?\s*[kK]$/))) return {v:(+m[1] + (m[2] ? 0.5 : 0)) * 1000, sure:1};
+      if ((m = t.match(/^(\d{4,7})\s*(?:đ|d|₫|vnd|vnđ)?$/i)) && +m[1] % 500 === 0) return {v:+m[1], sure:1};
+      if ((m = t.match(/^([1-9]\d?)([0OoUuDQnC]{1,3})([kK«])$/))) { const z = /^[0Oo]+$/.test(m[2]) ? m[2].length : 1; return {v:+(m[1] + '0'.repeat(z)) * 1000, sure:1, fixed:1}; }
+      if (kMajor && (m = t.match(/^([1-9]\d?)([0OoUuDQnC]{0,2})[1Il|]$/))) { const z = !m[2] ? 0 : /^[0Oo]+$/.test(m[2]) ? m[2].length : 1; return {v:+(m[1] + '0'.repeat(z)) * 1000, sure:0, fixed:1}; }
+      if ((m = t.match(/^(\d{2,3})\s*(?:đ|d|₫)?$/))) return {v:+m[1] * 1000, sure:0, thou:1};
+      return null; }
+
+    /* ---- words: every word with its box and confidence ---- */
+    function wordsOf(data){ const out = []; let li = 0;
+      const take = (ws, l) => (ws || []).forEach(w => { const t = String(w.text || '').trim(); if (t) out.push({t, b:w.bbox, c:w.confidence == null ? 60 : w.confidence, l}); });
+      if (data.blocks && data.blocks.length) data.blocks.forEach(bk => (bk.paragraphs || []).forEach(pg => (pg.lines || []).forEach(l => take(l.words, li++))));
+      else if (data.lines && data.lines.length) data.lines.forEach(l => take(l.words, li++));
+      else take(data.words, 0);
+      return out; }
+    const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[s.length >> 1] : 0; };
+    const LETR = /[a-zà-ỹđ]/i;
+    const plaus = w => { const s = w.t.replace(/^[^0-9A-Za-zÀ-ỹĐđ]+|[^0-9A-Za-zÀ-ỹĐđ]+$/g, ''); const f = fold(s);
+      if (!s) return false; if (/^[a-z]+$/.test(f)) return f.length >= 2 || (w.c >= 85 && /^[aáàảãạ]$/i.test(s)) ; return /^\d{1,2}$/.test(s) && w.c >= 70; };
+    function cleanName(ws){ let a = ws.slice();
+      while (a.length && (!plaus(a[0]) || a[0].c < 45 || (a[0].t.length <= 2 && a[0].c < 70))) a.shift();
+      while (a.length && (!plaus(a[a.length - 1]) || a[a.length - 1].c < 45)) a.pop();
+      const n = a.map(w => w.t).join(' ').replace(/[.…·•_]{2,}.*$/, '').replace(/^[\s\d.)\-–•*·|]+/, '').replace(/[\s.…:·•_\-–—|]+$/, '').trim();
+      const L = (n.match(/[A-Za-zÀ-ỹĐđ]/g) || []).length;
+      if (L < 3 || L / Math.max(1, n.replace(/\s/g, '').length) < 0.6) return null;
+      const c = a.length ? a.reduce((s, w) => s + w.c, 0) / a.length : 0;
+      if (L <= 4 && c < 75) return null;
+      return {n, c, ws:a}; }
+    const ub = ws => ws.reduce((b, w) => ({x0:Math.min(b.x0, w.b.x0), y0:Math.min(b.y0, w.b.y0), x1:Math.max(b.x1, w.b.x1), y1:Math.max(b.y1, w.b.y1)}), {x0:1e9, y0:1e9, x1:-1e9, y1:-1e9});
+
+    function parse(data, W, H){ const ws = wordsOf(data); if (!ws.length) return {rows:[], thou:false};
+      const hs = ws.filter(w => LETR.test(w.t) || /\d/.test(w.t)).map(w => w.b.y1 - w.b.y0), h = Math.max(8, med(hs));
+      /* join "40" + "K" written apart */
+      for (let i = 0; i < ws.length - 1; i++) { const a = ws[i], b = ws[i + 1]; if (a.l === b.l && /^\d{1,3}$/.test(a.t) && /^[kK]$/.test(b.t) && b.b.x0 - a.b.x1 < h) { a.t += 'K'; a.b = ub([a, b]); a.c = Math.min(a.c, b.c); ws.splice(i + 1, 1); } }
+      const kMajor = ws.filter(w => /^\d{1,3}[kK]$/.test(w.t.replace(/[^0-9kK]/g, ''))).length >= 2;
+      ws.forEach(w => { w.p = tokPrice(w.t, kMajor); if (w.p && (w.p.v < 1000 || w.p.v > 5000000)) w.p = null; });
+      /* name segments: runs of text words in one line, broken by prices and wide gaps */
+      const segs = [], prices = [], direct = [];
+      const byLine = {}; ws.forEach(w => (byLine[w.l] = byLine[w.l] || []).push(w));
+      Object.values(byLine).forEach(L => { L.sort((a, b) => a.b.x0 - b.b.x0); let cur = [];
+        const flush = () => { if (cur.length) { const cn = cleanName(cur); if (cn) segs.push({...cn, b:ub(cn.ws), used:0}); } cur = []; };
+        L.forEach((w, i) => { const prev = L[i - 1];
+          if (w.p) { const cn = cur.length ? cleanName(cur) : null;
+            if (cn && w.b.x0 - cur[cur.length - 1].b.x1 < 4 * h) { direct.push({name:cn, p:w}); cur = []; } else { flush(); prices.push(w); } return; }
+          if (prev && !prev.p && w.b.x0 - prev.b.x1 > 1.6 * h) flush();
+          cur.push(w); });
+        flush(); });
+      /* pair loose prices with the name to their left on the same row, allowing for a tilted photo */
+      const yc = b => (b.y0 + b.y1) / 2;
+      const cands = p => segs.filter(s => !s.used && s.b.x1 <= p.b.x0 + 0.5 * h && p.b.x0 - s.b.x1 < 0.75 * W);
+      const slopes = [];
+      prices.forEach(p => { let best = null; cands(p).forEach(s => { const dy = yc(p.b) - yc(s.b); if (Math.abs(dy) < 1.5 * h && (!best || Math.abs(dy) < Math.abs(best.dy))) best = {dy, dx:p.b.x0 - s.b.x1 + (s.b.x1 - s.b.x0) / 2}; }); if (best && best.dx > 2 * h) slopes.push(best.dy / best.dx); });
+      const sl = slopes.length >= 3 ? med(slopes) : 0;
+      const pairs = [];
+      prices.forEach(p => cands(p).forEach(s => { const dx = p.b.x0 - s.b.x1, dy = yc(p.b) - yc(s.b) - sl * (dx + (s.b.x1 - s.b.x0) / 2); if (Math.abs(dy) < 0.65 * h) pairs.push({p, s, sc:Math.abs(dy) / h + dx / W}); }));
+      pairs.sort((a, b) => a.sc - b.sc);
+      const usedP = new Set(), rows = [];
+      direct.forEach(d => rows.push({n:d.name.n, c:d.name.c, v:d.p.p.v, sure:d.p.p.sure, fixed:!!d.p.p.fixed, thou:!!d.p.p.thou, b:ub(d.name.ws.concat([d.p]))}));
+      pairs.forEach(q => { if (usedP.has(q.p) || q.s.used) return; usedP.add(q.p); q.s.used = 1; rows.push({n:q.s.n, c:q.s.c, v:q.p.p.v, sure:q.p.p.sure, fixed:!!q.p.p.fixed, thou:!!q.p.p.thou, b:ub(q.s.ws.concat([q.p]))}); });
+      /* keep reading order: by column, then top to bottom */
+      rows.sort((a, b) => Math.abs(a.b.x0 - b.b.x0) > 3 * h ? a.b.x0 - b.b.x0 : a.b.y0 - b.b.y0);
+      const seen = new Set(), out = rows.filter(r => { const k = fold(r.n) + '|' + r.v; if (seen.has(k)) return false; seen.add(k); return true; });
+      const anyK = out.some(r => r.sure);
+      const fin = anyK ? out.filter(r => r.sure || r.fixed) : out;
+      return {rows:fin, thou:!anyK && fin.length > 0, h}; }
+
+    /* ---- the photo: dark text on a light menu reads best from the darkest channel, light text on a dark board from the brightest ---- */
+    function prep(img){ const d = img.data, n = d.length / 4; let lumS = []; for (let i = 0; i < n; i += 7) lumS.push(0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]);
+      const light = med(lumS) >= 110, g = new Uint8ClampedArray(n);
+      for (let i = 0; i < n; i++) { const r = d[i * 4], gg = d[i * 4 + 1], b = d[i * 4 + 2]; g[i] = light ? Math.min(r, gg, b) : Math.max(r, gg, b); }
+      const hist = new Uint32Array(256); for (let i = 0; i < n; i++) hist[g[i]]++;
+      let lo = 0, hi = 255, acc = 0; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= n * 0.01) { lo = v; break; } }
+      acc = 0; for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc >= n * 0.01) { hi = v; break; } }
+      const k = 255 / Math.max(1, hi - lo);
+      for (let i = 0; i < n; i++) { const v = Math.max(0, Math.min(255, (g[i] - lo) * k)); d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; }
+      return {light}; }
+    return {CATS, matchCat, tokPrice, parse, prep, mfold};
+  }
+
+  const SCX = makeScanCore(fold);
   let TW = null, PROG = null;
   function ocrW(){ if (TW) return TW;
-    TW = (async () => { await loadJS(OCRB + 'tesseract.min.js'); return Tesseract.createWorker('vie', 1, {workerPath:absU(OCRB + 'worker.min.js'), corePath:absU(OCRB + 'core'), langPath:absU(OCRB + 'lang'), logger:m => PROG && PROG(m)}); })();
+    TW = (async () => { await loadJS(OCRB + 'tesseract.min.js'); const w = await Tesseract.createWorker('vie', 1, {workerPath:absU(OCRB + 'worker.min.js'), corePath:absU(OCRB + 'core'), langPath:absU(OCRB + 'lang'), logger:m => PROG && PROG(m)});
+      await w.setParameters({tessedit_pageseg_mode:'11', preserve_interword_spaces:'1'}); return w; })();
     TW.catch(() => { TW = null; }); return TW; }
-  const SCK = [['egg', /ca ?phe ?trung|cafe ?trung|egg ?coffee/], ['cafe', /(ca ?phe|cafe|\bcf)\s*(sua|nau)|bac ?xiu|nau ?da|milk ?coffee/], ['pho', /\bpho\b/], ['buncha', /\bbun ?cha\b/], ['banhmi', /\bbanh ?mi\b/], ['bia', /bia ?hoi|draught|draft ?beer/], ['sim', /\bsim\b/], ['bike', /xe ?om|grab ?bike|motorbike/], ['cyclo', /xich ?lo|cyclo/], ['car5', /\btaxi\b|grab ?car/]];
-  const scItem = n => { const f = fold(n); const k = SCK.find(([, re]) => re.test(f)); return k ? FPI.find(x => x.id === k[0]) : null; };
-  function priceOf(t0){ let t = String(t0).replace(/(\d)[Oo]/g, '$10').replace(/(\d)[Oo]/g, '$10').replace(/[Oo](\d)/g, '0$1'), m, b = null;
-    const r1 = /(\d{1,3}(?:[.,]\s?\d{3})+)(?![\d.,])/g; while ((m = r1.exec(t))) b = {v:+m[1].replace(/\D/g, ''), i:m.index, sure:1};
-    if (!b) { const r2 = /(\d{1,4}(?:[.,]\d)?)\s?[kK](?![a-zA-Z])/g; while ((m = r2.exec(t))) b = {v:Math.round(parseFloat(m[1].replace(',', '.')) * 1000), i:m.index, sure:1}; }
-    if (!b) { const r3 = /(\d{4,7})(?!\d)/g; while ((m = r3.exec(t))) if (+m[1] >= 1000 && +m[1] % 500 === 0) b = {v:+m[1], i:m.index, sure:1}; }
-    if (!b) { const m4 = t.match(/(\d{2,3})\s*(?:đ|d|₫)?\s*$/); if (m4) b = {v:+m4[1] * 1000, i:t.length - m4[0].length, sure:0}; }
-    if (!b || b.v < 1000 || b.v > 9000000) return null;
-    const name = t.slice(0, b.i).replace(/[.…·•_\-–—:]{2,}.*$/, '').replace(/^[\s\d.)\-–•*·]+/, '').replace(/[\s.…:·•_\-–—|]+$/, '').trim();
-    return {v:b.v, sure:b.sure, name}; }
+  const catItem = c => !c ? null : c[4] === 'fpi' ? FPI.find(x => x.id === c[0]) || null : {id:c[0], n:c[1], lo:c[2], hi:c[3], ref:c[4]};
+  const catById = id => SCX.CATS.find(c => c[0] === id) || null;
+  function scEval(x){ const c = x.cat ? catById(x.cat) : SCX.matchCat(x.n); x.cid = c ? c[0] : ''; x.it = catItem(c); x.V = x.it ? fpVerdict(x.it, x.v) : null; x.k = x.V ? x.V.k : 'unk'; return x; }
+  const rangeOf = it => it.ref ? 'usual ' + kfmt(it.lo) + '–' + kfmt(it.hi) + ' ₫' + (it.ref === 'est' ? '*' : '') : 'buddies paid ' + fpRange(it);
   const USD = 25910;
   const usd = v => 'US$' + (v / USD).toFixed(v / USD < 10 ? 2 : 0);
-  const LET = /[A-Za-zÀ-ỹĐđ]/g;
-  function cleanName(l, p){ const ws = l.ws || []; if (!ws.length) return p.name; const k = ws.findIndex(w => /\d{2}/.test(w.text || '')); if (k < 1) return p.name;
-    const nm = ws.slice(0, k).filter(w => !/^[.…·•_\-–—:]{2,}$/.test(String(w.text)));
-    while (nm.length > 1) { const w = nm[nm.length - 1], n = (String(w.text).match(LET) || []).length; if (!n || (w.confidence < 72 && n <= 3)) nm.pop(); else break; }
-    const out = nm.map(w => String(w.text).replace(/[.…·•_]{2,}.*$/, '')).join(' ').replace(/^[\s\d.)\-–•*·]+/, '').replace(/[\s.…:·•_\-–—|]+$/, '').trim(); return out.length >= 2 ? out : p.name; }
-  function scParse(data, W, H, url, sample){ let L = (data.lines || []).map(l => ({t:String(l.text || '').replace(/\s+/g, ' ').trim(), b:l.bbox, ws:l.words})).filter(l => l.t.length > 1);
-    if (!L.length && data.blocks) data.blocks.forEach(bk => (bk.paragraphs || []).forEach(pg => (pg.lines || []).forEach(l => L.push({t:String(l.text || '').replace(/\s+/g, ' ').trim(), b:l.bbox}))));
-    let rows = L.map(l => { const p = priceOf(l.t); if (p) p.name = cleanName(l, p); return {...l, p}; }).filter(r => r.p && r.p.name.length >= 2 && /[a-zà-ỹđ]/i.test(r.p.name));
-    const sure = rows.filter(r => r.p.sure); rows = sure.length ? sure : rows.length >= 2 ? rows : [];
-    const out = rows.map(r => { const it = scItem(r.p.name), V = it ? fpVerdict(it, r.p.v) : null; return {n:r.p.name, v:r.p.v, it, V, k:V ? V.k : 'unk', b:r.b}; });
-    return {url, W, H, rows:out, thou:!sure.length && out.length > 0, raw:String(data.text || L.map(l => l.t).join('\n')).trim(), sample:!!sample, at:Date.now()}; }
-  async function readImg(src, sample){ const S = SC(); S.r = null; S.q = null; S.err = ''; S.busy = 1; S.shot = src; S.pg = ['Getting ready', 0]; S.wasCam = !!CAM.st || S.wasCam; camStop(); render();
-    try { const img = await loadImg(src), k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  /* a tilted photo: find the angle that lines the text up best, on a small copy */
+  function skewDeg(cv){ const k = 500 / Math.max(cv.width, cv.height), w = Math.max(1, Math.round(cv.width * k)), h = Math.max(1, Math.round(cv.height * k)), s = document.createElement('canvas'); s.width = w; s.height = h; const x = s.getContext('2d', {willReadFrequently:true}); x.drawImage(cv, 0, 0, w, h);
+    const im = x.getImageData(0, 0, w, h), lt = SCX.prep(im).light, d = im.data, xs = [], ys = [];
+    for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { const v = d[(y * w + i) * 4]; if (lt ? v < 110 : v > 145) { xs.push(i - w / 2); ys.push(y - h / 2); } }
+    if (xs.length < 200) return 0;
+    const off = w + h, bins = new Float64Array(2 * off + 2);
+    const score = deg => { const t = deg * Math.PI / 180, sn = Math.sin(t), cs = Math.cos(t); bins.fill(0); for (let j = 0; j < xs.length; j++) bins[Math.round(-xs[j] * sn + ys[j] * cs) + off]++; let v = 0; for (let j = 0; j < bins.length; j++) v += bins[j] * bins[j]; return v; };
+    let best = 0, bv = -1; for (let g = -8; g <= 8.001; g += 0.5) { const v = score(g); if (v > bv) { bv = v; best = g; } }
+    const b0 = best; for (let g = b0 - 0.5; g <= b0 + 0.501; g += 0.1) { const v = score(g); if (v > bv) { bv = v; best = g; } }
+    return Math.abs(best) < 0.3 ? 0 : Math.round(best * 10) / 10; }
+  async function readImg(src, sample){ const S = SC(); S.r = null; S.q = null; S.err = ''; S.ed = null; S.busy = 1; S.shot = src; S.pg = ['Getting ready', 0]; S.wasCam = !!CAM.st || S.wasCam; camStop(); render();
+    try { const img = await loadImg(src), k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight)), W = Math.round(img.naturalWidth * k), H = Math.round(img.naturalHeight * k);
+      let c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(img, 0, 0, W, H);
+      const deg = skewDeg(c);
+      if (deg) { const m = document.createElement('canvas'); m.width = m.height = 1; const mx = m.getContext('2d', {willReadFrequently:true}); mx.drawImage(c, 0, 0, 1, 1); const md = mx.getImageData(0, 0, 1, 1).data;
+        const r = document.createElement('canvas'); r.width = W; r.height = H; const x = r.getContext('2d'); x.fillStyle = `rgb(${md[0]},${md[1]},${md[2]})`; x.fillRect(0, 0, W, H); x.translate(W / 2, H / 2); x.rotate(-deg * Math.PI / 180); x.drawImage(c, -W / 2, -H / 2); c = r; }
       const url = c.toDataURL('image/jpeg', 0.86); S.shot = url;
+      const p = document.createElement('canvas'); p.width = W; p.height = H; const px = p.getContext('2d', {willReadFrequently:true}); px.drawImage(c, 0, 0); const im = px.getImageData(0, 0, W, H); SCX.prep(im); px.putImageData(im, 0, 0);
       PROG = m => { const st = m && m.status || '', lab = /core/.test(st) ? 'Loading the reader' : /traineddata/.test(st) ? 'Loading Vietnamese' : /initializ/.test(st) ? 'Getting ready' : /recogniz/.test(st) ? 'Reading the prices' : ''; if (!lab) return; S.pg = [lab, Math.round((m.progress || 0) * 100)];
         const el = $('#sc-pg'); if (el) { el.querySelector('b').textContent = lab; el.querySelector('span').style.width = S.pg[1] + '%'; } };
-      const w = await ocrW(), res = await w.recognize(c); S.r = scParse(res.data, c.width, c.height, url, sample); trEv('view', 'scan:price-' + S.r.rows.length); }
+      const w = await ocrW(), res = await w.recognize(p, {}, {text:true, blocks:true}), out = SCX.parse(res.data, W, H);
+      const rows = out.rows.map(x => scEval({n:x.n, v:x.v, c:Math.round(x.c), fixed:!!x.fixed, b:x.b})), vs = rows.map(x => x.v).sort((a, b) => a - b), md = vs[vs.length >> 1] || 0;
+      if (rows.length >= 4) rows.forEach(x => { if (x.v > 4 * md) x.odd = 1; });
+      S.r = {url, W, H, deg, rows, thou:out.thou, raw:String(res.data.text || '').trim(), sample:!!sample, at:Date.now()};
+      trEv('view', 'scan:price-' + S.r.rows.length); }
     catch (e) { S.err = 'Reading did not work this time. Try again with a closer, brighter photo.'; }
     S.busy = 0; PROG = null; render(); }
   function camShot(){ const v = $('#sc-v'); if (!v || !v.videoWidth) { toast('The camera is still starting. Try again in a second.'); return; }
     const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); try { navigator.vibrate && navigator.vibrate(20); } catch (e) {} readImg(c.toDataURL('image/jpeg', 0.9), false); }
 
-  const KCOL = {ok:['check', 'Fair'], low:['coin', 'Low'], warn:['warn', 'A bit high'], bad:['warn', 'Too high'], unk:['eye', 'Not in the index']};
-  function scResHTML(r){ const n = k => r.rows.filter(x => x.k === k || (k === 'ok' && x.k === 'low')).length;
+  const KCOL = {ok:['check', 'Fair'], low:['coin', 'Low'], warn:['warn', 'A bit high'], bad:['warn', 'Too high'], unk:['eye', 'Not in the list']};
+  const pIn = v => v >= 1000 && v % 1000 === 0 ? (v / 1000) + 'k' : String(v);
+  function edHTML(x, i){ const opts = SCX.CATS.map(c => `<option value="${c[0]}"${x && x.cid === c[0] ? ' selected' : ''}>${esc(c[1])}</option>`).join('');
+    return `<div class="sc-edit"><label class="lab" for="sc-en">Dish or item</label><input class="in" id="sc-en" value="${x ? esc(x.n) : ''}" placeholder="Gà rán, trà sữa…" autocomplete="off">
+      <div class="row2"><span><label class="lab" for="sc-ep">Price</label><input class="in" id="sc-ep" inputmode="decimal" value="${x ? pIn(x.v) : ''}" placeholder="45k or 45.000" autocomplete="off"></span><span><label class="lab" for="sc-ec">What it is</label><select class="in" id="sc-ec"><option value="">Work it out from the name</option>${opts}</select></span></div>
+      <p class="err" id="sc-er" hidden></p>
+      <div class="row2" style="margin-top:10px"><button class="btn" data-a="scsave" data-v="${i}">${i === 'new' ? 'Add and check' : 'Check again'}</button><button class="btn l" data-a="${i === 'new' ? 'sccancel' : 'scdel'}" data-v="${i}">${i === 'new' ? 'Cancel' : 'Remove'}</button></div></div>`; }
+  function scResHTML(r){ const S = SC(), n = k => r.rows.filter(x => x.k === k || (k === 'ok' && x.k === 'low')).length, est = r.rows.some(x => x.it && x.it.ref === 'est');
     const box = x => x.b ? `<b class="k-${x.k}" style="left:${(x.b.x0 / r.W * 100).toFixed(2)}%;top:${(x.b.y0 / r.H * 100).toFixed(2)}%;width:${((x.b.x1 - x.b.x0) / r.W * 100).toFixed(2)}%;height:${((x.b.y1 - x.b.y0) / r.H * 100).toFixed(2)}%"></b>` : '';
-    if (!r.rows.length) return `<div class="sc-res"><div class="sc-ph"><img src="${r.url}" alt="Your photo"></div><div class="empty" style="margin-top:12px"><b>No prices found</b>Get closer so the numbers fill the frame, and tilt the menu away from the light.</div>
-      <button class="btn block" style="margin-top:12px" data-a="scagain">${ic('scan')}Scan again</button>${r.raw ? `<details class="sc-raw"><summary>What the camera read</summary><pre>${esc(r.raw)}</pre></details>` : ''}</div>`;
+    const hint = x => x.ok ? '' : x.odd ? '<small class="sc-blur">This price looks unusual for this menu. Tap to check it.</small>' : x.c < 70 || x.fixed ? '<small class="sc-blur">Read from a blurry spot. Tap to check it.</small>' : x.k === 'unk' ? '<small class="sc-blur">Tap to say what it is.</small>' : '';
+    const row = (x, i) => `<div class="sc-row k-${x.k}${S.ed === i ? ' open' : ''}" data-a="scedit" data-v="${i}" role="button" tabindex="0"><i>${ic(KCOL[x.k][0])}</i><span><b>${esc(x.n)}</b><small>${vnd(x.v)} · ${usd(x.v)}${x.it ? ' · ' + esc(x.it.n + ': ' + rangeOf(x.it)) : ''}</small>${hint(x)}</span><em>${x.V ? esc(x.k === 'ok' ? 'Fair' : x.V.t) : 'Not checked'}</em></div>${S.ed === i ? edHTML(x, i) : ''}`;
+    const add = S.ed === 'new' ? edHTML(null, 'new') : `<button class="btn l block" style="margin-top:10px" data-a="scedit" data-v="new">${ic('plus')}Add a price you see</button>`;
+    const foot = `<p class="note">${r.sample ? 'Sample menu photo made for this demo; the reading is real. ' : ''}Read on this phone. The photo is not uploaded. ${r.deg ? 'The photo was straightened by ' + Math.abs(r.deg).toFixed(1) + '°. ' : ''}Usual prices come from this month’s Fair Price Index and public price guides.${est ? ' * A demo estimate that a buddy has not checked yet.' : ''} US$ at ${USD.toLocaleString('en-US')} ₫ a dollar.</p>`;
+    if (!r.rows.length) return `<div class="sc-res"><div class="sc-ph"><img src="${r.url}" alt="Your photo"></div><div class="empty" style="margin-top:12px"><b>No prices found</b>Get closer so the prices fill the frame, hold the phone straight and avoid glare. You can also type a price below.</div>
+      ${add}<button class="btn block" style="margin-top:10px" data-a="scagain">${ic('scan')}Scan again</button>${r.raw ? `<details class="sc-raw"><summary>What the camera read</summary><pre>${esc(r.raw)}</pre></details>` : ''}${foot}</div>`;
     return `<div class="sc-res two"><div class="sc-ph"><img src="${r.url}" alt="Your photo with each price marked">${r.rows.map(box).join('')}</div><div class="sc-side">
      <div class="sc-sum"><span class="ok"><b>${n('ok')}</b>fair</span><span class="warn"><b>${n('warn')}</b>a bit high</span><span class="bad"><b>${n('bad')}</b>too high</span><span class="unk"><b>${n('unk')}</b>not checked</span></div>
      ${r.thou ? '<p class="note">The numbers look like thousands of đồng, so 55 is read as 55,000 ₫.</p>' : ''}
-     <div class="sec sc-rows">${r.rows.map(x => `<div class="sc-row k-${x.k}"><i>${ic(KCOL[x.k][0])}</i><span><b>${esc(x.n)}</b><small>${vnd(x.v)} · ${usd(x.v)}${x.it ? ' · buddies paid ' + fpRange(x.it) : ''}</small></span><em>${x.V ? esc(x.k === 'ok' ? 'Fair' : x.V.t) : 'Not checked'}</em></div>`).join('')}</div>
+     <p class="sc-tip">Tap any line to fix the name or the price.</p>
+     <div class="sec sc-rows">${r.rows.map(row).join('')}</div>${add}
      <div class="row2" style="margin-top:12px"><button class="btn o" data-a="scask">Ask Minh about it</button><button class="btn l" data-a="screp">Report prices</button></div>
      <button class="btn l block" style="margin-top:8px" data-a="scagain">${ic('scan')}Scan another</button>
-     <details class="sc-raw"><summary>What the camera read</summary><pre>${esc(r.raw)}</pre></details>
-     <p class="note">${r.sample ? 'Sample menu photo made for this demo; the reading is real. ' : ''}Read on this phone. The photo is not uploaded. Prices in US$ at ${USD.toLocaleString('en-US')} ₫ a dollar.</p></div></div>`; }
+     <details class="sc-raw"><summary>What the camera read</summary><pre>${esc(r.raw)}</pre></details>${foot}</div></div>`; }
   function qrResHTML(q){ const again = `<button class="btn l block" style="margin-top:10px" data-a="scagain">${ic('qr')}Scan another code</button>`;
     if (q.k === 'tb') return `<div class="qr-card"><div class="qr-h"><i>${ic('link')}</i><span><small>Tubudd code</small><b>${esc(q.code)}</b></span></div><p class="qr-p">${/^HOST-/.test(q.code) ? 'From your host’s welcome card. It opens your stay and the buddy who meets you.' : /^(FRIEND|REF)-/.test(q.code) ? 'A friend’s code: 10% off a first buddy booking.' : 'Opens the right screen in this app.'}</p><button class="btn block" data-a="scopen" data-v="${esc(q.code)}">Open it</button>${again}</div>`;
     if (q.k === 'pay') return `<div class="qr-card"><div class="qr-h"><i>${ic('bank')}</i><span><small>${esc(q.kind)}</small><b>${esc(q.bank || 'Payment code')}</b></span></div>
@@ -5626,7 +5787,18 @@ Object.assign(A, {
     sccam: () => camStart(),
     scshot: () => camShot(),
     scsample: () => readImg('img/sample-menu.jpg', true),
-    scagain: () => { const S = SC(), back = S.wasCam || S.cam; S.r = null; S.q = null; S.err = ''; render(); if (back && RTWEB) camStart(); },
+    scedit: v => { const S = SC(), k = v === 'new' ? 'new' : +v; if (!S.r) return; S.ed = S.ed === k ? null : k; render(); if (k === 'new' && S.ed === 'new') setTimeout(() => { const e = $('#sc-en'); if (e) e.focus(); }, 40); },
+    scsave: v => { const S = SC(), r = S.r; if (!r) return; const n = String(($('#sc-en') || {}).value || '').trim(), ps = String(($('#sc-ep') || {}).value || '').replace(/\s+/g, ''), cid = ($('#sc-ec') || {}).value || '', er = $('#sc-er');
+      const bad = m => { if (er) { er.textContent = m; er.hidden = false; } };
+      const p = SCX.tokPrice(ps, false);
+      if (n.length < 2) return bad('Type the dish or item.');
+      if (!p || p.v < 1000 || p.v > 5000000) return bad('Type the price, like 45k or 45.000.');
+      const x = v === 'new' ? {b:null} : r.rows[+v]; if (!x) return;
+      Object.assign(x, {n, v:p.v, cat:cid, ok:1, fixed:false, odd:0, c:100}); scEval(x);
+      if (v === 'new') r.rows.push(x); S.ed = null; trEv('view', 'scan:edit'); render(); },
+    scdel: v => { const S = SC(); if (!S.r) return; S.r.rows.splice(+v, 1); S.ed = null; render(); },
+    sccancel: () => { SC().ed = null; render(); },
+    scagain: () => { const S = SC(), back = S.wasCam || S.cam; S.r = null; S.q = null; S.err = ''; S.ed = null; render(); if (back && RTWEB) camStart(); },
     scopen: v => { const c = String(v || '').replace(/[^A-Za-z0-9-]/g, ''); if (!c) return; camStop(); UI.scn = null; history.replaceState(null, '', '#src-' + c); route(readHash()); },
     scopy: v => { try { navigator.clipboard.writeText(String(v || '')).then(() => toast('Copied.'), () => toast('Press and hold to copy it.')); } catch (e) { toast('Press and hold to copy it.'); } },
     scask: () => { const r = SC().r; if (!r) return; const flag = r.rows.filter(x => ['warn', 'bad'].includes(x.k)), unk = r.rows.filter(x => x.k === 'unk');
