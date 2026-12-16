@@ -6003,7 +6003,16 @@ function meBan(g){ const c = CBY[g.city]; if (!c || $('#meban')) return;
   document.body.insertAdjacentHTML('beforeend', `<div id="meban" class="meban" role="status"><span>${ME_IC}You are in ${esc(c.vn)}</span><button type="button" id="meban-go">Show food here</button><button type="button" id="meban-x" aria-label="Close">×</button></div>`);
   $('#meban-go').onclick = () => { $('#meban').remove(); A.cityset(g.city); render(); };
   $('#meban-x').onclick = () => $('#meban').remove(); }
-const meWhy = w => w === 'denied' ? 'Location is blocked for this page. Allow it in the browser’s site settings, then tap the target button again.' : 'Could not find you just now. Try again near a window or outside.';
+const meIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const meWhy = w => w === 'denied' ? (meIOS() ? 'Location is blocked. On iPhone: Settings › Privacy & Security › Location Services › Safari Websites › While Using the App.' : 'Location is blocked for this page. Allow it in the browser’s site settings, then try again.') : 'Could not find you just now. Try again near a window or outside.';
+function meFound(g){ if (meHN()) { if (S.near !== 'me') { S.near = 'me'; save(); } toast(`Found you in ${meCity()}. Walking times now start from where you are.`); if (!UI.sheet && !UI.modal) render(); }
+  else if (g.city && g.city !== S.city) meBan(g); }
+/* when the phone says no, say so on screen and how to turn it on */
+function meOff(why, how){ const b = $('#meban'); if (b) b.remove();
+  const t = how ? meWhy(why) : (why === 'timeout' ? 'Could not find you yet.' : 'Location is off.') + ' Walking times start from ' + nearPt().n + '.';
+  document.body.insertAdjacentHTML('beforeend', `<div id="meban" class="meban${how ? ' how' : ''}" role="status"><span>${ME_IC}${esc(t)}</span><button type="button" id="meban-go">${how ? 'Try again' : 'Turn on'}</button><button type="button" id="meban-x" aria-label="Close">×</button></div>`);
+  $('#meban-go').onclick = () => { $('#meban').remove(); toast('Finding you…'); meStart((g, w) => { if (!g) { meOff(w, true); return; } meFound(g); }); };
+  $('#meban-x').onclick = () => $('#meban').remove(); }
 A.meloc = () => { const go = g => { if (!g) return;
     if (!meHN()) { if (g.city && g.city !== S.city) meBan(g); toast(g.city ? `You are in ${CBY[g.city].vn}, not ${meCity()}.` : `You are about ${Number(g.km).toLocaleString('en-US')} km from ${CBY[g.near].vn}. The blue dot shows once you are in a city of the app.`); return; }
     const q = geoXY(g.la, g.ln); if (!q || !EM.V) return; EM.V.cx = q.x; EM.V.cy = q.y; EM.V.s = Math.min(EM.V.s, 0.55);
@@ -6019,11 +6028,10 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .meban span{display:flex;align-items:center;gap:6px;min-width:0}.meban span svg{flex:none}.meban svg{width:18px;height:18px}
   .meban button{min-height:36px;border:0;border-radius:999px;padding:0 14px;background:#E0F354;color:#0B3B2E;font:inherit;font-weight:800;white-space:nowrap}
   .meban #meban-x{padding:0 12px;background:transparent;color:#fff;font-size:20px}
+  .meban.how{border-radius:16px;font-size:12.5px;font-weight:600}
 </style>`);
 /* when the app opens: ask once, quietly, and use the answer for walking times and the blue dot */
-setTimeout(() => { if (TOUR.on) return; meStart(g => { if (!g) return;
-  if (meHN()) { if (S.near !== 'me') { S.near = 'me'; save(); } toast(`Found you in ${meCity()}. Walking times now start from where you are.`); if (!UI.sheet && !UI.modal) render(); }
-  else if (g.city && g.city !== S.city) meBan(g); }); }, 1200);
+setTimeout(() => { if (TOUR.on) return; meStart((g, why) => { if (!g) { meOff(why); return; } meFound(g); }); }, 1200);
 
 addEventListener('hashchange', () => { const r = (location.hash.match(/^#s-([\w-]+)$/) || [])[1]; if (r) goRoute(r); });
 }

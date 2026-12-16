@@ -1462,6 +1462,21 @@ textarea.in{min-height:86px;resize:vertical}
   .sc-edit .lab:first-child{margin-top:0}
   .sc-edit .row2 > span{display:block;min-width:0}
   .sc-edit select.in{appearance:auto;-webkit-appearance:auto}
+  .here{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:6px 0 12px;padding:6px;border-radius:22px;background:rgba(255,255,255,.85);border:1px solid rgba(11,59,46,.08);box-shadow:0 6px 18px rgba(11,59,46,.06)}
+  .here-l{display:flex;align-items:center;gap:10px;min-width:0;padding:2px 4px;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+  .here-l>i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#E3F1EC;color:#015D47}
+  .here-l>i svg{width:20px;height:20px}
+  .here-l>span{display:flex;flex-direction:column;min-width:0}
+  .here-l b{font-size:14.5px;font-weight:700;color:#0B3B2E;line-height:1.25}
+  .here-l small{font-size:12.5px;color:#56675F;line-height:1.35}
+  .here-live{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#1FA463;vertical-align:1px;box-shadow:0 0 0 3px rgba(31,164,99,.18)}
+  .here-b{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border:0;border-radius:999px;background:#015D47;color:#fff;font:700 13px/1 Montserrat,system-ui,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer}
+  .here.off .here-l>i{background:#FDECE4;color:#C2410C}
+  .here.off .here-b{background:#FD550A}
+  .here.dim{opacity:.8}
+  .here-dot{width:12px;height:12px;border-radius:50%;background:#1A73E8;animation:herep 1.4s ease-out infinite}
+  @keyframes herep{from{box-shadow:0 0 0 0 rgba(26,115,232,.45)}to{box-shadow:0 0 0 12px rgba(26,115,232,0)}}
+  @media (prefers-reduced-motion:reduce){.here-dot{animation:none}}
 </style>
 
 <div class="stage">
@@ -4764,9 +4779,9 @@ function pzHero(s, live){ const V = visaState(), d = tripDays(), arr = dpar(P.ar
     if (n >= ARS.length) return [{label:'Arrival · ' + (a.fl || 'your flight'), status:'Arrived', f:[['Met', ar ? bn(ar.bud) : 'Your buddy'], ['Next', 'Your flat']], bud:ar ? ar.bud : 'lan', line:'is with you', v:'✓', sm:'welcome to Hà Nội', cta:['Your stay', 'nav', 'stay'], bar:n, stamp:'Landed'}, 'Welcome to Hà Nội.'];
     return [{label:'Arrival · ' + (a.fl || 'your flight'), status:n ? n + ' of ' + ARS.length : 'On the way', f:[['Lands', a.t || 'Tonight'], ['Meet at', 'Exit B']], bud:ar ? ar.bud : 'lan', line:ar ? (n ? 'sees each step you tap' : 'waits with your name') : 'book a pickup to share this live', v:n ? n + '/' + ARS.length : (a.t || '–'), u:'', sm:nx ? 'Next: ' + nx[1] : '', cta:[nx[1], 'arstep', nx[0]], bar:n}, n ? `${who} sees each step.` : `Landing soon. ${who} meets you.`];
   }
-  if (!live) return [null, 'Your stay is planned.', {img:'img/land3.jpg', cap:'Hà Nội, soon', stamp:'7 nights', v:String(Math.max(1, d)), u:'days', sm:'until Hà Nội', cta:['Open the Food Map', 'food']}];
-  if (d < -7) return [null, 'Share your trip card.', {img:'img/bg-proof.jpg', cap:'Hà Nội, we’ll be back', stamp:'10% for a friend', v:'7', u:'nights', sm:'your trip card is ready', cta:['Trip card', 'nav', 'card']}];
-  if (d === -7 && h < 12) return [null, 'Check-out at ' + HOSTD.out + '.', {img:'img/bg-trip.jpg', cap:'See you again, Hà Nội', stamp:'Out at ' + HOSTD.out, v:String(Math.max(0, 11 - h)), u:'h', sm:'to check-out', cta:['Book the airport car', 'book', 'FAST|PULSE']}];
+  if (!live) return [null, 'Your stay is planned.', {img:'img/land3.jpg', cap:'Hà Nội, soon', stamp:'7 nights', v:String(Math.max(1, d)), u:'days', sm:'until Hà Nội', ns:'What to eat in Hà Nội, hour by hour', cta:['Open the Food Map', 'food']}];
+  if (d < -7) return [null, 'Share your trip card.', {img:'img/bg-proof.jpg', cap:'Hà Nội, we’ll be back', stamp:'10% for a friend', v:'7', u:'nights', sm:'your trip card is ready', ns:'10% off for a friend', cta:['Trip card', 'nav', 'card']}];
+  if (d === -7 && h < 12) return [null, 'Check-out at ' + HOSTD.out + '.', {img:'img/bg-trip.jpg', cap:'See you again, Hà Nội', stamp:'Out at ' + HOSTD.out, v:String(Math.max(0, 11 - h)), u:'h', sm:'to check-out', ns:'Your buddy books the car to Nội Bài', cta:['Book the airport car', 'book', 'FAST|PULSE']}];
   const slot = h < 11 ? ['breakfast', 'Phở at sunrise', 'Phở and bánh mì'] : h < 15 ? ['lunch', 'Hà Nội, first bún chả', 'Bún chả at lunch'] : h < 17 ? ['coffee', 'Egg coffee break', 'Egg coffee'] : h < 22 ? ['dinner', 'Hà Nội, dinner on a stool', 'Dinner on a stool'] : ['late', 'Hà Nội after dark', 'Late phở and bia hơi'];
   return [null, `It’s ${slot[0]} time in Hà Nội.`, {img:h >= 17 ? 'img/bg-food.jpg' : 'img/bg-city.jpg', cap:slot[1], stamp:'Eat by the hour', v:String(1 - d), u:'of 8 days', sm:slot[2] + ' near your flat', cta:['Open the Food Map', 'food']}];
 }
@@ -4993,7 +5008,7 @@ Object.assign(A, {
   const wPhoto = t => t.cta[2] === 'visa' ? BGI.visa : t.cta[1] === 'pzcall' || t.cta[2] === 'stay' ? BGI.stay : t.cta[1] === 'arstep' || t.cta[1] === 'book' || t.cta[2] === 'arrival' ? BGI.arrival : BGI.trip;
   function wCard(t, c){ const ctl = (bud) => `<div class="w-ctl"><button data-a="tab" data-v="chats" aria-label="Your chats"><img src="${bimg(bud)}" alt=""></button><button data-a="help" aria-label="Ask a quick question">${ic('chat')}</button></div>`;
     const cta = t ? t.cta : c.cta, icn = t && t.ic ? t.ic : t ? (cta[2] === 'visa' ? 'clock' : cta[1] === 'pzcall' ? 'video' : cta[1] === 'book' ? 'plus' : 'plane') : (cta[1] === 'food' ? 'map' : cta[1] === 'book' ? 'plus' : 'heart');
-    const sub = t ? t.f.map(r => r[0] + ' ' + r[1]).join(' · ') : c.sm, inner = `<i>${ic(icn)}</i><span><b>${esc(cta[0])}</b><small>${esc(sub)}</small></span>${ic('chev')}`;
+    const sub = t ? t.f.map(r => r[0] + ' ' + r[1]).join(' · ') : (c.ns || c.sm), inner = `<i>${ic(icn)}</i><span><b>${esc(cta[0])}</b><small>${esc(sub)}</small></span>${ic('chev')}`;
     const next = cta[1] === 'food' ? fmLink('w-next', inner) : `<button class="w-next${t && t.hot ? ' o' : ''}" data-a="${cta[1]}" data-v="${esc(cta[2] || '')}">${inner}</button>`;
     const b = t ? (BUD[t.bud] ? t.bud : 'lan') : HOSTD.bud;
     const gc = t ? `<b>${esc(t.label)}</b><div class="w-big">${esc(t.v)}<small>${esc(t.u || '')}</small></div><small>${esc(t.sm)}</small>${t.bar != null ? `<div class="w-bar">${ARS.map((x, i) => `<i class="${i < t.bar ? 'on' : ''}"></i>`).join('')}</div>` : ''}`
@@ -5824,6 +5839,47 @@ Object.assign(A, {
   });
   document.addEventListener('change', e => { const t = e.target; if (t.id !== 'sc-file' || !t.files || !t.files[0]) return; const f = t.files[0], rd = new FileReader();
     rd.onload = () => { if (SC().m === 'qr') qrFromImg(rd.result); else if (RTWEB) readImg(rd.result, false); }; rd.readAsDataURL(f); t.value = ''; });
+  /* ---------- where you are: asked when the app opens, worked out on this phone, sent nowhere ---------- */
+  const VNP = [['hanoi', 'Hà Nội', 21.0285, 105.8542, 30, 'hanoi'], ['hcmc', 'TP. Hồ Chí Minh', 10.7769, 106.7009, 35, 'hcmc'], ['danang', 'Đà Nẵng', 16.0544, 108.2022, 22, 'danang'], ['hoian', 'Hội An', 15.8801, 108.338, 10, 'hoian'], ['hue', 'Huế', 16.4637, 107.5909, 20, 'hue'], ['nhatrang', 'Nha Trang', 12.2388, 109.1967, 20, 'nhatrang'], ['cantho', 'Cần Thơ', 10.0452, 105.7469, 20, 'cantho'], ['hagiang', 'Hà Giang', 22.8233, 104.9784, 20, 'hagiang'],
+    ['halong', 'Hạ Long', 20.9517, 107.0731, 25, ''], ['ninhbinh', 'Ninh Bình', 20.2506, 105.9745, 20, ''], ['sapa', 'Sa Pa', 22.3364, 103.8438, 15, ''], ['dalat', 'Đà Lạt', 11.9404, 108.4583, 20, ''], ['phuquoc', 'Phú Quốc', 10.227, 103.964, 30, ''], ['haiphong', 'Hải Phòng', 20.8449, 106.6881, 20, ''], ['vungtau', 'Vũng Tàu', 10.346, 107.0843, 15, '']];
+  const NOIBAI = {la:21.2187, ln:105.8042};
+  const tzVN = () => { try { return /^Asia\/(Ho_Chi_Minh|Saigon)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) { return false; } };
+  function placeOf(q){ if (kmTo(q, NOIBAI) <= 3) return {k:'air'};
+    const near = VNP.map(c => [c, kmTo(q, {la:c[2], ln:c[3]})]).sort((a, b) => a[1] - b[1]), inC = near.find(x => x[1] <= x[0][4]);
+    if (inC) return {k:'city', c:inC[0]};
+    if (q.la > 8 && q.la < 23.5 && q.ln > 102 && q.ln < 110 && (tzVN() || near[0][1] < 60)) return {k:'vn', c:near[0][0], km:near[0][1]};
+    return {k:'away', km:kmTo(q, HN)}; }
+  const HERE = {st:RTWEB ? 'idle' : 'web'};
+  const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const hereHow = w => w === 'timeout' ? 'Finding you took too long. Try again near a window or outside.' : w === 'none' ? 'This browser cannot share a location.'
+    : isIOS() ? 'On iPhone: Settings › Privacy & Security › Location Services › Safari Websites › While Using the App. Then tap Try again.'
+    : /Android/i.test(navigator.userAgent) ? 'Tap the icon left of the address, then Permissions › Location › Allow. Then tap Try again.'
+    : 'Allow location for this page in the browser’s site settings, then tap Try again.';
+  const fmBase = () => FM.split('#')[0];
+  function hereHTML(){ const h = HERE, d = tripDays(), live = t => `<small><em class="here-live"></em>${esc(t)}</small>`;
+    const wrap = (cls, ico, b, sm, act) => `<div id="here" class="here${cls ? ' ' + cls : ''}" role="status"><button class="here-l" data-a="rthere" aria-label="Find me again"><i>${ico}</i><span><b>${b}</b>${sm}</span></button>${act || ''}</div>`;
+    const go = (t, href) => `<a class="here-b" href="${esc(href)}">${esc(t)}</a>`, ask = '<button class="here-b" data-a="help">Ask a buddy</button>';
+    if (h.st === 'web') return wrap('dim', ic('loc'), 'Your location', '<small>Shows on your phone, in the website version</small>', '');
+    if (h.st === 'idle' || h.st === 'find') return wrap('find', '<span class="here-dot"></span>', 'Finding where you are…', '<small>To show what is near you. It stays on this phone.</small>', '');
+    if (h.st === 'off') return wrap('off', ic('loc'), h.why === 'denied' ? 'Location is off' : 'Location not found', `<small>${esc(hereHow(h.why))}</small>`, '<button class="here-b" data-a="rthere">Try again</button>');
+    const p = h.p, dd = `${d} ${d === 1 ? 'day' : 'days'}`;
+    if (p.k === 'air') return wrap('', ic('plane'), 'You are at Nội Bài airport', live('Live · your buddy sees each step you tap'), '<button class="here-b" data-a="rthereair">Arrival day</button>');
+    if (p.k === 'city' && p.c[0] === 'hanoi') return d > 0 ? wrap('', ic('loc'), 'You are in Hà Nội', live('Live · your plan says you land in ' + dd), '<button class="here-b" data-a="rtherestay">Start my stay</button>')
+      : wrap('', ic('loc'), 'You are in Hà Nội', live('Live · walking times start from you'), go('Food near you', FM));
+    if (p.k === 'city') return wrap('', ic('loc'), 'You are in ' + esc(p.c[1]), live('Live · ' + kmf(kmTo(h.q, HN)) + ' from Hà Nội'), p.c[5] ? go('Food here', fmBase() + '#s-region-' + p.c[5]) : ask);
+    if (p.k === 'vn') return wrap('', ic('loc'), 'You are in Việt Nam', live('Live · ' + kmf(p.km) + ' from ' + p.c[1]), ask);
+    return wrap('', ic('loc'), esc(kmf(p.km)) + ' from Hà Nội', live(d > 0 ? 'Live · you land in ' + dd : 'Live · outside Việt Nam'), ''); }
+  function paintHere(){ const el = $('#here'); if (el) el.outerHTML = hereHTML(); }
+  function hereFind(){ if (!RTWEB || HERE.st === 'find') return; HERE.st = 'find'; paintHere();
+    where((q, why) => { if (q) { HERE.st = 'ok'; HERE.q = q; HERE.p = placeOf(q); } else { HERE.st = 'off'; HERE.why = why || 'error'; } paintHere(); }); }
+  { const H1 = ROOT.home; ROOT.home = function(){ const h = H1.apply(this, arguments), i = h.indexOf('<div class="pu-bar"'); return i < 0 ? h : h.slice(0, i) + hereHTML() + h.slice(i); }; }
+  if (RTWEB) setTimeout(() => { try { if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({name:'geolocation'}).then(r => { if (r.state === 'denied') { HERE.st = 'off'; HERE.why = 'denied'; paintHere(); } else hereFind(); }).catch(() => hereFind()); else hereFind(); } catch (e) { hereFind(); } }, 700);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && HERE.st === 'ok' && Date.now() - HERE.q.at > 6e5) hereFind(); });
+  Object.assign(A, {
+    rthere: () => { if (!RTWEB) { webOnly('Location'); return; } hereFind(); },
+    rtherestay: () => { P.arrive = dstr(addD(today(), -1)); UI.pzv = null; savePriv(); render(true); toast('Your stay is on. The app now shows Hà Nội around you.'); },
+    rthereair: () => { if (tripDays() !== 0) { P.arrive = dstr(today()); UI.pzv = null; savePriv(); } nav('arrival'); }
+  });
   Object.assign(PUSH, {scan:vScan});
   ROUTES.push('scan');
 }
