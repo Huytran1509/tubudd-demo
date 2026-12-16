@@ -1477,6 +1477,48 @@ textarea.in{min-height:86px;resize:vertical}
   .here-dot{width:12px;height:12px;border-radius:50%;background:#1A73E8;animation:herep 1.4s ease-out infinite}
   @keyframes herep{from{box-shadow:0 0 0 0 rgba(26,115,232,.45)}to{box-shadow:0 0 0 12px rgba(26,115,232,0)}}
   @media (prefers-reduced-motion:reduce){.here-dot{animation:none}}
+  .su{position:fixed;inset:0;z-index:9000;overflow:auto;background:rgba(240,242,241,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 18px)}
+  .su-box{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  .su-ph{position:relative;height:170px;border-radius:26px;overflow:hidden}
+  .su-ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .su-ph>div{position:absolute;inset:auto 0 0 0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(1,40,30,.78));color:#fff}
+  .su-ph h1{margin:0;font-size:26px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+  .su-ph p{margin:4px 0 0;font-size:13.5px;opacity:.92}
+  .su-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#0B3B2E;font-size:22px;cursor:pointer}
+  .su-sec{display:flex;flex-direction:column;gap:8px}
+  .su-sec>b{font-size:15.5px;font-weight:800;color:#0B3B2E}
+  .su-pur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .su-pur button{display:flex;align-items:center;gap:10px;min-height:68px;padding:10px;border-radius:20px;border:1.5px solid rgba(11,59,46,.1);background:#fff;text-align:left;font:inherit;color:#0B3B2E;cursor:pointer}
+  .su-pur button i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#E3F1EC;color:#015D47}
+  .su-pur button i svg{width:20px;height:20px}
+  .su-pur button span{display:flex;flex-direction:column;min-width:0}
+  .su-pur button b{font-size:14.5px}
+  .su-pur button small{font-size:11.5px;line-height:1.3;color:#56675F}
+  .su-pur button[aria-pressed="true"]{border-color:#015D47;background:#015D47;color:#fff}
+  .su-pur button[aria-pressed="true"] i{background:#E0F354;color:#0B3B2E}
+  .su-pur button[aria-pressed="true"] small{color:rgba(255,255,255,.82)}
+  .su-city{display:flex;flex-wrap:wrap;gap:8px}
+  .su-city button{position:relative;min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid rgba(11,59,46,.12);background:#fff;font:600 14px/1 Montserrat,system-ui,sans-serif;color:#0B3B2E;cursor:pointer}
+  .su-city button[aria-pressed="true"]{background:#015D47;border-color:#015D47;color:#fff}
+  .su-city em{position:absolute;top:-9px;right:8px;padding:2px 7px;border-radius:999px;background:#FD550A;color:#fff;font:700 10px/1.3 Montserrat,system-ui,sans-serif;font-style:normal}
+  .su-note{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#56675F;line-height:1.35}
+  .su-note svg{flex:none;width:16px;height:16px;color:#015D47}
+  .su-note .here-dot{flex:none;width:10px;height:10px}
+  .su-date{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 8px;border-radius:20px;background:#fff;border:1.5px solid rgba(11,59,46,.1)}
+  .su-date input{flex:1 1 auto;min-width:0;min-height:44px;padding:0 10px;border:1.5px solid rgba(11,59,46,.15);border-radius:14px;font:600 16px Montserrat,system-ui,sans-serif;color:#0B3B2E;background:#F6F8F7}
+  .su-date span{display:flex;flex-direction:column;text-align:right;white-space:nowrap}
+  .su-date span b{font-size:15px;color:#015D47}
+  .su-date span small{font-size:11.5px;color:#56675F}
+  .su-go{min-height:54px;border:0;border-radius:999px;background:#FD550A;color:#fff;font:800 16px/1 Montserrat,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(253,85,10,.3)}
+  .su-go[aria-disabled="true"]{background:#C9D2CE;color:#4D5D56;box-shadow:none}
+  .su-fine{text-align:center;font-size:12px;color:#6B7A74}
+  .su-pn{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:16px;background:#FFF4E5;color:#7A3B00;font-size:13px;line-height:1.4}
+  .su-pn svg{flex:none;width:18px;height:18px}
+  .su-new{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:10px 12px;border-radius:20px;border:1.5px solid rgba(11,59,46,.1);background:#fff;text-align:left;font:inherit;color:#0B3B2E;cursor:pointer}
+  .su-new>i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#015D47;color:#E0F354}
+  .su-new>i svg{width:20px;height:20px}
+  .su-new>span{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+  .su-new b{font-size:14.5px}.su-new small{font-size:12.5px;color:#56675F}
 </style>
 
 <div class="stage">
@@ -5839,6 +5881,18 @@ Object.assign(A, {
   });
   document.addEventListener('change', e => { const t = e.target; if (t.id !== 'sc-file' || !t.files || !t.files[0]) return; const f = t.files[0], rd = new FileReader();
     rd.onload = () => { if (SC().m === 'qr') qrFromImg(rd.result); else if (RTWEB) readImg(rd.result, false); }; rd.readAsDataURL(f); t.value = ''; });
+  /* ---------- the trip's city: Hà Nội by default, or the one picked at setup ---------- */
+  const DST = {hanoi:{n:'Hà Nội', port:'Nội Bài, Hà Nội', la:21.0285, ln:105.8542}, hcmc:{n:'TP. Hồ Chí Minh', port:'Tân Sơn Nhất, TP. HCM', la:10.7769, ln:106.7009}, danang:{n:'Đà Nẵng', port:'Đà Nẵng', la:16.0544, ln:108.2022}, hoian:{n:'Hội An', port:'Đà Nẵng', la:15.8801, ln:108.338}, hue:{n:'Huế', port:'Phú Bài, Huế', la:16.4637, ln:107.5909}, nhatrang:{n:'Nha Trang', port:'Cam Ranh, Nha Trang', la:12.2388, ln:109.1967}};
+  Object.assign(CITY, {hue:['Huế', 'HUI'], nhatrang:['Nha Trang', 'CXR']});
+  if (!PORTS.includes('Phú Bài, Huế')) PORTS.splice(4, 0, 'Phú Bài, Huế');
+  const dkey = () => DST[P.city] ? P.city : 'hanoi', DQ = () => DST[dkey()];
+  const fmBase = () => FM.split('#')[0], fmDest = () => dkey() === 'hanoi' ? FM : fmBase() + '#s-region-' + dkey();
+  /* screens written for Hà Nội say the trip's city instead; addresses and checked prices stay as they are */
+  function dstTx(h){ if (dkey() === 'hanoi') return h; const d = DQ();
+    return h.replace(/Usually 20 to 45 minutes at Nội Bài\./g, 'Usually 20 to 45 minutes.').replace(/Nội Bài T2/g, d.port.split(',')[0]).replace(/Nội Bài/g, d.port.split(',')[0]).replace(/Exit B/g, 'arrivals').replace(/Hà Nội/g, d.n).replace(/img\/(bg-welcome|land3)\.jpg/g, 'img/bg-trip.jpg').split(FM).join(fmDest()); }
+  ['arrival', 'fast', 'card'].forEach(k => wrapP(k, h => dstTx(h)));
+  wrapP('price', h => dkey() === 'hanoi' ? h : h.replace('<div class="body">', `<div class="body"><p class="su-pn">${ic('coin')}<span>These prices are checked in Hà Nội. For ${esc(DQ().n)}, ask a buddy before you pay.</span></p>`));
+
   /* ---------- where you are: asked when the app opens, worked out on this phone, sent nowhere ---------- */
   const VNP = [['hanoi', 'Hà Nội', 21.0285, 105.8542, 30, 'hanoi'], ['hcmc', 'TP. Hồ Chí Minh', 10.7769, 106.7009, 35, 'hcmc'], ['danang', 'Đà Nẵng', 16.0544, 108.2022, 22, 'danang'], ['hoian', 'Hội An', 15.8801, 108.338, 10, 'hoian'], ['hue', 'Huế', 16.4637, 107.5909, 20, 'hue'], ['nhatrang', 'Nha Trang', 12.2388, 109.1967, 20, 'nhatrang'], ['cantho', 'Cần Thơ', 10.0452, 105.7469, 20, 'cantho'], ['hagiang', 'Hà Giang', 22.8233, 104.9784, 20, 'hagiang'],
     ['halong', 'Hạ Long', 20.9517, 107.0731, 25, ''], ['ninhbinh', 'Ninh Bình', 20.2506, 105.9745, 20, ''], ['sapa', 'Sa Pa', 22.3364, 103.8438, 15, ''], ['dalat', 'Đà Lạt', 11.9404, 108.4583, 20, ''], ['phuquoc', 'Phú Quốc', 10.227, 103.964, 30, ''], ['haiphong', 'Hải Phòng', 20.8449, 106.6881, 20, ''], ['vungtau', 'Vũng Tàu', 10.346, 107.0843, 15, '']];
@@ -5855,30 +5909,68 @@ Object.assign(A, {
     : isIOS() ? 'On iPhone: Settings › Privacy & Security › Location Services › Safari Websites › While Using the App. Then tap Try again.'
     : /Android/i.test(navigator.userAgent) ? 'Tap the icon left of the address, then Permissions › Location › Allow. Then tap Try again.'
     : 'Allow location for this page in the browser’s site settings, then tap Try again.';
-  const fmBase = () => FM.split('#')[0];
-  function hereHTML(){ const h = HERE, d = tripDays(), live = t => `<small><em class="here-live"></em>${esc(t)}</small>`;
+  function hereHTML(){ const h = HERE, d = tripDays(), T = DQ(), live = t => `<small><em class="here-live"></em>${esc(t)}</small>`;
     const wrap = (cls, ico, b, sm, act) => `<div id="here" class="here${cls ? ' ' + cls : ''}" role="status"><button class="here-l" data-a="rthere" aria-label="Find me again"><i>${ico}</i><span><b>${b}</b>${sm}</span></button>${act || ''}</div>`;
     const go = (t, href) => `<a class="here-b" href="${esc(href)}">${esc(t)}</a>`, ask = '<button class="here-b" data-a="help">Ask a buddy</button>';
     if (h.st === 'web') return wrap('dim', ic('loc'), 'Your location', '<small>Shows on your phone, in the website version</small>', '');
     if (h.st === 'idle' || h.st === 'find') return wrap('find', '<span class="here-dot"></span>', 'Finding where you are…', '<small>To show what is near you. It stays on this phone.</small>', '');
     if (h.st === 'off') return wrap('off', ic('loc'), h.why === 'denied' ? 'Location is off' : 'Location not found', `<small>${esc(hereHow(h.why))}</small>`, '<button class="here-b" data-a="rthere">Try again</button>');
-    const p = h.p, dd = `${d} ${d === 1 ? 'day' : 'days'}`;
-    if (p.k === 'air') return wrap('', ic('plane'), 'You are at Nội Bài airport', live('Live · your buddy sees each step you tap'), '<button class="here-b" data-a="rthereair">Arrival day</button>');
-    if (p.k === 'city' && p.c[0] === 'hanoi') return d > 0 ? wrap('', ic('loc'), 'You are in Hà Nội', live('Live · your plan says you land in ' + dd), '<button class="here-b" data-a="rtherestay">Start my stay</button>')
-      : wrap('', ic('loc'), 'You are in Hà Nội', live('Live · walking times start from you'), go('Food near you', FM));
-    if (p.k === 'city') return wrap('', ic('loc'), 'You are in ' + esc(p.c[1]), live('Live · ' + kmf(kmTo(h.q, HN)) + ' from Hà Nội'), p.c[5] ? go('Food here', fmBase() + '#s-region-' + p.c[5]) : ask);
+    const p = h.p, dd = `${d} ${d === 1 ? 'day' : 'days'}`, far = kmf(kmTo(h.q, T));
+    if (p.k === 'air' && dkey() === 'hanoi') return wrap('', ic('plane'), 'You are at Nội Bài airport', live('Live · your buddy sees each step you tap'), '<button class="here-b" data-a="rthereair">Arrival day</button>');
+    if (p.k === 'air') p.k = 'city', p.c = VNP[0];
+    if (p.k === 'city' && p.c[0] === dkey()) return d > 0 ? wrap('', ic('loc'), 'You are in ' + esc(T.n), live('Live · your plan says you land in ' + dd), '<button class="here-b" data-a="rtherestay">Start my stay</button>')
+      : wrap('', ic('loc'), 'You are in ' + esc(T.n), live('Live · walking times start from you'), go('Food near you', fmDest()));
+    if (p.k === 'city') return wrap('', ic('loc'), 'You are in ' + esc(p.c[1]), live('Live · ' + far + ' from ' + T.n), p.c[5] ? go('Food here', fmBase() + '#s-region-' + p.c[5]) : ask);
     if (p.k === 'vn') return wrap('', ic('loc'), 'You are in Việt Nam', live('Live · ' + kmf(p.km) + ' from ' + p.c[1]), ask);
-    return wrap('', ic('loc'), esc(kmf(p.km)) + ' from Hà Nội', live(d > 0 ? 'Live · you land in ' + dd : 'Live · outside Việt Nam'), ''); }
-  function paintHere(){ const el = $('#here'); if (el) el.outerHTML = hereHTML(); }
+    return wrap('', ic('loc'), esc(far) + ' from ' + esc(T.n), live(d > 0 ? 'Live · you land in ' + dd : 'Live · outside Việt Nam'), ''); }
   function hereFind(){ if (!RTWEB || HERE.st === 'find') return; HERE.st = 'find'; paintHere();
     where((q, why) => { if (q) { HERE.st = 'ok'; HERE.q = q; HERE.p = placeOf(q); } else { HERE.st = 'off'; HERE.why = why || 'error'; } paintHere(); }); }
-  { const H1 = ROOT.home; ROOT.home = function(){ const h = H1.apply(this, arguments), i = h.indexOf('<div class="pu-bar"'); return i < 0 ? h : h.slice(0, i) + hereHTML() + h.slice(i); }; }
+  { const H1 = ROOT.home; ROOT.home = function(){ const h = dstTx(H1.apply(this, arguments)), i = h.indexOf('<div class="pu-bar"'); return i < 0 ? h : h.slice(0, i) + hereHTML() + h.slice(i); }; }
   if (RTWEB) setTimeout(() => { try { if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({name:'geolocation'}).then(r => { if (r.state === 'denied') { HERE.st = 'off'; HERE.why = 'denied'; paintHere(); } else hereFind(); }).catch(() => hereFind()); else hereFind(); } catch (e) { hereFind(); } }, 700);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && HERE.st === 'ok' && Date.now() - HERE.q.at > 6e5) hereFind(); });
+
+  /* ---------- trip setup: one screen, only the purpose has to be picked ---------- */
+  const TRIPN = 8;
+  const PURD = {tour:'Food, sights and a local friend', biz:'Meetings with an interpreter', relo:'Find an area and settle in', med:'A buddy at the hospital'};
+  const SU = {pur:'', city:'', by:'', date:''};
+  const suOpen = () => !P.setup || UI.su;
+  function suAuto(){ if (HERE.st !== 'ok') return ['hanoi', HERE.st === 'off' ? 'Location is off, so we picked Hà Nội.' : HERE.st === 'web' ? 'We picked Hà Nội. Pick another city if you like.' : 'Finding where you are…'];
+    const p = HERE.p; if (p.k === 'away') return ['hanoi', 'You are outside Việt Nam, so we picked Hà Nội.'];
+    if (p.k === 'air') return ['hanoi', 'You are at Nội Bài, so we picked Hà Nội.'];
+    const c = p.c, best = Object.keys(DST).sort((a, b) => kmTo({la:c[2], ln:c[3]}, DST[a]) - kmTo({la:c[2], ln:c[3]}, DST[b]))[0];
+    return [best, best === c[0] ? `You are in ${DST[best].n}, so we picked it.` : `You are in ${c[1]}, so we picked ${DST[best].n}, the nearest city with buddies.`]; }
+  function suHTML(){ const [auto, why] = suAuto(), city = SU.by === 'user' ? SU.city : auto, d0 = dpar(SU.date) || today(), d1 = addD(d0, TRIPN - 1), ok = !!PUR[SU.pur];
+    return `<div class="su-box"><div class="su-ph"><img src="${BGI.scout}" alt=""><div><h1 id="su-t">Plan your trip</h1><p>Three quick answers. We filled in two of them.</p></div>${P.setup ? '<button class="su-x" data-a="sux" aria-label="Close">×</button>' : ''}</div>
+     <div class="su-sec"><b>Why are you coming?</b><div class="su-pur">${Object.entries(PUR).map(([k, x]) => `<button data-a="supur" data-v="${k}" aria-pressed="${SU.pur === k}"><i>${ic(x.i)}</i><span><b>${esc(x.n)}</b><small>${esc(PURD[k] || '')}</small></span></button>`).join('')}</div></div>
+     <div class="su-sec"><b>Where to?</b><div class="su-city">${Object.entries(DST).map(([k, x]) => `<button data-a="sucity" data-v="${k}" aria-pressed="${city === k}">${esc(x.n)}${k === auto && SU.by !== 'user' && HERE.st === 'ok' ? '<em>Near you</em>' : ''}</button>`).join('')}</div>${SU.by === 'user' ? '' : `<small class="su-note">${HERE.st === 'find' || HERE.st === 'idle' ? '<span class="here-dot"></span>' : ic('loc')}${esc(why)}</small>`}</div>
+     <div class="su-sec"><b>When do you arrive?</b><div class="su-date"><input type="date" id="su-d" value="${dstr(d0)}" min="${dstr(today())}" aria-label="Arrival day"><span><b>${TRIPN} days</b><small>${esc(dlab(d0))} to ${esc(dlab(d1))}</small></span></div><small class="su-note">${ic('cal')}Today and ${TRIPN} days are a sample. Change the day if you like.</small></div>
+     <button class="su-go" data-a="sugo"${ok ? '' : ' aria-disabled="true"'}>${ok ? 'Start my trip' : 'Pick why you are coming'}</button>
+     <small class="su-fine">A prototype with sample buddies. Everything stays on this phone.</small></div>`; }
+  function paintSU(){ let el = $('#setup'); if (!suOpen()) { if (el) el.remove(); return; }
+    if (!SU.date) SU.date = dstr(today());
+    if (!el) { document.body.insertAdjacentHTML('beforeend', '<div id="setup" class="su" role="dialog" aria-modal="true" aria-labelledby="su-t"></div>'); el = $('#setup'); }
+    const y = el.scrollTop; el.innerHTML = suHTML(); el.scrollTop = y; }
+  function paintHere(){ const el = $('#here'); if (el) el.outerHTML = hereHTML(); if ($('#setup')) paintSU(); }
+  function suStart(){ const city = SU.by === 'user' ? SU.city : suAuto()[0], arr = dpar(SU.date) || today(), ad = dstr(arr), t = today();
+    P = freshP(); D = freshD(); MYPROOF = {cards:[]}; MYVOTES = {v:{}}; PART = freshPart(); for (const k in LR) delete LR[k];
+    try { localStorage.removeItem('tubudd-health'); } catch (e) {}
+    Object.assign(P, {pur:SU.pur, city, arrive:ad, port:DST[city].port, setup:Date.now()}); Object.assign(D, {city, arrive:ad});
+    /* no e-visa to watch when you land today; otherwise applied today, flying on the arrival day */
+    P.visa.ap = arr > t ? dstr(t) : ad; P.visa.fl = ad;
+    UI.su = false; UI.pzv = null; UI.tab = 'home'; UI.stack = []; savePriv(); render(true); paintSU();
+    toast(`Your ${PUR[SU.pur].n.toLowerCase()} in ${DST[city].n} is set.`); }
+  document.addEventListener('change', e => { if (e.target.id === 'su-d') { SU.date = e.target.value || dstr(today()); paintSU(); } });
+  { const R1 = render; render = function(){ const out = R1.apply(this, arguments); try { paintSU(); document.querySelectorAll('a[href]').forEach(a => { if (a.getAttribute('href') === FM && dkey() !== 'hanoi') a.setAttribute('href', fmDest()); }); } catch (e) {} return out; }; }
+  { const M0 = ROOT.me; ROOT.me = function(){ const h = M0.apply(this, arguments), i = h.indexOf('<label class="lab" for="m-n">'), row = `<button class="su-new" data-a="newtrip"><i>${ic('plane')}</i><span><b>${esc(PUR[pur()].n)} in ${esc(DQ().n)}</b><small>Arrive ${esc(dlab(dpar(P.arrive) || today()))} · ${TRIPN} days. Tap to start a new trip.</small></span>${ic('chev')}</button>`; return i < 0 ? h : h.slice(0, i) + row + h.slice(i); }; }
   Object.assign(A, {
     rthere: () => { if (!RTWEB) { webOnly('Location'); return; } hereFind(); },
-    rtherestay: () => { P.arrive = dstr(addD(today(), -1)); UI.pzv = null; savePriv(); render(true); toast('Your stay is on. The app now shows Hà Nội around you.'); },
-    rthereair: () => { if (tripDays() !== 0) { P.arrive = dstr(today()); UI.pzv = null; savePriv(); } nav('arrival'); }
+    rtherestay: () => { P.arrive = dstr(addD(today(), -1)); UI.pzv = null; savePriv(); render(true); toast(`Your stay is on. The app now shows ${DQ().n} around you.`); },
+    rthereair: () => { if (tripDays() !== 0) { P.arrive = dstr(today()); UI.pzv = null; savePriv(); } nav('arrival'); },
+    supur: v => { if (PUR[v]) { SU.pur = v; paintSU(); } return 'skip'; },
+    sucity: v => { if (DST[v]) { SU.city = v; SU.by = 'user'; paintSU(); } return 'skip'; },
+    sugo: () => { if (!PUR[SU.pur]) { toast('Pick why you are coming first.'); const b = $('.su-pur'); if (b) b.scrollIntoView({block:'center', behavior:'smooth'}); return 'skip'; } suStart(); return 'skip'; },
+    sux: () => { UI.su = false; paintSU(); return 'skip'; },
+    newtrip: () => { UI.su = true; Object.assign(SU, {pur:'', city:'', by:'', date:dstr(today())}); paintSU(); return 'skip'; }
   });
   Object.assign(PUSH, {scan:vScan});
   ROUTES.push('scan');
