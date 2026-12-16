@@ -1858,6 +1858,104 @@ textarea.in{min-height:86px;resize:vertical}
     .xb{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
   }
   @media (prefers-reduced-motion:reduce){.xtabs .xtb{transition:none}}
+
+  /* ---------- v20: Tubudd colours from the logo, Locally's layouts ----------
+     VOICE warm, sunny, a friend who lives here
+     COLOUR white ground; Tubudd orange #FD550A from the logo for brand moments; buddy lime #E0F354 for what is chosen; Hà Nội green #015D47 for words; cream, mint and peach as tints
+     TYPE Archivo Expanded for display, Montserrat for text
+     LAYOUT Locally's onboarding photo with a white fade, guide cards with facts on the photo, persona panels on the profile */
+  :root{--xo:#FD550A;--xo2:#FF7A3D;--xpe:#FFE8DB;--xcr:#FFF4C4;--xk:#0F1A16;--ink:#0F1A16}
+  .tbmark{display:block;width:auto;height:24px;color:var(--xo)}
+  .tbsmile{position:absolute;pointer-events:none;color:var(--xl)}
+  .xlogo .tbmark{height:23px}
+  /* onboarding */
+  .su{background:#fff;padding:0 0 calc(env(safe-area-inset-bottom,0px) + 22px);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .su-box{max-width:500px;gap:18px;padding:0 20px}
+  .su-ph{height:min(54vh,440px);margin:0 -20px;border-radius:0 0 34px 34px}
+  .su-ph>img{object-position:center 35%}
+  .su-ph>div{padding:150px 22px 4px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.82) 50%,#fff 74%);color:var(--xk);text-align:center}
+  .su-ph h1{font:800 30px/1.04 var(--xd);font-stretch:112%;letter-spacing:-.02em;color:var(--xk);text-transform:none;max-width:420px;margin:0 auto}
+  .su-ph p{margin-top:8px;font-size:14px;color:var(--mut);opacity:1}
+  .su-logo{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:16px;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+  .su-logo .tbmark{height:18px}
+  .su-logo b{font:800 17px/1 var(--xd);font-stretch:118%;color:var(--xg)}
+  .su-x{top:calc(env(safe-area-inset-top,0px) + 12px)}
+  .su-sec>b{font:700 16px/1.3 var(--xf);color:var(--xk)}
+  .su-pur button{border:1.5px solid #ECEFEC;border-radius:22px;background:#fff;color:var(--xk)}
+  .su-pur button[aria-pressed="true"]{border-color:var(--xl);background:var(--xl);color:var(--xk)}
+  .su-pur button[aria-pressed="true"] i{background:#fff;color:var(--xk)}
+  .su-pur button[aria-pressed="true"] small{color:#3C4A2A}
+  .su-city button[aria-pressed="true"]{background:var(--xk);border-color:var(--xk)}
+  .su-date{border-radius:22px;border-color:#ECEFEC}
+  .su-go{min-height:56px!important;font-size:16px!important;box-shadow:0 10px 24px rgba(206,226,40,.35)}
+  /* stage tool cards: Locally's lime titles, an orange "now" mark */
+  .xseg button em{background:var(--xo);color:var(--xk)}
+  .xtabs .xtb em{background:var(--xo);color:var(--xk)}
+  .xc-chip{background:rgba(255,255,255,.9);color:var(--xk)}
+  /* buddy cards */
+  .xg{height:400px;border-radius:28px}
+  .xg-day{left:14px;right:auto}
+  .xg-go{position:absolute;top:12px;right:12px;z-index:2;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:var(--xk);cursor:pointer}
+  .xg-go svg{width:18px;height:18px}
+  .xg-nm{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .xg-nm b{font:700 23px/1.1 var(--xf);letter-spacing:-.01em}
+  .xg-nm em{flex:none;font:600 11.5px/1 var(--xf);font-style:normal;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .xg-bt>small{margin-top:4px}
+  .xg-st{padding-top:10px;border-top:1px solid rgba(255,255,255,.22)}
+  .xg-k{background:var(--xl);color:var(--xk)}
+  /* buddy profile */
+  .xbp-ph{height:470px;border-radius:30px}
+  .xbp-ph::after{height:62%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(8,14,11,.82) 70%)}
+  .xbp-n b{font:800 34px/1 var(--xf);letter-spacing:-.02em;color:#fff;text-transform:none;margin-top:4px}
+  .xbp-n .xbp-r{display:inline-flex;width:auto;margin:0;padding:5px 10px;border-radius:999px;background:var(--xl);color:var(--xk);font:700 11.5px/1 var(--xf)}
+  .xbp-n .xbp-l{display:block;margin-top:6px;font-size:13px;opacity:.9}
+  .xbp-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25);text-align:center}
+  .xbp-st i{font-style:normal;font-size:11px;opacity:.85}
+  .xbp-st b{display:block;font:700 18px/1.2 var(--xf);color:#fff;opacity:1;margin:0;text-transform:none;letter-spacing:0}
+  .xbp .xst3{display:none}
+  .xpills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .xpills span{display:flex;flex-direction:column;gap:3px;padding:9px 15px;border-radius:999px;background:var(--xk);color:#fff;font:700 13px/1.15 var(--xf)}
+  .xpills small{font:500 10.5px/1 var(--xf);opacity:.7}
+  .xpan{margin-top:12px;padding:18px;border-radius:24px}
+  .xpan h3{margin:0 0 8px;font:700 17px/1.25 var(--xf);color:var(--xk)}
+  .xpan p{margin:0;font-size:14px;line-height:1.6;color:#2C3530}
+  .xpan ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7;color:#2C3530}
+  .xpan.lime{background:linear-gradient(110deg,#F6FBD8 0%,#EEF8A8 60%,#E0F354 100%)}
+  .xpan.mint{background:linear-gradient(110deg,#F2FAF5 0%,#DDF1E6 100%)}
+  .xmo{gap:10px}
+  .xmo img{width:44%;max-width:200px;height:170px;border-radius:20px;object-fit:cover}
+  .xnote.xl{margin-top:8px;text-align:left}
+  /* profile */
+  .xme-recap{background:linear-gradient(115deg,#FD550A 0%,#FF8A4C 45%,#FFC9A8 100%);color:#fff}
+  .xme-recap small{color:rgba(255,255,255,.92)}
+  .xme-recap b{color:#fff}
+  .xme-recap::before{display:none}
+  .xme-recap>span{position:relative;z-index:1}
+  .tbsmile.rc{left:auto;right:-36px;bottom:-40px;width:240px;height:96px;opacity:.9}
+  .xme-faces{position:relative;z-index:1}
+  .xme-st i{background:var(--xcr);color:#6B5A10}
+  .xme-st i:nth-child(2){background:var(--xm);color:var(--xg)}
+  .xme-st i:nth-child(3){background:var(--xpe);color:#9A3A0B}
+  .xme-st i:nth-child(4){background:#EEF8C6;color:#4F5A10}
+  /* chats */
+  .xempty{position:relative;overflow:hidden;background:linear-gradient(120deg,#F6FBD8,#E3F3EA)}
+  .tbsmile.em{right:-40px;top:-30px;width:230px;height:92px;color:var(--xl);opacity:.9}
+  .xempty>*:not(.tbsmile){position:relative}
+  .xcl-r em{background:var(--xo);color:var(--xk)}
+  @media (min-width:1024px) and (min-aspect-ratio:5/4), (orientation:landscape) and (min-width:560px) and (max-height:600px){
+    .su-box{max-width:1120px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);row-gap:18px;padding:24px 32px;align-content:start}
+    .su-box>*{grid-column:2}
+    .su-box>.su-ph{grid-column:1;grid-row:1/span 8;position:sticky;top:24px;height:calc(100vh - 48px);max-height:820px;margin:0;border-radius:34px}
+    .su-ph>div{padding:120px 28px 26px}
+    .su-ph h1{font-size:38px}
+    .su-box>.su-sec:first-of-type{margin-top:8px}
+    .xbp{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);column-gap:clamp(24px,3.5vw,48px);align-content:start;padding-left:max(24px,calc((100% - 1120px)/2));padding-right:max(24px,calc((100% - 1120px)/2))}
+    .xbp>*{grid-column:2}
+    .xbp>.xbp-ph{grid-column:1;grid-row:1/span 12;position:sticky;top:12px;height:calc(100vh - 150px);max-height:680px}
+    .xbp>.xpills{margin-top:0}
+    .xbp>.xsticky{grid-column:2}
+    .xmo img{width:31%;max-width:240px;height:200px}
+  }
 </style>
 
 <div class="stage">
@@ -6468,6 +6566,45 @@ Object.assign(A, {
       document.addEventListener('pointerdown', e => { const r = e.target.closest && e.target.closest('[data-drag]'); if (!r || e.pointerType !== 'mouse') return; dr = {r, x:e.clientX, s:r.scrollLeft, m:false}; });
       document.addEventListener('pointermove', e => { if (!dr) return; const dx = e.clientX - dr.x; if (Math.abs(dx) > 6) { dr.m = true; dr.r.classList.add('drag'); } if (dr.m) dr.r.scrollLeft = dr.s - dx; });
       document.addEventListener('pointerup', () => { if (!dr) return; const was = dr; dr = null; setTimeout(() => was.r.classList.remove('drag'), 0); if (was.m) { const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, {capture:true, once:true}); setTimeout(() => document.removeEventListener('click', stop, {capture:true}), 50); } }); }
+
+    /* ================= v20: closer to the Locally brand board, in Tubudd's own colours =================
+       Orange comes from the logo, lime marks what is chosen, deep green carries the words.
+       New: an onboarding screen with a full photo, buddy cards and profiles laid out like Locally's guides, a smile line from the logo. */
+    const TBM = '<svg class="tbmark" viewBox="0 0 1036 600" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M764 216 L757 220 L752 225 L748 231 L747 238 L748 244 L748 249 L752 255 L757 259 L762 262 L764 263 L768 264 L777 263 L785 259 L791 253 L795 244 L795 239 L794 234 L791 227 L785 220 L777 216 L773 216Z M260 216 L257 217 L250 221 L245 226 L241 235 L241 245 L245 254 L252 260 L256 262 L260 264 L267 264 L271 263 L279 259 L283 254 L284 252 L286 250 L287 247 L288 241 L288 238 L287 232 L283 225 L278 220 L270 216 L267 216Z M556 0 L556 593 L556 600 L738 600 L739 599 L743 599 L746 598 L757 597 L760 596 L772 596 L790 594 L793 593 L812 591 L820 589 L830 587 L837 584 L845 583 L852 580 L858 579 L863 576 L868 575 L872 572 L877 571 L882 568 L885 567 L889 565 L893 563 L896 561 L901 559 L904 556 L908 555 L911 552 L914 551 L917 548 L920 547 L923 544 L926 543 L928 541 L931 539 L934 536 L940 531 L954 518 L963 508 L969 501 L971 499 L972 497 L975 494 L976 491 L979 488 L980 486 L983 483 L985 479 L987 477 L988 474 L991 470 L992 467 L995 463 L996 460 L999 456 L1000 452 L1003 448 L1004 444 L1007 439 L1008 435 L1011 430 L1012 424 L1015 419 L1016 413 L1019 408 L1020 400 L1023 394 L1024 384 L1027 376 L1029 361 L1031 354 L1032 334 L1033 328 L1034 323 L1035 318 L1035 312 L1036 310 L1036 291 L1034 290 L1035 284 L1033 276 L1033 273 L1032 268 L1030 245 L1030 242 L1027 226 L1024 217 L1023 208 L1020 200 L1019 194 L1016 188 L1015 182 L1012 177 L1011 172 L1008 166 L1007 163 L1004 158 L1003 154 L1001 151 L999 145 L997 142 L995 138 L992 134 L991 131 L988 128 L987 124 L985 122 L983 118 L980 115 L979 113 L977 111 L971 102 L956 85 L951 80 L935 65 L932 64 L930 61 L927 59 L924 56 L922 55 L919 53 L916 51 L913 49 L910 47 L907 45 L904 44 L900 41 L896 39 L893 37 L889 36 L884 32 L880 32 L876 29 L871 28 L865 25 L860 24 L854 21 L847 20 L840 17 L832 16 L823 12 L810 10 L808 10 L803 8 L785 6 L780 5 L746 2 L742 2 L738 1 L737 0Z M669 106 L724 107 L727 107 L748 108 L760 109 L767 111 L780 112 L788 115 L797 116 L804 119 L810 121 L814 123 L819 124 L824 127 L828 128 L832 131 L836 132 L839 135 L843 137 L846 139 L848 140 L852 143 L854 145 L856 146 L862 151 L876 165 L884 174 L887 179 L889 182 L891 185 L892 188 L895 191 L897 195 L899 198 L901 202 L904 206 L904 210 L908 216 L908 220 L911 226 L912 232 L916 240 L916 246 L919 256 L920 264 L921 271 L922 278 L923 292 L923 310 L922 316 L922 320 L921 330 L920 343 L918 348 L917 352 L915 361 L912 368 L911 374 L908 380 L908 384 L905 389 L904 393 L901 397 L899 402 L897 405 L896 408 L893 412 L892 414 L888 418 L887 421 L876 435 L863 448 L859 452 L856 453 L855 454 L851 457 L849 459 L845 461 L842 463 L839 465 L836 467 L832 468 L828 471 L824 472 L818 475 L813 477 L807 480 L800 481 L793 484 L784 485 L774 488 L760 489 L753 490 L749 490 L739 492 L712 492 L709 493 L670 493 L668 492 L666 490 L666 430 L668 428 L670 428 L677 428 L688 426 L694 424 L702 423 L707 420 L712 419 L717 416 L720 416 L724 412 L728 411 L731 408 L734 407 L737 404 L739 403 L742 400 L744 399 L752 391 L763 377 L764 374 L767 371 L768 368 L771 365 L772 361 L775 357 L776 353 L779 348 L780 343 L784 335 L784 333 L783 332 L782 331 L670 331 L668 330 L666 329 L666 110 L667 108Z M128 46 L126 47 L122 49 L119 52 L117 52 L114 55 L111 57 L104 63 L101 65 L98 68 L96 68 L95 70 L89 76 L80 85 L68 97 L68 99 L60 107 L59 110 L57 112 L55 115 L53 118 L51 121 L48 124 L48 127 L45 130 L43 134 L41 137 L39 141 L36 145 L35 149 L32 153 L31 157 L29 160 L27 166 L25 170 L23 176 L21 181 L19 187 L16 193 L15 200 L13 206 L11 215 L8 224 L6 238 L6 241 L4 260 L2 270 L2 273 L1 278 L0 279 L0 322 L1 323 L1 324 L1 326 L4 339 L5 358 L6 364 L10 382 L12 388 L12 394 L15 402 L16 408 L20 415 L21 420 L23 425 L25 431 L28 436 L28 440 L32 445 L32 448 L35 452 L36 456 L40 460 L41 464 L44 468 L45 471 L47 474 L49 477 L52 480 L53 483 L55 486 L57 489 L60 492 L60 494 L62 496 L64 499 L66 501 L68 504 L86 523 L100 535 L102 537 L104 539 L107 540 L109 542 L112 544 L116 548 L118 548 L121 551 L124 552 L128 555 L131 556 L134 559 L138 560 L140 562 L145 564 L150 567 L154 568 L158 571 L163 572 L168 575 L173 576 L179 579 L185 581 L190 583 L198 584 L205 587 L218 589 L224 591 L243 593 L246 594 L250 595 L272 596 L284 597 L292 598 L294 600 L295 599 L297 599 L298 600 L479 600 L480 593 L479 0 L298 0 L297 1 L293 2 L289 2 L254 6 L251 6 L233 8 L226 10 L222 11 L212 12 L204 15 L194 17 L188 20 L182 21 L176 23 L173 24 L168 26 L165 27 L160 29 L157 30 L152 32 L147 35 L142 37 L139 40 L135 41 L132 44Z M226 120 L231 119 L238 116 L246 115 L250 114 L256 112 L270 111 L276 109 L291 108 L320 107 L324 106 L366 106 L369 109 L370 111 L369 114 L369 328 L368 330 L367 331 L365 332 L253 331 L252 333 L252 335 L255 344 L257 349 L260 354 L261 358 L264 362 L265 365 L267 368 L269 372 L272 375 L273 378 L276 381 L277 383 L280 386 L280 388 L292 399 L296 402 L299 404 L302 407 L304 408 L308 411 L312 413 L314 415 L318 416 L324 419 L328 420 L332 422 L338 424 L345 425 L350 427 L358 428 L366 428 L368 428 L369 430 L369 431 L369 490 L368 492 L367 493 L326 493 L324 492 L300 492 L282 490 L279 490 L275 489 L260 488 L251 485 L241 483 L235 481 L228 479 L223 477 L216 475 L212 472 L208 471 L204 469 L200 468 L197 465 L193 463 L191 462 L187 459 L184 457 L182 456 L179 453 L176 452 L174 449 L172 448 L156 431 L149 422 L147 418 L144 415 L143 412 L140 409 L139 406 L136 402 L135 398 L132 394 L131 390 L128 385 L127 381 L124 376 L123 370 L120 363 L119 356 L116 346 L116 342 L115 339 L115 333 L113 326 L113 320 L112 315 L112 287 L114 273 L115 267 L115 261 L116 257 L116 253 L119 244 L120 237 L123 230 L124 224 L127 220 L128 214 L131 209 L132 205 L135 202 L136 198 L139 194 L140 190 L143 187 L144 184 L147 181 L148 178 L160 165 L169 155 L181 144 L184 143 L186 140 L190 139 L192 136 L196 135 L199 132 L204 131 L207 128 L211 127 L216 124 L221 123Z"/></svg>';
+    const SMILE = cls => `<svg class="tbsmile${cls ? ' ' + cls : ''}" viewBox="0 0 480 180" aria-hidden="true"><path d="M14 150C70 70 140 36 196 72c42 27 30 82-8 76-36-6-26-62 22-76 58-17 104 18 142 50 24 20 52 26 78 10" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/><circle cx="448" cy="112" r="12" fill="currentColor"/></svg>`;
+    const MOM = {lan:['x-arrival', 'x-visa', 'x-lake'], minh:['x-answers', 'x-pho', 'x-market'], thao:['x-flat', 'x-stay', 'x-city'], quan:['x-card', 'x-city', 'brand-trangan'], ha:['x-clinic', 'x-phrase', 'x-lake'], tuan:['x-pho', 'x-market', 'x-city']};
+
+    /* onboarding: Locally's full photo with the words on a white fade */
+    { const suH0 = suHTML;
+      suHTML = function(){ return suH0.apply(this, arguments)
+        .replace(/<div class="su-ph"><img src="[^"]*" alt="">/, `<div class="su-ph"><img src="img/brand-joy.jpg" alt=""><span class="su-logo">${TBM}<b>tubudd</b></span>`)
+        .replace('<h1 id="su-t">Plan your trip</h1>', '<h1 id="su-t">Meet Vietnam with a local buddy</h1>'); }; }
+
+    /* buddy card: Locally's guide card, photo first, facts on the photo */
+    budCard = function(id){ const B0 = BUD[id], d = arrDay(), fr = freeOn(id, d);
+      return `<div class="xg"><img src="${bimg(id)}" alt="" loading="lazy"><span class="xg-day${fr ? '' : ' no'}">${fr ? 'Free' : 'Busy'} ${DOW[d.getDay()]}</span><button class="xg-go" data-a="xbud" data-v="${id}" aria-label="Open ${esc(B0.n)}">${ic('xarr')}</button>
+        <span class="xg-bt"><span class="xg-nm"><b>${esc(B0.n)}</b><em>${esc(B0.pace || '')}</em></span><small>${esc(role(id))}</small>
+        <span class="xg-st"><i><b>${yr() - B0.since}</b>Years</i><i><b>${(B0.langs || []).length + 1}</b>Languages</i><i><b>${(B0.days || []).length}/7</b>Days free</i></span>
+        <span class="xg-btn"><button class="xg-o" data-a="xbud" data-v="${id}">View profile</button><button class="xg-k" data-a="xbook" data-v="${id}">Book ${esc(B0.n)}</button></span></span></div>`; };
+
+    /* buddy profile: photo header with the facts, then Locally's persona panels */
+    vBud = function(t){ const id = BUD[t && t.id] ? t.id : 'lan', B0 = BUD[id], d = arrDay(), fav = (P.saved || []).includes(id), wk = [0, 1, 2, 3, 4, 5, 6], fr = freeOn(id, d);
+      return `<div class="body xb xbp"><div class="xbp-ph"><img src="${bimg(id)}" alt=""><button class="xbp-bk" data-a="back" aria-label="Back">${ic('back')}</button><button class="xbp-fav" data-a="xsave" data-v="${id}" aria-pressed="${fav}" aria-label="${fav ? 'Saved' : 'Save'} ${esc(B0.n)}">${ic(fav ? 'heartf' : 'heart')}</button>
+          <div class="xbp-n"><small class="xbp-r">${esc(role(id))} · ${esc(DQ().n)}</small><b>${esc(B0.n)}</b><small class="xbp-l">${esc(B0.line || '')}</small>
+          <span class="xbp-st"><i><b>${yr() - B0.since}</b>Years</i><i><b>${(B0.langs || []).length + 1}</b>Languages</i><i><b>${(B0.days || []).length}/7</b>Days free</i><i><b>${fr ? 'Yes' : 'No'}</b>Free ${DOW[d.getDay()]}</i></span></div></div>
+        <div class="xpills"><span><small>Buddy since</small>${B0.since}</span><span><small>Style</small>${esc(B0.pace || 'Local buddy')}</span><span><small>Speaks</small>${esc(['Vietnamese'].concat(B0.langs || []).join(', '))}</span></div>
+        <div class="xpan lime"><h3>About ${esc(B0.n)}</h3><p>${esc((B0.intro || []).join(' '))}</p></div>
+        <div class="xpan mint"><h3>Good at</h3><ul>${(B0.help || []).map(x => `<li>${esc(x)}</li>`).join('')}<li>A free 15-minute video call before you fly</li><li>Replies in the Buddy Desk with their own name</li></ul></div>
+        <h3 class="xh3">Moments with ${esc(B0.n)}</h3><div class="xrow xmo" data-drag>${(MOM[id] || MOM.lan).map(k => `<img src="img/${k}.jpg" alt="" loading="lazy">`).join('')}</div><small class="xnote xl">Sample photos made with AI for this prototype.</small>
+        <h3 class="xh3">Free days</h3><div class="xwk">${wk.map(i => `<span class="${(B0.days || []).includes(i) ? 'on' : ''}${i === d.getDay() ? ' you' : ''}"><small>${DOW[i].slice(0, 2)}</small>${(B0.days || []).includes(i) ? ic('check') : '–'}</span>`).join('')}</div>
+        <small class="xnote">The ringed day is when you land, ${esc(dlab(d))}.</small>
+        <div class="xduo xsticky"><button class="xbtn l" data-a="xmsg" data-v="${id}">Message</button><button class="xbtn k" data-a="xbook" data-v="${id}">Book ${esc(B0.n)}</button></div></div>`; };
+    PUSH.bud = vBud;
+
+    /* profile and chats: the smile line from the logo */
+    { const me0 = ROOT.me; ROOT.me = function(){ return me0.apply(this, arguments).replace('<button class="xme-recap" data-a="nav" data-v="card">', `<button class="xme-recap" data-a="nav" data-v="card">${SMILE('rc')}`); }; }
+    { const ch0 = ROOT.chats; ROOT.chats = function(){ return ch0.apply(this, arguments).replace('<div class="xempty"><i>', `<div class="xempty">${SMILE('em')}<i>`); }; }
+    { const h0 = ROOT.home; ROOT.home = function(){ return h0.apply(this, arguments).replace('<span class="xlogo"><img src="img/land0.png" alt=""><b>tubudd</b></span>', `<span class="xlogo">${TBM}<b>tubudd</b></span>`); }; }
   }
 }
 
