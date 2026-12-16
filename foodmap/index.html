@@ -4825,7 +4825,7 @@ function exploreHead(){ return '<div class="ehead ehx"></div>'; }
 function timeRow(){ const live = isNowHour(), n = hanoiNow();
   return `<div class="ehtime"><button class="ehclock${live ? ' live' : ''}" data-a="hbar" aria-expanded="${!!UI.hbar}">${live ? `<i></i>Now ${n.h}:${pad2(n.m)}` : `Showing ${pad2(S.hour)}:00`}<span>${UI.hbar ? 'Done' : 'Change time'}</span></button>${live ? '' : '<button class="ehback" data-a="now">Back to now</button>'}</div>
    ${UI.hbar ? `<div class="hourbar ehbar" id="hourbar"><div class="hb-l"><b id="hclock">${pad2(S.hour)}:00</b></div><input type="range" id="hour" min="0" max="23" step="1" value="${S.hour}" style="--p:${(S.hour / 23 * 100).toFixed(1)}%" aria-label="Hour of day" aria-valuetext="${pad2(S.hour)}:00"></div>` : ''}`; }
-function searchRow(){ return `<div class="ehsrch"><button class="spill" id="searchpill" data-a="plan">${ic('search', '', 'style="width:20px;height:20px"')}<div style="flex:1;min-width:0"><b id="spt">What do you feel like eating?</b><span id="sps">${openNow(S.hour).length} dishes at their best ${isNowHour() ? 'now' : 'at ' + pad2(S.hour) + ':00'}</span></div></button>
+function searchRow_v19w(){ return `<div class="ehsrch"><button class="spill" id="searchpill" data-a="plan">${ic('search', '', 'style="width:20px;height:20px"')}<div style="flex:1;min-width:0"><b id="spt">What do you feel like eating?</b><span id="sps">${openNow(S.hour).length} dishes at their best ${isNowHour() ? 'now' : 'at ' + pad2(S.hour) + ':00'}</span></div></button>
    <button class="fbtn" data-a="filters" aria-label="Food filters">${ic('filter', '', 'style="width:18px;height:18px"')}${nFilters() ? `<i>${nFilters()}</i>` : ''}</button></div>`; }
 
 /* ---- eat first: what is good right now, with the best nearby shop ---- */
@@ -5540,7 +5540,7 @@ function aggV18(snap){ const vis = {};
 const LWHEN = [['today', 'Today'], ['week', 'This week'], ['later', 'Later'], ['unsure', 'Not sure']];
 UI.lw = 'week'; UI.lg = 1; UI.lc = 0; UI.lf = 0;
 const tickBox = (a, on, html) => `<button class="lcb" role="checkbox" aria-checked="${!!on}" data-a="${a}"><i aria-hidden="true">${on ? '✓' : ''}</i><span>${html}</span></button>`;
-function sheetHTML(){ const s = UI.sheet;
+function sheetHTML_v19w(){ const s = UI.sheet;
   if (s && s.s === 'sent') { const L = s.L;
     return `<div class="grab"></div><div class="shead"><span class="h2">Request sent</span><button class="circ" data-a="sclose" aria-label="Close" style="box-shadow:none;background:var(--strong)">${ic('close')}</button></div>
      <p class="sm">Reference <span class="code">${esc(L.ref)}</span>. ${s.ok === 'saved' ? 'It is now in the Buddy Desk with its source and your consent time.' : 'Saved on this device only. Open the app in Claude while signed in to send it to the desk.'}</p>
@@ -5700,7 +5700,7 @@ function navGeo(){ if (NAV.watch != null || !navigator.geolocation) { NAV.geo = 
 function navStop(){ NAV.on = 0; if (NAV.watch != null) { try { navigator.geolocation.clearWatch(NAV.watch); } catch (e) {} NAV.watch = null; } }
 const navNext = () => navStops()[NAV.i];
 function navRemain(){ const st = navStops(); if (!NAV.pos || NAV.i >= st.length) return 0; let m = toM(Math.hypot(st[NAV.i].x - NAV.pos.x, st[NAV.i].y - NAV.pos.y)); for (let k = NAV.i + 1; k < st.length; k++) m += toM(Math.hypot(st[k].x - st[k - 1].x, st[k].y - st[k - 1].y)); return m; }
-function navArrive(){ const st = navStops(), s = st[NAV.i]; if (!s) return; NAV.done.push(s.id); NAV.i++; NAV.pause = NAV.live ? 0 : 2.2; NAV.msg = 'You are at ' + s.d.vn + (s.s ? ', ' + sName(s.s.n) : '');
+function navArrive_v19w(){ const st = navStops(), s = st[NAV.i]; if (!s) return; NAV.done.push(s.id); NAV.i++; NAV.pause = NAV.live ? 0 : 2.2; NAV.msg = 'You are at ' + s.d.vn + (s.s ? ', ' + sName(s.s.n) : '');
   toast(NAV.msg); logE('nav', 'arrive-' + s.id); if (NAV.i >= st.length) { NAV.play = 0; logE('nav', 'finish'); } navStructural(); }
 /* one frame: move (simulated), then draw only what changed */
 let navRAF = 0;
@@ -5835,7 +5835,7 @@ function rtSync(){ const here = S.route.filter(id => BY[id]), rest = S.route.fil
   if (o.join() !== here.join()) { S.route = o.concat(rest); save(); } return o; }
 function meHere(){ try { if (!UI.geo) return false; const q = geoXY(UI.geo.la, UI.geo.ln), st = navStops(); return !!(q && st[0] && Math.hypot(q.x - st[0].x, q.y - st[0].y) * mU() < 5000); } catch (e) { return false; } }
 const walkLabel = () => meHere() ? 'Start walking' : 'Try the walk';
-function rtList(P, hl){ return `<ol class="rtl">${P.at.map(({id, t, ok}, i) => { const d = BY[id], s = SHB[pickOf(id)];
+function rtList_v19w(P, hl){ return `<ol class="rtl">${P.at.map(({id, t, ok}, i) => { const d = BY[id], s = SHB[pickOf(id)];
   return `<li class="rtr${id === hl ? ' new' : ''}"><span class="rtt${ok ? '' : ' late'}">${rtFmt(t)}</span>
    <button class="rtm" data-a="dish" data-v="${id}"><b><i>${i + 1}</i>${esc(d.vn)}</b><small>${s ? esc(sName(s.n)) + ', ' + s.r.toFixed(1) + '★' : SHOPS[id] ? '<span class="rtpk">Choose a shop</span>' : esc(d.en)}${ok ? '' : ', past its best'}</small></button>
    <button class="mini" data-a="rsrm" data-v="${id}" aria-label="Remove ${esc(d.vn)} from my route">✕</button></li>`; }).join('')}</ol>`; }
@@ -5845,7 +5845,7 @@ function routeSheetHTML(){ const ids = rtSync(); if (!ids.length) return routeSh
    <p class="rs1"><b>${ids.length} stops</b>, ${(P.walkM / 1000).toFixed(1)} km, ${rtDur(wm)} on foot</p><p class="rs2">${rtWhy(P)}</p>
    <div class="rsmap" id="rsmap">${mapSVG('rsmapsvg')}</div>${rtList(P, UI.sheet && UI.sheet.hl)}
    <div class="rscta"><button class="btn" data-a="navstart">${ic('walk', 'wico')}<span>${walkLabel()}</span></button></div>`; }
-function vRoute(){ const ids = rtSync(); if (!ids.length) return vRoute_v20(); const P = rtPlan(ids), wm = Math.max(5, Math.round(P.walkM / RTP.spd / 5) * 5), h = vRoute_v19(), cut = h.indexOf('<div style="display:flex;gap:10px;margin-top:14px">'), Pn = S.persona;
+function vRoute_v19w(){ const ids = rtSync(); if (!ids.length) return vRoute_v20(); const P = rtPlan(ids), wm = Math.max(5, Math.round(P.walkM / RTP.spd / 5) * 5), h = vRoute_v19(), cut = h.indexOf('<div style="display:flex;gap:10px;margin-top:14px">'), Pn = S.persona;
   return `<div class="pad">${xr('Personalization → route')}<div class="rmap rbig" id="rmap">${mapSVG('rmapsvg')}<div class="rmchips"><span>${ids.length} stops</span><span>${(P.walkM / 1000).toFixed(1)} km</span><span>${rtDur(wm)}</span></div><button class="btn navgo" data-a="navstart">${ic('walk', 'wico')}<span>${walkLabel()}</span></button></div>
    <div class="h1" style="margin-top:16px">My route</div><p class="rs2">${Pn ? `Built for <b>${esc(Pn.name)}</b>${Pn.example ? ' (example profile)' : ''}. ` : ''}${rtWhy(P)}</p>${rtList(P, null)}` + (cut > -1 ? h.slice(cut) : '</div>'); }
 
@@ -6033,8 +6033,196 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 /* when the app opens: ask once, quietly, and use the answer for walking times and the blue dot */
 setTimeout(() => { if (TOUR.on) return; meStart((g, why) => { if (!g) { meOff(why); return; } meFound(g); }); }, 1200);
 
+/* ================= v19: walks in the Walk & Sight manner =================
+   Build a walk around your day (start point, radius, loop length, time, what to eat), the route as a list of stops
+   with time, distance and steps, and a history of finished walks. Uses the map's own shops, hours and live location. */
+/* everything here is a function declaration: the map draws its first screen before this part of the script runs */
+function wbS(){ if (!S.wb || !S.wb.mode) S.wb = Object.assign({mode:'auto', r:2, l:3, t:2, c:'all'}, S.wb || {}); if (!S.walks) S.walks = []; return S.wb; }
+function WB_CATS(){ return [['all', 'Everything'], ['noodle', 'Noodles'], ['snack', 'Snacks'], ['sweet', 'Sweets'], ['night', 'Night food']]; }
+function WS_CATN(){ return {noodle:'Noodles', snack:'Snack', sweet:'Sweet', night:'Night food', season:'Seasonal'}; }
+function WS_I(){ return WS_I.d || (WS_I.d = {
+  clock:'<svg class="wsi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  walk:'<svg class="wsi" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M9.5 21l2.2-6.2 2.8 2.7V21M8 12.5l1.6-4.2 3.6-.8 2.3 3.7 2.5 1"/><path d="M9.6 8.3 7 10.5"/></svg>',
+  loop:'<svg class="wsi" viewBox="0 0 24 24"><path d="M7 7h8a4 4 0 0 1 0 8H9"/><path d="M11 12l-3 3 3 3"/><circle cx="6" cy="7" r="2"/></svg>',
+  pin:'<svg class="wsi" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+  steps:'<svg class="wsi" viewBox="0 0 24 24"><path d="M8 14c-2 0-3-1.6-3-4s1-5 3-5 3 2.6 3 5-1 4-3 4zM6.3 17.5h3.4M16 19c-2 0-3-1.6-3-4s1-5 3-5 3 2.6 3 5-1 4-3 4z"/></svg>',
+  go:'<svg class="wsi" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'}); }
+function wsD(a, b){ return a && b ? hav(a, b) * 1.3 : 0; }
+function wsSteps(m){ return Math.round(m / 0.75); }
+function wsKm(m){ return m >= 1000 ? (m / 1000).toFixed(1) + ' km' : Math.max(50, Math.round(m / 10) * 10) + ' m'; }
+function wsN(n){ return n.toLocaleString('en-US'); }
+/* the auto walk: stalls near the start that are open now, nearest next, until the loop length or the time runs out */
+function wbBuild(){ const W = wbS(), o = nearPt(), st0 = rtStart(), h = Math.floor(st0.t / 60) % 24, R = W.r * 1000, L = W.l * 1000, T = W.t * 60;
+  const pool = D.filter(d => (!d.hidden || unlocked()) && (W.c === 'all' || d.cat === W.c) && openAt(d, h)).map(d => { const ll = idLL(d.id); return ll ? {id:d.id, ll, m:wsD(o, ll)} : null; }).filter(x => x && x.m <= R);
+  let cur = o, used = [], walkM = 0, mins = 0;
+  while (pool.length && used.length < 6) { pool.sort((a, b) => wsD(cur, a.ll) - wsD(cur, b.ll));
+    const nx = pool.find(c => { const add = wsD(cur, c.ll), back = wsD(c.ll, o); return walkM + add + back <= L && mins + add / RTP.spd + RTP.dwell + back / RTP.spd <= T; });
+    if (!nx) break; const add = wsD(cur, nx.ll); walkM += add; mins += add / RTP.spd + RTP.dwell; used.push(nx.id); cur = nx.ll; pool.splice(pool.indexOf(nx), 1); }
+  const back = used.length ? wsD(cur, o) : 0;
+  return {ids:used, walkM:walkM + back, mins:mins + back / RTP.spd, from:o, tmr:st0.tmr}; }
+function wbHTML(){ const W = wbS(), o = nearPt(), p = W.mode === 'auto' ? wbBuild() : null;
+  const chips = (k, arr, f) => `<div class="wbchips" role="group">${arr.map(v => `<button data-a="wbset" data-v="${k}|${v}" aria-pressed="${String(W[k]) === String(v)}">${f(v)}</button>`).join('')}</div>`;
+  return `<div class="grab"></div><div class="wbh"><span><b>Build a walk around your day</b><small>${rtStart().tmr ? 'Most stalls are closed now, so this plans tomorrow from 08:00.' : 'Say how long and how far. The map picks stalls that are open now.'}</small></span><button class="circ" data-a="sclose" aria-label="Close">${ic('close')}</button></div>
+   <div class="wbseg" role="group" aria-label="How to build the walk"><button data-a="wbset" data-v="mode|auto" aria-pressed="${W.mode === 'auto'}">Auto</button><button data-a="wbset" data-v="mode|manual" aria-pressed="${W.mode === 'manual'}">Manual</button></div>
+   ${W.mode === 'manual' ? `<div class="wbman">${WS_I().pin}<b>Pick the stops yourself</b><p>Tap + on any dish. Each one joins your walk in the order that keeps every dish at its best hour.</p><button class="wbgo" data-a="wbmanual">Pick dishes</button></div>` : `
+   <div class="wbstart">${WS_I().pin}<span><small>Start point</small><b>${esc(o.n === 'you' ? 'Where you are now' : o.n)}</b></span></div>
+   ${nearSel()}
+   <div class="wbsec"><b>Nearby places radius</b>${chips('r', [1, 2, 3, 5], v => v + ' km')}</div>
+   <div class="wbsec"><b>Walking loop length</b>${chips('l', [2, 3, 5, 8], v => v + ' km')}</div>
+   <div class="wbsec"><b>Available time</b>${chips('t', [1, 2, 3, 4], v => v + ' h')}</div>
+   <div class="wbsec"><b>What to eat</b>${chips('c', WB_CATS().map(x => x[0]), v => WB_CATS().find(x => x[0] === v)[1])}</div>
+   <div class="wbsum" aria-live="polite">${p.ids.length ? `<span>${WS_I().pin}<b>${p.ids.length}</b><small>stops</small></span><span>${WS_I().loop}<b>${wsKm(p.walkM)}</b><small>loop</small></span><span>${WS_I().clock}<b>${rtDur(Math.max(5, Math.round(p.mins / 5) * 5))}</b><small>with food</small></span><span>${WS_I().steps}<b>${wsN(wsSteps(p.walkM))}</b><small>steps</small></span>` : '<em>No stall fits right now. Try a wider radius, a longer loop or more time.</em>'}</div>
+   <div class="wbbtn"><button class="wbx" data-a="sclose">Cancel</button><button class="wbgo" data-a="wbmake"${p.ids.length ? '' : ' disabled'}>Create route</button></div>`}`; }
+function sheetHTML(){ if (UI.sheet && UI.sheet.s === 'wb') return wbHTML(); return sheetHTML_v19w(); }
+
+/* the route as Walk & Sight's details of route: stats, then each stop with its time, the walk to it and the steps */
+function rtList(P, hl){ let prev = nearPt();
+  return `<ol class="rtl wsl">${P.at.map(({id, t, ok}, i) => { const d = BY[id], s = SHB[pickOf(id)], ll = idLL(id), m = ll ? wsD(prev, ll) : 0; if (ll) prev = ll;
+    return `<li class="wsr${id === hl ? ' new' : ''}"><span class="wsn">${i + 1}</span><button class="wsm" data-a="dish" data-v="${id}"><em>${esc(WS_CATN()[d.cat] || 'Food')}</em><b>${esc(d.vn)}</b><small>${s ? esc(sName(s.n)) + ', ' + s.r.toFixed(1) + '★' : SHOPS[id] ? 'Choose a shop' : esc(d.en)}${ok ? '' : ', past its best'}</small><span class="wsx"><i>${WS_I().clock}${rtFmt(t)}</i><i>${WS_I().walk}${wsKm(m)}</i><i>${WS_I().steps}${wsN(wsSteps(m))}</i></span></button><button class="mini" data-a="rsrm" data-v="${id}" aria-label="Remove ${esc(d.vn)} from my route">✕</button></li>`; }).join('')}</ol>`; }
+function wsStats(m, n, min){ return `<div class="wsstats"><span><small>Distance</small><b>${m ? wsKm(m) : '0 km'}</b></span><span><small>Stops</small><b>${n}</b></span><span><small>Time</small><b>${min ? rtDur(Math.max(5, Math.round(min / 5) * 5)) : '0 min'}</b></span><span><small>Steps</small><b>${wsN(wsSteps(m))}</b></span></div>`; }
+function wbCard(re){ const W = wbS(); return `<button class="wbcta" data-a="wbopen">${WS_I().walk}<span><b>${re ? 'Rebuild my walk' : 'Build a walk around your day'}</b><small>${W.t} h · ${W.l} km loop · ${esc((WB_CATS().find(x => x[0] === W.c) || WB_CATS()[0])[1].toLowerCase())}</small></span>${WS_I().go}</button>`; }
+function vRoute(){ const h = vRoute_v19w(), ids = S.route.filter(id => BY[id]);
+  if (!ids.length) return h.replace('<div class="pad">', () => '<div class="pad">' + wbCard(0));
+  const P = rtPlan(ids), out = h.replace('<div class="h1" style="margin-top:16px">My route</div>', () => '<div class="h1" style="margin-top:16px">Details of route</div>' + wsStats(P.walkM, ids.length, P.end - rtStart().t));
+  return out.replace('<div class="pad">', () => '<div class="pad">' + wbCard(1)); }
+function searchRow(){ return searchRow_v19w() + `<div class="wbrow">${wbCard(S.route.length)}</div>`; }
+
+/* a finished walk goes into the history */
+function navArrive(){ navArrive_v19w(); wbS(); const st = navStops(), key = NAV.done.join();
+  if (NAV.i >= st.length && st.length && NAV._wlog !== key) { NAV._wlog = key; const ids = st.map(x => x.id), P = rtPlan(ids);
+    S.walks.unshift({at:Date.now(), m:Math.round(P.walkM), n:ids.length, min:Math.round(P.end - rtStart().t), from:nearPt().n, ids, live:!!NAV.live}); S.walks = S.walks.slice(0, 30); save(); toast('Walk saved to My walks'); } }
+function vWalks(){ wbS(); const W = S.walks || [], tm = W.reduce((s, w) => s + w.m, 0), tn = W.reduce((s, w) => s + w.n, 0), MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `<div class="ptop"><button class="bk" data-a="back" aria-label="Back">${ic('back', '')}<span>Back</span></button><span class="h3">My walks</span></div><div class="pbody"><div class="pad">
+   <div class="wsh"><b>See how far you’ve explored</b><small>Every walk you finish is saved on this phone, nowhere else.</small></div>
+   ${wsStats(tm, tn, W.reduce((s, w) => s + w.min, 0)).replace('<small>Stops</small>', '<small>Stops eaten</small>').replace('<small>Time</small>', '<small>On foot</small>')}
+   ${W.length ? `<div class="wsh2">History</div>${W.map(w => { const d = new Date(w.at); return `<div class="wsw"><span class="wsd"><b>${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}</b><small>From ${esc(w.from || 'Hoàn Kiếm Lake')}${w.live ? '' : ', virtual walk'}</small></span><span class="wsdots">${(w.ids || []).slice(0, 4).map(id => BY[id] ? `<i>${dImg(BY[id])}</i>` : '').join('')}</span><span class="wsx"><i>${WS_I().loop}${wsKm(w.m)}</i><i>${WS_I().pin}${w.n} stops</i><i>${WS_I().clock}${rtDur(Math.max(5, w.min))}</i><i>${WS_I().steps}${wsN(wsSteps(w.m))}</i></span></div>`; }).join('')}`
+     : `<div class="wsempty">${WS_I().walk}<b>No walks yet</b><small>Build a walk, start it, and it lands here when you reach the last stop.</small><button class="wbgo" data-a="wbopen">Build a walk</button></div>`}</div></div>`; }
+PV.walks = () => vWalks();
+MENU7.splice(4, 0, ['walks', '', 'My walks', 'Distance, steps and places', 'walk']);
+Object.assign(A, {
+  wbopen: () => { UI.sheet = {s:'wb'}; logE('walk', 'builder'); },
+  wbset: v => { const W = wbS(), [k, x] = String(v).split('|'); if (!(k in W)) return 'skip'; W[k] = k === 'mode' || k === 'c' ? x : +x; save(); },
+  wbmake: () => { const p = wbBuild(); if (!p.ids.length) { toast('No stall fits right now. Try a wider radius or more time.'); return 'skip'; } S.route = orderRoute(p.ids); save(); closeAll(); UI.tab = 'route'; logE('walk', 'build-' + p.ids.length); toast(`Your ${p.ids.length}-stop walk is ready`); },
+  wbmanual: () => { closeAll(); UI.tab = 'explore'; UI.view = 'list'; toast('Tap + on a dish to add it to your walk'); },
+  mwalks: () => { closeAll(); push('walks'); }
+});
+
 addEventListener('hashchange', () => { const r = (location.hash.match(/^#s-([\w-]+)$/) || [])[1]; if (r) goRoute(r); });
 }
 </script>
 
+<style id="v19">
+/* ---------- v19: the Tubudd app's look, and walks in the Walk & Sight manner ---------- */
+@font-face{font-family:'TB Display';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-vi.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'TB Display';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latinext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'TB Display';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'TB Sans';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/montserrat-vi.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'TB Sans';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/montserrat-latinext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'TB Sans';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root,:root[data-band]{--fd:'TB Sans',Montserrat,system-ui,sans-serif;--ft:'TB Sans',Montserrat,system-ui,sans-serif;--fx:'TB Display','Archivo',system-ui,sans-serif;
+ --ink:#141816;--body:#3C4340;--mut:#737A77;--mut2:#9AA09D;--line:#ECEFEC;--line2:#F0F2F0;--soft:#F5F7F5;--strong:#EEF1EE;--page:#F5F7F5;
+ --pri:#111413;--pri-act:#000;--on-pri:#fff;--pri-soft:#F6FBD8;--xl:#E0F354;--xm:#EAF4EE;--ws:#0E8A68}
+body,button,input,select,textarea{font-family:var(--ft)}
+.btn{border-radius:999px;background:var(--pri);color:#fff;font-weight:700}
+.btn:active{background:#000}
+.btn.lime{background:var(--xl);color:#111413}
+.chip{border-color:#E3E7E4;font-weight:600}
+.chip[aria-pressed=true]{background:#111413;border-color:#111413;color:#fff}
+.card{border-radius:22px;border-color:#ECEFEC}
+.h1{font-weight:700;letter-spacing:-.02em}
+.spill{box-shadow:0 2px 10px rgba(17,20,19,.06);border:1px solid #ECEFEC}
+.fbtn{border-radius:16px;width:48px;height:48px}
+.ehero{border-radius:0 0 32px 32px}
+.ehero .h1,.ehero h1{font-family:var(--fx);font-stretch:118%;text-transform:uppercase;color:var(--xl)}
+.bk{font-family:var(--ft);font-weight:700}
+.navgo{background:#111413!important;color:#fff!important;box-shadow:0 10px 24px rgba(17,20,19,.3)!important}
+.rmchips span{font-family:var(--ft);font-weight:700}
+.rmchips span:first-child{background:var(--xl)!important;color:#111413!important}
+#toast{border-radius:999px;background:#111413;color:#fff}
+.sheet{border-radius:28px 28px 0 0}
+
+/* walking: the instruction card on top, the stop card at the bottom */
+.navban{left:12px;right:12px;grid-template-columns:48px minmax(0,1fr) 40px;padding:12px;border-radius:22px;background:#fff;color:#141816;box-shadow:0 12px 32px rgba(17,20,19,.18)}
+.nvarrow{width:48px;height:48px;border-radius:14px;background:#F2F4F2;display:grid;place-items:center}
+.nvarrow svg{width:24px;height:24px;fill:#141816}
+.navban .nvtx b{font-weight:700;color:#141816}
+.navban .nvtx small{color:var(--ws);font-weight:700}
+.navban .circ{background:#F2F4F2;box-shadow:none}
+.navsheet{border-radius:28px 28px 0 0}
+.nvrow b{color:#141816!important;font-family:var(--ft)}
+
+/* build a walk */
+.wbrow{padding:0 18px 6px}
+.wbcta{display:grid;grid-template-columns:44px minmax(0,1fr) 22px;align-items:center;gap:12px;width:100%;margin:6px 0 10px;padding:12px 14px;border:0;border-radius:22px;background:linear-gradient(115deg,#E8FB7A 0%,#F4FBC9 55%,#DDF1E6 100%);color:#141816;text-align:left;font:inherit;cursor:pointer}
+.wbcta>.wsi:first-child{width:44px;height:44px;padding:10px;border-radius:14px;background:#111413;color:var(--xl);stroke:var(--xl)}
+.wbcta b{display:block;font-size:15px;font-weight:700}
+.wbcta small{display:block;font-size:12.5px;color:#3C4340;margin-top:2px}
+.wbcta>.wsi:last-child{width:22px;height:22px}
+.wsi{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wbh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.wbh b{display:block;font:700 21px/1.2 var(--ft);letter-spacing:-.01em;color:#141816}
+.wbh small{display:block;margin-top:4px;font-size:13px;color:var(--mut)}
+.wbseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:#F2F4F2;margin-bottom:14px}
+.wbseg button{min-height:40px;border:0;border-radius:999px;background:none;font:600 14px/1 var(--ft);color:var(--mut);cursor:pointer}
+.wbseg button[aria-pressed=true]{background:var(--xl);color:#111413}
+.wbstart{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:#F5F7F5}
+.wbstart>.wsi{width:22px;height:22px;color:var(--ws)}
+.wbstart small{display:block;font-size:12px;color:var(--mut)}
+.wbstart b{display:block;font-size:15px}
+.sheet .nearsel{padding:10px 0 4px}
+.wbsec{margin-top:14px}
+.wbsec>b{display:block;font-size:14.5px;font-weight:700;margin-bottom:8px}
+.wbchips{display:flex;flex-wrap:wrap;gap:8px}
+.wbchips button{min-height:38px;padding:0 15px;border:1px solid #E3E7E4;border-radius:999px;background:#fff;font:600 13.5px/1 var(--ft);color:#141816;cursor:pointer}
+.wbchips button[aria-pressed=true]{background:#111413;border-color:#111413;color:#fff}
+.wbsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px;padding:12px;border-radius:20px;background:#EAF4EE}
+.wbsum span{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ws)}
+.wbsum b{font-size:16px;color:#141816}
+.wbsum small{font-size:11px;color:var(--mut)}
+.wbsum em{grid-column:1/-1;font-style:normal;font-size:13px;color:#9a3412;text-align:center}
+.wbbtn{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:14px}
+.wbx,.wbgo{min-height:52px;border:0;border-radius:999px;font:700 15px/1 var(--ft);cursor:pointer}
+.wbx{background:#F2F4F2;color:#141816}
+.wbgo{background:#111413;color:#fff;padding:0 22px}
+.wbgo[disabled]{background:#C9CDCB;cursor:not-allowed}
+.wbman{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 16px;border-radius:22px;background:#F5F7F5;text-align:center}
+.wbman>.wsi{width:28px;height:28px;color:var(--ws)}
+.wbman b{font-size:16px}
+.wbman p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.5}
+
+/* details of route */
+.wsstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.wsstats span{display:flex;flex-direction:column;gap:2px;padding:12px 10px;border-radius:18px;background:#F5F7F5}
+.wsstats small{font-size:11.5px;color:var(--mut)}
+.wsstats b{font-size:17px;font-weight:700;color:#141816;letter-spacing:-.01em}
+.wsl{gap:10px}
+.wsr{display:grid;grid-template-columns:30px minmax(0,1fr) 34px;align-items:start;gap:10px;padding:14px 10px 14px 12px;border-radius:20px;background:#fff;border:1px solid #ECEFEC}
+.wsr.new{background:#F6FBD8;border-color:var(--xl)}
+.wsn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--xl);color:#111413;font:700 14px/1 var(--ft)}
+.wsm{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:0;border:0;background:none;text-align:left;font:inherit;color:#141816;cursor:pointer}
+.wsm em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.02em;padding:3px 8px;border-radius:8px;border:1.5px solid #9FD9C3;color:var(--ws);background:#F1FAF6}
+.wsm b{font-size:17px;font-weight:700;line-height:1.2}
+.wsm small{font-size:12.5px;color:var(--mut)}
+.wsx{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.wsx i{display:inline-flex;align-items:center;gap:5px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--ws)}
+.wsr .mini{align-self:center}
+
+/* my walks */
+.wsh{margin:8px 0 4px}
+.wsh b{display:block;font:700 22px/1.2 var(--ft);letter-spacing:-.02em}
+.wsh small{display:block;margin-top:4px;font-size:13px;color:var(--mut)}
+.wsh2{margin:20px 0 10px;font-size:13px;font-weight:700;color:var(--mut)}
+.wsw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:14px;margin-bottom:10px;border-radius:20px;background:#141816;color:#fff}
+.wsd b{display:block;font-size:15px}
+.wsd small{display:block;font-size:12px;color:#B8C0BC}
+.wsdots{display:flex}
+.wsdots i{width:30px;height:30px;border-radius:50%;overflow:hidden;margin-left:-8px;border:2px solid #141816;background:#2a312e}
+.wsdots img,.wsdots svg{width:100%;height:100%;object-fit:cover}
+.wsw .wsx{grid-column:1/-1;margin-top:0}
+.wsw .wsx i{color:var(--xl)}
+.wsempty{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:18px;padding:28px 18px;border-radius:24px;background:#F5F7F5;text-align:center}
+.wsempty>.wsi{width:30px;height:30px;color:var(--ws)}
+.wsempty b{font-size:16px}
+.wsempty small{font-size:13px;color:var(--mut);line-height:1.5;max-width:280px}
+</style>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js', {scope:'../'}).catch(() => {}));</script></body></html>
