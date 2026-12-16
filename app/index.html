@@ -1519,6 +1519,345 @@ textarea.in{min-height:86px;resize:vertical}
   .su-new>i svg{width:20px;height:20px}
   .su-new>span{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
   .su-new b{font-size:14.5px}.su-new small{font-size:12.5px;color:#56675F}
+  /* ---------- v19 Locally-style shell ----------
+     VOICE everyday travel, bright and friendly, after the Locally travel app study
+     COLOUR white screens; Tubudd lime #E0F354 for what is chosen; black pills for the main action; Tubudd green #015D47 for brand words; orange only when something is urgent
+     TYPE Archivo Expanded for display words on photos, Montserrat for everything else
+     LAYOUT phone: one column, photo cards that scroll sideways, a white tab bar; laptop: the sidebar, the app in a rounded panel, a floating tab bar */
+  @font-face{font-family:'TB Display';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-vi.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+  @font-face{font-family:'TB Display';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latinext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'TB Display';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'TB Sans';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/montserrat-vi.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+  @font-face{font-family:'TB Sans';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/montserrat-latinext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'TB Sans';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  :root{--ink:#141816;--mut:#737A77;--line:#ECEFEC;--grey:#F4F6F4;--xl:#E0F354;--xl2:#CFE53A;--xls:#F6FBD8;--xg:#015D47;--xg2:#0E8A68;--xm:#EAF4EE;--xm2:#D8EDE1;--xk:#111413;--xs:#F5F7F5;--xd:'TB Display','Archivo',system-ui,sans-serif;--xf:'TB Sans',Montserrat,system-ui,sans-serif}
+  body,.phone,button,input,select,textarea{font-family:var(--xf)}
+  body{background:#EEF3EF}
+  .phone{background:#fff}
+  #scr{background:#fff}
+  .xb{background:#fff;padding:12px 18px 28px}
+
+  /* ---------- tab bar ---------- */
+  .phone .tabs.xtabs{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:auto;margin:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid #EEF0EE;border-radius:0;background:#fff;box-shadow:0 -6px 24px rgba(17,20,19,.04);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .xtabs .xtb{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:auto;height:46px;padding:0 6px;border:0;border-radius:999px;background:none;box-shadow:none;color:#8C928F;font:600 13px/1 var(--xf);text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+  .xtabs .xtb svg{width:23px;height:23px;flex:none}
+  .xtabs .xtb span{display:none;white-space:nowrap}
+  .xtabs .xtb[aria-current=true]{background:var(--xl);color:var(--xk)}
+  .xtabs .xtb[aria-current=true] span{display:inline}
+  .xtabs .xtb:hover{color:var(--xk)}
+  .xtabs .xtb em{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FD550A;color:#fff;font:700 10.5px/18px var(--xf);font-style:normal;box-shadow:0 0 0 2px #fff}
+  .xtabs .xtb[aria-current=true] em{right:4px}
+
+  /* ---------- shared bits ---------- */
+  .xlogo{display:inline-flex;align-items:center;gap:7px;color:var(--xg)}
+  .xlogo img{height:24px;width:auto}
+  .xlogo b{font:700 23px/1 var(--xd);font-stretch:118%;letter-spacing:-.02em;color:var(--xg)}
+  .xrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:2px 18px 6px;scroll-padding:0 18px}
+  .xrow::-webkit-scrollbar{display:none}
+  .xrow>*{scroll-snap-align:start;flex:none}
+  .xrow.drag{scroll-snap-type:none;cursor:grabbing}
+  .xrow.drag *{pointer-events:none}
+  .xsec{margin-top:26px}
+  .xsech{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .xsech>span{min-width:0}
+  .xsech h2{margin:0;font:700 19px/1.2 var(--xf);letter-spacing:-.01em;color:var(--xk)}
+  .xsech small{display:block;margin-top:3px;font-size:12.5px;color:var(--mut)}
+  .xsee{flex:none;border:0;background:none;padding:6px 0;font:600 13px/1 var(--xf);color:var(--mut);text-decoration:none;cursor:pointer}
+  .xsee::after{content:' ›';font-size:15px}
+  .xnote{display:block;margin-top:22px;font-size:11.5px;color:#9AA09D;line-height:1.5;text-align:center}
+  .xlead{font-size:13.5px;color:var(--mut);margin:4px 0 12px}
+  .xtop{padding:6px 0 4px;text-align:center}
+  .xtop b{display:block;font:700 20px/1.2 var(--xf);color:var(--xk)}
+  .xtop small{display:block;margin-top:4px;font-size:12.5px;color:var(--mut)}
+  .xseg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:18px 0 14px}
+  .xseg button{position:relative;min-height:40px;border:0;border-radius:999px;background:none;font:600 14px/1 var(--xf);color:#9AA09D;cursor:pointer}
+  .xseg button[aria-selected=true]{background:var(--xm);color:var(--xg)}
+  .xseg button em{position:absolute;top:-6px;right:10%;padding:2px 7px;border-radius:999px;background:var(--xl);color:var(--xk);font:700 10px/1.3 var(--xf);font-style:normal}
+  .xseg.sm{max-width:260px;margin:14px auto}
+  .xbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border:0;border-radius:999px;font:700 15px/1 var(--xf);cursor:pointer;text-decoration:none}
+  .xbtn.k{background:var(--xk);color:#fff}
+  .xbtn.l{background:var(--xs);color:var(--xk)}
+  .xbtn.lime{background:var(--xl);color:var(--xk)}
+  .xduo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+  .xchips{display:flex;flex-wrap:wrap;gap:8px}
+  .xchips span{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid #E3E7E4;font-size:13px;font-weight:600;color:var(--xk)}
+  .xh3{margin:20px 0 8px;font:700 16px/1.3 var(--xf);color:var(--xk)}
+  .xp{font-size:14px;line-height:1.6;color:#3C4340;margin:0}
+  .xstar{width:13px;height:13px;fill:#F5C518;flex:none}
+
+  /* ---------- Explore ---------- */
+  .xh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4px}
+  .xh-act{display:flex;align-items:center;gap:10px}
+  .xh-av{width:42px;height:42px;border-radius:50%;border:2px solid var(--xl);background:var(--xm);color:var(--xg);font:700 16px/1 var(--xf);cursor:pointer}
+  .xh-ib{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #E6E9E6;background:#fff;color:var(--xk);cursor:pointer}
+  .xh-ib svg{width:20px;height:20px}
+  .xh-ib em{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:#FD550A;box-shadow:0 0 0 2px #fff}
+  .xh-hi{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+  .xh-hi>span{min-width:0}
+  .xh-hi small{display:block;font-size:13px;color:var(--mut)}
+  .xh-hi b{display:block;margin-top:2px;font:700 22px/1.15 var(--xf);letter-spacing:-.02em;color:var(--xk)}
+  .xh-trip,.xdate{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid #E3E7E4;border-radius:999px;background:#fff;font:600 12.5px/1 var(--xf);color:var(--xk);cursor:pointer}
+  .xh-trip svg,.xdate svg{width:16px;height:16px}
+  .xh-sr{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:10px;margin-top:16px}
+  .xh-sf{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border:1px solid #ECEFEC;border-radius:999px;background:#fff;box-shadow:0 2px 10px rgba(17,20,19,.04);font:500 14px/1 var(--xf);color:#9AA09D;text-align:left;cursor:pointer}
+  .xh-sf svg{width:20px;height:20px;color:var(--xk)}
+  .xh-sf span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .xh-sq{display:grid;place-items:center;width:52px;height:52px;border:1px solid #ECEFEC;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(17,20,19,.04);color:var(--xk);cursor:pointer}
+  .xh-sq svg{width:22px;height:22px}
+  .xh .here{margin:12px 0 0;border-radius:18px;background:var(--xs);border:0;box-shadow:none}
+  .xh .here-l>i{background:#fff;color:var(--xg)}
+  .xh .here-b{background:var(--xk);font-family:var(--xf)}
+  .xh .here.off .here-b{background:#FD550A}
+
+  /* stage tool cards */
+  .xc{position:relative;width:78%;max-width:300px;height:340px;border-radius:26px;overflow:hidden;background:#cfd8d2;isolation:isolate}
+  .xc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+  .xc::after{content:'';position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(8,14,11,.72) 100%);z-index:-1}
+  .xc-hit{position:absolute;inset:0;z-index:1;border:0;background:none;cursor:pointer}
+  .xc-chip{position:absolute;top:14px;left:14px;padding:6px 11px;border-radius:999px;background:rgba(20,24,22,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 12px/1 var(--xf)}
+  .xc-fav{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer}
+  .xc-fav svg{width:19px;height:19px}
+  .xc-fav[aria-pressed=true]{color:#FF5A5F;background:#fff}
+  .xc-bt{position:absolute;left:16px;right:64px;bottom:16px;pointer-events:none}
+  .xc-bt b{display:block;font:800 27px/1.02 var(--xd);font-stretch:118%;text-transform:uppercase;letter-spacing:-.01em;color:var(--xl);text-shadow:0 2px 14px rgba(0,0,0,.25)}
+  .xc-bt small{display:block;margin-top:8px;font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.92)}
+  .xc-go{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;pointer-events:none}
+  .xc-go svg{width:18px;height:18px}
+
+  /* right now card */
+  .xt{position:relative;border-radius:26px;overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;background:#1d2a24}
+  .xt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .xt::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,12,9,.05) 25%,rgba(6,12,9,.78) 100%);z-index:-1}
+  .xt-chips{display:flex;flex-wrap:wrap;gap:6px;padding:14px}
+  .xt-chips em{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(20,24,22,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 12px/1 var(--xf);font-style:normal}
+  .xt-chips em svg{width:14px;height:14px}
+  .xt-chips em.hot{background:#FD550A}
+  .xt-bt{padding:0 16px 16px;color:#fff}
+  .xt-v{display:flex;align-items:baseline;gap:6px;font:800 44px/1 var(--xd);font-stretch:118%;color:var(--xl)}
+  .xt-v small{font:600 14px/1 var(--xf);color:#fff}
+  .xt-sm{display:block;margin-top:4px;font-size:13.5px;color:rgba(255,255,255,.9)}
+  .xt-f{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+  .xt-f i{font-style:normal;font-size:13.5px;font-weight:600}
+  .xt-f small{display:block;font-size:11px;font-weight:500;opacity:.75}
+  .xt-bud{display:flex;align-items:center;gap:8px;margin-top:12px;padding:0;border:0;background:none;color:#fff;font:500 13px/1.3 var(--xf);text-align:left;cursor:pointer}
+  .xt-bud img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid var(--xl)}
+  .xt-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+  .xt-btns button{min-height:46px;padding:0 10px;border-radius:999px;font:700 13.5px/1.1 var(--xf);cursor:pointer}
+  .xt-o{border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.08);color:#fff}
+  .xt-k{border:0;background:var(--xk);color:#fff}
+
+  /* at a glance */
+  .xk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .xk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:146px;padding:14px;border:1px solid #ECEFEC;border-radius:20px;background:#fff;text-align:left;font:inherit;color:var(--xk);cursor:pointer}
+  .xk-h{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px}
+  .xk-h small{font-size:12px;color:var(--mut)}
+  .xk-h i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--xm);color:var(--xg)}
+  .xk-h i svg{width:16px;height:16px}
+  .xk>b{margin-top:6px;font:700 18px/1.2 var(--xf);letter-spacing:-.01em}
+  .xk>small{font-size:12px;line-height:1.35;color:var(--mut)}
+  .xk>em{margin-top:auto;align-self:flex-end;display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;background:var(--xm);color:var(--xg);font:700 12px/1 var(--xf);font-style:normal}
+  .xk>em svg{width:13px;height:13px}
+  .xk.hot{border-color:#FFD2BD;background:#FFF6F1}
+  .xk.hot .xk-h i{background:#FFE3D6;color:#C2410C}
+
+  /* buddy cards */
+  .xg{position:relative;width:82%;max-width:300px;height:380px;border-radius:26px;overflow:hidden;isolation:isolate;background:#c9d4cd}
+  .xg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;z-index:-2}
+  .xg::after{content:'';position:absolute;inset:auto 0 0 0;height:66%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(8,14,11,.82) 62%);z-index:-1}
+  .xg-chip,.xg-day{position:absolute;top:14px;padding:6px 11px;border-radius:999px;background:rgba(20,24,22,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 12px/1 var(--xf)}
+  .xg-chip{left:14px}
+  .xg-day{right:14px;background:var(--xl);color:var(--xk)}
+  .xg-day.no{background:rgba(255,255,255,.85)}
+  .xg-bt{position:absolute;left:0;right:0;bottom:0;padding:16px;color:#fff}
+  .xg-bt>b{display:block;font:700 22px/1.1 var(--xf);letter-spacing:-.01em}
+  .xg-bt>small{display:block;margin-top:3px;font-size:12.5px;opacity:.85}
+  .xg-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center}
+  .xg-st i{font-style:normal;font-size:11px;opacity:.85}
+  .xg-st b{display:block;font:700 16px/1.2 var(--xf);opacity:1}
+  .xg-btn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+  .xg-btn button{min-height:42px;padding:0 8px;border-radius:999px;font:700 13px/1.1 var(--xf);cursor:pointer}
+  .xg-o{border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.08);color:#fff}
+  .xg-k{border:0;background:var(--xk);color:#fff}
+
+  /* eat like a local */
+  .xm{position:relative;width:46%;max-width:180px;height:200px;border-radius:22px;overflow:hidden;isolation:isolate;text-decoration:none;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:10px}
+  .xm>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .xm::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(8,14,11,.7));z-index:-1}
+  .xm-chips{display:flex;flex-wrap:wrap;gap:4px}
+  .xm-chips em{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.88);color:var(--xk);font:600 11px/1 var(--xf);font-style:normal}
+  .xm-chips em svg{width:12px;height:12px}
+  .xm>b{font:700 16px/1.2 var(--xf)}
+
+  /* lists */
+  .xlist{display:flex;flex-direction:column}
+  .xli{display:grid;grid-template-columns:22px 44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border:0;border-bottom:1px solid #F0F2F0;background:none;text-align:left;font:inherit;color:var(--xk);cursor:pointer}
+  .xli-n{font-size:13px;color:#9AA09D;text-align:center}
+  .xli img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+  .xli b{display:block;font-size:15px;font-weight:700}
+  .xli small{display:block;font-size:12.5px;color:var(--mut)}
+  .xli em{padding:6px 10px;border-radius:999px;background:var(--xls);color:var(--xg);font:700 12px/1 var(--xf);font-style:normal}
+  .xli em.no{background:var(--xs);color:var(--mut)}
+  .xcl{display:grid;grid-template-columns:50px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid #F0F2F0;background:none;text-align:left;font:inherit;color:var(--xk);cursor:pointer}
+  .xcl img{width:50px;height:50px;border-radius:50%;object-fit:cover}
+  .xcl b{display:block;font-size:15px}
+  .xcl small{display:block;font-size:12.5px;color:var(--xg);font-weight:600}
+  .xcl i{display:block;font-style:normal;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .xcl.un i{color:var(--xk);font-weight:600}
+  .xcl-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .xcl-r time{font-size:12px;color:#9AA09D}
+  .xcl-r em{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--xl);color:var(--xk);font:700 12px/22px var(--xf);font-style:normal;text-align:center}
+  .xempty{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px;padding:28px 20px;border-radius:24px;background:var(--xs);text-align:center}
+  .xempty i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--xg);margin-bottom:6px}
+  .xempty i svg{width:24px;height:24px}
+  .xempty b{font-size:16px;color:var(--xk)}
+  .xempty small{font-size:13px;color:var(--mut);line-height:1.5;max-width:280px}
+
+  /* buddy profile */
+  .xbp{padding-top:12px}
+  .xbp-ph{position:relative;height:400px;border-radius:28px;overflow:hidden;isolation:isolate}
+  .xbp-ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;z-index:-2}
+  .xbp-ph::after{content:'';position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(8,14,11,.75));z-index:-1}
+  .xbp-bk,.xbp-fav{position:absolute;top:14px;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer}
+  .xbp-bk{left:14px}.xbp-fav{right:14px}
+  .xbp-bk svg,.xbp-fav svg{width:20px;height:20px}
+  .xbp-fav[aria-pressed=true]{background:#fff;color:#FF5A5F}
+  .xbp-n{position:absolute;left:18px;right:18px;bottom:18px;color:#fff}
+  .xbp-n b{display:block;font:800 34px/1 var(--xd);font-stretch:118%;color:var(--xl);text-transform:uppercase}
+  .xbp-n small{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px}
+  .xst3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+  .xst3 i{display:flex;flex-direction:column;align-items:center;padding:12px 6px;border-radius:18px;background:var(--xs);font-style:normal;font-size:12px;color:var(--mut)}
+  .xst3 b{font:700 20px/1.2 var(--xf);color:var(--xk)}
+  .xwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .xwk span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border-radius:16px;background:var(--xs);color:#B4BAB7;font-size:13px}
+  .xwk span small{font-size:11.5px;color:var(--mut)}
+  .xwk span svg{width:16px;height:16px}
+  .xwk span.on{background:var(--xl);color:var(--xk)}
+  .xwk span.you{box-shadow:inset 0 0 0 2px var(--xk)}
+  .xsticky{position:sticky;bottom:0;margin:22px -18px -28px;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -10px 24px rgba(17,20,19,.06)}
+
+  /* profile */
+  .xme-hd{display:grid;grid-template-columns:58px minmax(0,1fr) 42px;align-items:center;gap:12px}
+  .xme-av{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--xm);color:var(--xg);font:700 22px/1 var(--xf);border:2px solid var(--xl)}
+  .xme-av i{position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--xk);color:#fff}
+  .xme-av i svg{width:12px;height:12px}
+  .xme-hd small{display:block;font-size:12.5px;color:var(--mut)}
+  .xme-hd b{display:block;font:700 22px/1.15 var(--xf);color:var(--xk)}
+  .xme-recap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:18px;padding:18px;border:0;border-radius:24px;background:linear-gradient(120deg,#E8FB7A 0%,#F4FBC9 48%,#DDF1E6 100%);text-align:left;font:inherit;cursor:pointer;overflow:hidden}
+  .xme-recap::before{content:'';position:absolute;left:-30px;bottom:-40px;width:120px;height:120px;background:radial-gradient(circle,rgba(1,93,71,.18),transparent 65%)}
+  .xme-recap small{display:block;font-size:12.5px;color:var(--xg);font-weight:600}
+  .xme-recap b{display:flex;align-items:center;gap:6px;margin-top:4px;font:800 19px/1.15 var(--xd);font-stretch:112%;color:var(--xg)}
+  .xme-recap b svg{width:18px;height:18px}
+  .xme-faces{display:flex;flex:none}
+  .xme-faces img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-12px}
+  .xme-ring{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:12px;width:100%;margin-top:12px;padding:16px;border:0;border-radius:24px;background:linear-gradient(135deg,#015D47 0%,#0E8A68 60%,#3BB38A 100%);color:#fff;text-align:left;font:inherit;cursor:pointer;position:relative}
+  .xme-ring svg{grid-row:1;grid-column:1;width:96px;height:96px}
+  .xme-rn{grid-row:1;grid-column:1;justify-self:center;display:flex;flex-direction:column;align-items:center;line-height:1}
+  .xme-rn b{font:800 26px/1 var(--xd);font-stretch:112%}
+  .xme-rn small{font-size:10.5px;opacity:.85;margin-top:3px}
+  .xme-rt b{display:block;font-size:16px;font-weight:700}
+  .xme-rt small{display:block;font-size:12.5px;opacity:.85;margin-top:2px}
+  .xme-th{display:flex;align-items:center;gap:6px;margin-top:10px}
+  .xme-th img{width:40px;height:40px;border-radius:12px;object-fit:cover;border:2px solid rgba(255,255,255,.8)}
+  .xme-th i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25);margin-left:auto}
+  .xme-th i svg{width:16px;height:16px}
+  .xme-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+  .xme-st i{display:flex;flex-direction:column;gap:2px;padding:12px 10px;border-radius:18px;background:var(--xm);font-style:normal;font-size:11.5px;line-height:1.25;color:var(--xg)}
+  .xme-st b{font:700 22px/1.1 var(--xf);color:var(--xk)}
+  .xmenu{display:flex;flex-direction:column;margin-top:16px;padding:4px 14px;border-radius:22px;border:1px solid #ECEFEC}
+  .xmenu>*{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;gap:12px;min-height:54px;border:0;border-bottom:1px solid #F0F2F0;background:none;font:600 14.5px/1.2 var(--xf);color:var(--xk);text-align:left;text-decoration:none;cursor:pointer}
+  .xmenu>*:last-child{border-bottom:0}
+  .xmenu svg{width:20px;height:20px}
+  .xmenu small{font-size:12.5px;color:var(--mut)}
+  .xmenu>* svg:last-child{width:16px;height:16px;color:#A7ADAA}
+  .xme-old{margin-top:8px}
+  .xme-old .su-new{display:none}
+
+  /* ---------- every tool screen: the new look on the old markup ---------- */
+  .phone .top{background:#fff;border-bottom:0;padding:8px 16px 8px}
+  .phone .top>b{font:700 17px/1.2 var(--xf);color:var(--xk)}
+  .phone .top .bk{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #E6E9E6;background:#fff;color:var(--xk)}
+  .phone .body{background:#fff}
+  .phone .hero{border-radius:28px;box-shadow:none}
+  .phone .hero .ph{min-height:230px}
+  .phone .hero.sm .ph{min-height:210px}.phone .hero.xs .ph{min-height:190px}
+  .phone .hero .ph::after{background:linear-gradient(180deg,rgba(0,0,0,0) 22%,rgba(8,14,11,.8))}
+  .phone .hero .ph .tag{top:14px;bottom:auto;left:14px;background:rgba(20,24,22,.38);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 12px/1 var(--xf);padding:7px 11px}
+  .phone .hero h1{padding:0 18px;font:700 23px/1.12 var(--xd);font-stretch:110%;letter-spacing:-.01em;color:#fff}
+  .phone .hero p{padding:0 18px 18px;font-size:13px;color:rgba(255,255,255,.88)}
+  .phone .h2{font:700 18px/1.25 var(--xf);color:var(--xk)}
+  .phone .btn{min-height:50px;border-radius:999px;background:var(--xk);color:#fff;font:700 14.5px/1 var(--xf)}
+  .phone .btn.o{background:var(--xl);color:var(--xk)}
+  .phone .btn.l{background:var(--xs);color:var(--xk)}
+  .phone .btn.g{background:var(--xg);color:#fff}
+  .phone .btn.sm{min-height:40px;border-radius:999px;font-size:13px}
+  .phone .btn.r{background:#B42318;color:#fff}
+  .phone .chip{min-height:38px;border:1px solid #E3E7E4;border-radius:999px;background:#fff;font:600 13px/1 var(--xf);color:var(--xk)}
+  .phone .chip[aria-pressed=true]{background:var(--xk);border-color:var(--xk);color:#fff}
+  .phone .tag{background:var(--xm);color:var(--xg);font-family:var(--xf);font-weight:700}
+  .phone .tag.o{background:#FD550A;color:#fff}
+  .phone .tag.g{background:var(--xs);color:var(--mut)}
+  .phone .lab{font:700 13px/1.3 var(--xf);color:var(--xk)}
+  .phone .in{border:1px solid #ECEFEC;border-radius:16px;background:var(--xs);min-height:50px;font-family:var(--xf)}
+  .phone .in:focus{outline:2px solid var(--xg);outline-offset:1px;background:#fff}
+  .phone .empty{border-radius:22px;background:var(--xs)}
+  .phone .note{color:#8A908D}
+  .phone .sech button{color:var(--xg)}
+  .phone .fb{bottom:10px;border:1px solid #ECEFEC;border-radius:22px;background:rgba(255,255,255,.96);box-shadow:0 10px 30px rgba(17,20,19,.12)}
+
+  /* ---------- trip setup, as an onboarding screen ---------- */
+  .su{background:#fff}
+  .su-ph{height:190px;border-radius:28px}
+  .su-ph>div{background:linear-gradient(transparent,rgba(8,14,11,.72))}
+  .su-ph h1{font:800 28px/1.05 var(--xd);font-stretch:116%;color:var(--xl);text-transform:uppercase}
+  .su-sec>b{font:700 16px/1.3 var(--xf);color:var(--xk)}
+  .su-pur button{border:1.5px solid #ECEFEC;border-radius:20px}
+  .su-pur button[aria-pressed=true]{border-color:var(--xk);background:var(--xls)}
+  .su-pur button i{background:var(--xm);color:var(--xg)}
+  .su-go{border-radius:999px!important;background:var(--xl)!important;color:var(--xk)!important;font-family:var(--xf)!important}
+
+  /* ---------- laptop ---------- */
+  .guide{color:var(--xk)}
+  .guide h1{color:var(--xk)}
+  .guide>p,.gnote{color:var(--mut)}
+  .bk-st{color:var(--mut)}
+  .gl button{background:transparent;color:var(--xk)}
+  .gl button:hover,.gl button[aria-current=true]{background:#fff}
+  .gl button[aria-current=true] b{color:var(--xg)}
+  .gl i{background:var(--xm);color:var(--xg)}
+  .gl button[aria-current=true] i{background:var(--xl);color:var(--xk)}
+  .gl small{color:var(--mut)}
+  .glinks a{background:var(--xk);color:#fff}
+  .glinks a.w{color:var(--xk);box-shadow:inset 0 0 0 1.5px #D5DBD7}
+  @media (min-width:1024px) and (min-aspect-ratio:5/4), (orientation:landscape) and (min-width:560px) and (max-height:600px){
+    .phone .tabs.xtabs{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;width:auto;padding:6px;border:1px solid #ECEFEC;border-radius:999px;box-shadow:0 14px 40px rgba(17,20,19,.12)}
+    .xtabs .xtb{min-width:52px;padding:0 14px}
+    .xtabs .xtb span{display:inline}
+    .xb{padding:16px max(24px,calc((100% - 1120px)/2)) 120px}
+    .xh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3.5vw,56px);align-content:start}
+    .xh>*{grid-column:1}
+    .xh>.xh-top{grid-column:1/-1}
+    .xh>.xh-side{grid-column:2;grid-row:2/span 6}
+    .xh>.xh-side>.xsec:first-child{margin-top:4px}
+    .xh>.xsec{grid-column:1/-1;margin-top:30px}
+    .xh>.xnote{grid-column:1/-1}
+    .xrow{margin:0;padding-left:0;padding-right:0}
+    .xc-row .xc{width:46%;height:360px}
+    .xg-row .xg{width:31%;max-width:340px}
+    .xm-row .xm{width:15.5%;max-width:none}
+    .xbd,.xch,.xme,.xbp{padding-left:max(24px,calc((100% - 760px)/2));padding-right:max(24px,calc((100% - 760px)/2))}
+    .xbp-ph{height:460px}
+    .xsticky{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+    .phone .fb{bottom:92px}
+  }
+  @media (orientation:landscape) and (min-width:560px) and (max-height:600px){
+    .phone .tabs.xtabs{left:calc(10px + env(safe-area-inset-left,0px));top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column}
+    .xtabs .xtb span{display:none}
+    .xb{padding-left:calc(84px + env(safe-area-inset-left,0px))}
+  }
+  @media (max-width:959px){
+    .xb{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  }
+  @media (prefers-reduced-motion:reduce){.xtabs .xtb{transition:none}}
 </style>
 
 <div class="stage">
@@ -5974,6 +6313,162 @@ Object.assign(A, {
   });
   Object.assign(PUSH, {scan:vScan});
   ROUTES.push('scan');
+
+  /* ================= v19: the Locally-style shell =================
+     White screens, a lime pill for what is chosen, black pills for the main action, big photo cards.
+     Explore, Map, Buddies, Chats and Profile are new screens. Every tool screen keeps its logic and takes the new look from CSS. */
+  {
+    Object.assign(IC, {
+      xexp:'<path d="M4 10.6 12 4l8 6.6V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9.2 14.6c1.6 1.3 4 1.3 5.6 0"/>',
+      xmap:'<path d="M9 4.5 3.8 6.6v13L9 17.5l6 2 5.2-2.1v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>',
+      xbud:'<circle cx="10" cy="8.2" r="3.6"/><path d="M3.6 20.2c.9-3.7 3.4-5.6 6.4-5.6 1.7 0 3.2.6 4.3 1.7"/><path d="M18.2 13.6v6.6M14.9 16.9h6.6"/>',
+      xme:'<circle cx="12" cy="8" r="4"/><path d="M4.6 20.6c1.1-4 4-6 7.4-6s6.3 2 7.4 6"/>',
+      xarr:'<path d="M7 17 17 7M9 7h8v8"/>',
+      xfil:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+      heartf:'<path d="M12 20.3s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z" fill="currentColor"/>',
+      pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+      xspark:'<path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>',
+      xgrid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>'
+    });
+    Object.assign(BGI, {food:'img/x-pho.jpg', price:'img/x-market.jpg', askvn:'img/x-answers.jpg', bizb:'img/x-work.jpg', medprep:'img/x-clinic.jpg', medday:'img/x-clinic.jpg', hood:'img/x-flat.jpg', relo:'img/x-flat.jpg', scout:'img/x-flat.jpg', match:'img/x-city.jpg', pass:'img/x-lake.jpg'});
+    const XSTAR ='<svg class="xstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z"/></svg>';
+    const LOGO = `<span class="xlogo"><img src="img/land0.png" alt=""><b>tubudd</b></span>`;
+    const yr = () => new Date().getFullYear();
+    const fmHref = () => (typeof dkey === 'function' && dkey() !== 'hanoi') ? fmDest() : FM;
+    const favs = () => P.favT || (P.favT = []);
+    const badge = b => b === 'Live' ? 'Live' : /Package/.test(b || '') ? 'Add-on' : 'Free';
+    const short = s => String(s || '').replace(/\.$/, '');
+    const initial = () => (P.name || UI.pname || 'T').trim().charAt(0).toUpperCase() || 'T';
+    const svcOf = id => ({lan:'VISA', minh:'FOOD', thao:'RELOC', quan:'LOCAL', ha:'HEALTH', tuan:'LOCAL'}[id] || 'LOCAL');
+    const want = {tour:'Food & city', biz:'Airport & e-visa', relo:'Relocation', med:'Health visits'};
+    const arrDay = () => dpar(P.arrive) || addD(today(), 7);
+    const freeOn = (id, d) => (BUD[id].days || []).includes(d.getDay());
+    function budOrder(){ const pk = pur(), d = arrDay(), first = pickBud(PUR[pk].svc);
+      return Object.keys(BUD).map(id => [id, (freeOn(id, d) ? 3 : 0) + ((BUD[id].help || []).includes(want[pk]) ? 2 : 0) + (id === first ? 1 : 0)]).sort((a, b) => b[1] - a[1]).map(x => x[0]); }
+    const role = id => (BUD[id].help || [])[0] || 'Local buddy';
+
+    /* ---------- pieces ---------- */
+    function toolCard(k){ const t = TM[k] || ['spark', k, '', '', 'Core'], img = BGI[k] || BGI.city, fav = favs().includes(k), food = k === 'food';
+      const hit = food ? `<a class="xc-hit" href="${esc(fmHref())}" aria-label="${esc(t[1])}"></a>` : `<button class="xc-hit" data-a="nav" data-v="${k}" aria-label="${esc(t[1])}"></button>`;
+      return `<div class="xc">${hit}<img src="${img}" alt="" loading="lazy"><span class="xc-chip">${badge(t[4])}</span><button class="xc-fav" data-a="xfav" data-v="${k}" aria-pressed="${fav}" aria-label="${fav ? 'Saved' : 'Save'} ${esc(t[1])}">${ic(fav ? 'heartf' : 'heart')}</button><span class="xc-bt"><b>${esc(t[1])}</b><small>${esc(short(t[2]))}</small></span><span class="xc-go" aria-hidden="true">${ic('xarr')}</span></div>`; }
+    function budCard(id){ const B0 = BUD[id], d = arrDay(), fr = freeOn(id, d);
+      return `<div class="xg"><img src="${bimg(id)}" alt="" loading="lazy"><span class="xg-chip">Free 15-min call</span><span class="xg-day${fr ? '' : ' no'}">${fr ? 'Free' : 'Busy'} ${DOW[d.getDay()]}</span>
+        <span class="xg-bt"><b>${esc(B0.n)}</b><small>${esc(role(id))}</small>
+        <span class="xg-st"><i><b>${yr() - B0.since}</b>Years</i><i><b>${(B0.langs || []).length + 1}</b>Languages</i><i><b>${(B0.days || []).length}/7</b>Days free</i></span>
+        <span class="xg-btn"><button class="xg-o" data-a="xbud" data-v="${id}">View profile</button><button class="xg-k" data-a="xbook" data-v="${id}">Book ${esc(B0.n)}</button></span></span></div>`; }
+    function tripCard(tk, s, Pu){ if (!tk) return ''; const img = tk.img || [BGI.visa, BGI.arrival, BGI.food][s] || BGI.trip, cta = tk.cta || ['Book a buddy', 'book', ''];
+      return `<div class="xt"><img src="${img}" alt=""><span class="xt-chips"><em>${ic(tk.ic || 'clock')}${esc(tk.label || Pu.st[s])}</em>${tk.status ? `<em class="${tk.hot ? 'hot' : ''}">${esc(tk.status)}</em>` : ''}</span>
+        <div class="xt-bt"><b class="xt-v">${esc(String(tk.v || ''))}<small>${esc(tk.u || '')}</small></b><small class="xt-sm">${esc(tk.sm || '')}</small>
+        ${(tk.f || []).length ? `<span class="xt-f">${tk.f.map(([a, b]) => `<i><small>${esc(a)}</small>${esc(b)}</i>`).join('')}</span>` : ''}
+        ${tk.bud ? `<button class="xt-bud" data-a="xbud" data-v="${tk.bud}"><img src="${bimg(tk.bud)}" alt="">${esc(bn(tk.bud))} ${esc(tk.line || '')}</button>` : ''}
+        <span class="xt-btns"><button class="xt-o" data-a="book" data-v="${Pu.svc}|HOME">Book a buddy</button><button class="xt-k" data-a="${cta[1]}" data-v="${esc(cta[2] || '')}">${esc(cta[0])}</button></span></div></div>`; }
+    function glance(){ const V = visaState(), u = unreadAll(), R = reqList(), plan = pzPlan(), done = plan.filter(x => x[5]).length, nx = plan.find(x => !x[5]), nfp = typeof FPI !== 'undefined' && FPI.length ? FPI.length : 0;
+      const K = [
+        ['E-visa', V ? (V.k === 'done' ? 'Approved' : V.lab) : 'Saved', V ? (V.k === 'done' ? 'Saved offline' : `Likely by ${dlab(V.due)}`) : 'Nothing to watch', 'clock', 'nav', 'visa', V && (V.k === 'tight' || V.k === 'risk')],
+        ['Messages', u ? `${u} new` : `${R.length} ${R.length === 1 ? 'chat' : 'chats'}`, R.length ? `Last with ${bn(R[0].bud)}` : 'A buddy replies here', 'chat', 'tab', 'chats', !!u],
+        ['Trip plan', `${done} of ${plan.length}`, nx ? `Next: ${nx[1]}` : 'Everything is done', 'cal', nx ? nx[3] === 'openchat' ? 'openchat' : 'nav' : 'nav', nx ? (nx[3] === 'openchat' ? nx[4] : nx[3]) : 'arrival', false],
+        ['Fair prices', nfp ? `${nfp} checked` : 'Checked', 'Phở, taxi, SIM and more', 'coin', 'nav', 'price', false]];
+      return `<div class="xk-grid">${K.map(([t, b, s, i, a, v, hot]) => `<button class="xk${hot ? ' hot' : ''}" data-a="${a}" data-v="${esc(v)}"><span class="xk-h"><small>${t}</small><i>${ic(i)}</i></span><b>${esc(b)}</b><small>${esc(s)}</small><em>Check ${ic('xarr')}</em></button>`).join('')}</div>`; }
+    const GEMS = [['fp-pho.jpg', 'Phở bò', 'Breakfast', '40–60k'], ['fp-buncha.jpg', 'Bún chả', 'Lunch', '50–70k'], ['fp-egg.jpg', 'Egg coffee', 'Afternoon', '35–60k'], ['fp-banhmi.jpg', 'Bánh mì', 'Any time', '25–40k'], ['fp-bia.jpg', 'Bia hơi', 'Evening', '15–25k'], ['fp-cafe.jpg', 'Cà phê', 'Morning', '25–45k']];
+    function gems(){ return `<div class="xrow xm-row" data-drag>${GEMS.map(([im, n, w, p]) => `<a class="xm" href="${esc(fmHref())}"><img src="img/${im}" alt="" loading="lazy"><span class="xm-chips"><em>${ic('food')}${esc(w)}</em><em>${ic('coin')}${esc(p)}</em></span><b>${esc(n)}</b></a>`).join('')}</div>`; }
+    const sech = (h, sub, btn) => `<div class="xsech"><span><h2>${h}</h2>${sub ? `<small>${sub}</small>` : ''}</span>${btn || ''}</div>`;
+
+    /* ---------- Explore ---------- */
+    function xHome(){ const pk = pur(), Pu = PUR[pk], s0 = stageNow(), s = UI.pzv != null ? UI.pzv : s0, live = s === s0, d = tripDays(), u = unreadAll(), nm = P.name || UI.pname || '';
+      const [tk0, , pc] = pk === 'tour' ? pzHero(s, live) : purHero(pk, s, live), tools = [...new Set(Pu.t[s])], ids = budOrder();
+      const tk = tk0 || (pc ? {img:pc.img, label:pc.cap, status:pc.stamp, v:pc.v, u:pc.u, sm:pc.sm, ic:'food', cta:pc.cta && pc.cta.length === 2 ? [pc.cta[0], 'xfm', ''] : pc.cta} : null);
+      const when = d > 0 ? `${d} ${d === 1 ? 'day' : 'days'} to go` : d === 0 ? 'Arrival day' : d >= -(TRIPN - 1) ? `Day ${1 - d} of ${TRIPN}` : 'Back home';
+      const html = `<div class="body xb xh">
+        <header class="xh-top">${LOGO}<span class="xh-act"><button class="xh-av" data-a="tab" data-v="me" aria-label="Your profile">${initial()}</button><button class="xh-ib" data-a="tab" data-v="chats" aria-label="Messages${u ? ', ' + u + ' new' : ''}">${ic('bell')}${u ? '<em></em>' : ''}</button></span></header>
+        <div class="xh-hi"><span><small>Hi${nm ? ', ' + esc(nm) : ''}! ${esc(when)}</small><b>${esc(Pu.n)} in ${esc(DQ().n)}</b></span><button class="xh-trip" data-a="newtrip">${ic('cal')}${esc(dlab(arrDay()))}</button></div>
+        <div class="xh-sr"><button class="xh-sf" data-a="nav" data-v="answers">${ic('search')}<span>Search answers, prices, food…</span></button><button class="xh-sq" data-a="nav" data-v="scan" aria-label="Scan a menu, a price list or a QR code">${ic('scan')}</button></div>
+        ${hereHTML()}
+        <div class="xseg" role="tablist" aria-label="Trip stage">${Pu.st.map((n, i) => `<button role="tab" data-a="pzv" data-v="${i}" aria-selected="${s === i}">${esc(n)}${i === s0 ? '<em>Now</em>' : ''}</button>`).join('')}</div>
+        <div class="xrow xc-row" data-drag>${tools.map(toolCard).join('')}</div>
+        <div class="xh-side"><section class="xsec">${sech(live ? 'Right now' : Pu.st[s], `${esc(Pu.n)} · ${esc(when)}`)}${tripCard(tk, s, Pu)}</section>
+        <section class="xsec">${sech('Your trip at a glance')}${glance()}</section></div>
+        <section class="xsec">${sech('Buddies for your trip', 'Free on ' + esc(dlab(arrDay())) + ' and good at what you need', '<button class="xsee" data-a="tab" data-v="match">See all</button>')}<div class="xrow xg-row" data-drag>${ids.slice(0, 3).map(budCard).join('')}</div></section>
+        <section class="xsec">${sech('Eat like a local', 'Fair prices checked this month', `<a class="xsee" href="${esc(fmHref())}">Food Map</a>`)}${gems()}</section>
+        <p class="xnote">Student concept for Tubudd with sample buddies, sample prices and AI-generated photos.</p></div>`;
+      return dstTx(html); }
+
+    /* ---------- Buddies ---------- */
+    function xBuddies(){ const pk = pur(), Pu = PUR[pk], ids = budOrder(), d = arrDay();
+      return `<div class="body xb xbd"><div class="xtop"><b>Buddies for you</b><small>Matched to your ${esc(Pu.n.toLowerCase())} and the day you land</small></div>
+        ${sech('Top picks', '', `<button class="xdate" data-a="newtrip">${ic('cal')}${esc(dlab(d))}</button>`)}
+        <div class="xrow xg-row" data-drag>${ids.slice(0, 3).map(budCard).join('')}</div>
+        ${sech('Other buddies')}
+        <div class="xlist">${ids.slice(3).map((id, i) => `<button class="xli" data-a="xbud" data-v="${id}"><span class="xli-n">${i + 4}</span><img src="${bimg(id)}" alt=""><span><b>${esc(BUD[id].n)}</b><small>${esc(role(id))}</small></span><em class="${freeOn(id, d) ? '' : 'no'}">${freeOn(id, d) ? 'Free' : 'Busy'} ${DOW[d.getDay()]}</em></button>`).join('')}</div>
+        <div class="xduo"><button class="xbtn k" data-a="book" data-v="${Pu.svc}|BUDDY">Book a buddy</button><button class="xbtn l" data-a="xswipe">Quick match</button></div>
+        <p class="xnote">Sample buddy profiles with AI-generated photos.</p></div>`; }
+    function vBud(t){ const id = BUD[t && t.id] ? t.id : 'lan', B0 = BUD[id], d = arrDay(), fav = (P.saved || []).includes(id), wk = [0, 1, 2, 3, 4, 5, 6];
+      return `<div class="body xb xbp"><div class="xbp-ph"><img src="${bimg(id)}" alt=""><button class="xbp-bk" data-a="back" aria-label="Back">${ic('back')}</button><button class="xbp-fav" data-a="xsave" data-v="${id}" aria-pressed="${fav}" aria-label="${fav ? 'Saved' : 'Save'} ${esc(B0.n)}">${ic(fav ? 'heartf' : 'heart')}</button>
+          <div class="xbp-n"><b>${esc(B0.n)}</b><small>${XSTAR}Buddy since ${B0.since} · ${esc(DQ().n)}</small></div></div>
+        <div class="xst3"><i><b>${yr() - B0.since}</b>Years</i><i><b>${(B0.langs || []).length + 1}</b>Languages</i><i><b>${(B0.days || []).length}/7</b>Days free</i></div>
+        <h3 class="xh3">About ${esc(B0.n)}</h3><p class="xp">${esc((B0.intro || []).join(' '))}</p>
+        <h3 class="xh3">Good at</h3><div class="xchips">${(B0.help || []).concat([B0.pace]).filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
+        <h3 class="xh3">Speaks</h3><div class="xchips">${['Vietnamese'].concat(B0.langs || []).map(x => `<span>${esc(x)}</span>`).join('')}</div>
+        <h3 class="xh3">Free days</h3><div class="xwk">${wk.map(i => `<span class="${(B0.days || []).includes(i) ? 'on' : ''}${i === d.getDay() ? ' you' : ''}"><small>${DOW[i].slice(0, 2)}</small>${(B0.days || []).includes(i) ? ic('check') : '–'}</span>`).join('')}</div>
+        <small class="xnote">The ringed day is when you land, ${esc(dlab(d))}.</small>
+        <div class="xduo xsticky"><button class="xbtn l" data-a="xmsg" data-v="${id}">Message</button><button class="xbtn k" data-a="xbook" data-v="${id}">Book ${esc(B0.n)}</button></div></div>`; }
+
+    /* ---------- Chats ---------- */
+    function xChats(){ const R = reqList(), u = unreadAll(), f = UI.xcf || 'all', L = f === 'new' ? R.filter(r => unreadOf(r.ref)) : R;
+      const when = at => { const t = new Date(at), n = new Date(); return t.toDateString() === n.toDateString() ? `${pad2(t.getHours())}:${pad2(t.getMinutes())}` : `${t.getDate()} ${MON[t.getMonth()]}`; };
+      return `<div class="body xb xch"><div class="xtop"><b>Chats</b><small>An AI answers first and says so, then a named buddy takes over</small></div>
+        <div class="xseg sm"><button data-a="xcf" data-v="all" aria-selected="${f === 'all'}">All ${R.length}</button><button data-a="xcf" data-v="new" aria-selected="${f === 'new'}">Unread ${u}</button></div>
+        ${L.length ? `<div class="xlist">${L.map(r => { const ms = msgsOf(r.ref), l = ms[ms.length - 1], n = unreadOf(r.ref); return `<button class="xcl${n ? ' un' : ''}" data-a="openchat" data-v="${esc(r.ref)}"><img src="${bimg(r.bud)}" alt=""><span><b>${esc(bn(r.bud))}</b><small>${esc(r.title)}</small><i>${esc(l ? l.t : '')}</i></span><span class="xcl-r"><time>${when(l ? l.at : r.at)}</time>${n ? `<em>${n}</em>` : ''}</span></button>`; }).join('')}</div>`
+          : `<div class="xempty"><i>${ic('chat')}</i><b>${f === 'new' ? 'Nothing unread' : 'No chats yet'}</b><small>Every tool ends here. Ask a question or book a buddy, and a named buddy replies.</small></div>`}
+        <div class="xduo"><button class="xbtn k" data-a="book" data-v="LOCAL|CHATS">Book a buddy</button><button class="xbtn l" data-a="help">Quick question</button></div></div>`; }
+
+    /* ---------- Profile ---------- */
+    const M0 = ROOT.me;
+    function xMe(){ const R = reqList(), d = tripDays(), Pu = PUR[pur()], day = d > 0 ? 0 : Math.min(TRIPN, 1 - d), pct = d > 0 ? 0 : Math.min(1, day / TRIPN), C = 2 * Math.PI * 38;
+      let old = M0.apply(this, arguments); old = old.replace(/^<div class="body[^"]*">/, '').replace(/<div class="hero[^"]*"><div class="ph">[\s\S]*?<\/div><h1>[\s\S]*?<\/h1>(<p>[\s\S]*?<\/p>)?<\/div>/, '').replace(/<\/div>\s*$/, '');
+      const faces = budOrder().slice(0, 3).map(id => `<img src="${bimg(id)}" alt="">`).join('');
+      const thumbs = Pu.t[Math.min(2, stageNow())].slice(0, 3).map(k => `<img src="${BGI[k] || BGI.city}" alt="">`).join('');
+      return `<div class="body xb xme"><div class="xme-hd"><span class="xme-av">${initial()}<i>${ic('pen')}</i></span><span><small>My profile</small><b>${esc(P.name || UI.pname || 'Traveller')}</b></span><button class="xh-ib" data-a="tab" data-v="chats" aria-label="Messages">${ic('bell')}</button></div>
+        <button class="xme-recap" data-a="nav" data-v="card"><span><small>Your trip card is ready</small><b>Share your ${esc(DQ().n)} trip ${ic('xarr')}</b></span><span class="xme-faces">${faces}</span></button>
+        <button class="xme-ring" data-a="newtrip"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="9"/><circle cx="48" cy="48" r="38" fill="none" stroke="#E0F354" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C * Math.max(pct, .04)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 48 48)"/></svg><span class="xme-rn"><b>${d > 0 ? d : day}</b><small>${d > 0 ? 'days to go' : 'of ' + TRIPN + ' days'}</small></span>
+          <span class="xme-rt"><b>${esc(Pu.n)} in ${esc(DQ().n)}</b><small>Arrive ${esc(dlab(arrDay()))} · ${TRIPN} days</small><span class="xme-th">${thumbs}<i>${ic('chev')}</i></span></span></button>
+        <div class="xme-st"><i><b>${Math.max(0, d)}</b>Days to go</i><i><b>${R.length}</b>Requests</i><i><b>${favs().length + (P.saved || []).length}</b>Saved</i><i><b>${new Set(R.map(r => r.bud)).size}</b>Buddies</i></div>
+        <div class="xmenu">
+          <button data-a="newtrip">${ic('plane')}<span>Start a new trip</span>${ic('chev')}</button>
+          <button data-a="tab" data-v="chats">${ic('chat')}<span>Chats and requests</span><small>${R.length}</small>${ic('chev')}</button>
+          <button data-a="nav" data-v="card">${ic('heart')}<span>Trip card and 10% for a friend</span>${ic('chev')}</button>
+          <a href="${esc(fmHref())}">${ic('xmap')}<span>Food Map and walks</span>${ic('chev')}</a>
+          <button data-a="nav" data-v="answers">${ic('answer')}<span>Local answers</span>${ic('chev')}</button>
+        </div>
+        <div class="xme-old">${old}</div></div>`; }
+
+    /* ---------- tab bar ---------- */
+    drawTabs = function(){ const t = UI.stack[UI.stack.length - 1], u = unreadAll(), cur = t ? (t.s === 'bud' || t.s === 'swipe' ? 'match' : '') : UI.tab, T = $('#tabs');
+      const TB = [['home', 'xexp', 'Explore'], ['map', 'xmap', 'Map'], ['match', 'xbud', 'Buddies'], ['chats', 'chat', 'Chats'], ['me', 'xme', 'Profile']];
+      T.className = 'tabs xtabs';
+      T.innerHTML = TB.map(([k, i, n]) => k === 'map' ? `<a class="xtb" href="${esc(fmHref())}" aria-label="Map">${ic(i)}<span>${n}</span></a>` : `<button class="xtb" data-a="tab" data-v="${k}" aria-current="${cur === k}" aria-label="${n}${k === 'chats' && u ? ', ' + u + ' new' : ''}">${ic(i)}<span>${n}</span>${k === 'chats' && u ? `<em>${u}</em>` : ''}</button>`).join('');
+      T.hidden = !!(t && t.s === 'chat') || !!UI.live; };
+
+    /* ---------- wiring ---------- */
+    const vSwipe = () => top('Quick match') + vMatch().replace(/<div class="hero[^"]*"><div class="ph">[\s\S]*?<\/div><h1>[\s\S]*?<\/h1>(<p>[\s\S]*?<\/p>)?<\/div>/, '<p class="xlead">Swipe right to save a buddy and left to skip. Sample profiles with AI-generated photos.</p>');
+    Object.assign(ROOT, {home:xHome, match:xBuddies, chats:xChats, me:xMe});
+    Object.assign(PUSH, {bud:vBud, swipe:vSwipe});
+    ROUTES.push('bud', 'swipe');
+    Object.assign(A, {
+      xfav: v => { const f = favs(), i = f.indexOf(v); if (i > -1) f.splice(i, 1); else f.unshift(v); savePriv(); render(); toast(i > -1 ? 'Removed from saved' : `${(TM[v] || [, v])[1]} saved to your profile`); },
+      xbud: v => { if (BUD[v]) go('bud', {id:v}); },
+      xsave: v => { if (!BUD[v]) return; const s = P.saved || (P.saved = []), i = s.indexOf(v); if (i > -1) s.splice(i, 1); else s.unshift(v); savePriv(); render(); toast(i > -1 ? `${bn(v)} removed` : `${bn(v)} saved`); },
+      xbook: v => { if (!BUD[v]) return; A.book(svcOf(v) + '|BUDDY'); if (UI.bk) UI.bk.note = `I would like ${bn(v)} as my buddy.`; render(); },
+      xmsg: v => { if (!BUD[v]) return; const r = newReq('LOCAL', 'BUDDY', 'Hello from your profile', `Hi ${bn(v)}! I saw your profile on Tubudd. Are you free when I land${P.arrive ? ' on ' + dlab(dpar(P.arrive)) : ''}?`, v); openChat(r.ref); },
+      xswipe: () => go('swipe'),
+      xcf: v => { UI.xcf = v; render(); },
+      xfm: () => { location.href = fmHref(); }
+    });
+    /* drag the photo rows with a mouse on a laptop; a drag never counts as a tap */
+    { let dr = null;
+      document.addEventListener('pointerdown', e => { const r = e.target.closest && e.target.closest('[data-drag]'); if (!r || e.pointerType !== 'mouse') return; dr = {r, x:e.clientX, s:r.scrollLeft, m:false}; });
+      document.addEventListener('pointermove', e => { if (!dr) return; const dx = e.clientX - dr.x; if (Math.abs(dx) > 6) { dr.m = true; dr.r.classList.add('drag'); } if (dr.m) dr.r.scrollLeft = dr.s - dx; });
+      document.addEventListener('pointerup', () => { if (!dr) return; const was = dr; dr = null; setTimeout(() => was.r.classList.remove('drag'), 0); if (was.m) { const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, {capture:true, once:true}); setTimeout(() => document.removeEventListener('click', stop, {capture:true}), 50); } }); }
+  }
 }
 
 fit(); setBanner();
