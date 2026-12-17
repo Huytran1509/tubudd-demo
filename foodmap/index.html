@@ -6190,7 +6190,8 @@ try { if ($('#mapx')) { renderMSheet(); fmDecor(); } } catch (e) {}
   const TEST = /[?&#]at=-?[\d.]+,-?[\d.]+/.test(location.search + location.hash), FRAMED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
-  const state = () => new Promise(res => { let d = 0; const fin = v => { if (!d) { d = 1; res(v); } }; setTimeout(() => fin('unknown'), 1500);
+  const DX = {s:'', e:''}, IOSV = (UA.match(/OS (\d+)_(\d+)/) || []).slice(1).join('.');
+  const state = () => new Promise(res => { let d = 0; const fin = v => { if (!d) { d = 1; DX.s = v; res(v); } }; setTimeout(() => fin('unknown'), 1500);
     try { navigator.permissions.query({name:'geolocation'}).then(r => fin(r.state), () => fin('unknown')); } catch (e) { fin('unknown'); } });
   const ART = `<svg viewBox="0 0 320 200" aria-hidden="true"><defs><clipPath id="lgc"><rect x="0" y="0" width="320" height="200" rx="28"/></clipPath></defs><g clip-path="url(#lgc)">
     <rect width="320" height="200" fill="#EEF2EA"/><path d="M-10 60 L330 20 M-10 150 L330 118 M60 -10 L96 210 M214 -10 L250 210 M-10 104 L150 86 L330 66" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round"/>
@@ -6199,18 +6200,19 @@ try { if ($('#mapx')) { renderMSheet(); fmDecor(); } } catch (e) {}
     <circle cx="94" cy="70" r="9" fill="#D9480F" stroke="#fff" stroke-width="3.5"/><circle cx="226" cy="84" r="9" fill="#0B7285" stroke="#fff" stroke-width="3.5"/><circle cx="208" cy="150" r="9" fill="#8A5A2B" stroke="#fff" stroke-width="3.5"/><circle cx="104" cy="146" r="9" fill="#2F9E44" stroke="#fff" stroke-width="3.5"/>
     <path d="M158 132c-3-14-26-30-26-52a26 26 0 0 1 52 0c0 22-23 38-26 52z" fill="#141816"/><circle cx="158" cy="80" r="10" fill="#E0F354"/></g></svg>`;
   const steps = () => { if (INAPP) return [`You opened this inside ${INAPP}, whose browser cannot share your location. Tap ${M('⋯', '⋯')} at the top and choose ${M(IOS ? 'Open in Safari' : 'Open in browser', IOS ? 'Mở bằng Safari' : 'Mở bằng trình duyệt')}.`, 'Then tap Allow location there.'];
-    if (IOS) return [`In Safari, tap the page icon at the left of the address bar (${M('aA', 'aA')} on some iPhones), then ${M('Website Settings', 'Cài đặt trang web')}${ar}${M('Location', 'Vị trí')}${ar}${M('Allow', 'Cho phép')}.`,
-      `Still nothing? Open ${M('Settings', 'Cài đặt')}${ar}${M('Apps', 'Ứng dụng')}${ar}${M('Safari', 'Safari')}${ar}${M('Location', 'Vị trí')} and pick ${M('Allow', 'Cho phép')} or ${M('Ask', 'Hỏi')}.`,
+    if (IOS) return [`Open ${M('Settings', 'Cài đặt')}${ar}${M('Apps', 'Ứng dụng')}${ar}${M('Safari', 'Safari')}, scroll down to ${M('Location', 'Vị trí')} and pick ${M('Allow', 'Cho phép')}. If <b>${esc(location.hostname)}</b> is listed there as ${M('Deny', 'Từ chối')}, change it to ${M('Allow', 'Cho phép')}.`,
+      `Or in Safari, tap the icon at the left of the address bar, then ${M('Website Settings', 'Cài đặt trang web')}${ar}${M('Location', 'Vị trí')}${ar}${M('Allow', 'Cho phép')}.`,
       `Check ${M('Settings', 'Cài đặt')}${ar}${M('Privacy & Security', 'Quyền riêng tư & Bảo mật')}${ar}${M('Location Services', 'Dịch vụ định vị')} is on, and ${M('Safari Websites', 'Trang web Safari')} says ${M('While Using the App', 'Khi dùng ứng dụng')}.`,
-      'Come back here and tap Try again.'];
+      'Come back here and tap Reload and try again. Safari only takes the new setting on a fresh load.'];
     if (AND) return [`Tap the icon at the left of the address bar, then ${M('Permissions', 'Quyền')}${ar}${M('Location', 'Vị trí')}${ar}${M('Allow', 'Cho phép')}.`,
-      `Swipe down from the top of the screen and make sure ${M('Location', 'Vị trí')} is on.`, 'Come back here and tap Try again.'];
-    return ['Click the icon at the left of the address bar and allow Location for this page.', 'Then click Try again.']; };
+      `Swipe down from the top of the screen and make sure ${M('Location', 'Vị trí')} is on.`, 'Come back here and tap Reload and try again.'];
+    return ['Click the icon at the left of the address bar and allow Location for this page.', 'Then click Reload and try again.']; };
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   const C = {
     ask:{t:'Find food around you', p:'Allow location and Tubudd shows the places to eat closest to you, with walking times from where you stand.', go:'Allow location'},
     wait:{t:'Find food around you', p:'Your phone is asking now. Tap Allow on its message.', go:'Waiting for your phone…'},
-    blocked:{t:'Location is blocked for this page', p:'Your phone said no to this page earlier, so it will not ask again by itself. Turn it back on here:', go:'Try again'},
-    inapp:{t:'Open this page in your browser', p:'Location does not work inside another app’s browser.', go:'Try again'},
+    blocked:{t:'Location is blocked for this page', p:'Your phone said no to this page earlier, so it will not ask again by itself. Turn it back on here:', go:'Reload and try again'},
+    inapp:{t:'Open this page in your browser', p:'Location does not work inside another app’s browser.', go:'Reload and try again'},
     nofix:{t:'Your phone could not find you yet', p:'Location is allowed, but there is no fix yet. Check that Location Services is on, then try again, near a window if you are inside.', go:'Try again'}};
   let cbs = [], mode = '', busy = 0;
   const css = () => { if (document.getElementById('lg-css')) return; document.head.insertAdjacentHTML('beforeend', `<style id="lg-css">
@@ -6234,6 +6236,8 @@ try { if ($('#mapx')) { renderMSheet(); fmDecor(); } } catch (e) {}
     .lg-go{background:#E0F354;color:#141816;font-weight:800}
     .lg-go[disabled]{opacity:.7;cursor:progress}
     .lg-no{min-height:46px;background:none;color:#4B5751;font-weight:700}
+    .lg-alt{min-height:50px;border:1.5px solid #D5DBD6;border-radius:999px;background:#fff;color:#141816;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+    .lg-c p.lg-dx{font-size:12px;color:#7A857F}
     .lg-go:focus-visible,.lg-no:focus-visible{outline:3px solid #1A73E8;outline-offset:2px}
     @keyframes lgin{from{opacity:0}}
     @media (prefers-reduced-motion:reduce){.lg{animation:none}}<\/style>`); };
@@ -6245,8 +6249,11 @@ try { if ($('#mapx')) { renderMSheet(); fmDecor(); } } catch (e) {}
       ${note ? `<p class="lg-note" role="alert">${note}</p>` : ''}
       ${guide ? `<ol class="lg-st">${steps().map(s => `<li><span>${s}</span></li>`).join('')}</ol><p style="font-size:13px">A website cannot open your phone’s Settings by itself, so these steps show where to tap.</p>`
         : `<ul class="lg-pts"><li>${TICK}<span>Only while you use the app, to find places near you.</span></li><li>${TICK}<span>Tubudd does not keep where you have been.</span></li></ul>`}
-      <div class="lg-b"><button type="button" class="lg-go"${m === 'wait' ? ' disabled' : ''}>${c.go}</button><button type="button" class="lg-no">Not now</button></div></div>`;
-    el.querySelector('.lg-go').onclick = ask; el.querySelector('.lg-no').onclick = () => { ss('tb-loc-skip', '1'); close(false); };
+      ${guide || m === 'nofix' ? `<p class="lg-dx">What this phone reports: ${IOS ? 'iPhone' + (IOSV ? ', iOS ' + IOSV : '') : AND ? 'Android' : 'computer'}${INAPP ? ', inside ' + INAPP : ''}, permission ${DX.s || 'unknown'}${DX.e ? ', error ' + DX.e : ''}.</p>` : ''}
+      <div class="lg-b"><button type="button" class="lg-go"${m === 'wait' ? ' disabled' : ''}>${c.go}</button>${(guide || m === 'nofix') && window.locGate.alt ? `<button type="button" class="lg-alt">${window.locGate.alt.t}</button>` : ''}<button type="button" class="lg-no">Not now</button></div></div>`;
+    el.querySelector('.lg-go').onclick = guide ? () => { try { sessionStorage.removeItem('tb-loc-skip'); } catch (e) {} location.reload(); } : ask;
+    el.querySelector('.lg-no').onclick = () => { ss('tb-loc-skip', '1'); close(false); };
+    const alt = el.querySelector('.lg-alt'); if (alt) alt.onclick = () => { ss('tb-loc-skip', '1'); close(false); setTimeout(() => window.locGate.alt.run(), 50); };
     setTimeout(() => { const b = el.querySelector('.lg-go'); if (b && !b.disabled) b.focus({preventScroll:true}); }, 60); }
   function close(ok, pos){ const el = document.getElementById('lg'); if (el) el.remove(); const L = cbs; cbs = []; L.forEach(f => { try { f(ok, pos); } catch (e) {} }); }
   /* the tap itself asks the phone, which is when phones are most willing to show their own question */
@@ -6254,7 +6261,8 @@ try { if ($('#mapx')) { renderMSheet(); fmDecor(); } } catch (e) {}
     busy = 1; const was = mode; paint('wait'); let done = 0;
     const fin = (pos, err) => { if (done) return; done = 1; busy = 0; clearTimeout(t);
       if (pos) { ls('tb-loc-ok', '1'); close(true, pos); return; }
-      if (err === 1) paint(INAPP ? 'inapp' : 'blocked', was === 'blocked' ? 'Still blocked. Check step 1 again, then tap Try again.' : '');
+      DX.e = err === 1 ? 'denied' : err === 2 ? 'no position' : 'timed out';
+      if (err === 1) paint(INAPP ? 'inapp' : 'blocked', was === 'blocked' ? 'Still blocked. Check step 1 again, then tap Reload and try again.' : '');
       else paint('nofix'); }, t = setTimeout(() => fin(null, 3), 20000);
     try { navigator.geolocation.getCurrentPosition(p => fin(p), e => fin(null, e && e.code), {enableHighAccuracy:true, timeout:18000, maximumAge:30000}); } catch (e) { fin(null, 2); } }
   /* at start: no screen when location is already allowed, or the person said not now in this visit */
@@ -6455,6 +6463,26 @@ document.addEventListener('pointerdown', e => { if (e.target.closest && e.target
   const tx = Math.floor(fmrMX(O.ln0, z) / FMR_TS), ty = Math.floor(fmrMY(O.la0, z) / FMR_TS);
   im.onload = () => { if (!done && im.naturalWidth > 0) { done = 1; fmrOn(); } }; im.onerror = () => { done = 1; };
   setTimeout(() => { done = 1; }, 9000); if (navigator.onLine !== false) im.src = fmrURL(z, tx, ty); }
+
+/* no location from the phone? choose your spot: move the map under the cross and tap "Use this spot" */
+function fmrPickPaint(){ const m = $('#mapx'), svg = $('#emap'); if (!m || !svg || !EM.V) return; let p = $('#fmpick');
+  m.classList.toggle('fmpicking', !!FMR.pick); if (!FMR.pick) { if (p) p.remove(); return; }
+  if (!p) { m.insertAdjacentHTML('beforeend', `<div id="fmpick" class="fmpick"><div class="fmpick-x" aria-hidden="true"><i></i></div><div class="fmpick-b" role="group" aria-label="Choose your spot">
+      <span>Move the map until the cross is where you are</span><button type="button" class="fmpick-go" data-a="spotset">Use this spot</button><button type="button" class="fmpick-no" data-a="spotno" aria-label="Cancel">×</button></div></div>`); p = $('#fmpick'); }
+  const c = mapCentre(), V = EM.V, W = svg.clientWidth || 390, H = svg.clientHeight || 844;
+  p.querySelector('.fmpick-x').style.transform = `translate(${((c.x - V.cx) / V.s + W / 2).toFixed(1)}px,${((c.y - V.cy) / V.s + H / 2).toFixed(1)}px)`; }
+function fmrPick(){ if (!$('#mapx')) return; FMR.pick = 1; UI.sel = null; UI.pup = 0; renderMSheet(); fmrPickPaint(); }
+A.spotset = () => { const c = mapCentre(); let l = null;
+  if (FMR.on) l = fmrLL(c.x, c.y); else { GEOF = null; const G = geoFit(); if (G.ok) { const a = G.X[0], b = G.X[1], cc = G.Y[0], d = G.Y[1], det = a * d - b * cc, u0 = c.x - G.X[2], v0 = c.y - G.Y[2]; l = {la:G.la0 + (-cc * u0 + a * v0) / det / 1000, ln:G.ln0 + (d * u0 - b * v0) / det / 1000}; } }
+  if (!l) return 'skip'; FMR.pick = 0; FMR.spot = 1; FMR.cen = 1; ME.acc = 0; setGeo({la:l.la, ln:l.ln});
+  if (S.near !== 'me') { S.near = 'me'; save(); } fmrPickPaint(); meDot(); emApply(); renderMSheet(); toast('Walking times now start from this spot.'); return 'skip'; };
+A.spotno = () => { FMR.pick = 0; fmrPickPaint(); return 'skip'; };
+locGate.alt = {t:'Choose my spot on the map', run:fmrPick};
+{ const M2 = meSet; meSet = function(){ FMR.spot = 0; return M2.apply(this, arguments); }; }
+{ const E2 = emApply; emApply = function(){ const r = E2.apply(this, arguments); try { fmrPickPaint(); } catch (e) {} return r; }; }
+{ const P2 = peekHTML; peekHTML = function(){ let h = P2.apply(this, arguments); if (FMR.spot && meHN()) h = h.replace('Current location<', 'Your spot<').replace('<i class="fm-lv">Live</i>', '<i class="fm-lv">Set by you</i>');
+    if (!meHN() && !FMR.pick) h = h.replace(/(<div class="fm-cur">[\s\S]*?)(<\/div>)/, '$1<button class="fm-spot" data-a="spotpick">Choose my spot</button>$2'); return h; }; }
+A.spotpick = () => { fmrPick(); return 'skip'; };
 
 addEventListener('hashchange', () => { const r = (location.hash.match(/^#s-([\w-]+)$/) || [])[1]; if (r) goRoute(r); });
 }
@@ -6690,5 +6718,19 @@ svg.fmreal > :not(.fmt):not(defs):has(~ g.lm), svg.fmreal > g.lm, svg.fmreal #me
 .mapx.fmbusy .meloc{animation:fmbusy 1.2s ease-in-out infinite}
 @keyframes fmbusy{50%{box-shadow:0 0 0 6px rgba(26,115,232,.18)}}
 @media (prefers-reduced-motion:reduce){.mapx.fmbusy .meloc{animation:none}}
+
+/* choosing your spot without GPS: a cross in the middle of the map and one clear button */
+.fmpick{position:absolute;inset:0;z-index:9;pointer-events:none}
+.fmpick-x{position:absolute;left:0;top:0;width:0;height:0}
+.fmpick-x::before,.fmpick-x::after{content:"";position:absolute;left:-18px;top:-1.5px;width:36px;height:3px;border-radius:2px;background:#141816;box-shadow:0 0 0 2px #fff}
+.fmpick-x::after{transform:rotate(90deg)}
+.fmpick-x i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#E0F354;box-shadow:0 0 0 3px #141816}
+.mapx.fmpicking #fmgl,.mapx.fmpicking .fmocard{display:none}
+.fmpick-b{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 124px);display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:10px 8px 10px 16px;border-radius:22px;background:#141816;color:#fff;font:600 13.5px/1.3 var(--ft);pointer-events:auto;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.fmpick-go{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#E0F354;color:#141816;font:800 14px/1 var(--ft);white-space:nowrap}
+.fmpick-no{width:44px;height:44px;border:0;border-radius:50%;background:none;color:#fff;font:400 24px/1 var(--ft)}
+.mapx.fmup .fmpick,.mapx.hassel .fmpick{display:none}
+.fm-cur:has(.fm-spot){flex-wrap:wrap}
+.fm-spot{flex:1 0 100%;min-height:44px;margin-top:2px;padding:0 14px;border:1.5px solid #D5DBD6;border-radius:999px;background:#fff;color:#141816;font:700 13.5px/1 var(--ft)}
 </style>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js', {scope:'../'}).catch(() => {}));</script></body></html>
