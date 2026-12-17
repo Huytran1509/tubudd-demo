@@ -6403,7 +6403,7 @@ function fmrPaint(){ const m = $('#mapx'), svg = $('#emap'); if (!m || !svg || !
   const V = EM.V, W = svg.clientWidth || 390, H = svg.clientHeight || 844, lab = V.s * MPU() < 2.6;
   const gl = window.FMG && FMG.on;
   [...L.children].forEach((b, i) => { const p = FMR.osm[i]; if (!p) return; const q = fmrScr(p.x, p.y, V, W, H), x = q.x, y = q.y, off = x < -30 || x > W + 30 || y < -30 || y > H + 30 || (gl && FMR.osel !== i);
-    b.hidden = off; if (off) return; b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; b.classList.toggle('lab', lab || FMR.osel === i); b.classList.toggle('on', FMR.osel === i); });
+    b.hidden = off; if (off) return; b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; b.classList.toggle('lab', !gl && (lab || FMR.osel === i)); b.classList.toggle('on', FMR.osel === i); });
   let at = $('#fmattr'); if (!at) { m.insertAdjacentHTML('beforeend', '<p id="fmattr" class="fmattr">© OpenStreetMap contributors</p>'); at = $('#fmattr'); }
   const cr = gl ? '© OpenStreetMap contributors, OpenMapTiles, OpenFreeMap' : '© OpenStreetMap contributors'; if (at.textContent !== cr) at.textContent = cr;
   m.style.setProperty('--fmpk', ((($('#msheet') || {}).offsetHeight) || 160) + 'px'); fmrCard(); }
