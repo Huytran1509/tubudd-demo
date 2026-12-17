@@ -2815,15 +2815,15 @@ function bindMap(){ const el = $('#emap'); if (!el) return; const ptr = new Map(
   const dist = () => { const p = [...ptr.values()]; return Math.hypot(p[0][0]-p[1][0], p[0][1]-p[1][1]); };
   el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); drag = {x:e.clientX, y:e.clientY, cx:EM.V.cx, cy:EM.V.cy, s:EM.V.s, d: ptr.size === 2 ? dist() : 0}; moved = 0; });
   el.addEventListener('pointermove', e => { if (!drag || !ptr.has(e.pointerId)) return; ptr.set(e.pointerId, [e.clientX, e.clientY]);
-    if (ptr.size === 2) { if (!drag.d) drag.d = dist(); EM.V.s = Math.min(2.2, Math.max(0.35, drag.s * drag.d / dist())); moved = 9; emApply(); return; }
+    if (ptr.size === 2) { if (!drag.d) drag.d = dist(); EM.V.s = fmS(drag.s * drag.d / dist()); moved = 9; emApply(); return; }
     const k = K(), dx = (e.clientX - drag.x)/k, dy = (e.clientY - drag.y)/k; moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
-    EM.V.cx = Math.min(1050, Math.max(-50, drag.cx - dx*EM.V.s)); EM.V.cy = Math.min(760, Math.max(-60, drag.cy - dy*EM.V.s)); emApply(); });
+    EM.V.cx = fmX(drag.cx - dx*EM.V.s); EM.V.cy = fmY(drag.cy - dy*EM.V.s); emApply(); });
   const end = e => { ptr.delete(e.pointerId);
     if (moved < 6 && e.type === 'pointerup') { const g = document.elementFromPoint(e.clientX, e.clientY)?.closest('.pin'); if (g) { UI.sel = g.dataset.id; emApply(); renderPinCard(); } else if (UI.sel) { UI.sel = null; emApply(); renderPinCard(); } }
     drag = ptr.size ? {x:[...ptr.values()][0][0], y:[...ptr.values()][0][1], cx:EM.V.cx, cy:EM.V.cy, s:EM.V.s, d:0} : null; };
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   el.addEventListener('wheel', e => { e.preventDefault(); const f = e.deltaY > 0 ? 1.12 : 0.89, r = el.getBoundingClientRect(), k = K();
-    const mx = EM.V.cx + ((e.clientX - r.left)/k - r.width/k/2)*EM.V.s, my = EM.V.cy + ((e.clientY - r.top)/k - r.height/k/2)*EM.V.s, ns = Math.min(2.2, Math.max(0.35, EM.V.s*f));
+    const mx = EM.V.cx + ((e.clientX - r.left)/k - r.width/k/2)*EM.V.s, my = EM.V.cy + ((e.clientY - r.top)/k - r.height/k/2)*EM.V.s, ns = fmS(EM.V.s*f);
     EM.V.cx = mx - (mx - EM.V.cx)*ns/EM.V.s; EM.V.cy = my - (my - EM.V.cy)*ns/EM.V.s; EM.V.s = ns; emApply(); }, {passive:false}); }
 function fitRouteMap(id, ids){ const el = $('#' + id); if (!el) return; const W = el.clientWidth || 350, H = el.clientHeight || 210; const pts = ids.filter(i => BY[i]).map(i => BY[i]);
   let V; if (!pts.length) V = {cx:675, cy:372, s:500/W}; else { const xs = pts.map(p => p.x), ys = pts.map(p => p.y); const x0 = Math.min(...xs)-50, x1 = Math.max(...xs)+50, y0 = Math.min(...ys)-50, y1 = Math.max(...ys)+50;
@@ -3168,7 +3168,7 @@ const A = {
  back: () => { UI.stack.pop(); },
  view: () => { UI.view = UI.view === 'list' ? 'map' : 'list'; UI.sel = null; $('#ebody').innerHTML = ''; },
  unsel: () => { UI.sel = null; emApply(); renderPinCard(); return 'skip'; },
- zin: () => { EM.V.s = Math.max(0.35, EM.V.s*0.75); emApply(); return 'skip'; }, zout: () => { EM.V.s = Math.min(2.2, EM.V.s*1.33); emApply(); return 'skip'; }, zreset: () => { emFit(); emApply(); return 'skip'; },
+ zin: () => { EM.V.s = fmS(EM.V.s*0.75); emApply(); return 'skip'; }, zout: () => { EM.V.s = fmS(EM.V.s*1.33); emApply(); return 'skip'; }, zreset: () => { emFit(); emApply(); return 'skip'; },
  cat: v => { S.f.cat = v; save(); UI.sel = null; }, filters: () => { UI.sheet = {s:'filters'}; }, ft: v => { S.f[v] = S.f[v] ? 0 : 1; save(); }, clearf: () => { S.f = {cat:S.f.cat, veg:0, nopaste:0, mild:0}; save(); },
  plan: () => { UI.sheet = {s:'plan'}; }, sethour: v => { setHour(+v); }, clearall: () => { S.f = {cat:'all',veg:0,nopaste:0,mild:0}; S.hour = hanoiNow().h; save(); },
  now: () => { setHour(hanoiNow().h); return 'skip'; },
@@ -6148,14 +6148,14 @@ function fmGlass(){ const ids = (S.route || []).filter(id => BY[id]); if (!ids.l
 const FM3D = {hanoi:{src:'img/map3d-hn.webp', x:100, y:-80, w:1030, h:1060}, hcmc:{src:'img/map3d-sg.webp', x:150, y:-150, w:1030, h:1160}};
 const FM_ARW = '<path d="M-6.2 2.6L6.9-6.3 1.7 6.7 0 1.3z" fill="#fff" stroke="#141816" stroke-width="1.7" stroke-linejoin="round"/>';
 function fmPos(){ try { if (typeof meHN === 'function' && meHN()) { const q = geoXY(UI.geo.la, UI.geo.ln); if (q) return {q, live:true}; }
-    const n = nearPt(), q = geoXY(n.la, n.ln); return q ? {q, live:false} : null; } catch (e) { return null; } }
+    if (window.FMR && FMR.on) return null; const n = nearPt(), q = geoXY(n.la, n.ln); return q ? {q, live:false} : null; } catch (e) { return null; } }
 function fmMe(){ const svg = $('#emap'); if (!svg) return; const P = fmPos(); let g = svg.querySelector('#fmme'); if (!P) { if (g) g.remove(); return; }
   const s = (EM.V && EM.V.s) || 1, hd = FM22.hd != null && P.live ? FM22.hd - 45 : 0;
   if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'fmme'; svg.appendChild(g); }
   g.setAttribute('transform', `translate(${P.q.x.toFixed(1)} ${P.q.y.toFixed(1)}) scale(${s})`); g.classList.toggle('live', P.live);
   const k = (P.live ? 'L' : 'O') + Math.round(hd);
   if (g.dataset.k !== k) { g.dataset.k = k; g.innerHTML = `${P.live ? '<circle class="fmpulse" r="30" fill="#2FBF6B" fill-opacity=".18"/>' : ''}<circle r="31" fill="rgba(255,255,255,.32)" stroke="#fff" stroke-width="1.8" stroke-dasharray="5 5"/><circle r="15.5" fill="#E7EBE6" stroke="#fff" stroke-width="2.6"/><g transform="rotate(${Math.round(hd)})">${FM_ARW}</g>`; } }
-function fmDecor(){ const svg = $('#emap'); if (!svg) return; const C = FM3D[dataRID];
+function fmDecor(){ const svg = $('#emap'); if (!svg) return; const C = (window.FMR && FMR.on) ? null : FM3D[dataRID];
   let im = svg.querySelector('#fm3d'); if (im && (!C || im.dataset.r !== dataRID)) { im.remove(); im = null; }
   if (C && !im) { const lm = svg.querySelector('g.lm'); if (lm) lm.insertAdjacentHTML('beforebegin', `<image id="fm3d" data-r="${dataRID}" href="${C.src}" x="${C.x}" y="${C.y}" width="${C.w}" height="${C.h}" preserveAspectRatio="none"/>`); }
   svg.classList.toggle('fm3d', !!C); fmMe();
@@ -6179,6 +6179,189 @@ setInterval(() => { try { const h = hanoiNow().h; if (FM22.h0 == null) FM22.h0 =
 try { if ($('#mapx')) { renderMSheet(); fmDecor(); } } catch (e) {}
 /* picking Hà Nội or Saigon opens its 3D map, not the list */
 { const C0 = A.cityset; A.cityset = function(v){ const r = C0.apply(this, arguments); if (FM3D[v] && S.city === v) { UI.view = 'map'; UI.pup = 0; EM.V = null; $('#t-explore').innerHTML = ''; } return r; }; }
+
+/* ---------- v23: the real map. Streets from OpenStreetMap (CARTO tiles) under the pins, every place at its true GPS point,
+   and food near you looked up live from OpenStreetMap wherever you stand. If the tiles cannot load (offline, or a page that
+   blocks other sites), the drawn map stays. ---------- */
+window.FMR = {on:0, O:{}, osm:[], osel:null, oq:null, ob:0, oerr:0, ot:0, fol:0, cen:0, addr:null, aq:null, sig:''};
+const FMR_NS = 'http://www.w3.org/2000/svg', FMR_TS = 256;
+const FMR_SRC = ['a', 'b', 'c', 'd'].map(h => `https://${h}.basemaps.cartocdn.com/rastertiles/voyager/`);
+const FMR_HI = (window.devicePixelRatio || 1) > 1.2 ? '@2x' : '';
+const fmrURL = (z, x, y) => FMR_SRC[(x + y) & 3] + z + '/' + x + '/' + y + FMR_HI + '.png';
+const FMR_OP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+
+/* Web Mercator, the projection of the tiles; one map unit stays the region's old size in metres */
+const fmrMX = (ln, z) => (ln + 180) / 360 * FMR_TS * 2 ** z;
+const fmrMY = (la, z) => { const r = la * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * FMR_TS * 2 ** z; };
+const fmrMLa = (y, z) => 180 / Math.PI * Math.atan(Math.sinh(Math.PI - 2 * Math.PI * y / (FMR_TS * 2 ** z)));
+const fmrMLn = (x, z) => x / (FMR_TS * 2 ** z) * 360 - 180;
+function fmrO(rid){ if (FMR.O[rid]) return FMR.O[rid]; const R = REG[rid], n = R && R.NEARS && R.NEARS[0];
+  const la0 = n ? n[2] : CBY[rid].la, ln0 = n ? n[3] : CBY[rid].ln, mpu = rid === 'hanoi' ? 8 : ((R && R.mpu) || 4);
+  const Z = Math.log2(156543.034 * Math.cos(la0 * Math.PI / 180) / mpu);
+  return (FMR.O[rid] = {Z, mpu, la0, ln0, ox:fmrMX(ln0, Z) - 618, oy:fmrMY(la0, Z) - 440}); }
+const fmrXY = (la, ln, rid = dataRID) => { const O = fmrO(rid); return {x:fmrMX(ln, O.Z) - O.ox, y:fmrMY(la, O.Z) - O.oy}; };
+const fmrLL = (x, y, rid = dataRID) => { const O = fmrO(rid); return {la:fmrMLa(y + O.oy, O.Z), ln:fmrMLn(x + O.ox, O.Z)}; };
+
+/* Hà Nội's drawn map was out by several hundred metres, so its landmarks get their real coordinates here */
+const FMR_HN = {hoankiem:[21.0287, 105.8524], vanmieu:[21.0293, 105.8355], citadel:[21.0352, 105.8403], hoalo:[21.0254, 105.8464], mausoleum:[21.0368, 105.8346],
+  ethnology:[21.0405, 105.7986], tranquoc:[21.0479, 105.8368], longbien:[21.0429, 105.8557], dongxuan:[21.0382, 105.8497], walkstreet:[21.0318, 105.8519],
+  a_oldq:[21.0345, 105.8505], a_hoankiem:[21.0288, 105.8524], a_trucbach:[21.0452, 105.8420], a_westlake:[21.0560, 105.8240], a_cathedral:[21.0262, 105.8505],
+  a_dongxuan:[21.0382, 105.8497], a_longbien:[21.0429, 105.8557], a_tahien:[21.0353, 105.8526],
+  'St Joseph’s Cathedral':[21.0287, 105.8489], 'Old Quarter':[21.0345, 105.8505], 'Trúc Bạch Lake':[21.0457, 105.8405]};
+
+/* move every pin of the region to its real place: shops by their own GPS point, dishes onto their shop, landmarks as above */
+function fmrProject(){ const rid = dataRID, R = REG[rid]; if (!R || R._fmr) return;
+  GEOF = null; const G = geoFit();
+  const inv = (x, y) => { if (!G.ok || !isFinite(x)) return null; const a = G.X[0], b = G.X[1], c = G.Y[0], d = G.Y[1], det = a * d - b * c, u0 = x - G.X[2], v0 = y - G.Y[2];
+    return {la:G.la0 + (-c * u0 + a * v0) / det / 1000, ln:G.ln0 + (d * u0 - b * v0) / det / 1000}; };
+  const known = k => rid === 'hanoi' && FMR_HN[k] ? {la:FMR_HN[k][0], ln:FMR_HN[k][1]} : null;
+  const put = (o, ll) => { if (!ll || !isFinite(ll.la)) return; const q = fmrXY(ll.la, ll.ln, rid); o.x = q.x; o.y = q.y; };
+  R.SIGHTS.forEach(s => { if (s.la == null) { const k = known(s.id) || inv(s.x, s.y); if (k) { s.la = k.la; s.ln = k.ln; } } put(s, s.la != null ? {la:s.la, ln:s.ln} : null); });
+  R.AREAS.forEach(a => put(a, known('a_' + a.id) || inv(a.x, a.y)));
+  R.LMX.forEach(l => { const k = known(l[0]) || inv(l[1], l[2]); if (k) { const q = fmrXY(k.la, k.ln, rid); l[1] = q.x; l[2] = q.y; } });
+  R.D.forEach(d => { const L = SHOPS[d.id] || []; L.forEach(s => { if (isFinite(s.la) && isFinite(s.ln)) { const q = fmrXY(s.la, s.ln, rid); s.x = q.x; s.y = q.y; } });
+    const s = SHB[defShop(d.id)] || L.find(s => isFinite(s.la));
+    if (s && isFinite(s.x)) { d.x0 = d.x = s.x; d.y0 = d.y = s.y; } else { const k = inv(d.x0 != null ? d.x0 : d.x, d.y0 != null ? d.y0 : d.y); if (k) { put(d, k); d.x0 = d.x; d.y0 = d.y; } } });
+  R._fmr = 1; GEOF = null; PIN.sig = ''; }
+
+/* the view: a closer start than the drawn map, on you when you are in this city */
+function fmrFit(){ const el = $('#emap'), W = (el && el.clientWidth) || 390, H = (el && el.clientHeight) || 844, bot = 220, O = fmrO(dataRID);
+  const s = 2 ** (O.Z - 15.4), uy = (TOPH + H - bot) / 2, me = meHN() ? fmrXY(UI.geo.la, UI.geo.ln) : null, c = me || {x:618, y:440};
+  EM.V = {cx:c.x, cy:c.y + (H / 2 - uy) * s, s}; }
+function fmS(v){ return FMR.on ? Math.min(2 ** (fmrO(dataRID).Z - 11), Math.max(2 ** (fmrO(dataRID).Z - 19), v)) : Math.min(2.2, Math.max(0.35, v)); }
+function fmX(v){ const L = 40000 / MPU(); return FMR.on ? Math.min(618 + L, Math.max(618 - L, v)) : Math.min(1050, Math.max(-50, v)); }
+function fmY(v){ const L = 40000 / MPU(); return FMR.on ? Math.min(440 + L, Math.max(440 - L, v)) : Math.min(760, Math.max(-60, v)); }
+
+/* tiles inside the map's own SVG, so pins, routes and you move with them; the level before stays under until the new one loads */
+function fmrTiles(svg){ if (!FMR.on || !svg || !svg.getAttribute('viewBox')) return; const vb = svg.getAttribute('viewBox').split(/[\s,]+/).map(Number);
+  const r = svg.getBoundingClientRect(), W = svg.clientWidth || r.width, H = svg.clientHeight || r.height; if (!W || !H || !(vb[2] > 0)) return;
+  const k0 = Math.max(vb[2] / W, vb[3] / H), cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2, O = fmrO(dataRID);
+  const tz = Math.max(3, Math.min(19, Math.round(O.Z - Math.log2(k0) + .1))), T = FMR_TS * 2 ** (O.Z - tz), n = 2 ** tz;
+  const x0 = cx - W * k0 / 2 + O.ox, y0 = cy - H * k0 / 2 + O.oy, x1 = x0 + W * k0, y1 = y0 + H * k0;
+  svg.classList.add('fmreal'); let g = svg.querySelector(':scope > g.fmt'); if (!g) { g = document.createElementNS(FMR_NS, 'g'); g.setAttribute('class', 'fmt'); svg.insertBefore(g, svg.firstChild); }
+  let L = g.querySelector(`:scope > g[data-z="${tz}"]`); if (!L) { L = document.createElementNS(FMR_NS, 'g'); L.dataset.z = tz; } if (L !== g.lastChild) g.appendChild(L);
+  const keep = L.previousSibling; [...g.children].forEach(c => { if (c !== L && c !== keep) c.remove(); });
+  const want = new Set(), have = new Map([...L.children].map(c => [c.dataset.k, c]));
+  for (let ty = Math.floor(y0 / T); ty <= Math.floor(y1 / T); ty++) for (let tx = Math.floor(x0 / T); tx <= Math.floor(x1 / T); tx++) { if (ty < 0 || ty >= n) continue;
+    const key = tx + '/' + ty; want.add(key); if (have.has(key)) continue;
+    const im = document.createElementNS(FMR_NS, 'image'); im.dataset.k = key; im.setAttribute('x', (tx * T - O.ox).toFixed(2)); im.setAttribute('y', (ty * T - O.oy).toFixed(2));
+    im.setAttribute('width', (T * 1.004).toFixed(3)); im.setAttribute('height', (T * 1.004).toFixed(3)); im.setAttribute('preserveAspectRatio', 'none');
+    im.setAttribute('href', fmrURL(tz, ((tx % n) + n) % n, ty)); L.appendChild(im); }
+  if (have.size > want.size + 24) have.forEach((c, k) => { if (!want.has(k)) c.remove(); }); }
+
+/* food near you from OpenStreetMap: asked from the phone itself, around you (or the map centre) */
+const FMR_K = {noodle:'#D9480F', cafe:'#8A5A2B', bread:'#C99A06', sea:'#1971C2', veg:'#2F9E44', grill:'#C92A2A', viet:'#0B7285', other:'#5F6B66'};
+function fmrType(t){ const c = (t.cuisine || '').toLowerCase().replace(/ /g, '_'), am = t.amenity;
+  if (/pho|phở/.test(c)) return ['Phở', 'noodle']; if (/noodle|bun|bún|hu_?tieu|ramen|mi_quang/.test(c)) return ['Noodles', 'noodle'];
+  if (/banh_?mi|sandwich|bakery/.test(c)) return ['Bánh mì', 'bread']; if (am === 'cafe' || /coffee|tea|bubble/.test(c)) return ['Café', 'cafe'];
+  if (am === 'ice_cream') return ['Ice cream', 'cafe']; if (/seafood|fish|oc\b/.test(c)) return ['Seafood', 'sea'];
+  if (/vegetarian|vegan|chay/.test(c) || t['diet:vegetarian'] === 'only' || t['diet:vegan'] === 'only') return ['Vegetarian', 'veg'];
+  if (/bbq|barbecue|grill|hot_?pot|lau/.test(c)) return ['Grill and hotpot', 'grill']; if (/vietnamese|com|rice|regional/.test(c)) return ['Vietnamese', 'viet'];
+  if (c) return [c.split(';')[0].replace(/_/g, ' ').replace(/^./, m => m.toUpperCase()), 'other'];
+  return [am === 'fast_food' ? 'Quick bites' : am === 'food_court' ? 'Food court' : 'Restaurant', am === 'fast_food' ? 'bread' : 'viet']; }
+const fmrHere = () => { if (meHN()) return {la:UI.geo.la, ln:UI.geo.ln, live:1}; const c = mapCentre(), l = fmrLL(c.x, c.y); return {la:l.la, ln:l.ln, live:0}; };
+async function fmrPost(q){ let last = null;
+  for (const u of FMR_OP) { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 12000);
+    try { const r = await fetch(u, {method:'POST', body:'data=' + encodeURIComponent(q), headers:{'Content-Type':'application/x-www-form-urlencoded'}, signal:ac.signal});
+      clearTimeout(t); if (r.ok) return await r.json(); last = r.status; } catch (e) { clearTimeout(t); last = e; } }
+  throw last; }
+function fmrSoon(){ clearTimeout(FMR.ot); FMR.ot = setTimeout(fmrQuery, 900); }
+async function fmrQuery(force){ if (!FMR.on || !$('#mapx') || !EM.V || FMR.ob) return; const P = fmrHere(), mPx = EM.V.s * MPU();
+  fmrAddr(P); if (mPx > 30 && !force) { FMR.far = 1; fmrPaint(); return; } FMR.far = 0;
+  const q0 = FMR.oq; if (!force && q0 && q0.rid === dataRID && hav(q0, P) < Math.max(250, q0.r * .45) && Date.now() - q0.t < 6e5) return;
+  const svg = $('#emap'), W = (svg && svg.clientWidth) || 390, H = (svg && svg.clientHeight) || 700, r = Math.round(Math.min(1300, Math.max(500, Math.hypot(W, H) / 2 * mPx)));
+  const am = '["amenity"~"^(restaurant|cafe|fast_food|food_court|ice_cream)$"]["name"]';
+  const q = `[out:json][timeout:20];(node(around:${r},${P.la.toFixed(5)},${P.ln.toFixed(5)})${am};way(around:${r},${P.la.toFixed(5)},${P.ln.toFixed(5)})${am};);out center 160;`;
+  FMR.ob = 1; FMR.oerr = 0; fmrPaint(); const rid = dataRID;
+  try { const j = await fmrPost(q); if (rid !== dataRID) return;
+    const mine = Object.values(SHB).filter(s => isFinite(s.la)), seen = new Set();
+    FMR.osm = (j.elements || []).map(e => { const t = e.tags || {}, la = e.lat != null ? e.lat : e.center && e.center.lat, ln = e.lon != null ? e.lon : e.center && e.center.lon;
+        if (la == null || !t.name || t.disused || t['disused:amenity']) return null; const [ty, k] = fmrType(t), q2 = fmrXY(la, ln);
+        return {id:e.type[0] + e.id, n:t.name, t:ty, k, la, ln, x:q2.x, y:q2.y, a:[t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), oh:t.opening_hours || ''}; })
+      .filter(p => p && !seen.has(p.n + Math.round(p.la * 2e3)) && seen.add(p.n + Math.round(p.la * 2e3)) && !mine.some(s => hav(s, p) < 45 && s.n.toLowerCase().split(/[\s(]/)[0] === p.n.toLowerCase().split(/[\s(]/)[0]))
+      .map(p => (p.m = hav(P, p), p)).sort((a, b) => a.m - b.m).slice(0, 90);
+    FMR.oq = {la:P.la, ln:P.ln, r, t:Date.now(), rid}; FMR.osel = null; FMR.sig = FMR.osm.map(p => p.id).join();
+  } catch (e) { FMR.oerr = 1; }
+  finally { FMR.ob = 0; fmrPaint(); if ($('#msheet.peek') && !selK()) renderMSheet(); } }
+
+/* the street you are on (or the map centre), from OpenStreetMap's own address search, at most once every few hundred metres */
+async function fmrAddr(P){ const a = FMR.aq; if (a && a.rid === dataRID && hav(a, P) < 180) return; FMR.aq = {la:P.la, ln:P.ln, rid:dataRID};
+  try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&accept-language=vi,en&lat=${P.la.toFixed(5)}&lon=${P.ln.toFixed(5)}`);
+    const j = await r.json(), d = j.address || {}, road = d.road || d.pedestrian || d.footway || d.neighbourhood || '', area = d.city_district || d.suburb || d.quarter || d.town || '';
+    FMR.addr = road || area ? {la:P.la, ln:P.ln, t:[road, area].filter(Boolean).join(', '), live:P.live} : null;
+    if ($('#msheet.peek') && !selK()) renderMSheet(); } catch (e) {} }
+
+/* the places as small dots on the map, names when you zoom in */
+function fmrPaint(){ const m = $('#mapx'), svg = $('#emap'); if (!m || !svg || !EM.V) return; let L = $('#fmosm');
+  if (!L) { svg.insertAdjacentHTML('afterend', '<div id="fmosm" class="fmosm" role="group" aria-label="More food places from OpenStreetMap"></div>'); L = $('#fmosm'); }
+  if (!FMR.on) { L.innerHTML = ''; return; } m.classList.toggle('fmbusy', !!FMR.ob);
+  if (L.dataset.sig !== FMR.sig) { L.dataset.sig = FMR.sig; L.innerHTML = FMR.osm.map((p, i) => `<button class="fmo" data-a="osm" data-v="${i}" style="--k:${FMR_K[p.k]}" aria-label="${esc(p.n)}, ${esc(p.t)}"><i></i><span>${esc(p.n)}</span></button>`).join(''); }
+  const V = EM.V, W = svg.clientWidth || 390, H = svg.clientHeight || 844, lab = V.s * MPU() < 2.6;
+  [...L.children].forEach((b, i) => { const p = FMR.osm[i]; if (!p) return; const x = (p.x - V.cx) / V.s + W / 2, y = (p.y - V.cy) / V.s + H / 2, off = x < -30 || x > W + 30 || y < -30 || y > H + 30;
+    b.hidden = off; if (off) return; b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; b.classList.toggle('lab', lab || FMR.osel === i); b.classList.toggle('on', FMR.osel === i); });
+  let at = $('#fmattr'); if (!at) { m.insertAdjacentHTML('beforeend', '<p id="fmattr" class="fmattr">© OpenStreetMap contributors © CARTO</p>'); at = $('#fmattr'); }
+  m.style.setProperty('--fmpk', ((($('#msheet') || {}).offsetHeight) || 160) + 'px'); fmrCard(); }
+
+/* one place from OpenStreetMap: what it is, how far, and Google Maps for directions and reviews */
+const gmDir = p => `https://www.google.com/maps/dir/?api=1&destination=${p.la.toFixed(6)},${p.ln.toFixed(6)}&travelmode=walking`;
+const gmFind = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.n + (p.a ? ', ' + p.a : '') + ', ' + REG[dataRID].name);
+const gmNear = P => `https://www.google.com/maps/search/food/@${P.la.toFixed(5)},${P.ln.toFixed(5)},17z`;
+const fmrDist = m => (m < 1000 ? Math.max(10, Math.round(m / 10) * 10) + ' m' : (m / 1000).toFixed(1) + ' km') + (m < 2500 ? `, about ${Math.max(1, Math.round(m * 1.3 / 75))} min walk` : '');
+function fmrCard(){ const m = $('#mapx'); if (!m) return; let c = $('#fmocard'); const p = FMR.osel != null && FMR.osm[FMR.osel];
+  if (!p) { if (c) c.remove(); return; } const h = `<button class="fmo-x" data-a="osmx" aria-label="Close">×</button><span class="fmo-t" style="--k:${FMR_K[p.k]}"><i></i>${esc(p.t)}</span>
+    <b class="fmo-n">${esc(p.n)}</b><small>${p.a ? esc(p.a) + ' · ' : ''}${fmrDist(hav(fmrHere(), p))}${meHN() ? ' from you' : ''}</small>${p.oh ? `<small>Hours listed: ${esc(p.oh)}</small>` : ''}
+    <div class="fmo-b"><a class="fmo-go" href="${gmDir(p)}" target="_blank" rel="noopener">Directions</a><a class="fmo-g2" href="${gmFind(p)}" target="_blank" rel="noopener">Reviews on Google Maps</a></div>
+    <p class="fmo-src">Listed on OpenStreetMap, not checked by Tubudd.</p>`;
+  if (!c) { m.insertAdjacentHTML('beforeend', '<div id="fmocard" class="fmocard" role="dialog" aria-label="Place from OpenStreetMap"></div>'); c = $('#fmocard'); }
+  if (c.dataset.h !== h) { c.dataset.h = h; c.innerHTML = h; } }
+A.osm = v => { const i = +v, p = FMR.osm[i]; if (!p) return 'skip'; FMR.osel = i; FMR.fol = 0; UI.sel = null; UI.pup = 0; renderMSheet(); fmrPaint();
+  const a = {...EM.V}, b = {cx:p.x, cy:p.y + 70 * EM.V.s, s:EM.V.s}, t0 = performance.now(), id = ++PIN.anim;
+  const step = t => { if (id !== PIN.anim || !$('#emap')) return; const u = Math.min(1, (t - t0) / 360), e = 1 - Math.pow(1 - u, 3); EM.V = {cx:a.cx + (b.cx - a.cx) * e, cy:a.cy + (b.cy - a.cy) * e, s:a.s}; emApply(); if (u < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); return 'skip'; };
+A.osmx = () => { FMR.osel = null; fmrPaint(); return 'skip'; };
+A.osmre = () => { FMR.oq = null; fmrQuery(true); return 'skip'; };
+
+/* the small sheet: the street you are on, Tubudd's picks first, then everything else near you and a way into Google Maps */
+{ const P1 = peekHTML;
+  peekHTML = function(){ let h = P1.apply(this, arguments); if (!FMR.on) return h; const P = fmrHere(), A1 = FMR.addr && hav(FMR.addr, P) < 400 ? FMR.addr.t : '';
+    if (A1) h = h.replace(/(<span class="fm-ct"><b>[\s\S]*?<\/b><small>)[\s\S]*?(<\/small>)/, `$1${P.live ? 'On ' : 'Map centre: '}${esc(A1)}$2`);
+    const n = FMR.osm.length, st = FMR.ob ? 'Looking for food near ' + (P.live ? 'you' : 'here') + '…' : FMR.oerr ? 'Could not reach OpenStreetMap just now.' : FMR.far ? 'Zoom in to see every place to eat nearby.' : `${n} more ${n === 1 ? 'place' : 'places'} to eat within ${fmrDist(FMR.oq ? FMR.oq.r : 600).split(',')[0]}`;
+    if (!UI.pup) h = h.replace(/(<button class="fm-sw"[^>]*>[\s\S]*?<span>)[\s\S]*?(<\/span>)/, `$1${FMR.ob ? 'Looking for food nearby…' : (n ? n + ' places to eat near ' + (P.live ? 'you' : 'here') : 'Tubudd picks near ' + (P.live ? 'you' : 'here')) + ' · swipe up'}$2`);
+    const rows = FMR.osm.slice(0, 25).map((p, i) => `<button class="fmo-r" data-a="osm" data-v="${i}"><i style="--k:${FMR_K[p.k]}"></i><span><b>${esc(p.n)}</b><small>${esc(p.t)} · ${fmrDist(hav(P, p)).split(',')[0]}</small></span></button>`).join('');
+    const more = `<section class="fmo-sec"><div class="fmo-h"><b>Everything to eat near ${P.live ? 'you' : 'here'}</b><small>${st}</small></div>
+      <a class="fmo-gm" href="${gmNear(P)}" target="_blank" rel="noopener">${FM_PIN}<span><b>Google Maps picks near ${P.live ? 'you' : 'here'}</b><small>Opens Google Maps with its own list and reviews</small></span></a>
+      ${FMR.oerr ? '<button class="fmo-re" data-a="osmre">Try again</button>' : ''}<div class="fmo-rows">${rows}</div><p class="fmo-src">Places and map from OpenStreetMap, by its volunteers. Tubudd checks only its own picks above.</p></section>`;
+    return h.replace(/<\/div>\s*$/, more + '</div>'); }; }
+
+/* switching on: only once a real tile has loaded */
+function fmrOn(){ if (FMR.on) return; FMR.on = 1; document.documentElement.classList.add('fmr'); fmrProject(); EM.V = null; PIN.sig = ''; if (meHN()) FMR.cen = 1;
+  if ($('#mapx')) { fmrFit(); emApply(); renderMSheet(); fmrQuery(); } }
+{ const R0 = ensureRegion; ensureRegion = function(){ const was = dataRID, r = R0.apply(this, arguments);
+    if (FMR.on) { fmrProject(); if (was !== dataRID) { FMR.osm = []; FMR.sig = ''; FMR.osel = null; FMR.oq = null; FMR.addr = null; FMR.aq = null; FMR.cen = 0; } } return r; }; }
+{ const G0 = geoXY; geoXY = function(la, ln){ return FMR.on ? fmrXY(la, ln) : G0.apply(this, arguments); }; }
+{ const F0 = emFit; emFit = function(){ return FMR.on ? fmrFit() : F0.apply(this, arguments); }; }
+{ const E1 = emApply; emApply = function(){ const r = E1.apply(this, arguments); if (FMR.on) { try { fmrTiles($('#emap')); fmrPaint(); fmrSoon(); } catch (e) {} } return r; }; }
+{ const R1 = fitRouteMap; fitRouteMap = function(id){ const r = R1.apply(this, arguments); if (FMR.on) try { fmrTiles($('#' + id)); } catch (e) {} return r; }; }
+/* any other map that sets its view (the walk on screen) gets tiles too */
+new MutationObserver(L => { if (!FMR.on) return; for (const m of L) { const t = m.target; if (t.id !== 'emap' && t.tagName === 'svg' && t.querySelector(':scope > g.pins, :scope > g.rt')) fmrTiles(t); } })
+  .observe(document.getElementById('app') || document.body, {subtree:true, attributes:true, attributeFilter:['viewBox']});
+/* following you: the map comes to you on the first fix in this city, and keeps you in view after "Find me" until you drag */
+{ const D1 = meDot; meDot = function(){ const r = D1.apply(this, arguments);
+    try { if (FMR.on && meHN() && $('#emap') && EM.V) { const q = fmrXY(UI.geo.la, UI.geo.ln);
+        if (!FMR.cen || FMR.fol) { const first = !FMR.cen; FMR.cen = 1; EM.V.cx = q.x; EM.V.cy = q.y + (first ? 90 * EM.V.s : 0); emApply(); } } } catch (e) {} return r; }; }
+{ const L1 = A.meloc; A.meloc = function(){ FMR.fol = 1; return L1.apply(this, arguments); }; }
+document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#emap')) FMR.fol = 0; }, true);
+
+/* a test position for demos: add ?at=10.8000,106.7100 to the address */
+{ const m = (location.search + location.hash).match(/[?&#]at=(-?[\d.]+),(-?[\d.]+)/);
+  if (m) { const p = {coords:{latitude:+m[1], longitude:+m[2], accuracy:15}}; ME.w = 0; meSet(p); FMR.test = 1; meStart = cb => { meSet(p); cb(UI.geo); };
+    setTimeout(() => { try { meSet(p); const g = UI.geo; if (g.city && g.city !== S.city) { A.cityset(g.city); render(); } meDot(); } catch (e) {} }, 300); } }
+
+/* try one tile; switch on only if it arrives */
+{ const O = fmrO(regionOf(S.city || 'hanoi')), z = 15, im = new Image(); let done = 0;
+  const tx = Math.floor(fmrMX(O.ln0, z) / FMR_TS), ty = Math.floor(fmrMY(O.la0, z) / FMR_TS);
+  im.onload = () => { if (!done && im.naturalWidth > 0) { done = 1; fmrOn(); } }; im.onerror = () => { done = 1; };
+  setTimeout(() => { done = 1; }, 9000); if (navigator.onLine !== false) im.src = fmrURL(z, tx, ty); }
 
 addEventListener('hashchange', () => { const r = (location.hash.match(/^#s-([\w-]+)$/) || [])[1]; if (r) goRoute(r); });
 }
@@ -6318,7 +6501,7 @@ body,button,input,select,textarea{font-family:var(--ft)}
 .fm-gl small{grid-column:1/-1;font:500 12.5px/1.3 var(--ft);color:#5D6A63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fm-km{margin-top:12px;font:500 32px/1 var(--ft);letter-spacing:-.03em}
 .fm-km i{font-style:normal;font-size:14px;font-weight:500;margin-left:2px;color:#5D6A63}
-.fm-dots{justify-self:end;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);font-size:10px;letter-spacing:1px;color:#141816}
+.fm-dots{justify-self:end;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);font-size:11px;letter-spacing:1px;color:#141816}
 .mapx.hassel #fmgl,.mapx.fmup #fmgl{display:none}
 
 /* the small sheet */
@@ -6359,5 +6542,60 @@ body,button,input,select,textarea{font-family:var(--ft)}
 .fm-lv{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:3px 8px;border-radius:999px;background:#E8F7EE;color:#15803D;font:700 11px/1 var(--ft);font-style:normal;vertical-align:2px}
 .fm-lv::before{content:"";width:6px;height:6px;border-radius:50%;background:#2FBF6B;box-shadow:0 0 0 3px rgba(47,191,107,.2)}
 @media (prefers-reduced-motion:reduce){#fmme .fmpulse{animation:none}}
+</style>
+<style id="v23">
+/* ---------- v23: the real map ---------- */
+/* the drawn streets and labels give way to the real tiles; pins, routes and you stay on top */
+svg.fmreal{background:#F3F1EC}
+svg.fmreal > :not(.fmt):not(defs):has(~ g.lm), svg.fmreal > g.lm, svg.fmreal #medot{display:none}
+.fmr .mapx, .fmr .mapwrap{background:#F3F1EC}
+.fmt image{pointer-events:none}
+
+/* food near you from OpenStreetMap: small dots, names when zoomed in */
+.fmosm{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.fmo{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;margin:-11px 0 0 -11px;padding:0;min-width:22px;height:22px;border:0;background:none;pointer-events:auto;cursor:pointer;font:600 12px/1 var(--ft);color:#26302B}
+.fmo i{flex:none;width:14px;height:14px;margin:4px;border-radius:50%;background:var(--k);box-shadow:0 0 0 2.5px #fff,0 2px 6px rgba(15,26,22,.35)}
+.fmo span{display:none;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,0 0 1px #fff}
+.fmo.lab span{display:block}
+.fmo.on{z-index:3}.fmo.on i{width:20px;height:20px;margin:1px;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--k),0 4px 12px rgba(15,26,22,.4)}
+.fmo.on span{font-weight:800;font-size:13px}
+.mapx.fmup .fmosm,.mapx.hassel .fmosm{opacity:.35}
+
+/* one place: a card above the small sheet */
+.fmocard{position:absolute;left:12px;right:12px;bottom:calc(var(--fmpk,160px) + 10px);z-index:8;display:grid;gap:4px;padding:14px 16px 12px;border-radius:24px;background:#fff;box-shadow:0 18px 40px -16px rgba(15,26,22,.45),0 0 0 1px rgba(15,26,22,.05)}
+.mapx.fmup .fmocard,.mapx.hassel .fmocard{display:none}
+.fmo-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#5D6A63;font:400 26px/1 var(--ft);cursor:pointer}
+.fmo-t{display:inline-flex;align-items:center;gap:6px;font:700 12px/1.2 var(--ft);color:#4B5751}
+.fmo-t i{width:10px;height:10px;border-radius:50%;background:var(--k)}
+.fmo-n{padding-right:40px;font:700 18px/1.2 var(--ft);color:#141816;letter-spacing:-.01em}
+.fmocard small{font:500 13px/1.35 var(--ft);color:#5D6A63}
+.fmo-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fmo-b a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;font:700 14px/1 var(--ft);text-decoration:none}
+.fmo-go{background:var(--xl,#E0F354);color:#141816}
+.fmo-g2{background:#F2F4F1;color:#141816}
+.fmo-src{margin:6px 0 0;font:500 11.5px/1.35 var(--ft);color:#7A857F}
+
+/* in the list: everything else to eat nearby, and Google Maps' own picks */
+.fmo-sec{margin:12px 8px 4px;padding-top:14px;border-top:1px solid #EDF0EC}
+.fmo-h b{display:block;font:700 16px/1.25 var(--ft);color:#141816}
+.fmo-h small{display:block;margin-top:2px;font:500 12.5px/1.35 var(--ft);color:#69756E}
+.fmo-gm{display:flex;align-items:center;gap:12px;margin:12px 0 6px;padding:10px 12px;border-radius:18px;background:#F2F4F1;color:#141816;text-decoration:none}
+.fmo-gm svg{flex:none;width:22px;height:22px;fill:none;stroke:#1A73E8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fmo-gm b{display:block;font:700 14.5px/1.25 var(--ft)}
+.fmo-gm small{display:block;font:500 12px/1.3 var(--ft);color:#5D6A63}
+.fmo-re{min-height:40px;margin:4px 0;padding:0 16px;border:0;border-radius:999px;background:#141816;color:#fff;font:700 13px/1 var(--ft)}
+.fmo-rows{display:grid}
+.fmo-r{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:10px;min-height:52px;padding:6px 4px;border:0;border-bottom:1px solid #F1F3F0;background:none;text-align:left;cursor:pointer}
+.fmo-r i{width:12px;height:12px;margin-left:5px;border-radius:50%;background:var(--k)}
+.fmo-r b{display:block;font:600 14.5px/1.25 var(--ft);color:#141816;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmo-r small{display:block;font:500 12.5px/1.3 var(--ft);color:#69756E}
+.fmo-sec .fmo-src{margin-top:10px}
+
+/* the credit the map needs, just above the sheet */
+.fmattr{position:absolute;left:10px;bottom:calc(var(--fmpk,160px) + 6px);z-index:6;margin:0;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.78);font:500 11px/1.3 var(--ft);color:#4B5751;pointer-events:none}
+.mapx.fmup .fmattr,.mapx.hassel .fmattr{display:none}
+.mapx.fmbusy .meloc{animation:fmbusy 1.2s ease-in-out infinite}
+@keyframes fmbusy{50%{box-shadow:0 0 0 6px rgba(26,115,232,.18)}}
+@media (prefers-reduced-motion:reduce){.mapx.fmbusy .meloc{animation:none}}
 </style>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js', {scope:'../'}).catch(() => {}));</script></body></html>

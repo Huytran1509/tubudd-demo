@@ -2083,6 +2083,14 @@ textarea.in{min-height:86px;resize:vertical}
     .xtabs .xtb[aria-current=true]{flex:0 0 auto;padding:0 16px 0 13px;box-shadow:none}
     .xtabs .xtb[aria-current=true] em{right:-2px}
   }}
+
+/* phone test fixes: the visa day cells stay one column (a loose .rep/.now rule split them in two), and no label under 11px */
+.vcal .vd{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;align-content:center}
+.vd .f{font-size:11px;top:-20px}
+.days button em,.slots button.tip::after{font-size:11px}
+.body.pz .w-cats em{font-size:11px}
+.tt3 .tag{font-size:11px}
+.su-city button em{font-size:11px}
 </style>
 
 <div class="stage">
