@@ -6845,6 +6845,11 @@ Object.assign(A, {
     /* ================= v22: place facts as one grey row with icons (Roamly-style widget, Locally page) ================= */
     { const _p22 = PUSH.place;
       PUSH.place = function(){ return _p22.apply(this, arguments).replace(/<div class="xpills"><span><small>Best time<\/small>([\s\S]*?)<\/span><span><small>Time needed<\/small>([\s\S]*?)<\/span><\/div>/, (m, b, t) => `<div class="r-st"><div>${ic('cal')}<span><small>Best time</small>${b}</span></div><div>${ic('clock')}<span><small>Time needed</small>${t}</span></div></div>`); }; }
+
+/* no photo twice on one screen: Fast track and Arrival day shared the airport photo, Area match and Live Scout the flat (and West Lake is in Places to see), Resident Pass the lake
+   from Places to see, and on the visit day Doctor card and Hospital visit the clinic (Doctor card stays in the two stages before) */
+Object.assign(BGI, {fast:'img/brand-joy.jpg', arrival:'img/x-arrival.jpg', hood:'img/x-stay.jpg', pass:'img/x-card.jpg'});
+if (PUR.med && PUR.med.t[2]) PUR.med.t[2] = PUR.med.t[2].map(k => k === 'medprep' ? 'askvn' : k);
 /* ---------- location first: ask before anything else. "Allow location" brings up the phone's own question; if the phone has
    already blocked this page, the screen shows exactly where to tap, in the phone's language. A website cannot open the phone's
    Settings itself, so the steps say where to go. ---------- */
@@ -7005,5 +7010,5 @@ const cuse = n => (window.claude && typeof window.claude.use === 'function') ? P
   addEventListener('appinstalled', () => { el.hidden = true; });
 })();
 </script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js', {scope:'../'}).catch(() => {}));</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { try { if (had && !sessionStorage.getItem('tb-sw')) { sessionStorage.setItem('tb-sw', '1'); location.reload(); } } catch (e) {} }); navigator.serviceWorker.register('../sw.js', {scope:'../', updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });</script>
 </body></html>

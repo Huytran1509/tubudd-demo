@@ -6736,4 +6736,4 @@ svg.fmreal > :not(.fmt):not(defs):has(~ g.lm), svg.fmreal > g.lm, svg.fmreal #me
 .fm-cur:has(.fm-spot){flex-wrap:wrap}
 .fm-spot{flex:1 0 100%;min-height:44px;margin-top:2px;padding:0 14px;border:1.5px solid #D5DBD6;border-radius:999px;background:#fff;color:#141816;font:700 13.5px/1 var(--ft)}
 </style>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js', {scope:'../'}).catch(() => {}));</script></body></html>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { try { if (had && !sessionStorage.getItem('tb-sw')) { sessionStorage.setItem('tb-sw', '1'); location.reload(); } } catch (e) {} }); navigator.serviceWorker.register('../sw.js', {scope:'../', updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });</script></body></html>

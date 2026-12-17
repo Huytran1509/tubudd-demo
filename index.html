@@ -3582,5 +3582,5 @@ drawTC();
 
 }
 </script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js', {scope:''}).catch(() => {}));</script></body>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { try { if (had && !sessionStorage.getItem('tb-sw')) { sessionStorage.setItem('tb-sw', '1'); location.reload(); } } catch (e) {} }); navigator.serviceWorker.register('sw.js', {scope:'', updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });</script></body>
 </html>
