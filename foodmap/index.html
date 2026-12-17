@@ -5978,7 +5978,7 @@ function pushMine_v16(){ if (!db || !uid || !canWrite) return; const real = S.st
 /* ---------- start ---------- */
 fit(); save();
 const hr0 = (location.hash.match(/^#s-([\w-]+)$/) || [])[1];
-if (!hr0 || /^src-/.test(hr0)) { if (hr0) srcSet(hr0.slice(4)); S.city = 'hanoi'; S.onb = 1; UI.modal = null; UI.tab = 'explore'; UI.view = 'list'; save(); render(); }
+if (!hr0 || /^src-/.test(hr0)) { if (hr0) srcSet(hr0.slice(4)); S.city = 'hanoi'; S.onb = 1; UI.modal = null; UI.tab = 'explore'; UI.view = 'map'; save(); render(); }
 else { UI.modal = {s:'splash'}; render(); setTimeout(() => { if (TOUR.on) return; S.onb = 1; goRoute(hr0); }, 800); }
 
 /* ---------- live location: find you when the map opens, and show you on it ---------- */
@@ -6107,6 +6107,67 @@ Object.assign(A, {
   mwalks: () => { closeAll(); push('walks'); }
 });
 
+/* ---------- v22: the map comes first; the list waits in a small sheet you swipe up (after the Wrinkles travel app) ---------- */
+const FM22 = {t:0};
+const FM_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+const FM_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+function fmLoc(){ let q = null; try { if (typeof meHN === 'function' && meHN()) q = geoXY(UI.geo.la, UI.geo.ln); } catch (e) {} return {live:!!q, name:nearName(q || mapCentre())}; }
+
+/* the small sheet: current location first, the places only after a swipe up */
+{ const P0 = peekHTML;
+  peekHTML = function(){ const h = P0.apply(this, arguments), L = fmLoc(), up = !!UI.pup;
+    const nS = SIGHTS.filter(s => sightState(s).open).length, nD = openNow(S.hour).length, n = nS + nD;
+    return `<div class="grab fm-grab" data-a="fmup" aria-hidden="true"></div>
+      <div class="fm-cur"><span class="fm-ci">${FM_PIN}</span><span class="fm-ct"><b>${L.live ? 'Current location' : 'Around here'}</b><small>${L.live ? 'You’re near ' : 'Map centre near '}${esc(L.name)}</small></span>${L.live ? '' : '<button class="fm-on" data-a="meloc">Find me</button>'}</div>
+      <button class="fm-sw" data-a="fmup" aria-expanded="${up}">${FM_UP}<span>${up ? 'Back to the map' : `${n} places and dishes open · swipe up`}</span></button>
+      <div class="fm-list">${h.replace('<div class="grab"></div>', '').replace(/<button class="lbtn" data-a="view">([\s\S]*?)List<\/button>/, '<button class="lbtn" data-a="view">$1Full list</button>')}</div>`; }; }
+
+{ const R0 = renderMSheet;
+  renderMSheet = function(){ if (selK()) UI.pup = 0; const r = R0.apply(this, arguments), b = $('#msheet'), m = $('#mapx');
+    if (b) { const up = b.classList.contains('peek') && !!UI.pup; b.classList.toggle('up', up); if (m) m.classList.toggle('fmup', up); }
+    return r; }; }
+function fmSet(v){ UI.pup = v ? 1 : 0; FM22.t = Date.now(); renderMSheet(); const b = $('#msheet'); if (b && !v) b.scrollTop = 0; }
+A.fmup = () => { if (Date.now() - FM22.t < 400) return 'skip'; fmSet(!UI.pup); return 'skip'; };
+
+/* swipe: up on the small sheet opens the list, down on its top closes it */
+document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('#msheet.peek'); if (!b) return;
+  const top = !!e.target.closest('.fm-grab,.fm-cur,.fm-sw'), y0 = e.clientY; let done = 0;
+  const mv = ev => { if (done) return; const dy = ev.clientY - y0;
+    if (!UI.pup && dy < -24) { done = 1; fmSet(1); } else if (UI.pup && dy > 36 && (top || b.scrollTop <= 0)) { done = 1; fmSet(0); } };
+  const end = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end); }, true);
+
+/* a glass card on the map for your food walk */
+function fmGlass(){ const ids = (S.route || []).filter(id => BY[id]); if (!ids.length) return '';
+  const m = walk(ids), km = m >= 1000 ? (m / 1000).toFixed(1) : String(Math.round(m)), u = m >= 1000 ? 'km' : 'm';
+  return `<button class="fm-gl" data-a="tab" data-v="route"><b>Your food walk</b><small>${ids.length} ${ids.length === 1 ? 'stop' : 'stops'} · ${esc(nearName(BY[ids[0]]))}</small><span class="fm-km">${km}<i>${u}</i></span><span class="fm-dots" aria-hidden="true">•••</span></button>`; }
+
+/* white buildings on the Hà Nội map, drawn once */
+const FM_BLD = (() => { let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, B = [];
+  const X = [582, 610, 640, 672, 704, 736, 768, 790, 818], Y = [252, 280, 310, 340, 370, 400, 428, 446];
+  for (let i = 0; i < X.length - 1; i++) for (let j = 0; j < Y.length - 1; j++) { const x0 = X[i] + 3, x1 = X[i + 1] - 3, y0 = Y[j] + 3, y1 = Y[j + 1] - 3;
+    if (i === 3 && j === 0) continue; if (rnd() < .12) continue;
+    if (x1 - x0 > 22 && rnd() < .55) { const mx = x0 + (x1 - x0) * (.4 + rnd() * .2); B.push([x0, y0, mx - x0 - 1.5, y1 - y0, 6 + rnd() * 9], [mx + 1.5, y0, x1 - mx - 1.5, y1 - y0, 6 + rnd() * 9]); }
+    else B.push([x0, y0, x1 - x0, y1 - y0, 6 + rnd() * 10]); }
+  const zone = (zx0, zy0, zx1, zy1, hmax) => { for (let y = zy0; y < zy1 - 12;) { const bd = 16 + rnd() * 12; if (y + bd > zy1) break;
+      for (let x = zx0; x < zx1 - 10;) { const bw = 14 + rnd() * 20; if (x + bw > zx1) break; if (rnd() > .1) B.push([x, y, bw, bd, 5 + rnd() * hmax]); x += bw + 4 + rnd() * 4; }
+      y += bd + 7 + rnd() * 3; } };
+  zone(598, 136, 812, 206, 14); zone(352, 666, 545, 860, 16); zone(614, 666, 786, 860, 16); zone(600, 474, 648, 598, 10); zone(350, 490, 442, 560, 9); zone(464, 314, 548, 356, 8);
+  B.sort((a, b) => (a[1] + a[3]) - (b[1] + b[3]));
+  const f = n => n.toFixed(1); let sh = '', bx = '';
+  for (const [x, y, w, d, h] of B) { const dx = -h * .32, dy = -h;
+    sh += `<path d="M${f(x + 2)} ${f(y + d)}h${f(w)}l${f(h * .5)} ${f(h * .22)}h${f(-w)}z"/>`;
+    bx += `<path class="f" d="M${f(x)} ${f(y + d)}h${f(w)}l${f(dx)} ${f(dy)}h${f(-w)}z"/><path class="r" d="M${f(x + w)} ${f(y)}v${f(d)}l${f(dx)} ${f(dy)}v${f(-d)}z"/><rect x="${f(x + dx)}" y="${f(y + dy)}" width="${f(w)}" height="${f(d)}" rx="1.2"/>`; }
+  return `<g id="fmbld" aria-hidden="true"><g class="sh">${sh}</g><g class="bx">${bx}</g></g>`; })();
+function fmDecor(){ const svg = $('#emap'); if (!svg) return;
+  if (dataRID === 'hanoi' && !svg.querySelector('#fmbld')) { const lm = svg.querySelector('g.lm'); if (lm) lm.insertAdjacentHTML('beforebegin', FM_BLD); }
+  const m = $('#mapx'); if (!m) return; let g = m.querySelector('#fmgl'); const h = fmGlass();
+  if (!g) { m.insertAdjacentHTML('beforeend', '<div id="fmgl"></div>'); g = m.querySelector('#fmgl'); }
+  if (g.dataset.h !== h) { g.innerHTML = h; g.dataset.h = h; } }
+{ const E0 = emApply; emApply = function(){ const r = E0.apply(this, arguments); try { fmDecor(); } catch (e) {} return r; }; }
+/* the first screen was drawn before this layer loaded: draw the sheet and the map extras again */
+try { if ($('#mapx')) { renderMSheet(); fmDecor(); } } catch (e) {}
+
 addEventListener('hashchange', () => { const r = (location.hash.match(/^#s-([\w-]+)$/) || [])[1]; if (r) goRoute(r); });
 }
 </script>
@@ -6224,5 +6285,62 @@ body,button,input,select,textarea{font-family:var(--ft)}
 .wsempty>.wsi{width:30px;height:30px;color:var(--ws)}
 .wsempty b{font-size:16px}
 .wsempty small{font-size:13px;color:var(--mut);line-height:1.5;max-width:280px}
+</style>
+<style id="v22">
+/* ---------- v22: a brighter map with white buildings, round controls, a glass walk card and a small sheet ---------- */
+:root{--land:light-dark(#EEF0EB,#1c1c1a);--quarter:light-dark(#E6E9E2,#252521);--road:light-dark(#ffffff,#33332f);--water:light-dark(#CFE6EA,#1f3747);--river:light-dark(#CFE6EA,#1f3747);--water2:light-dark(#6E9EA8,#7fb6d6);--tree:light-dark(#9ACF8E,#2c432c)}
+.mapwrap,.mapx{background:var(--land)}
+#fmbld .sh{fill:#0F1A16;opacity:.09}
+#fmbld .bx rect{fill:#fff}
+#fmbld .bx .f{fill:#DDE2DA}
+#fmbld .bx .r{fill:#C9D0C6}
+#emap .rt polyline:last-child{stroke:#2FBF6B}
+#emap .rt polyline:first-child{stroke:#fff}
+
+/* round white map buttons */
+.mapx .mctl{right:14px;bottom:200px;gap:10px}
+.mapx .mctl .circ{width:46px;height:46px;border-radius:50%;background:#fff;color:#141816;font:600 20px/1 var(--ft);box-shadow:0 10px 22px -10px rgba(15,26,22,.45),0 0 0 1px rgba(15,26,22,.04)}
+.mapx .mctl .circ svg{width:20px;height:20px}
+.mapx.fmup .mctl,.mapx.hassel .mctl{opacity:0;pointer-events:none}
+
+/* the glass walk card */
+#fmgl{position:absolute;left:14px;top:124px;z-index:7}
+.fm-gl{display:grid;grid-template-columns:auto auto;align-items:end;gap:2px 18px;width:178px;padding:14px 14px 12px 16px;border:1px solid rgba(255,255,255,.85);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.55));-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 16px 34px -20px rgba(15,26,22,.45);text-align:left;color:#141816;cursor:pointer}
+.fm-gl b{grid-column:1/-1;font:700 16px/1.2 var(--ft);letter-spacing:-.01em}
+.fm-gl small{grid-column:1/-1;font:500 12.5px/1.3 var(--ft);color:#5D6A63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-km{margin-top:12px;font:500 32px/1 var(--ft);letter-spacing:-.03em}
+.fm-km i{font-style:normal;font-size:14px;font-weight:500;margin-left:2px;color:#5D6A63}
+.fm-dots{justify-self:end;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);font-size:10px;letter-spacing:1px;color:#141816}
+.mapx.hassel #fmgl,.mapx.fmup #fmgl{display:none}
+
+/* the small sheet */
+.msheet.peek{-webkit-user-select:none;user-select:none;max-height:none;height:auto;padding:0 14px 14px;border-radius:30px 30px 0 0;background:#F6F7F4;touch-action:none;overflow:hidden}
+.msheet.peek .fm-grab{width:44px;height:5px;margin:10px auto 10px;border-radius:9px;background:#D3D8D2;cursor:grab}
+.fm-cur{display:flex;align-items:center;gap:12px;padding:10px;border-radius:24px;background:#fff;box-shadow:0 1px 0 rgba(15,26,22,.03)}
+.fm-ci{width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:18px;background:#F2F4F1;color:#141816}
+.fm-ci svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fm-ct{flex:1;min-width:0}
+.fm-ct b{display:block;font:700 16px/1.25 var(--ft);color:#141816}
+.fm-ct small{display:block;margin-top:2px;font:500 13px/1.3 var(--ft);color:#69756E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-on{flex:none;height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--xl);color:#141816;font:700 13px/1 var(--ft);cursor:pointer}
+.fm-sw{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:40px;margin-top:6px;border:0;background:none;color:#5D6A63;font:600 13px/1 var(--ft);cursor:pointer}
+.fm-sw svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.msheet.peek .fm-list{display:none}
+
+/* swiped up: the places as a list */
+.msheet.peek.up{height:min(78%,640px);overflow-y:auto;touch-action:pan-y;animation:sheetin .26s cubic-bezier(.2,.8,.2,1)}
+.msheet.peek.up .fm-grab,.msheet.peek.up .fm-cur,.msheet.peek.up .fm-sw{touch-action:none}
+.msheet.peek.up .fm-sw svg{transform:rotate(180deg)}
+.msheet.peek.up .fm-list{display:block;margin-top:6px;padding:14px 4px 6px;border-radius:24px;background:#fff}
+.msheet.up .mph{padding:0 12px 12px}
+.msheet.up .mcards{flex-direction:column;gap:2px;overflow:visible;padding:0 4px 6px;scroll-snap-type:none}
+.msheet.up .mcard{width:auto;display:grid;grid-template-columns:60px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:8px;border-radius:18px}
+.msheet.up .mcard:active{background:#F2F4F1}
+.msheet.up .mcard .mi{grid-row:1/3;width:60px;height:60px;border-radius:50%}
+.msheet.up .mcard .mi.sq{border-radius:16px}
+.msheet.up .mcard b{margin-top:0;align-self:end;font-size:15px}
+.msheet.up .mcard small{align-self:start;margin-top:2px;font-size:12.5px}
+.msheet.up .mcard.more .mi{width:60px;height:60px}
+@media (prefers-reduced-motion:reduce){.msheet.peek.up{animation:none}.fm-sw svg{transition:none}}
 </style>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js', {scope:'../'}).catch(() => {}));</script></body></html>
