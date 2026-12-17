@@ -6323,7 +6323,7 @@ function fmrProject(){ const rid = dataRID, R = REG[rid]; if (!R || R._fmr) retu
 
 /* the view: a closer start than the drawn map, on you when you are in this city */
 function fmrFit(){ const el = $('#emap'), W = (el && el.clientWidth) || 390, H = (el && el.clientHeight) || 844, bot = 220, O = fmrO(dataRID);
-  const s = 2 ** (O.Z - 15.4), uy = (TOPH + H - bot) / 2, me = meHN() ? fmrXY(UI.geo.la, UI.geo.ln) : null, c = me || {x:618, y:440}; if (me) FMR.cen = 1;
+  const s = window.FMG && FMG.on ? fmgS(15.6) : 2 ** (O.Z - 15.4), uy = (TOPH + H - bot) / 2, me = meHN() ? fmrXY(UI.geo.la, UI.geo.ln) : null, c = me || {x:618, y:440}; if (me) FMR.cen = 1;
   EM.V = {cx:c.x, cy:c.y + (H / 2 - uy) * s, s}; }
 function fmS(v){ return FMR.on ? Math.min(2 ** (fmrO(dataRID).Z - 11), Math.max(2 ** (fmrO(dataRID).Z - 19), v)) : Math.min(2.2, Math.max(0.35, v)); }
 function fmX(v){ const L = 40000 / MPU(); return FMR.on ? Math.min(618 + L, Math.max(618 - L, v)) : Math.min(1050, Math.max(-50, v)); }
@@ -6513,10 +6513,10 @@ async function fmgStart(){ if (FMG.on || FMG.tried || !$('#mapx') || !fmgGL()) r
     const style = await r.json(); await fmgLib(); if (!window.maplibregl || !$('#mapx')) return;
     if (!FMR.on) fmrOn(); if (!EM.V) emFit();
     const el = document.createElement('div'); el.id = 'fmgmap'; el.className = 'fmgmap'; FMG.el = el; $('#mapx').insertBefore(el, $('#mapx').firstChild); fmgFit();
-    const V = EM.V, map = new maplibregl.Map({container:el, style, center:fmgLL(V.cx, V.cy), zoom:fmgZ(V.s), attributionControl:false, maxPitch:0, pitchWithRotate:false,
+    if (fmgZ(EM.V.s) < 15.6) EM.V.s = fmgS(15.6); const V = EM.V, map = new maplibregl.Map({container:el, style, center:fmgLL(V.cx, V.cy), zoom:fmgZ(V.s), attributionControl:false, maxPitch:0, pitchWithRotate:false,
       touchPitch:false, minZoom:9, maxZoom:19.5, fadeDuration:120, renderWorldCopies:false, dragRotate:true, cooperativeGestures:false});
     FMG.map = map; FMG.on = 1; document.documentElement.classList.add('fmg');
-    map.on('load', () => { try { fmgStyle(); FMG.rt = null; fmgRoute(); fmgMe(); } catch (e) {} if (map.getZoom() < 15.6) map.easeTo({zoom:15.6, duration:600}); });
+    map.on('load', () => { try { fmgStyle(); FMG.rt = null; fmgRoute(); fmgMe(); } catch (e) {} });
     map.on('move', fmgFromMap); map.on('rotate', fmgBtn);
     map.on('dragstart', () => { FMR.fol = 0; if (FMG.mode) { FMG.mode = 0; fmgBtn(); } });
     map.on('moveend', () => { if (!selK()) { clearTimeout(PIN.t); PIN.t = setTimeout(renderMSheet, 160); } });
