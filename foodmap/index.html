@@ -6188,7 +6188,8 @@ const FMR_NS = 'http://www.w3.org/2000/svg', FMR_TS = 256;
 /* OpenStreetMap's own tiles: free with the credit line, light use only, which a demo is */
 const FMR_HI = (window.devicePixelRatio || 1) > 1.2 ? .45 : .1;
 const fmrURL = (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
-const FMR_OP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+/* the public OpenStreetMap search servers get busy (502, 504), so several are tried in turn */
+const FMR_OP = ['https://overpass.private.coffee/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 
 /* Web Mercator, the projection of the tiles; one map unit stays the region's old size in metres */
 const fmrMX = (ln, z) => (ln + 180) / 360 * FMR_TS * 2 ** z;
@@ -6261,7 +6262,7 @@ function fmrType(t){ const c = (t.cuisine || '').toLowerCase().replace(/ /g, '_'
   return [am === 'fast_food' ? 'Quick bites' : am === 'food_court' ? 'Food court' : 'Restaurant', am === 'fast_food' ? 'bread' : 'viet']; }
 const fmrHere = () => { if (meHN()) return {la:UI.geo.la, ln:UI.geo.ln, live:1}; const c = mapCentre(), l = fmrLL(c.x, c.y); return {la:l.la, ln:l.ln, live:0}; };
 async function fmrPost(q){ let last = null;
-  for (const u of FMR_OP) { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 12000);
+  for (const u of FMR_OP) { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 9000);
     try { const r = await fetch(u, {method:'POST', body:'data=' + encodeURIComponent(q), headers:{'Content-Type':'application/x-www-form-urlencoded'}, signal:ac.signal});
       clearTimeout(t); if (r.ok) return await r.json(); last = r.status; } catch (e) { clearTimeout(t); last = e; } }
   throw last; }
@@ -6270,10 +6271,10 @@ async function fmrQuery(force){ if (!FMR.on || !$('#mapx') || !EM.V || FMR.ob) r
   fmrAddr(P); if (mPx > 30 && !force) { FMR.far = 1; fmrPaint(); return; } FMR.far = 0;
   const q0 = FMR.oq; if (!force && q0 && q0.rid === dataRID && hav(q0, P) < Math.max(250, q0.r * .45) && Date.now() - q0.t < 6e5) return;
   const svg = $('#emap'), W = (svg && svg.clientWidth) || 390, H = (svg && svg.clientHeight) || 700, r = Math.round(Math.min(1300, Math.max(500, Math.hypot(W, H) / 2 * mPx)));
-  const am = '["amenity"~"^(restaurant|cafe|fast_food|food_court|ice_cream)$"]["name"]';
-  const q = `[out:json][timeout:20];(node(around:${r},${P.la.toFixed(5)},${P.ln.toFixed(5)})${am};way(around:${r},${P.la.toFixed(5)},${P.ln.toFixed(5)})${am};);out center 160;`;
-  FMR.ob = 1; FMR.oerr = 0; fmrPaint(); const rid = dataRID;
-  try { const j = await fmrPost(q); if (rid !== dataRID) return;
+  const q = `[out:json][timeout:15];nwr(around:${r},${P.la.toFixed(5)},${P.ln.toFixed(5)})["amenity"~"^(restaurant|cafe|fast_food|food_court|ice_cream)$"]["name"];out center 140;`;
+  const rid = dataRID, hit = fmrCache().find(c => c.rid === rid && hav(c, P) < Math.max(250, c.r * .45) && Date.now() - c.t < 864e5);
+  FMR.ob = 1; FMR.oerr = 0; fmrPaint();
+  try { const j = hit && !force ? {elements:hit.e} : await fmrPost(q); if (rid !== dataRID) return; if (!hit || force) fmrKeep({la:P.la, ln:P.ln, r, t:Date.now(), rid, e:(j.elements || []).slice(0, 140)});
     const mine = Object.values(SHB).filter(s => isFinite(s.la)), seen = new Set();
     FMR.osm = (j.elements || []).map(e => { const t = e.tags || {}, la = e.lat != null ? e.lat : e.center && e.center.lat, ln = e.lon != null ? e.lon : e.center && e.center.lon;
         if (la == null || !t.name || t.disused || t['disused:amenity']) return null; const [ty, k] = fmrType(t), q2 = fmrXY(la, ln);
@@ -6281,8 +6282,12 @@ async function fmrQuery(force){ if (!FMR.on || !$('#mapx') || !EM.V || FMR.ob) r
       .filter(p => p && !seen.has(p.n + Math.round(p.la * 2e3)) && seen.add(p.n + Math.round(p.la * 2e3)) && !mine.some(s => hav(s, p) < 45 && s.n.toLowerCase().split(/[\s(]/)[0] === p.n.toLowerCase().split(/[\s(]/)[0]))
       .map(p => (p.m = hav(P, p), p)).sort((a, b) => a.m - b.m).slice(0, 90);
     FMR.oq = {la:P.la, ln:P.ln, r, t:Date.now(), rid}; FMR.osel = null; FMR.sig = FMR.osm.map(p => p.id).join();
-  } catch (e) { FMR.oerr = 1; }
+  } catch (e) { FMR.oerr = 1; clearTimeout(FMR.rt); FMR.rt = setTimeout(() => { if (FMR.oerr) fmrQuery(true); }, 20000); }
   finally { FMR.ob = 0; fmrPaint(); if ($('#msheet.peek') && !selK()) renderMSheet(); } }
+
+/* the last few look-ups stay on the phone for a day, so the list is there at once next time */
+function fmrCache(){ try { return JSON.parse(localStorage.getItem('fmr-osm') || '[]'); } catch (e) { return []; } }
+function fmrKeep(c){ try { const L = fmrCache().filter(x => !(x.rid === c.rid && hav(x, c) < 200)); L.unshift(c); localStorage.setItem('fmr-osm', JSON.stringify(L.slice(0, 6))); } catch (e) {} }
 
 /* the street you are on (or the map centre), from OpenStreetMap's own address search, at most once every few hundred metres */
 async function fmrAddr(P){ const a = FMR.aq; if (a && a.rid === dataRID && hav(a, P) < 180) return; FMR.aq = {la:P.la, ln:P.ln, rid:dataRID};
