@@ -6516,7 +6516,7 @@ async function fmgStart(){ if (FMG.on || FMG.tried || !$('#mapx') || !fmgGL()) r
     const V = EM.V, map = new maplibregl.Map({container:el, style, center:fmgLL(V.cx, V.cy), zoom:fmgZ(V.s), attributionControl:false, maxPitch:0, pitchWithRotate:false,
       touchPitch:false, minZoom:9, maxZoom:19.5, fadeDuration:120, renderWorldCopies:false, dragRotate:true, cooperativeGestures:false});
     FMG.map = map; FMG.on = 1; document.documentElement.classList.add('fmg');
-    map.on('load', () => { try { fmgStyle(); FMG.rt = null; fmgRoute(); fmgMe(); } catch (e) {} });
+    map.on('load', () => { try { fmgStyle(); FMG.rt = null; fmgRoute(); fmgMe(); } catch (e) {} if (map.getZoom() < 15.6) map.easeTo({zoom:15.6, duration:600}); });
     map.on('move', fmgFromMap); map.on('rotate', fmgBtn);
     map.on('dragstart', () => { FMR.fol = 0; if (FMG.mode) { FMG.mode = 0; fmgBtn(); } });
     map.on('moveend', () => { if (!selK()) { clearTimeout(PIN.t); PIN.t = setTimeout(renderMSheet, 160); } });
@@ -6529,6 +6529,11 @@ async function fmgStart(){ if (FMG.on || FMG.tried || !$('#mapx') || !fmgGL()) r
 function fmgStyle(){ const map = FMG.map, L = map.getStyle().layers; let firstSym = null;
   for (const l of L) { if (l.type !== 'symbol') continue; if (!firstSym) firstSym = l.id; const tf = map.getLayoutProperty(l.id, 'text-field'), j = JSON.stringify(tf || '');
     if (/name/.test(j) && !/housenumber|"ref"|\{ref\}/.test(j)) map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name'], ['get', 'name:latin'], ['get', 'name_en']]); }
+  /* calmer, like a phone map: no "Khu phố" quarter names, no bus-stop icons, and shops and cafés from a little further out */
+  const has = id => !!map.getLayer(id);
+  if (has('label_other')) { map.setFilter('label_other', ['match', ['get', 'class'], ['suburb'], true, false]); map.setLayoutProperty('label_other', 'text-transform', 'none'); }
+  if (has('poi_transit')) map.setFilter('poi_transit', ['match', ['get', 'class'], ['airport', 'rail'], true, false]);
+  if (has('poi_r1')) map.setLayerZoomRange('poi_r1', 14.5, 24); if (has('poi_r7')) map.setLayerZoomRange('poi_r7', 15.2, 24); if (has('poi_r20')) map.setLayerZoomRange('poi_r20', 16.2, 24);
   map.addSource('fmg-acc', {type:'geojson', data:{type:'FeatureCollection', features:[]}});
   map.addLayer({id:'fmg-acc', type:'fill', source:'fmg-acc', paint:{'fill-color':'#1A73E8', 'fill-opacity':.12}}, firstSym || undefined);
   map.addLayer({id:'fmg-acc-l', type:'line', source:'fmg-acc', paint:{'line-color':'#1A73E8', 'line-opacity':.35, 'line-width':1}}, firstSym || undefined);
