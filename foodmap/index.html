@@ -6180,14 +6180,14 @@ try { if ($('#mapx')) { renderMSheet(); fmDecor(); } } catch (e) {}
 /* picking Hà Nội or Saigon opens its 3D map, not the list */
 { const C0 = A.cityset; A.cityset = function(v){ const r = C0.apply(this, arguments); if (FM3D[v] && S.city === v) { UI.view = 'map'; UI.pup = 0; EM.V = null; $('#t-explore').innerHTML = ''; } return r; }; }
 
-/* ---------- v23: the real map. Streets from OpenStreetMap (CARTO tiles) under the pins, every place at its true GPS point,
+/* ---------- v23: the real map. Streets from OpenStreetMap under the pins, every place at its true GPS point,
    and food near you looked up live from OpenStreetMap wherever you stand. If the tiles cannot load (offline, or a page that
    blocks other sites), the drawn map stays. ---------- */
 window.FMR = {on:0, O:{}, osm:[], osel:null, oq:null, ob:0, oerr:0, ot:0, fol:0, cen:0, addr:null, aq:null, sig:''};
 const FMR_NS = 'http://www.w3.org/2000/svg', FMR_TS = 256;
-const FMR_SRC = ['a', 'b', 'c', 'd'].map(h => `https://${h}.basemaps.cartocdn.com/rastertiles/voyager/`);
-const FMR_HI = (window.devicePixelRatio || 1) > 1.2 ? '@2x' : '';
-const fmrURL = (z, x, y) => FMR_SRC[(x + y) & 3] + z + '/' + x + '/' + y + FMR_HI + '.png';
+/* OpenStreetMap's own tiles: free with the credit line, light use only, which a demo is */
+const FMR_HI = (window.devicePixelRatio || 1) > 1.2 ? .45 : .1;
+const fmrURL = (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 const FMR_OP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 
 /* Web Mercator, the projection of the tiles; one map unit stays the region's old size in metres */
@@ -6236,7 +6236,7 @@ function fmY(v){ const L = 40000 / MPU(); return FMR.on ? Math.min(440 + L, Math
 function fmrTiles(svg){ if (!FMR.on || !svg || !svg.getAttribute('viewBox')) return; const vb = svg.getAttribute('viewBox').split(/[\s,]+/).map(Number);
   const r = svg.getBoundingClientRect(), W = svg.clientWidth || r.width, H = svg.clientHeight || r.height; if (!W || !H || !(vb[2] > 0)) return;
   const k0 = Math.max(vb[2] / W, vb[3] / H), cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2, O = fmrO(dataRID);
-  const tz = Math.max(3, Math.min(19, Math.round(O.Z - Math.log2(k0) + .1))), T = FMR_TS * 2 ** (O.Z - tz), n = 2 ** tz;
+  const tz = Math.max(3, Math.min(19, Math.round(O.Z - Math.log2(k0) + FMR_HI))), T = FMR_TS * 2 ** (O.Z - tz), n = 2 ** tz;
   const x0 = cx - W * k0 / 2 + O.ox, y0 = cy - H * k0 / 2 + O.oy, x1 = x0 + W * k0, y1 = y0 + H * k0;
   svg.classList.add('fmreal'); let g = svg.querySelector(':scope > g.fmt'); if (!g) { g = document.createElementNS(FMR_NS, 'g'); g.setAttribute('class', 'fmt'); svg.insertBefore(g, svg.firstChild); }
   let L = g.querySelector(`:scope > g[data-z="${tz}"]`); if (!L) { L = document.createElementNS(FMR_NS, 'g'); L.dataset.z = tz; } if (L !== g.lastChild) g.appendChild(L);
@@ -6299,7 +6299,7 @@ function fmrPaint(){ const m = $('#mapx'), svg = $('#emap'); if (!m || !svg || !
   const V = EM.V, W = svg.clientWidth || 390, H = svg.clientHeight || 844, lab = V.s * MPU() < 2.6;
   [...L.children].forEach((b, i) => { const p = FMR.osm[i]; if (!p) return; const x = (p.x - V.cx) / V.s + W / 2, y = (p.y - V.cy) / V.s + H / 2, off = x < -30 || x > W + 30 || y < -30 || y > H + 30;
     b.hidden = off; if (off) return; b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; b.classList.toggle('lab', lab || FMR.osel === i); b.classList.toggle('on', FMR.osel === i); });
-  let at = $('#fmattr'); if (!at) { m.insertAdjacentHTML('beforeend', '<p id="fmattr" class="fmattr">© OpenStreetMap contributors © CARTO</p>'); at = $('#fmattr'); }
+  let at = $('#fmattr'); if (!at) { m.insertAdjacentHTML('beforeend', '<p id="fmattr" class="fmattr">© OpenStreetMap contributors</p>'); at = $('#fmattr'); }
   m.style.setProperty('--fmpk', ((($('#msheet') || {}).offsetHeight) || 160) + 'px'); fmrCard(); }
 
 /* one place from OpenStreetMap: what it is, how far, and Google Maps for directions and reviews */
@@ -6546,9 +6546,9 @@ body,button,input,select,textarea{font-family:var(--ft)}
 <style id="v23">
 /* ---------- v23: the real map ---------- */
 /* the drawn streets and labels give way to the real tiles; pins, routes and you stay on top */
-svg.fmreal{background:#F3F1EC}
+svg.fmreal{background:#F2EFE9}
 svg.fmreal > :not(.fmt):not(defs):has(~ g.lm), svg.fmreal > g.lm, svg.fmreal #medot{display:none}
-.fmr .mapx, .fmr .mapwrap{background:#F3F1EC}
+.fmr .mapx, .fmr .mapwrap{background:#F2EFE9}
 .fmt image{pointer-events:none}
 
 /* food near you from OpenStreetMap: small dots, names when zoomed in */
