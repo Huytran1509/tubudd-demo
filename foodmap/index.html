@@ -6533,7 +6533,19 @@ function fmgStyle(){ const map = FMG.map, L = map.getStyle().layers; let firstSy
   const has = id => !!map.getLayer(id);
   if (has('label_other')) { map.setFilter('label_other', ['match', ['get', 'class'], ['suburb'], true, false]); map.setLayoutProperty('label_other', 'text-transform', 'none'); }
   if (has('poi_transit')) map.setFilter('poi_transit', ['match', ['get', 'class'], ['airport', 'rail'], true, false]);
+  const FOOD = ['restaurant', 'cafe', 'fast_food', 'bar', 'pub', 'ice_cream', 'bakery', 'food_court'];
+  for (const id of ['poi_r1', 'poi_r7', 'poi_r20']) if (has(id)) { const f = map.getFilter(id);
+    map.setFilter(id, ['all', f || true, ['!', ['match', ['get', 'class'], [...FOOD, 'bus'], true, false]]]); }
   if (has('poi_r1')) map.setLayerZoomRange('poi_r1', 14.5, 24); if (has('poi_r7')) map.setLayerZoomRange('poi_r7', 15.2, 24); if (has('poi_r20')) map.setLayerZoomRange('poi_r20', 16.2, 24);
+  /* places to eat get their own layer, like the food layer of a phone map: a coloured dot from a little way out, the name closer in */
+  if (map.getSource('openmaptiles')) { const font = (has('poi_r1') && map.getLayoutProperty('poi_r1', 'text-font')) || ['Noto Sans Regular'];
+    const col = ['match', ['get', 'class'], ['cafe', 'ice_cream', 'bakery'], '#8A5A2B', ['bar', 'pub'], '#7048E8', '#E8590C'];
+    const ff = ['all', ['match', ['geometry-type'], ['Point', 'MultiPoint'], true, false], ['match', ['get', 'class'], FOOD, true, false]];
+    map.addLayer({id:'fmg-food', type:'circle', source:'openmaptiles', 'source-layer':'poi', minzoom:14.5, filter:ff,
+      paint:{'circle-radius':['interpolate', ['linear'], ['zoom'], 14.5, 3.2, 17, 6.5, 19, 8], 'circle-color':col, 'circle-stroke-color':'#fff', 'circle-stroke-width':1.6}});
+    map.addLayer({id:'fmg-food-label', type:'symbol', source:'openmaptiles', 'source-layer':'poi', minzoom:16.3, filter:ff,
+      layout:{'text-field':['coalesce', ['get', 'name'], ['get', 'name:latin']], 'text-font':font, 'text-size':11.5, 'text-anchor':'top', 'text-offset':[0, .8], 'text-max-width':8, 'text-optional':true},
+      paint:{'text-color':col, 'text-halo-color':'#fff', 'text-halo-width':1.6}}); }
   map.addSource('fmg-acc', {type:'geojson', data:{type:'FeatureCollection', features:[]}});
   map.addLayer({id:'fmg-acc', type:'fill', source:'fmg-acc', paint:{'fill-color':'#1A73E8', 'fill-opacity':.12}}, firstSym || undefined);
   map.addLayer({id:'fmg-acc-l', type:'line', source:'fmg-acc', paint:{'line-color':'#1A73E8', 'line-opacity':.35, 'line-width':1}}, firstSym || undefined);
@@ -6552,7 +6564,7 @@ function fmgMount(){ const m = $('#mapx'); if (!FMG.on || !FMG.el || !m) return;
 addEventListener('resize', () => { if (FMG.on) setTimeout(() => { fmgMount(); emApply(); }, 60); });
 const fmgPx = (x, y) => { const p = FMG.map.project(fmgLL(x, y)), k = fmgK(); return {x:p.x / k, y:p.y / k}; };
 const fmgPoi = pt => { const map = FMG.map; if (!map || !map.isStyleLoaded()) return null;
-  return map.queryRenderedFeatures([[pt.x - 10, pt.y - 10], [pt.x + 10, pt.y + 10]]).find(f => f.layer && /poi/i.test(f.layer.id) && f.properties && f.properties.name) || null; };
+  return map.queryRenderedFeatures([[pt.x - 12, pt.y - 12], [pt.x + 12, pt.y + 12]]).find(f => f.layer && /poi|fmg-food/i.test(f.layer.id) && f.properties && f.properties.name) || null; };
 
 /* a turned map: pins go where the map puts their real point */
 { const P0 = placePins; placePins = function(){ const r = P0.apply(this, arguments);
