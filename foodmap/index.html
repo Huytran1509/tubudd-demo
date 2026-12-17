@@ -6121,7 +6121,7 @@ function fmLoc(){ let q = null; try { if (typeof meHN === 'function' && meHN()) 
     const nS = SIGHTS.filter(s => sightState(s).open).length, nD = openNow(S.hour).length, n = nS + nD;
     return `<div class="grab fm-grab" data-a="fmup" aria-hidden="true"></div>
       <div class="fm-cur"><span class="fm-ci">${FM_PIN}</span><span class="fm-ct"><b>${L.live ? 'Current location' : 'Around here'}${L.live ? '<i class="fm-lv">Live</i>' : ''}</b><small>${L.live ? (L.m > 30 ? `${L.m < 1000 ? L.m + ' m' : (L.m / 1000).toFixed(1) + ' km'} from ` : 'You’re at ') : 'Map centre near '}${esc(L.name)}</small></span>${L.live ? '' : '<button class="fm-on" data-a="meloc">Find me</button>'}</div>
-      <button class="fm-sw" data-a="fmup" aria-expanded="${up}">${FM_UP}<span>${up ? 'Back to the map' : `${n} places and dishes open · swipe up`}</span></button>
+      <button class="fm-sw" data-a="fmup" aria-expanded="${up}">${FM_UP}<span>${up ? 'Back to the map' : `${n} ${n === 1 ? 'place or dish' : 'places and dishes'} open · swipe up`}</span></button>
       <div class="fm-list">${h.replace('<div class="grab"></div>', '').replace(/<button class="lbtn" data-a="view">([\s\S]*?)List<\/button>/, '<button class="lbtn" data-a="view">$1Full list</button>')}</div>`; }; }
 
 { const R0 = renderMSheet;
@@ -6323,7 +6323,7 @@ function fmrProject(){ const rid = dataRID, R = REG[rid]; if (!R || R._fmr) retu
 
 /* the view: a closer start than the drawn map, on you when you are in this city */
 function fmrFit(){ const el = $('#emap'), W = (el && el.clientWidth) || 390, H = (el && el.clientHeight) || 844, bot = 220, O = fmrO(dataRID);
-  const s = 2 ** (O.Z - 15.4), uy = (TOPH + H - bot) / 2, me = meHN() ? fmrXY(UI.geo.la, UI.geo.ln) : null, c = me || {x:618, y:440};
+  const s = 2 ** (O.Z - 15.4), uy = (TOPH + H - bot) / 2, me = meHN() ? fmrXY(UI.geo.la, UI.geo.ln) : null, c = me || {x:618, y:440}; if (me) FMR.cen = 1;
   EM.V = {cx:c.x, cy:c.y + (H / 2 - uy) * s, s}; }
 function fmS(v){ return FMR.on ? Math.min(2 ** (fmrO(dataRID).Z - 11), Math.max(2 ** (fmrO(dataRID).Z - 19), v)) : Math.min(2.2, Math.max(0.35, v)); }
 function fmX(v){ const L = 40000 / MPU(); return FMR.on ? Math.min(618 + L, Math.max(618 - L, v)) : Math.min(1050, Math.max(-50, v)); }
@@ -6447,10 +6447,13 @@ function fmrOn(){ if (FMR.on) return; FMR.on = 1; document.documentElement.class
 new MutationObserver(L => { if (!FMR.on) return; for (const m of L) { const t = m.target; if (t.id !== 'emap' && t.tagName === 'svg' && t.querySelector(':scope > g.pins, :scope > g.rt')) fmrTiles(t); } })
   .observe(document.getElementById('app') || document.body, {subtree:true, attributes:true, attributeFilter:['viewBox']});
 /* following you: the map comes to you on the first fix in this city, and keeps you in view after "Find me" until you drag */
-{ const D1 = meDot; meDot = function(){ const r = D1.apply(this, arguments);
-    try { if (FMR.on && meHN() && $('#emap') && EM.V) { const q = fmrXY(UI.geo.la, UI.geo.ln);
-        if (!FMR.cen || FMR.fol) { const first = !FMR.cen; FMR.cen = 1; EM.V.cx = q.x; EM.V.cy = q.y + (first ? 90 * EM.V.s : 0); emApply(); } } } catch (e) {} return r; }; }
-{ const L1 = A.meloc; A.meloc = function(){ FMR.fol = 1; return L1.apply(this, arguments); }; }
+/* on each new fix from the phone (not on each redraw, which would call itself), move the map to you if it is following you */
+function fmrFollow(){ if (!FMR.on || !meHN() || !$('#emap') || !EM.V || FMR.spot) return; if (FMR.cen && !FMR.fol) return;
+  const q = fmrXY(UI.geo.la, UI.geo.ln), first = !FMR.cen, cy = q.y + (first ? 90 * EM.V.s : 0); FMR.cen = 1;
+  if (Math.abs(EM.V.cx - q.x) < .3 && Math.abs(EM.V.cy - cy) < .3) return; EM.V.cx = q.x; EM.V.cy = cy;
+  cancelAnimationFrame(FMR.fr); FMR.fr = requestAnimationFrame(() => { try { emApply(); } catch (e) {} }); }
+{ const S1 = meSet; meSet = function(){ const r = S1.apply(this, arguments); try { fmrFollow(); } catch (e) {} return r; }; }
+{ const L1 = A.meloc; A.meloc = function(){ FMR.fol = 1; FMR.cen = 1; FMR.spot = 0; return L1.apply(this, arguments); }; }
 document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#emap')) FMR.fol = 0; }, true);
 
 /* a test position for demos: add ?at=10.8000,106.7100 to the address */
