@@ -6855,7 +6855,7 @@ Object.assign(A, {
   const TEST = /[?&#]at=-?[\d.]+,-?[\d.]+/.test(location.search + location.hash), FRAMED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
-  const DX = {s:'', e:''}, IOSV = (UA.match(/OS (\d+)_(\d+)/) || []).slice(1).join('.');
+  const DX = {s:'', e:'', m:''}, IOSV = (UA.match(/OS (\d+)_(\d+)/) || []).slice(1).join('.');
   const state = () => new Promise(res => { let d = 0; const fin = v => { if (!d) { d = 1; DX.s = v; res(v); } }; setTimeout(() => fin('unknown'), 1500);
     try { navigator.permissions.query({name:'geolocation'}).then(r => fin(r.state), () => fin('unknown')); } catch (e) { fin('unknown'); } });
   const ART = `<svg viewBox="0 0 320 200" aria-hidden="true"><defs><clipPath id="lgc"><rect x="0" y="0" width="320" height="200" rx="28"/></clipPath></defs><g clip-path="url(#lgc)">
@@ -6914,7 +6914,7 @@ Object.assign(A, {
       ${note ? `<p class="lg-note" role="alert">${note}</p>` : ''}
       ${guide ? `<ol class="lg-st">${steps().map(s => `<li><span>${s}</span></li>`).join('')}</ol><p style="font-size:13px">A website cannot open your phone’s Settings by itself, so these steps show where to tap.</p>`
         : `<ul class="lg-pts"><li>${TICK}<span>Only while you use the app, to find places near you.</span></li><li>${TICK}<span>Tubudd does not keep where you have been.</span></li></ul>`}
-      ${guide || m === 'nofix' ? `<p class="lg-dx">What this phone reports: ${IOS ? 'iPhone' + (IOSV ? ', iOS ' + IOSV : '') : AND ? 'Android' : 'computer'}${INAPP ? ', inside ' + INAPP : ''}, permission ${DX.s || 'unknown'}${DX.e ? ', error ' + DX.e : ''}.</p>` : ''}
+      ${guide || m === 'nofix' ? `<p class="lg-dx">What this phone reports: ${IOS ? 'iPhone' + (IOSV ? ', iOS ' + IOSV : '') : AND ? 'Android' : 'computer'}${INAPP ? ', inside ' + INAPP : ''}, permission ${DX.s || 'unknown'}${DX.e ? ', error ' + DX.e : ''}${DX.m ? ' (“' + esc(DX.m) + '”)' : ''}.</p>` : ''}
       <div class="lg-b"><button type="button" class="lg-go"${m === 'wait' ? ' disabled' : ''}>${c.go}</button>${(guide || m === 'nofix') && window.locGate.alt ? `<button type="button" class="lg-alt">${window.locGate.alt.t}</button>` : ''}<button type="button" class="lg-no">Not now</button></div></div>`;
     el.querySelector('.lg-go').onclick = guide ? () => { try { sessionStorage.removeItem('tb-loc-skip'); } catch (e) {} location.reload(); } : ask;
     el.querySelector('.lg-no').onclick = () => { ss('tb-loc-skip', '1'); close(false); };
@@ -6924,12 +6924,12 @@ Object.assign(A, {
   /* the tap itself asks the phone, which is when phones are most willing to show their own question */
   function ask(){ if (busy) return; if (!navigator.geolocation) { paint('nofix', 'This browser cannot share a location.'); return; }
     busy = 1; const was = mode; paint('wait'); let done = 0;
-    const fin = (pos, err) => { if (done) return; done = 1; busy = 0; clearTimeout(t);
+    const fin = (pos, err, msg) => { if (done) return; done = 1; busy = 0; clearTimeout(t); DX.m = msg || '';
       if (pos) { ls('tb-loc-ok', '1'); close(true, pos); return; }
       DX.e = err === 1 ? 'denied' : err === 2 ? 'no position' : 'timed out';
       if (err === 1) paint(INAPP ? 'inapp' : 'blocked', was === 'blocked' ? 'Still blocked. Check step 1 again, then tap Reload and try again.' : '');
       else paint('nofix'); }, t = setTimeout(() => fin(null, 3), 20000);
-    try { navigator.geolocation.getCurrentPosition(p => fin(p), e => fin(null, e && e.code), {enableHighAccuracy:true, timeout:18000, maximumAge:30000}); } catch (e) { fin(null, 2); } }
+    try { navigator.geolocation.getCurrentPosition(p => fin(p), e => fin(null, e && e.code, e && e.message), {enableHighAccuracy:true, timeout:18000, maximumAge:30000}); } catch (e) { fin(null, 2); } }
   /* at start: no screen when location is already allowed, or the person said not now in this visit */
   window.locGate = cb => { if (cb) cbs.push(cb);
     if (TEST) { close(true); return; } if (FRAMED || !navigator.geolocation) { close(false); return; }
