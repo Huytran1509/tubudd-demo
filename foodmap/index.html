@@ -6111,14 +6111,16 @@ Object.assign(A, {
 const FM22 = {t:0};
 const FM_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
 const FM_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
-function fmLoc(){ let q = null; try { if (typeof meHN === 'function' && meHN()) q = geoXY(UI.geo.la, UI.geo.ln); } catch (e) {} return {live:!!q, name:nearName(q || mapCentre())}; }
+function fmLoc(){ let q = null; try { if (typeof meHN === 'function' && meHN()) q = geoXY(UI.geo.la, UI.geo.ln); } catch (e) {} const c = q || mapCentre();
+  const L = [...SIGHTS.map(s => [s.sn || s.n, s.x, s.y]), ...LMX].map(l => [l[0], Math.hypot(l[1] - c.x, l[2] - c.y)]).sort((a, b) => a[1] - b[1])[0];
+  return {live:!!q, name:L ? L[0] : nearName(c), m:L ? Math.round(toM(L[1]) / 10) * 10 : 0}; }
 
 /* the small sheet: current location first, the places only after a swipe up */
 { const P0 = peekHTML;
   peekHTML = function(){ const h = P0.apply(this, arguments), L = fmLoc(), up = !!UI.pup;
     const nS = SIGHTS.filter(s => sightState(s).open).length, nD = openNow(S.hour).length, n = nS + nD;
     return `<div class="grab fm-grab" data-a="fmup" aria-hidden="true"></div>
-      <div class="fm-cur"><span class="fm-ci">${FM_PIN}</span><span class="fm-ct"><b>${L.live ? 'Current location' : 'Around here'}</b><small>${L.live ? 'You’re near ' : 'Map centre near '}${esc(L.name)}</small></span>${L.live ? '' : '<button class="fm-on" data-a="meloc">Find me</button>'}</div>
+      <div class="fm-cur"><span class="fm-ci">${FM_PIN}</span><span class="fm-ct"><b>${L.live ? 'Current location' : 'Around here'}${L.live ? '<i class="fm-lv">Live</i>' : ''}</b><small>${L.live ? (L.m > 30 ? `${L.m < 1000 ? L.m + ' m' : (L.m / 1000).toFixed(1) + ' km'} from ` : 'You’re at ') : 'Map centre near '}${esc(L.name)}</small></span>${L.live ? '' : '<button class="fm-on" data-a="meloc">Find me</button>'}</div>
       <button class="fm-sw" data-a="fmup" aria-expanded="${up}">${FM_UP}<span>${up ? 'Back to the map' : `${n} places and dishes open · swipe up`}</span></button>
       <div class="fm-list">${h.replace('<div class="grab"></div>', '').replace(/<button class="lbtn" data-a="view">([\s\S]*?)List<\/button>/, '<button class="lbtn" data-a="view">$1Full list</button>')}</div>`; }; }
 
@@ -6142,31 +6144,41 @@ function fmGlass(){ const ids = (S.route || []).filter(id => BY[id]); if (!ids.l
   const m = walk(ids), km = m >= 1000 ? (m / 1000).toFixed(1) : String(Math.round(m)), u = m >= 1000 ? 'km' : 'm';
   return `<button class="fm-gl" data-a="tab" data-v="route"><b>Your food walk</b><small>${ids.length} ${ids.length === 1 ? 'stop' : 'stops'} · ${esc(nearName(BY[ids[0]]))}</small><span class="fm-km">${km}<i>${u}</i></span><span class="fm-dots" aria-hidden="true">•••</span></button>`; }
 
-/* white buildings on the Hà Nội map, drawn once */
-const FM_BLD = (() => { let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, B = [];
-  const X = [582, 610, 640, 672, 704, 736, 768, 790, 818], Y = [252, 280, 310, 340, 370, 400, 428, 446];
-  for (let i = 0; i < X.length - 1; i++) for (let j = 0; j < Y.length - 1; j++) { const x0 = X[i] + 3, x1 = X[i + 1] - 3, y0 = Y[j] + 3, y1 = Y[j + 1] - 3;
-    if (i === 3 && j === 0) continue; if (rnd() < .12) continue;
-    if (x1 - x0 > 22 && rnd() < .55) { const mx = x0 + (x1 - x0) * (.4 + rnd() * .2); B.push([x0, y0, mx - x0 - 1.5, y1 - y0, 6 + rnd() * 9], [mx + 1.5, y0, x1 - mx - 1.5, y1 - y0, 6 + rnd() * 9]); }
-    else B.push([x0, y0, x1 - x0, y1 - y0, 6 + rnd() * 10]); }
-  const zone = (zx0, zy0, zx1, zy1, hmax) => { for (let y = zy0; y < zy1 - 12;) { const bd = 16 + rnd() * 12; if (y + bd > zy1) break;
-      for (let x = zx0; x < zx1 - 10;) { const bw = 14 + rnd() * 20; if (x + bw > zx1) break; if (rnd() > .1) B.push([x, y, bw, bd, 5 + rnd() * hmax]); x += bw + 4 + rnd() * 4; }
-      y += bd + 7 + rnd() * 3; } };
-  zone(598, 136, 812, 206, 14); zone(352, 666, 545, 860, 16); zone(614, 666, 786, 860, 16); zone(600, 474, 648, 598, 10); zone(350, 490, 442, 560, 9); zone(464, 314, 548, 356, 8);
-  B.sort((a, b) => (a[1] + a[3]) - (b[1] + b[3]));
-  const f = n => n.toFixed(1); let sh = '', bx = '';
-  for (const [x, y, w, d, h] of B) { const dx = -h * .32, dy = -h;
-    sh += `<path d="M${f(x + 2)} ${f(y + d)}h${f(w)}l${f(h * .5)} ${f(h * .22)}h${f(-w)}z"/>`;
-    bx += `<path class="f" d="M${f(x)} ${f(y + d)}h${f(w)}l${f(dx)} ${f(dy)}h${f(-w)}z"/><path class="r" d="M${f(x + w)} ${f(y)}v${f(d)}l${f(dx)} ${f(dy)}v${f(-d)}z"/><rect x="${f(x + dx)}" y="${f(y + dy)}" width="${f(w)}" height="${f(d)}" rx="1.2"/>`; }
-  return `<g id="fmbld" aria-hidden="true"><g class="sh">${sh}</g><g class="bx">${bx}</g></g>`; })();
-function fmDecor(){ const svg = $('#emap'); if (!svg) return;
-  if (dataRID === 'hanoi' && !svg.querySelector('#fmbld')) { const lm = svg.querySelector('g.lm'); if (lm) lm.insertAdjacentHTML('beforebegin', FM_BLD); }
+/* the 3D city: a rendered picture of white buildings, trees and real streets, laid exactly on the map's own coordinates */
+const FM3D = {hanoi:{src:'img/map3d-hn.webp', x:100, y:-80, w:1030, h:1060}, hcmc:{src:'img/map3d-sg.webp', x:150, y:-150, w:1030, h:1160}};
+const FM_ARW = '<path d="M-6.2 2.6L6.9-6.3 1.7 6.7 0 1.3z" fill="#fff" stroke="#141816" stroke-width="1.7" stroke-linejoin="round"/>';
+function fmPos(){ try { if (typeof meHN === 'function' && meHN()) { const q = geoXY(UI.geo.la, UI.geo.ln); if (q) return {q, live:true}; }
+    const n = nearPt(), q = geoXY(n.la, n.ln); return q ? {q, live:false} : null; } catch (e) { return null; } }
+function fmMe(){ const svg = $('#emap'); if (!svg) return; const P = fmPos(); let g = svg.querySelector('#fmme'); if (!P) { if (g) g.remove(); return; }
+  const s = (EM.V && EM.V.s) || 1, hd = FM22.hd != null && P.live ? FM22.hd - 45 : 0;
+  if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'fmme'; svg.appendChild(g); }
+  g.setAttribute('transform', `translate(${P.q.x.toFixed(1)} ${P.q.y.toFixed(1)}) scale(${s})`); g.classList.toggle('live', P.live);
+  const k = (P.live ? 'L' : 'O') + Math.round(hd);
+  if (g.dataset.k !== k) { g.dataset.k = k; g.innerHTML = `${P.live ? '<circle class="fmpulse" r="30" fill="#2FBF6B" fill-opacity=".18"/>' : ''}<circle r="31" fill="rgba(255,255,255,.32)" stroke="#fff" stroke-width="1.8" stroke-dasharray="5 5"/><circle r="15.5" fill="#E7EBE6" stroke="#fff" stroke-width="2.6"/><g transform="rotate(${Math.round(hd)})">${FM_ARW}</g>`; } }
+function fmDecor(){ const svg = $('#emap'); if (!svg) return; const C = FM3D[dataRID];
+  let im = svg.querySelector('#fm3d'); if (im && (!C || im.dataset.r !== dataRID)) { im.remove(); im = null; }
+  if (C && !im) { const lm = svg.querySelector('g.lm'); if (lm) lm.insertAdjacentHTML('beforebegin', `<image id="fm3d" data-r="${dataRID}" href="${C.src}" x="${C.x}" y="${C.y}" width="${C.w}" height="${C.h}" preserveAspectRatio="none"/>`); }
+  svg.classList.toggle('fm3d', !!C); fmMe();
   const m = $('#mapx'); if (!m) return; let g = m.querySelector('#fmgl'); const h = fmGlass();
   if (!g) { m.insertAdjacentHTML('beforeend', '<div id="fmgl"></div>'); g = m.querySelector('#fmgl'); }
   if (g.dataset.h !== h) { g.innerHTML = h; g.dataset.h = h; } }
 { const E0 = emApply; emApply = function(){ const r = E0.apply(this, arguments); try { fmDecor(); } catch (e) {} return r; }; }
+
+/* realtime: every new GPS fix moves the marker and refreshes "Current location"; the compass turns the arrow; the hour follows the clock */
+{ const S0 = meSet; meSet = function(p){ try { const h = p && p.coords && p.coords.heading; if (h != null && isFinite(h) && (p.coords.speed || 0) > .6) FM22.hd = h; } catch (e) {} return S0.apply(this, arguments); }; }
+{ const D0 = meDot; meDot = function(){ const r = D0.apply(this, arguments); try { fmMe(); fmLive(); } catch (e) {} return r; }; }
+function fmLive(){ const now = Date.now(); if (now - (FM22.lv || 0) < 2500) return; FM22.lv = now; if ($('#msheet.peek') && !selK()) renderMSheet(); }
+function fmCompass(e){ let h = null; if (e.webkitCompassHeading != null) h = e.webkitCompassHeading; else if (e.absolute && e.alpha != null) h = 360 - e.alpha; if (h == null || !isFinite(h)) return;
+  FM22.hd = h; if (!FM22.raf) FM22.raf = requestAnimationFrame(() => { FM22.raf = 0; fmMe(); }); }
+function fmCompassOn(){ if (FM22.cmp) return; FM22.cmp = 1; const on = () => { addEventListener('deviceorientationabsolute', fmCompass); addEventListener('deviceorientation', fmCompass); };
+  try { if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') on(); }).catch(() => {}); else on(); } catch (e) {} }
+{ const L0 = A.meloc; A.meloc = function(){ fmCompassOn(); return L0.apply(this, arguments); }; }
+setInterval(() => { try { const h = hanoiNow().h; if (FM22.h0 == null) FM22.h0 = h; if (h !== FM22.h0) { const live = S.hour === FM22.h0; FM22.h0 = h; if (live) { setHour(h); render(); } } else if ($('#msheet.peek') && !selK()) renderMSheet(); } catch (e) {} }, 30000);
+
 /* the first screen was drawn before this layer loaded: draw the sheet and the map extras again */
 try { if ($('#mapx')) { renderMSheet(); fmDecor(); } } catch (e) {}
+/* picking Hà Nội or Saigon opens its 3D map, not the list */
+{ const C0 = A.cityset; A.cityset = function(v){ const r = C0.apply(this, arguments); if (FM3D[v] && S.city === v) { UI.view = 'map'; UI.pup = 0; EM.V = null; $('#t-explore').innerHTML = ''; } return r; }; }
 
 addEventListener('hashchange', () => { const r = (location.hash.match(/^#s-([\w-]+)$/) || [])[1]; if (r) goRoute(r); });
 }
@@ -6288,12 +6300,8 @@ body,button,input,select,textarea{font-family:var(--ft)}
 </style>
 <style id="v22">
 /* ---------- v22: a brighter map with white buildings, round controls, a glass walk card and a small sheet ---------- */
-:root{--land:light-dark(#EEF0EB,#1c1c1a);--quarter:light-dark(#E6E9E2,#252521);--road:light-dark(#ffffff,#33332f);--water:light-dark(#CFE6EA,#1f3747);--river:light-dark(#CFE6EA,#1f3747);--water2:light-dark(#6E9EA8,#7fb6d6);--tree:light-dark(#9ACF8E,#2c432c)}
+:root{--land:light-dark(#E9EBE7,#1c1c1a);--quarter:light-dark(#E5E8E3,#252521);--road:light-dark(#F7F8F6,#33332f);--water:light-dark(#CFE3E7,#1f3747);--river:light-dark(#CFE3E7,#1f3747);--water2:light-dark(#6E9EA8,#7fb6d6);--tree:light-dark(#9ACF8E,#2c432c)}
 .mapwrap,.mapx{background:var(--land)}
-#fmbld .sh{fill:#0F1A16;opacity:.09}
-#fmbld .bx rect{fill:#fff}
-#fmbld .bx .f{fill:#DDE2DA}
-#fmbld .bx .r{fill:#C9D0C6}
 #emap .rt polyline:last-child{stroke:#2FBF6B}
 #emap .rt polyline:first-child{stroke:#fff}
 
@@ -6342,5 +6350,14 @@ body,button,input,select,textarea{font-family:var(--ft)}
 .msheet.up .mcard small{align-self:start;margin-top:2px;font-size:12.5px}
 .msheet.up .mcard.more .mi{width:60px;height:60px}
 @media (prefers-reduced-motion:reduce){.msheet.peek.up{animation:none}.fm-sw svg{transition:none}}
+
+/* the 3D city picture and the navigation marker */
+#emap.fm3d #medot{display:none}
+#fmme{pointer-events:none}
+#fmme .fmpulse{transform-box:fill-box;transform-origin:center;animation:fmpulse 2.2s ease-out infinite}
+@keyframes fmpulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.fm-lv{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:3px 8px;border-radius:999px;background:#E8F7EE;color:#15803D;font:700 11px/1 var(--ft);font-style:normal;vertical-align:2px}
+.fm-lv::before{content:"";width:6px;height:6px;border-radius:50%;background:#2FBF6B;box-shadow:0 0 0 3px rgba(47,191,107,.2)}
+@media (prefers-reduced-motion:reduce){#fmme .fmpulse{animation:none}}
 </style>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js', {scope:'../'}).catch(() => {}));</script></body></html>
