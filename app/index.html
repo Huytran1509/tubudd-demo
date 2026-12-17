@@ -2059,6 +2059,134 @@ textarea.in{min-height:86px;resize:vertical}
     .x21 .xg-row .xg{width:24%;max-width:none}
     .xp-row .xp{width:18.5%;max-width:none;height:270px}
   }
+  /* ---------- v22: the Roamly-style identity from the brand book ----------
+     VOICE calm, warm, a friend who plans with you
+     COLOUR paper and white grounds, ink text, sage and moss for the journey, soft lime for what is chosen, a moss-to-lime mesh behind the greeting; Tubudd orange only for the logo and urgent states
+     TYPE Inter for everything you read and tap: light for greetings, medium for titles; Tubudd Display only for the wordmark
+     LAYOUT white cards on paper, glass widgets on the mesh, a floating white tab bar with an ink pill for the open tab */
+  @font-face{font-family:'TB Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+  @font-face{font-family:'TB Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'TB Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  :root{--xf:'TB Inter',Inter,system-ui,-apple-system,sans-serif;--ink:#17211C;--xk:#17211C;--xg:#17211C;--mut:#69756E;--line:#E6E9E3;--grey:#F1F2EE;--xs:#F4F5F0;--xl:#DFF59B;--xl2:#CDEA74;--xls:#F3FAD9;--xm:#E6EFE0;--xm2:#D2E4C8;--xg2:#63876F;--xsage:#D2E4C8;--xmoss:#63876F;--xdeep:#4E7A62;
+    --xmesh:radial-gradient(60% 46% at 0% 2%,rgba(78,122,98,.78),rgba(78,122,98,0) 72%),radial-gradient(70% 40% at 100% 0%,#E3F6A0,rgba(227,246,160,0) 74%),linear-gradient(180deg,#D5E7CB 0%,#EDF2E8 56%,#F6F7F3 100%);
+    --fg1:radial-gradient(90% 110% at 0% 100%,rgba(99,135,111,.5),rgba(99,135,111,0) 62%),radial-gradient(80% 90% at 100% 0%,#E5F7A4,rgba(229,247,164,0) 72%),#EDF2E7;
+    --fg2:linear-gradient(140deg,#F4F7EF 0%,#E3EEDA 55%,#CFE2C4 100%);--fsub:#3A463F}
+  body,.phone,button,input,select,textarea{font-family:var(--xf)}
+  body{background:#E9EEE6}
+  .xs,.mut,small{letter-spacing:0}
+
+  /* tab bar: floating white pill, the open tab is an ink pill with a lime icon */
+  .phone .tabs.xtabs{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));top:auto;transform:none;display:flex;justify-content:space-between;align-items:center;gap:2px;width:auto;margin:0;padding:6px;border:0;border-radius:999px;background:#fff;box-shadow:0 14px 34px -14px rgba(23,33,28,.32),0 0 0 1px rgba(23,33,28,.04);z-index:30}
+  .xtabs .xtb{flex:0 0 auto;min-width:48px;height:50px;padding:0 13px;border-radius:999px;color:#8A948E;font:500 13.5px/1 var(--xf)}
+  .xtabs .xtb svg{width:22px;height:22px}
+  .xtabs .xtb[aria-current=true]{flex:0 1 auto;padding:0 18px 0 15px;background:var(--xk);color:#fff}
+  .xtabs .xtb[aria-current=true] svg{color:#E0F354}
+  .xtabs .xtb:hover{color:var(--xk)}
+  .xtabs .xtb[aria-current=true]:hover{color:#fff}
+  .xtabs .xtb em{background:#FD550A;box-shadow:0 0 0 2px #fff}
+  body:not(.r-notab) #scr .body{padding-bottom:96px}
+  #scr .body.xpl{padding-bottom:0}
+
+  /* type: lighter, calmer weights */
+  .xh-hi b,.sech b,.sech .h2,.h2,.xsec h2{letter-spacing:-.02em}
+  .sech .h2,.xsec>.sech b{font-weight:600}
+  .phone .top b{font-weight:600}
+  .xt2-v,.xme-rn b,.xt-v,.xme-recap b{font-family:var(--xf);font-stretch:100%;font-weight:500;letter-spacing:-.03em}
+  .xc-bt b,.xbp-n b{font-family:var(--xf);font-stretch:100%;font-weight:600;text-transform:none;letter-spacing:-.025em}
+  .phone .hero h1,.su-ph h1{font-family:var(--xf);font-stretch:100%;font-weight:500;letter-spacing:-.03em;text-transform:none}
+  .xbtn,.btn{font-weight:600}
+
+  /* home: mesh behind a light greeting */
+  .xh.r22{background:var(--xmesh) top/100% 620px no-repeat,#F6F7F3}
+  .r22 .xh-top .xh-ib{border:0;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .r22 .xh-av{border:0;background:var(--xk);color:#E0F354;font-weight:600}
+  .r-hero{align-items:flex-end!important;margin-top:22px!important}
+  .r-hero p{margin:0;min-width:0;font:300 34px/1.04 var(--xf);letter-spacing:-.04em;color:var(--xk)}
+  .r-hero p small{display:block;margin-bottom:8px;font:400 14px/1.3 var(--xf);letter-spacing:0;color:#3A463F}
+  .r-hero p em{font-style:italic;font-weight:500;letter-spacing:-.035em}
+  .r22 .xh-trip{border:0;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin-bottom:4px}
+  .r22 .xh-sr{grid-template-columns:minmax(0,1fr) 54px;margin-top:20px}
+  .r22 .xh-sf{min-height:54px;border:0;background:#fff;box-shadow:0 12px 28px -18px rgba(23,33,28,.4);color:#8A948E}
+  .r22 .xh-sf svg{color:var(--xdeep)}
+  .r22 .xh-sq{width:54px;height:54px;border:0;border-radius:50%;background:var(--xk);color:#E0F354;box-shadow:0 12px 28px -16px rgba(23,33,28,.55)}
+  .r22 .xcat button{border:0;background:rgba(255,255,255,.6);color:#3A463F;font-weight:500}
+  .r22 .xcat button[aria-selected=true]{background:#fff;color:var(--xk);box-shadow:0 8px 20px -12px rgba(23,33,28,.35)}
+  .r22 .xcat button em{background:#7DB38C;box-shadow:none}
+
+  /* "Right now": a glass widget with an AI-style label */
+  .r22 .xt2{border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 18px 40px -26px rgba(23,33,28,.4);border-radius:24px}
+  .r22 .xt2-h em{background:#fff}
+  .r22 .xt2-h em.hot{background:#FD550A;color:#fff}
+  .xt2-k{background:var(--xk)!important;color:#fff!important}
+  .xt2-o{border:0!important;background:var(--xl)!important;color:var(--xk)!important}
+
+  /* cards on paper */
+  .r22 .xsec{position:relative}
+  .xg,.xp,.xc{border-radius:26px}
+  .xpill{background:#fff;border:0}
+
+  /* place page: ink pill bar with a lime button */
+  .xpl .xsticky{background:linear-gradient(180deg,rgba(255,255,255,0),#fff 40%);box-shadow:none}
+  .xpl .xduo.xsticky{display:flex;gap:6px;padding:6px;margin-left:0;margin-right:0;border-radius:999px;background:var(--xk);position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 18px 36px -18px rgba(23,33,28,.6)}
+  .xpl .xduo .xbtn{flex:1;min-height:50px}
+  .xpl .xduo .xbtn.l{background:transparent;color:#fff}
+  .xpl .xduo .xbtn.k{background:var(--xl);color:var(--xk)}
+  .xpl .xbtn.l::before,.xpl .xbtn.k::before{content:none}
+
+  /* chat: paper ground, ink bubbles for you, white for your buddy, a soft mint-to-lime card for the AI */
+  .ch{background:#F6F7F3}
+  .ch .msg{border-radius:20px;box-shadow:none;font-size:14px;line-height:1.42}
+  .ch .msg.m-me{background:var(--xk);color:#fff;border-radius:20px 20px 6px 20px}
+  .ch .msg.m-me time{color:rgba(255,255,255,.6)}
+  .ch .msg.m-b{background:#fff;color:var(--xk);border:0;border-radius:20px 20px 20px 6px}
+  .ch .msg.m-ai{background:linear-gradient(135deg,#EAF3E5 0%,#F1F8D6 100%);color:var(--xk);border:0;border-radius:20px 20px 20px 6px}
+  .ch .msg .who{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%;margin-bottom:6px;padding:4px 10px;border-radius:999px;background:#fff;color:#3A463F;font:500 11.5px/1.2 var(--xf)}
+  .ch .msg .who svg{width:13px;height:13px;color:var(--xdeep);flex:none}
+  .ch .sys{background:transparent;color:#8A948E;font-size:11.5px}
+  .ch .msg .acts .btn{border-radius:999px}
+  .qk{background:#F6F7F3;border:0}
+  .qk button{border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--xk);font:500 12.5px/1 var(--xf)}
+  .cin{background:#F6F7F3!important;border:0!important;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+  .cin input{height:52px;border:0;border-radius:999px;background:#fff;padding:0 18px;box-shadow:0 10px 26px -18px rgba(23,33,28,.4);font:400 14.5px var(--xf)}
+  .cin button{width:52px;height:52px;border-radius:50%;background:var(--xl);color:var(--xk);border:0}
+  .phone .top{background:#fff}
+
+  /* booking: a month calendar instead of the day strip */
+  .r-cal{margin:14px 0 4px;padding:16px;border-radius:26px;background:#fff;box-shadow:0 18px 40px -28px rgba(23,33,28,.45);border:1px solid #EEF0EB}
+  .r-calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .r-calh b{font:500 17px/1 var(--xf);letter-spacing:-.02em}
+  .r-calh button{width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--grey);color:var(--xk);cursor:pointer}
+  .r-calh button:disabled{opacity:.35;cursor:default}
+  .r-calh svg{width:18px;height:18px}
+  .r-calw,.r-cald{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+  .r-calw span{font-size:11.5px;color:#8A948E;padding-bottom:6px}
+  .r-cald>*{position:relative;height:42px;display:grid;place-items:center;font:500 14px/1 var(--xf);font-variant-numeric:tabular-nums}
+  .r-cald .off{color:#C3C9C4;font-weight:400}
+  .r-cald button{border:0;background:none;color:var(--xk);cursor:pointer;border-radius:50%;width:40px;height:40px;margin:1px auto}
+  .r-cald button:hover{background:var(--xls)}
+  .r-cald button[aria-pressed=true]{background:var(--xk);color:#fff;font-weight:600}
+  .r-cald button i{position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#FD550A}
+  .r-calf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+  .r-calf b{color:var(--xk);font-weight:600}
+  .r-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--xl);color:var(--xk);font:500 12.5px/1 var(--xf)}
+  .r-chip svg{width:15px;height:15px}
+  .ln-match{border-radius:26px}
+  .sv6 button[aria-pressed=true],.ln-sv button[aria-pressed=true]{background:var(--xl);border-color:var(--xl);color:var(--xk)}
+
+  .phone .sv6 button,.phone .ln-sv button{border:0;background:#fff;box-shadow:0 0 0 1px #ECEEE9;font-weight:600}
+  .phone .sv6 button i,.phone .ln-sv button i{border-radius:50%;background:var(--grey);color:var(--xk)}
+  .phone .sv6 button[aria-pressed=true],.phone .ln-sv button[aria-pressed=true]{background:var(--xl);box-shadow:none}
+  .phone .sv6 button[aria-pressed=true] i,.phone .ln-sv button[aria-pressed=true] i{background:var(--xk);color:#E0F354}
+  .phone .ln-match{box-shadow:0 18px 40px -28px rgba(23,33,28,.45),inset 0 0 0 1px #EEF0EB}
+  .phone .ln-match .tag.o{background:var(--xl);color:var(--xk)}
+  .phone .ln-match .why2 span{background:var(--xm);color:var(--xk);font-weight:500}
+  /* gradient action pill for the main buddy action */
+  .btn.o,.xbtn.k.r-go{background:linear-gradient(180deg,#6AA581 0%,#3E6E55 100%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -8px 16px rgba(0,0,0,.14),0 12px 24px -14px rgba(23,33,28,.6);border:0}
+
+  @media (min-width:900px){
+    .phone .tabs.xtabs{left:50%;right:auto;transform:translateX(-50%);bottom:16px}
+    .xh.r22{background:var(--xmesh) top/100% 560px no-repeat,#F6F7F3}
+  }
 </style>
 
 <div class="stage">
@@ -6809,6 +6937,46 @@ Object.assign(A, {
       const places = `<section class="xsec">${sech('Places to see', '', `<span class="xpill">${ic('pin')}Near ${esc(DQ().n)}</span>`)}<div class="xrow xp-row" data-drag>${plOrder().map(placeCard).join('')}</div></section>`;
       return dstTx(html).replace('<!--XPL-->', places); }
     ROOT.home = xHome21;
+  /* v22: Tabler line icons (MIT), one 2px round stroke, the filled sparkle for AI */
+  Object.assign(IC, {"home": "<path d=\"M5 12l-2 0l9 -9l9 9l-2 0\"/> <path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\"/> <path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\"/>", "xexp": "<path d=\"M5 12l-2 0l9 -9l9 9l-2 0\"/> <path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\"/> <path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\"/>", "xmap": "<path d=\"M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13\"/> <path d=\"M9 4v13\"/> <path d=\"M15 7v13\"/>", "xbud": "<path d=\"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/> <path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\"/> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/> <path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\"/>", "xme": "<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\"/> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\"/>", "me": "<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\"/> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\"/>", "match": "<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\"/> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h.5\"/> <path d=\"M18 22l3.35 -3.284a2.143 2.143 0 0 0 .005 -3.071a2.242 2.242 0 0 0 -3.129 -.006l-.224 .22l-.223 -.22a2.242 2.242 0 0 0 -3.128 -.006a2.143 2.143 0 0 0 -.006 3.071l3.355 3.296\"/>", "answer": "<path d=\"M8 9h8\"/> <path d=\"M8 13h6\"/> <path d=\"M14 18h-1l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v4.5\"/> <path d=\"M19 22v.01\"/> <path d=\"M19 19a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483\"/>", "chat": "<path d=\"M8 9h8\"/> <path d=\"M8 13h6\"/> <path d=\"M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12\"/>", "map": "<path d=\"M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13\"/> <path d=\"M9 4v13\"/> <path d=\"M15 7v13\"/>", "clock": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\"/> <path d=\"M12 7v5l3 3\"/>", "video": "<path d=\"M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4\"/> <path d=\"M3 8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8\"/>", "qr": "<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\"/> <path d=\"M7 17l0 .01\"/> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\"/> <path d=\"M7 7l0 .01\"/> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\"/> <path d=\"M17 7l0 .01\"/> <path d=\"M14 14l3 0\"/> <path d=\"M20 14l0 .01\"/> <path d=\"M14 14l0 3\"/> <path d=\"M14 20l3 0\"/> <path d=\"M17 17l3 0\"/> <path d=\"M20 17l0 3\"/>", "back": "<path d=\"M15 6l-6 6l6 6\"/>", "chev": "<path d=\"M9 6l6 6l-6 6\"/>", "check": "<path d=\"M5 12l5 5l10 -10\"/>", "x": "<path d=\"M18 6l-12 12\"/> <path d=\"M6 6l12 12\"/>", "heart": "<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\"/>", "send": "<path d=\"M10 14l11 -11\"/> <path d=\"M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5\"/>", "search": "<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\"/> <path d=\"M21 21l-6 -6\"/>", "bell": "<path d=\"M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6\"/> <path d=\"M9 17v1a3 3 0 0 0 6 0v-1\"/>", "mic": "<path d=\"M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5\"/> <path d=\"M5 10a7 7 0 0 0 14 0\"/> <path d=\"M8 21l8 0\"/> <path d=\"M12 17l0 4\"/>", "play": "<path d=\"M7 4v16l13 -8l-13 -8\"/>", "warn": "<path d=\"M12 9v4\"/> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\"/> <path d=\"M12 16h.01\"/>", "spark": "<path fill=\"currentColor\" stroke=\"none\" d=\"M12 2.5c.7 5 3.5 7.8 8.5 8.5v1c-5 .7-7.8 3.5-8.5 8.5h-1c-.7-5-3.5-7.8-8.5-8.5v-1c5-.7 7.8-3.5 8.5-8.5z\"/>", "xspark": "<path fill=\"currentColor\" stroke=\"none\" d=\"M12 2.5c.7 5 3.5 7.8 8.5 8.5v1c-5 .7-7.8 3.5-8.5 8.5h-1c-.7-5-3.5-7.8-8.5-8.5v-1c5-.7 7.8-3.5 8.5-8.5z\"/>", "coin": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\"/> <path d=\"M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1\"/> <path d=\"M12 7v10\"/>", "eye": "<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\"/> <path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\"/>", "plane": "<path d=\"M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3l4 7\"/>", "food": "<path d=\"M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1\"/> <path d=\"M19 7l-14 1\"/> <path d=\"M19 2l-14 3\"/>", "health": "<path d=\"M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2\"/> <path d=\"M4 10a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -8\"/> <path d=\"M10 14h4\"/> <path d=\"M12 12v4\"/>", "flat": "<path d=\"M3 21l18 0\"/> <path d=\"M9 8l1 0\"/> <path d=\"M9 12l1 0\"/> <path d=\"M9 16l1 0\"/> <path d=\"M14 8l1 0\"/> <path d=\"M14 12l1 0\"/> <path d=\"M14 16l1 0\"/> <path d=\"M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16\"/>", "walk": "<path d=\"M11 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/> <path d=\"M7 21l3 -4\"/> <path d=\"M16 21l-2 -4l-3 -3l1 -6\"/> <path d=\"M6 12l2 -3l4 -1l3 3l3 1\"/>", "plus": "<path d=\"M12 5l0 14\"/> <path d=\"M5 12l14 0\"/>", "share": "<path d=\"M13 4v4c-6.575 1.028 -9.02 6.788 -10 12c-.037 .206 5.384 -5.962 10 -6v4l8 -7l-8 -7\"/>", "pin": "<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\"/> <path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0\"/>", "brief": "<path d=\"M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9\"/> <path d=\"M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2\"/> <path d=\"M12 12l0 .01\"/> <path d=\"M3 13a20 20 0 0 0 18 0\"/>", "car": "<path d=\"M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/> <path d=\"M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/> <path d=\"M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5\"/>", "route": "<path d=\"M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\"/> <path d=\"M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4\"/> <path d=\"M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5\"/>", "cal": "<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\"/> <path d=\"M16 3v4\"/> <path d=\"M8 3v4\"/> <path d=\"M4 11h16\"/>", "scan": "<path d=\"M5 12h14\"/> <path d=\"M3 7v-2a2 2 0 0 1 2 -2h2\"/> <path d=\"M3 17v2a2 2 0 0 0 2 2h2\"/> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/> <path d=\"M17 21h2a2 2 0 0 0 2 -2v-2\"/>", "link": "<path d=\"M9 15l6 -6\"/> <path d=\"M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464\"/> <path d=\"M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463\"/>", "bank": "<path d=\"M3 21l18 0\"/> <path d=\"M3 10l18 0\"/> <path d=\"M5 6l7 -3l7 3\"/> <path d=\"M4 10l0 11\"/> <path d=\"M20 10l0 11\"/> <path d=\"M8 14l0 3\"/> <path d=\"M12 14l0 3\"/> <path d=\"M16 14l0 3\"/>", "wifi": "<path d=\"M12 18l.01 0\"/> <path d=\"M9.172 15.172a4 4 0 0 1 5.656 0\"/> <path d=\"M6.343 12.343a8 8 0 0 1 11.314 0\"/> <path d=\"M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0\"/>", "doc": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\"/> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\"/> <path d=\"M9 9l1 0\"/> <path d=\"M9 13l6 0\"/> <path d=\"M9 17l6 0\"/>", "vol": "<path d=\"M15 8a5 5 0 0 1 0 8\"/> <path d=\"M17.7 5a9 9 0 0 1 0 14\"/> <path d=\"M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5\"/>", "loc": "<path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/> <path d=\"M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0\"/> <path d=\"M12 2l0 2\"/> <path d=\"M12 20l0 2\"/> <path d=\"M20 12l2 0\"/> <path d=\"M2 12l2 0\"/>", "xarr": "<path d=\"M17 7l-10 10\"/> <path d=\"M8 7l9 0l0 9\"/>", "pen": "<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\"/> <path d=\"M13.5 6.5l4 4\"/>", "cam": "<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\"/> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\"/>", "shield": "<path d=\"M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06\"/> <path d=\"M15 19l2 2l4 -4\"/>", "steth": "<path d=\"M6 4h-1a2 2 0 0 0 -2 2v3.5a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1\"/> <path d=\"M8 15a6 6 0 1 0 12 0v-3\"/> <path d=\"M11 3v2\"/> <path d=\"M6 3v2\"/> <path d=\"M18 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/>", "paste": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\"/> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\"/>", "xgrid": "<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\"/> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\"/> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\"/> <path d=\"M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\"/>", "heartf": "<path fill=\"currentColor\" stroke=\"none\" d=\"M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z\"/>", "star": "<path fill=\"currentColor\" stroke=\"none\" d=\"M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z\"/>", "wallet": "<path d=\"M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12\"/> <path d=\"M20 12v4h-4a2 2 0 0 1 0 -4h4\"/>", "moon": "<path d=\"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008\"/>", "sun": "<path d=\"M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/> <path d=\"M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7\"/>", "users": "<path d=\"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/> <path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\"/> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/> <path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\"/>", "next": "<path d=\"M5 12l14 0\"/> <path d=\"M13 18l6 -6\"/> <path d=\"M13 6l6 6\"/>", "minus": "<path d=\"M5 12l14 0\"/>", "ticket": "<path d=\"M15 5l0 2\"/> <path d=\"M15 11l0 2\"/> <path d=\"M15 17l0 2\"/> <path d=\"M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2\"/>", "globe": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\"/> <path d=\"M3.6 9h16.8\"/> <path d=\"M3.6 15h16.8\"/> <path d=\"M11.5 3a17 17 0 0 0 0 18\"/> <path d=\"M12.5 3a17 17 0 0 1 0 18\"/>", "dots": "<path d=\"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\"/> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\"/> <path d=\"M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\"/>"});
+    /* ================= v22: the Roamly-style identity from the brand book ================= */
+    /* home: a light greeting on the mesh, "Hello Emma · Ready for Hà Nội?" */
+    { const _h22 = ROOT.home;
+      ROOT.home = function(){ let h = _h22.apply(this, arguments);
+        const a = h.indexOf('<div class="xh-hi">');
+        if (a > -1) { const b = h.indexOf('</div>', a), seg = h.slice(a, b), sm = (seg.match(/<small>([\s\S]*?)<\/small>/) || [])[1] || '', btn = (seg.match(/<button class="xh-trip"[\s\S]*?<\/button>/) || [''])[0];
+          const nm = P.name || UI.pname || '', rest = sm.replace(/^Hi(,[^·]*)?\s*·\s*/, '');
+          h = h.slice(0, a) + `<div class="xh-hi r-hero"><p><small>Hello${nm ? ' ' + esc(nm) : ''}${rest ? ' · ' + rest : ''}</small>Ready for<br><em>${esc(DQ().n)}?</em></p>${btn}</div>` + h.slice(b + 6); }
+        return h.replace('<div class="body xb xh x21">', '<div class="body xb xh x21 r22">'); }; }
+
+    /* chat: the AI label carries the sparkle */
+    { const _c22 = PUSH.chat;
+      PUSH.chat = function(){ return _c22.apply(this, arguments).split('<span class="who">Tubudd assistant · AI</span>').join(`<span class="who">${ic('spark')}Tubudd assistant · AI</span>`); }; }
+
+    /* booking: a month calendar; only the next 14 days can be picked, your landing day has an orange dot */
+    const MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    function calCard(days, sel, arr){ if (!days.length) return '';
+      const ms = [...new Set(days.map(x => x.getFullYear() * 12 + x.getMonth()))], sd = dpar(sel) || days[0];
+      let mi = UI.calm != null ? UI.calm : ms.indexOf(sd.getFullYear() * 12 + sd.getMonth()); mi = Math.max(0, Math.min(ms.length - 1, mi < 0 ? 0 : mi));
+      const ym = ms[mi], y = Math.floor(ym / 12), m = ym % 12, lead = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate(), ok = new Set(days.map(dstr));
+      let cells = ''; for (let i = 0; i < lead; i++) cells += '<span></span>';
+      for (let d = 1; d <= n; d++) { const dt = new Date(y, m, d), k = dstr(dt), land = !!arr && +dt === +arr;
+        cells += ok.has(k) ? `<button data-a="bkday" data-v="${k}" aria-pressed="${k === sel}" aria-label="${DOW[dt.getDay()]} ${d} ${MON[m]}${land ? ', the day you land' : ''}">${d}${land ? '<i></i>' : ''}</button>` : `<span class="off">${d}</span>`; }
+      const free = Object.values(BUD).filter(p => p.days.includes(sd.getDay())).length;
+      return `<div class="r-cal"><div class="r-calh"><button data-a="calm" data-v="${mi - 1}" ${mi <= 0 ? 'disabled' : ''} aria-label="Previous month">${ic('back')}</button><b>${MONL[m]} ${y}</b><button data-a="calm" data-v="${mi + 1}" ${mi >= ms.length - 1 ? 'disabled' : ''} aria-label="Next month">${ic('chev')}</button></div>
+        <div class="r-calw"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="r-cald">${cells}</div>
+        <div class="r-calf"><span><b>${esc(dlab(sd))}</b>${arr ? ` · you land ${esc(dlab(arr))}` : ''}</span><span class="r-chip">${ic('users')}${free} ${free === 1 ? 'buddy' : 'buddies'} free</span></div></div>`; }
+    { const _b22 = PUSH.book;
+      PUSH.book = function(){ let h = _b22.apply(this, arguments); const K = UI.bk, a = h.indexOf('<div class="days">');
+        if (K && a > -1) { const b = h.indexOf('</div>', a); h = h.slice(0, a) + calCard(bkDays(), K.day, dpar(P.arrive)) + h.slice(b + 6); }
+        return h; }; }
+    { const _bk0 = A.book; A.book = function(){ UI.calm = null; return _bk0.apply(this, arguments); }; }
+    A.calm = v => { UI.calm = +v; render(); };
+    /* detail pages have their own back button and action bar, so the floating tab bar steps aside */
+    { const _d22 = drawTabs;
+      drawTabs = function(){ _d22.apply(this, arguments); const t = UI.stack[UI.stack.length - 1], T = $('#tabs');
+        if (t && t.s !== 'swipe') T.hidden = true;
+        document.body.classList.toggle('r-notab', !!T.hidden); }; }
   }
 }
 
@@ -6851,10 +7019,10 @@ const cuse = n => (window.claude && typeof window.claude.use === 'function') ? P
 </script>
 
 <style>
-#inst{position:absolute;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:45;display:grid;grid-template-columns:44px minmax(0,1fr) auto 36px;gap:10px;align-items:center;background:linear-gradient(135deg,#E8F86A 0%,#A9EB6C 48%,#4FD87D 100%);color:#0F1A16;border-radius:24px;padding:10px 8px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 13px/1.35 Montserrat,system-ui,sans-serif}
+#inst{position:absolute;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:45;display:grid;grid-template-columns:44px minmax(0,1fr) auto 36px;gap:10px;align-items:center;background:linear-gradient(135deg,#EAF7B8 0%,#D2E4C8 60%,#B5D2BC 100%);color:#0F1A16;border-radius:24px;padding:10px 8px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 13px/1.35 'TB Inter',Inter,system-ui,sans-serif}
 #inst img{width:44px;height:44px;border-radius:12px}
 #inst b{display:block;font-size:14px;font-weight:800}
-#inst .go{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:#0F1A16;color:#fff;font:800 13px Montserrat,system-ui,sans-serif}
+#inst .go{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:#17211C;color:#fff;font:800 13px 'TB Inter',Inter,system-ui,sans-serif}
 #inst .x{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.55);color:#0F1A16;font-size:18px;line-height:1}
 #inst .how{grid-column:1/-1;background:rgba(255,255,255,.55);border-radius:12px;padding:8px 10px;font-weight:600}
 @media(min-width:960px){#inst{display:none!important}}
