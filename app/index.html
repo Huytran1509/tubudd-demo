@@ -6930,20 +6930,21 @@ if (PUR.med && PUR.med.t[2]) PUR.med.t[2] = PUR.med.t[2].map(k => k === 'medprep
   function ask(){ if (busy) return; if (!navigator.geolocation) { paint('nofix', 'This browser cannot share a location.'); return; }
     busy = 1; const was = mode; paint('wait'); let done = 0;
     const fin = (pos, err, msg) => { if (done) return; done = 1; busy = 0; clearTimeout(t); DX.m = msg || '';
-      if (pos) { ls('tb-loc-ok', '1'); close(true, pos); return; }
-      DX.e = err === 1 ? 'denied' : err === 2 ? 'no position' : 'timed out';
+      if (pos) { ls('tb-loc-ok', '1'); try { localStorage.removeItem('tb-loc-no'); } catch (e) {} close(true, pos); return; }
+      DX.e = err === 1 ? 'denied' : err === 2 ? 'no position' : 'timed out'; if (err === 1) ls('tb-loc-no', String(Date.now()));
       if (err === 1) paint(INAPP ? 'inapp' : 'blocked', was === 'blocked' ? 'Still blocked. Check step 1 again, then tap Reload and try again.' : '');
       else paint('nofix'); }, t = setTimeout(() => fin(null, 3), 20000);
     try { navigator.geolocation.getCurrentPosition(p => fin(p), e => fin(null, e && e.code, e && e.message), {enableHighAccuracy:true, timeout:18000, maximumAge:30000}); } catch (e) { fin(null, 2); } }
   /* at start: no screen when location is already allowed, or the person said not now in this visit */
   window.locGate = cb => { if (cb) cbs.push(cb);
     if (TEST) { close(true); return; } if (FRAMED || !navigator.geolocation) { close(false); return; }
-    state().then(s => { if (s === 'granted') { close(true); return; } if (ss('tb-loc-skip')) { close(false); return; }
+    state().then(s => { if (s === 'granted') { try { localStorage.removeItem('tb-loc-no'); } catch (e) {} close(true); return; } if (ss('tb-loc-skip')) { close(false); return; }
+      const no = +ls('tb-loc-no') || 0; if (no && Date.now() - no < 7 * 864e5) { close(false); return; }
       if (s === 'denied') { paint(INAPP ? 'inapp' : 'blocked'); return; }
       if (s !== 'prompt' && ls('tb-loc-ok')) { close(true); return; } paint(INAPP ? 'inapp' : 'ask'); }); };
   /* from a button ("Turn on", "Find me", "Try again"): always show the screen */
   window.locGate.open = (m, cb) => { if (cb) cbs.push(cb); if (FRAMED || !navigator.geolocation) { close(false); return; }
-    state().then(s => { if (s === 'granted') { close(true); return; } paint(INAPP ? 'inapp' : s === 'denied' || m === 'blocked' ? 'blocked' : 'ask'); }); };
+    state().then(s => { if (s === 'granted') { close(true); return; } paint(INAPP ? 'inapp' : s === 'denied' || m === 'blocked' || ls('tb-loc-no') ? 'blocked' : 'ask'); }); };
 })();
   }
 }
