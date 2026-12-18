@@ -6680,7 +6680,11 @@ setTimeout(() => { if ($('#mapx')) fmgStart(); }, 200);
    The sheet scrolls, pulls down to close, and its pop-up fits the screen. Without the street map the drawn map stays. ---------- */
 window.FMV = {map:null, el:null, ready:0, key:'', mk:[], rt:{}, busy:{}, fail:{}, sel:null, gl:null};
 const FMV_OSRM = 'https://routing.openstreetmap.de/routed-foot/route/v1/driving/';
-const fmvOK = () => { if (FMV.gl == null) FMV.gl = fmgGL(); return !!(FMG.on && FMG.style && window.maplibregl && FMV.gl); };
+const fmvOK = () => { if (FMV.gl == null) FMV.gl = fmgGL(); return !!(FMG.style && window.maplibregl && FMV.gl); };
+/* the small map does not wait for the big one: opened from the list, it fetches the street style and the map library itself, then redraws */
+function fmvPrep(){ if (FMV.prep || fmvOK()) return; if (FMV.gl == null) FMV.gl = fmgGL(); if (!FMV.gl) return; FMV.prep = 1;
+  (async () => { try { if (!FMG.style) { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000), r = await fetch(FMG_STYLE, {signal:ac.signal}); clearTimeout(t); if (!r.ok) return; FMG.style = JSON.stringify(await r.json()); }
+      await fmgLib(); if (fmvOK() && ((UI.sheet && UI.sheet.s === 'myroute') || UI.tab === 'route')) render(); } catch (e) {} })(); }
 const fmvIds = () => (S.route || []).filter(id => BY[id]);
 
 /* the walk along the streets between the stops, asked once and kept on the phone; a straight dashed line until it answers */
@@ -6708,7 +6712,7 @@ function fmvCur(ids){ const d = BY[ids[0]], ll = idLL(ids[0]), live = meHN() && 
 
 /* the sheet: no line of numbers above the map any more, the glass card carries them */
 { const R0 = routeSheetHTML; routeSheetHTML = function(){ const ids = rtSync(); if (!ids.length) return R0.apply(this, arguments);
-    const P = rtPlan(ids), wm = Math.max(5, Math.round(P.walkM / RTP.spd / 5) * 5), gl = fmvOK();
+    const P = rtPlan(ids), wm = Math.max(5, Math.round(P.walkM / RTP.spd / 5) * 5), gl = fmvOK(); if (!gl) fmvPrep();
     return `<div class="grab" aria-hidden="true"></div><div class="shead"><span class="h2">My route</span><button class="circ" data-a="sclose" aria-label="Close">${ic('close')}</button></div>
    ${gl ? '' : `<p class="rs1"><b>${ids.length} stops</b>, ${(P.walkM / 1000).toFixed(1)} km, ${rtDur(wm)} on foot</p>`}<p class="rs2">${rtWhy(P)}</p>
    <div class="rsmap${gl ? ' fmvbox' : ''}" id="rsmap">${gl ? fmvGlass(ids.length, P.walkM, wm, P.at[0] && P.at[0].t) + FMV_CTL : mapSVG('rsmapsvg')}</div>
@@ -6773,7 +6777,7 @@ Object.assign(A, {fmvfit:() => { fmvSel(null); fmvFit(true); return 'skip'; }, f
 { const RS = renderSheet; renderSheet = function(){ const r = RS.apply(this, arguments); if (UI.sheet && UI.sheet.s === 'myroute' && $('#rsmap.fmvbox')) requestAnimationFrame(fmvMount); return r; }; }
 { const RN = render; render = function(){ const r = RN.apply(this, arguments); requestAnimationFrame(fmvMount); return r; }; }
 /* the route page shows the same small map in place of the drawn one */
-{ const V0 = vRoute; vRoute = function(){ const h = V0.apply(this, arguments); return fmvOK() ? h.replace('<div class="rmap rbig" id="rmap">', () => '<div class="rmap rbig fmvbox" id="rmap">' + FMV_CTL) : h; }; }
+{ const V0 = vRoute; vRoute = function(){ const h = V0.apply(this, arguments); if (!fmvOK()) fmvPrep(); return fmvOK() ? h.replace('<div class="rmap rbig" id="rmap">', () => '<div class="rmap rbig fmvbox" id="rmap">' + FMV_CTL) : h; }; }
 
 /* the big map follows the same streets once the walk is known */
 { const G0 = fmgRoute; fmgRoute = function(){ const r = G0.apply(this, arguments), map = FMG.map, k = FMG.rt; if (!map || !k || FMG.rtv === k) return r;
