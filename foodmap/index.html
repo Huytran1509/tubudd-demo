@@ -6798,6 +6798,212 @@ Object.assign(A, {fmvfit:() => { fmvSel(null); fmvFit(true); return 'skip'; }, f
     else { s.sh.style.transition = 'transform .22s cubic-bezier(.2,.8,.2,1)'; s.sh.style.transform = ''; } };
   document.addEventListener('touchend', end, {passive:true}); document.addEventListener('touchcancel', end, {passive:true}); })();
 
+/* ---------- v26: Try the walk, Tubudd's own way. The white Wrinkles city fills the screen, tilted and turning with you. A glass
+   card at the top shows the next turn: an ink tile with a lime arrow, the street, and the metres left in big type. The walk is a
+   glowing green line along the real streets (turns from OpenStreetMap's walking router); what you have walked fades to a grey
+   dotted trail. You are a lime arrow on ink with a soft halo. At the bottom an ink dock floats: the stops as a chain of photos that
+   get a lime stamp as you eat, minutes and metres to the next one, and End. Far from the route the walk plays itself from a landmark
+   near the first stop. Without the street map the old walk screen stays. ---------- */
+window.FMW = {root:null, map:null, el:null, ready:0, on:0, R:null, W:null, L:[], ids:[], d:0, live:0, play:0, spd:10, arr:-1, seen:{}, fol:1, nup:0, z:17.3,
+  me:null, mk:[], raf:0, hb:null, hd:null, watch:null, wl:null, from:'', back:'', ver:0, off:0, rr:0, pos:null, ld:-99, tx:{}};
+const FMW_TEST = /[?&#]at=-?[\d.]+,-?[\d.]+/.test(location.search + location.hash);
+const FMW_DIRS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+const fmwDir = b => FMW_DIRS[Math.round((((b % 360) + 360) % 360) / 45) % 8];
+const fmwBear = (a, b) => { const r = Math.PI / 180, y = Math.sin((b[0] - a[0]) * r) * Math.cos(b[1] * r), x = Math.cos(a[1] * r) * Math.sin(b[1] * r) - Math.sin(a[1] * r) * Math.cos(b[1] * r) * Math.cos((b[0] - a[0]) * r); return (Math.atan2(y, x) / r + 360) % 360; };
+const fmwLerp = (a, b, t) => { const d = ((b - a + 540) % 360) - 180; return (a + d * t + 360) % 360; };
+const fmwM = m => m < 1000 ? (m < 100 ? Math.max(5, Math.round(m / 5) * 5) : Math.round(m / 10) * 10) + ' m' : (m / 1000).toFixed(1) + ' km';
+const FMW_SVG = {
+  straight:'<path d="M12 20V5M6.5 10.5 12 5l5.5 5.5"/>', left:'<path d="M17 20v-7a4 4 0 0 0-4-4H5.5M10 4 5 9l5 5"/>', right:'<path d="M7 20v-7a4 4 0 0 1 4-4h7.5M14 4l5 5-5 5"/>',
+  'slight left':'<path d="M15 20v-6L8 7M7.5 13V7h6"/>', 'slight right':'<path d="M9 20v-6l7-7M16.5 13V7h-6"/>', 'sharp left':'<path d="M16 4v8a4 4 0 0 1-4 4H6M9.5 20 5.5 16l4-4"/>',
+  'sharp right':'<path d="M8 4v8a4 4 0 0 0 4 4h6M14.5 20l4-4-4-4"/>', uturn:'<path d="M8 20V9a4 4 0 0 1 8 0v5M12.5 11l3.5 3.5 3.5-3.5"/>',
+  round:'<circle cx="12" cy="9" r="4"/><path d="M12 13v7M16 9h4.5M18.5 6.8 20.7 9l-2.2 2.2"/>', arrive:'<path d="M12 21s-6-5.7-6-10.5a6 6 0 0 1 12 0C18 15.3 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',
+  depart:'<path d="M12 3.5 18.5 20 12 16.2 5.5 20z" fill="currentColor"/>',
+  over:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h6"/></svg>',
+  north:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 16.2 12H7.8z" fill="#E5484D"/><path d="M12 21.5 7.8 12h8.4z" fill="#A7B0AA"/></svg>',
+  rc:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 20l-7-4-7 4z"/></svg>', tick:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
+  x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>', stamp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6h3a2 2 0 0 1 2 2v3H5v-3a2 2 0 0 1 2-2h3zM5 17h14M7 21h10"/></svg>',
+  walk:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="M9.5 21l2.2-6.2 2.8 2.7V21M8 12.5l1.6-4.2 3.6-.8 2.3 3.7 2.5 1"/><path d="M9.6 8.3 7.5 14"/></svg>',
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>', pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>'};
+const fmwIcon = k => k === 'over' || k === 'north' ? FMW_SVG[k] : `<svg viewBox="0 0 24 24" aria-hidden="true">${FMW_SVG[k] || FMW_SVG.straight}</svg>`;
+
+/* where the walk starts: you, if you are near the first stop; else a landmark close to it; else the first stop itself */
+function fmwOrigin(p1){ if (meHN() && UI.geo && hav({la:UI.geo.la, ln:UI.geo.ln}, p1) < 3000) return {la:UI.geo.la, ln:UI.geo.ln, n:'you', live:1};
+  let best = null; for (const n of NEARS) { const p = {la:n[2], ln:n[3]}, m = hav(p, p1); if (m > 120 && m < 1600 && (!best || m < best.m)) best = {la:p.la, ln:p.ln, n:n[1], m}; }
+  return best ? Object.assign(best, {live:0}) : {la:p1.la, ln:p1.ln, n:'the first stop', live:0, same:1}; }
+
+/* the walking route with its turns, asked once per visit */
+function fmwFetch(W){ const k = W.map(p => p.la.toFixed(5) + ',' + p.ln.toFixed(5)).join(';');
+  try { const c = JSON.parse(sessionStorage.getItem('fmw-rt') || '{}')[k]; if (c && c.c) return Promise.resolve(c); } catch (e) {}
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 10000);
+  return fetch(FMV_OSRM + W.map(p => p.ln.toFixed(6) + ',' + p.la.toFixed(6)).join(';') + '?overview=full&geometries=geojson&steps=true', {signal:ac.signal})
+    .then(r => r.ok ? r.json() : null).then(j => { const r = j && j.code === 'Ok' && j.routes && j.routes[0]; if (!r || !r.geometry) return null;
+      const v = {c:r.geometry.coordinates.map(([x, y]) => [+x.toFixed(6), +y.toFixed(6)]), wp:(j.waypoints || []).map(w => w.location), st:[]};
+      (r.legs || []).forEach((g, li) => (g.steps || []).forEach(s => { const m = s.maneuver || {}; v.st.push({t:m.type, mo:m.modifier || '', n:s.name || '', l:m.location, b:m.bearing_after || 0, x:m.exit || 0, leg:li}); }));
+      try { const o = JSON.parse(sessionStorage.getItem('fmw-rt') || '{}'); o[k] = v; const ks = Object.keys(o); while (ks.length > 6) delete o[ks.shift()]; sessionStorage.setItem('fmw-rt', JSON.stringify(o)); } catch (e) {}
+      return v; }).catch(() => null).finally(() => clearTimeout(t)); }
+
+/* the route as distances along it: every point, every stop, every turn */
+function fmwModel(W, ws, v){ const pts = v ? v.c : W.map(p => [p.ln, p.la]), cum = [0];
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + hav({la:pts[i - 1][1], ln:pts[i - 1][0]}, {la:pts[i][1], ln:pts[i][0]}));
+  const near = (ll, from) => { let bi = from, bm = Infinity; for (let i = from; i < pts.length; i++) { const m = hav({la:pts[i][1], ln:pts[i][0]}, {la:ll[1], ln:ll[0]}); if (m < bm) { bm = m; bi = i; } if (m < 4) break; } return bi; };
+  let k = 0; const wpD = W.map((p, w) => { k = near(v && v.wp[w] ? v.wp[w] : [p.ln, p.la], k); return cum[k]; }), stopD = FMW.ids.map(() => -1);
+  ws.forEach((s, w) => { if (s >= 0) stopD[s] = wpD[w]; }); const M = [];
+  if (v) { k = 0; v.st.forEach(s => { k = near(s.l, k); M.push({d:cum[k], t:s.t, mo:s.mo, n:s.n, b:s.b, x:s.x, s:s.t === 'arrive' ? ws[s.leg + 1] : -1}); }); }
+  else W.forEach((p, w) => { if (w) M.push({d:wpD[w], t:'arrive', s:ws[w]}); if (w < W.length - 1) M.push({d:wpD[w] + .1, t:w ? 'continue' : 'depart', mo:'straight', n:'', b:fmwBear([p.ln, p.la], [W[w + 1].ln, W[w + 1].la])}); });
+  M.sort((a, b) => a.d - b.d); return {pts, cum, len:cum[cum.length - 1] || 0, stopD, M, real:!!v}; }
+function fmwAt(R, d){ d = Math.max(0, Math.min(R.len, d)); let lo = 0, hi = R.cum.length - 1; if (hi < 1) return {ln:R.pts[0][0], la:R.pts[0][1], i:0};
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (R.cum[m] <= d) lo = m; else hi = m; }
+  const a = R.pts[lo], b = R.pts[hi], f = Math.min(1, (d - R.cum[lo]) / ((R.cum[hi] - R.cum[lo]) || 1)); return {ln:a[0] + (b[0] - a[0]) * f, la:a[1] + (b[1] - a[1]) * f, i:lo}; }
+function fmwSlice(R, a, b){ if (b - a < .5) return null; const pa = fmwAt(R, a), pb = fmwAt(R, b), c = [[pa.ln, pa.la]]; for (let i = pa.i + 1; i <= pb.i; i++) c.push(R.pts[i]); c.push([pb.ln, pb.la]); return c; }
+function fmwSnap(R, ll, d0){ const lo = Math.max(0, d0 - 80), hi = d0 + 600, kx = Math.cos(ll.la * Math.PI / 180) * 111320, ky = 110540; let best = null;
+  for (let i = 0; i + 1 < R.pts.length; i++) { if (R.cum[i + 1] < lo || R.cum[i] > hi) continue; const a = R.pts[i], b = R.pts[i + 1];
+    const ax = (a[0] - ll.ln) * kx, ay = (a[1] - ll.la) * ky, dx = (b[0] - a[0]) * kx, dy = (b[1] - a[1]) * ky, t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / ((dx * dx + dy * dy) || 1)));
+    const m = Math.hypot(ax + dx * t, ay + dy * t); if (!best || m < best.m) best = {m, d:R.cum[i] + (R.cum[i + 1] - R.cum[i]) * t}; }
+  return best; }
+const fmwNext = () => { for (let i = 0; i < FMW.ids.length; i++) if (!FMW.seen[i]) return i; return -1; };
+
+/* the words on the glass card: what to do, which street, how far */
+function fmwSay(){ const R = FMW.R, d = FMW.d, nx = fmwNext(), dn = i => { const x = BY[FMW.ids[i]]; return x ? esc(x.vn) : ''; };
+  if (FMW.arr >= 0) return {ic:'arrive', verb:`You're at stop ${FMW.arr + 1}`, name:dn(FMW.arr), m:-1};
+  if (!R || nx < 0) return {ic:'arrive', verb:'', name:'Walk finished', m:-1};
+  const m0 = R.M[0]; let m = d < 20 && m0 && m0.t === 'depart' ? m0 : R.M.find(x => x.d > d + 3 && x.t !== 'depart'); if (!m) m = {t:'arrive', d:R.stopD[nx], s:nx};
+  if (m.t === 'arrive' && (m.s < 0 || m.s !== nx) && R.stopD[nx] >= 0) m = {t:'arrive', d:R.stopD[nx], s:nx};
+  const left = Math.max(0, m.d - d), n = esc(m.n || '');
+  if (m.t === 'arrive') return {ic:'arrive', verb:`Arrive at stop ${m.s + 1}`, name:dn(m.s), m:left};
+  if (m.t === 'depart') { const nxt = R.M.find(x => x.d > d + 3 && x.n); return {ic:'depart', verb:`Head ${fmwDir(m.b)}${n ? ' on' : nxt ? ' towards' : ''}`, name:n || (nxt ? esc(nxt.n) : ''), m:-1}; }
+  if (m.t === 'roundabout' || m.t === 'rotary') return {ic:'round', verb:`At the roundabout, exit ${m.x || 1}${n ? ' onto' : ''}`, name:n, m:left};
+  const mo = m.mo || 'straight', fork = m.t === 'fork' || m.t === 'merge';
+  const verb = mo === 'uturn' ? 'Make a U-turn' : mo === 'straight' ? 'Keep straight' : fork && /slight/.test(mo) ? 'Keep ' + mo.replace('slight ', '') : 'Turn ' + mo;
+  return {ic:mo === 'uturn' ? 'uturn' : mo, verb:verb + (n ? ' onto' : ''), name:n, m:left}; }
+
+/* the screen: built once, kept for the visit, shown over the app */
+function fmwRoot(){ if (FMW.root) return FMW.root; const r = document.createElement('div'); r.id = 'fmw'; r.className = 'fmw'; r.hidden = true; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', 'Walking directions');
+  r.innerHTML = `<div class="fmw-map"></div><div class="fmw-top" aria-live="polite"><span class="fmw-ic"></span><span class="fmw-tx"><small></small><b></b></span><span class="fmw-far"><b></b><i></i></span></div>
+    <div class="fmw-ctl"><button type="button" class="fmw-c" data-w="over" aria-label="See the whole route">${FMW_SVG.over}</button><button type="button" class="fmw-c fmw-n" data-w="north" aria-label="Turn the map north up">${FMW_SVG.north}</button></div>
+    <button type="button" class="fmw-rc" data-w="rc" hidden>${FMW_SVG.rc}<span>Re-centre</span></button><div class="fmw-sheet"></div>`;
+  ($('#app') || document.body).appendChild(r);
+  r.addEventListener('pointerdown', e => e.stopPropagation()); r.addEventListener('keydown', e => { if (e.key === 'Escape') fmwClose(); });
+  r.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest && e.target.closest('[data-w]'); if (b) fmwDo(b.dataset.w); });
+  FMW.root = r; return r; }
+function fmwFitEl(){ const box = FMW.root.querySelector('.fmw-map'), k = fmgK(), W = box.clientWidth, H = box.clientHeight; if (!FMW.el || !W) return;
+  Object.assign(FMW.el.style, {width:W * k + 'px', height:H * k + 'px', transform:k === 1 ? '' : `scale(${1 / k})`, transformOrigin:'0 0'}); if (FMW.map) FMW.map.resize(); }
+function fmwMap(){ if (FMW.map) { fmwFitEl(); return; } const box = FMW.root.querySelector('.fmw-map'), el = document.createElement('div'); el.className = 'fmw-gl'; box.appendChild(el); FMW.el = el; fmwFitEl();
+  const p = FMW.W[0], map = new maplibregl.Map({container:el, style:JSON.parse(FMG.style), center:[p.ln, p.la], zoom:FMW.z, pitch:58, maxPitch:65, minZoom:12, maxZoom:19.5,
+    attributionControl:false, fadeDuration:0, renderWorldCopies:false, pitchWithRotate:true, touchPitch:true, dragRotate:true});
+  FMW.map = map; fmwFitEl();
+  map.on('load', () => { try { fmwStyle(map); FMW.ready = 1; fmwPins(); FMW.ld = -99; fmwTick(true); } catch (e) {} });
+  const user = e => !!(e && e.originalEvent); map.on('dragstart', e => { if (user(e)) fmwFollow(0); }); map.on('rotatestart', e => { if (user(e)) fmwFollow(0); });
+  map.on('zoomend', e => { if (user(e)) FMW.z = map.getZoom(); }); map.on('rotate', fmwNorth);
+  addEventListener('resize', () => { if (FMW.on) setTimeout(() => { fmwFitEl(); fmwLayout(); fmwTick(true); }, 80); }); }
+function fmwStyle(map){ fmgWrinkles(map);
+  for (const l of map.getStyle().layers) { if (l.type !== 'symbol') continue; const sl = l['source-layer'] || '';
+    if (sl === 'transportation_name') map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name'], ['get', 'name:latin']]); else if (sl !== 'water_name') map.setLayoutProperty(l.id, 'visibility', 'none'); }
+  const first = map.getStyle().layers.find(l => l.type === 'symbol' && l.layout && l.layout.visibility !== 'none'), before = first ? first.id : undefined, lay = {'line-cap':'round', 'line-join':'round'};
+  for (const id of ['fmw-done', 'fmw-later', 'fmw-next']) map.addSource(id, {type:'geojson', data:{type:'FeatureCollection', features:[]}});
+  map.addLayer({id:'fmw-done', type:'line', source:'fmw-done', layout:lay, paint:{'line-color':'#9EA7A1', 'line-width':5, 'line-dasharray':[0, 1.8]}}, before);
+  map.addLayer({id:'fmw-later-c', type:'line', source:'fmw-later', layout:lay, paint:{'line-color':'#fff', 'line-width':8, 'line-opacity':.8}}, before);
+  map.addLayer({id:'fmw-later', type:'line', source:'fmw-later', layout:lay, paint:{'line-color':'#2FBF6B', 'line-width':4.5, 'line-opacity':.5}}, before);
+  map.addLayer({id:'fmw-next-g', type:'line', source:'fmw-next', layout:lay, paint:{'line-color':'#2FBF6B', 'line-width':22, 'line-blur':11, 'line-opacity':.42}}, before);
+  map.addLayer({id:'fmw-next-c', type:'line', source:'fmw-next', layout:lay, paint:{'line-color':'#fff', 'line-width':11}}, before);
+  map.addLayer({id:'fmw-next', type:'line', source:'fmw-next', layout:lay, paint:{'line-color':'#2FBF6B', 'line-width':6.5}}, before); }
+function fmwPins(){ const map = FMW.map; if (!map) return; FMW.mk.forEach(m => m.remove()); const nx = FMW.arr >= 0 ? FMW.arr : fmwNext();
+  FMW.mk = FMW.ids.map((id, i) => { const d = BY[id], ll = FMW.L[i]; if (!d || !ll) return null; const e = document.createElement('button'); e.type = 'button';
+    e.className = 'fmv-pin' + (i === nx ? ' on' : '') + (FMW.seen[i] ? ' done' : ''); e.dataset.id = id; e.setAttribute('aria-label', `Stop ${i + 1}, ${d.vn}`);
+    e.innerHTML = `<span class="fmv-ph">${PH[id] ? `<img src="img/t-${PH[id]}.jpg" alt="">` : ''}</span><i>${i + 1}</i><em>${esc(d.vn)}</em>`;
+    e.addEventListener('click', ev => { ev.stopPropagation(); e.classList.toggle('on'); });
+    return new maplibregl.Marker({element:e, anchor:'bottom'}).setLngLat([ll.ln, ll.la]).addTo(map); }).filter(Boolean);
+  if (!FMW.me) { const e = document.createElement('div'); e.className = 'fmw-me'; e.innerHTML = '<i class="fmw-halo"></i><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#141816" stroke="#fff" stroke-width="3"/><path d="M22 10.5l8.5 20.5L22 26.2l-8.5 4.8z" fill="#E0F354"/></svg>';
+    FMW.me = new maplibregl.Marker({element:e, rotationAlignment:'map', pitchAlignment:'map'}).setLngLat([FMW.W[0].ln, FMW.W[0].la]).addTo(map); } }
+function fmwLines(){ const map = FMW.map, R = FMW.R; if (!map || !FMW.ready || !R) return; const nx = fmwNext(), e = nx >= 0 && R.stopD[nx] >= 0 ? Math.max(FMW.d, R.stopD[nx]) : R.len;
+  const set = (id, a, b) => { const s = map.getSource(id), c = fmwSlice(R, a, b); if (s) s.setData(c ? {type:'Feature', properties:{}, geometry:{type:'LineString', coordinates:c}} : {type:'FeatureCollection', features:[]}); };
+  set('fmw-done', 0, FMW.d); set('fmw-next', FMW.d, e); set('fmw-later', e, R.len); }
+
+/* the bars: measured once per change, so the camera can keep you between them */
+function fmwLayout(){ const r = FMW.root, top = r.querySelector('.fmw-top'), sh = r.querySelector('.fmw-sheet'), rb = r.getBoundingClientRect(), k = rb.width / (r.offsetWidth || 1) || 1;
+  FMW.H = r.offsetHeight; FMW.tb = (top.getBoundingClientRect().bottom - rb.top) / k; FMW.sh = (rb.bottom - sh.getBoundingClientRect().top) / k; r.style.setProperty('--fmw-sh', FMW.sh + 'px'); }
+function fmwCam(p, b, dur){ const map = FMW.map; if (!map || !FMW.fol || !p) return; const k = fmgK(), H = FMW.H || 700, free = H - FMW.tb - FMW.sh;
+  const o = {center:[p.ln, p.la], bearing:FMW.nup ? 0 : b, pitch:58, zoom:FMW.z, padding:{top:(FMW.tb + free * .42) * k, bottom:(FMW.sh + 12) * k, left:0, right:0}};
+  if (dur) map.easeTo(Object.assign(o, {duration:dur})); else map.jumpTo(o); }
+function fmwFollow(on){ FMW.fol = on ? 1 : 0; const b = FMW.root.querySelector('.fmw-rc'); if (b) b.hidden = !!on; }
+function fmwNorth(){ const n = FMW.root && FMW.root.querySelector('.fmw-n svg'); if (n && FMW.map) n.style.transform = `rotate(${-FMW.map.getBearing()}deg)`; }
+
+/* the ink dock: the chain of stops, then minutes and metres to the next one, or the stop you have reached and its stamp */
+function fmwChain(cur){ return `<div class="fmw-chain" aria-hidden="true">${FMW.ids.map((id, i) => { const st = (S.stamps || []).includes(id);
+    return `<span class="fmw-k${FMW.seen[i] || (i === FMW.arr) ? ' fmw-dn' : ''}${i === cur ? ' fmw-cu' : ''}${st ? ' fmw-sd' : ''}">${PH[id] ? `<img src="img/t-${PH[id]}.jpg" alt="">` : ''}<i>${st ? FMW_SVG.tick : i + 1}</i></span>`; }).join('<b></b>')}</div>`; }
+function fmwSheet(){ const r = FMW.root, sh = r.querySelector('.fmw-sheet'), n = FMW.ids.length, ph = id => id && PH[id] ? `<img src="img/t-${PH[id]}.jpg" alt="">` : '';
+  if (FMW.arr >= 0) { const i = FMW.arr, id = FMW.ids[i], d = BY[id], s = SHB[pickOf(id)], st = (S.stamps || []).includes(id), nn = fmwNextAfter(i);
+    sh.innerHTML = `${fmwChain(i)}<div class="fmw-arr"><span class="fmw-ph${st ? ' fmw-sd' : ''}">${ph(id)}${st ? `<em>${FMW_SVG.tick}</em>` : ''}</span><span class="fmw-at"><small>Stop ${i + 1} of ${n}, you made it</small><b>${esc(d.vn)}</b><span>${s ? esc(sName(s.n)) : esc(d.en)}</span></span><button type="button" class="fmw-x" data-w="exit" aria-label="End the walk">${FMW_SVG.x}</button></div>
+      <div class="fmw-btns"><button type="button" class="fmw-b2${st ? ' fmw-on' : ''}" data-w="stamp" aria-pressed="${st}">${st ? FMW_SVG.tick + 'Stamped' : FMW_SVG.stamp + 'Stamp it'}</button><button type="button" class="fmw-b1" data-w="${nn < 0 ? 'finish' : 'next'}">${nn < 0 ? 'Finish the walk' : `On to stop ${nn + 1}`}</button></div>`; }
+  else { const nx = fmwNext(), id = FMW.ids[nx], d = BY[id];
+    sh.innerHTML = `${fmwChain(nx)}<div class="fmw-row"><span class="fmw-ph">${ph(id)}<i>${nx + 1}</i></span><span class="fmw-eta"><b><span class="fmw-min"></span><i>min</i></b><small class="fmw-dm"></small></span><button type="button" class="fmw-x" data-w="exit" aria-label="End the walk">${FMW_SVG.x}</button></div>
+      <p class="fmw-to">${d ? `Next, <b>${esc(d.vn)}</b>` : 'All stops done'}</p>
+      ${FMW.live ? '' : `<div class="fmw-sim"><button type="button" class="fmw-pl" data-w="play">${FMW.play ? FMW_SVG.pause + '<span>Pause</span>' : FMW_SVG.play + '<span>Play</span>'}</button><span class="fmw-from">Virtual walk from ${esc(FMW.from)}</span><button type="button" class="fmw-sp" data-w="spd" aria-label="Walking speed ${FMW.spd} times">${FMW.spd}×</button></div>`}`; }
+  FMW.tx = {}; fmwLayout(); fmwText(); }
+function fmwNextAfter(i){ for (let j = 0; j < FMW.ids.length; j++) if (j !== i && !FMW.seen[j]) return j; return -1; }
+function fmwText(){ const r = FMW.root, say = fmwSay(), T = FMW.tx, set = (sel, v, html) => { if (T[sel] === v) return; T[sel] = v; const e = r.querySelector(sel); if (e) e[html ? 'innerHTML' : 'textContent'] = v; };
+  const far = say.m < 0 ? ['', ''] : say.m < 1000 ? [String(say.m < 100 ? Math.max(5, Math.round(say.m / 5) * 5) : Math.round(say.m / 10) * 10), 'm'] : [(say.m / 1000).toFixed(1), 'km'];
+  set('.fmw-ic', fmwIcon(say.ic), 1); set('.fmw-tx small', say.name ? say.verb : ''); set('.fmw-tx b', say.name || say.verb, 1); set('.fmw-far b', far[0]); set('.fmw-far i', far[1]);
+  r.querySelector('.fmw-tx small').hidden = !(say.name && say.verb); r.querySelector('.fmw-far').hidden = say.m < 0;
+  const nx = fmwNext(), R = FMW.R; if (FMW.arr >= 0 || nx < 0 || !R || R.stopD[nx] < 0) return;
+  const rem = Math.max(0, R.stopD[nx] - FMW.d), min = Math.max(1, Math.round(rem / RTP.spd)), t = hanoiNow(), at = t.h * 60 + t.m + min;
+  set('.fmw-min', String(min)); set('.fmw-dm', `${fmwM(rem)} · arrive ${pad2(Math.floor(at / 60) % 24)}:${pad2(at % 60)}`); }
+
+/* every step: where you are on the route, the arrow, the camera, the dots, the words */
+function fmwTick(force, dur){ const R = FMW.R; if (!R || !FMW.on) return; const nx = fmwNext();
+  if (!FMW.live && FMW.arr < 0 && nx >= 0 && R.stopD[nx] >= 0 && FMW.d >= R.stopD[nx] - 8) { FMW.d = R.stopD[nx]; FMW.arr = nx; FMW.play = 0; fmwPins(); fmwSheet(); }
+  const p = FMW.live && FMW.pos && FMW.off ? FMW.pos : fmwAt(R, FMW.d), a = fmwAt(R, Math.min(R.len, FMW.d + 30));
+  const tb = FMW.live && FMW.hd != null ? FMW.hd : (Math.abs(a.ln - p.ln) + Math.abs(a.la - p.la) > 1e-7 ? fmwBear([p.ln, p.la], [a.ln, a.la]) : FMW.hb || 0);
+  FMW.hb = FMW.hb == null || force ? tb : fmwLerp(FMW.hb, tb, FMW.live ? .5 : .08);
+  if (FMW.me) { FMW.me.setLngLat([p.ln, p.la]); FMW.me.setRotation(FMW.hb); }
+  fmwCam(p, FMW.hb, dur || 0); if (force || Math.abs(FMW.d - FMW.ld) > 4) { FMW.ld = FMW.d; fmwLines(); } fmwText(); }
+function fmwLoop(){ cancelAnimationFrame(FMW.raf); let last = performance.now();
+  const f = now => { if (!FMW.on || !FMW.play || FMW.live || FMW.arr >= 0) return; const dt = Math.min(.1, (now - last) / 1000); last = now;
+    FMW.d = Math.min(FMW.R.len, FMW.d + RTP.spd / 60 * FMW.spd * dt); fmwTick(false); FMW.raf = requestAnimationFrame(f); };
+  FMW.raf = requestAnimationFrame(f); }
+
+/* on the street: the phone's position, held to the route; off it for a while, a new route from where you are */
+function fmwWatch(){ if (!navigator.geolocation || FMW_TEST || FMW.watch != null) return;
+  try { FMW.watch = navigator.geolocation.watchPosition(g => fmwFix(g.coords), () => {}, {enableHighAccuracy:true, maximumAge:2000, timeout:20000}); } catch (e) {} }
+function fmwFix(c){ if (!FMW.on || !FMW.R) return; const ll = {la:c.latitude, ln:c.longitude}; FMW.pos = ll;
+  if (c.heading != null && !isNaN(c.heading) && c.speed > .6) FMW.hd = c.heading; else if (window.FM22 && FM22.hd != null) FMW.hd = FM22.hd;
+  const s = fmwSnap(FMW.R, ll, FMW.d); if (s && s.m <= 45) { FMW.off = 0; FMW.d = Math.max(FMW.d - 15, s.d); } else { FMW.off++; if (FMW.off >= 3 && Date.now() - FMW.rr > 20000) fmwRoute(ll); }
+  const nx = fmwNext(); if (FMW.arr < 0 && nx >= 0 && hav(ll, FMW.L[nx]) < 30) { FMW.arr = nx; fmwPins(); fmwSheet(); }
+  fmwTick(false, 900); }
+function fmwRoute(o){ FMW.rr = Date.now(); const ws = [-1], W = [o]; FMW.ids.forEach((id, i) => { if (!FMW.seen[i] && i !== FMW.arr) { ws.push(i); W.push(FMW.L[i]); } });
+  if (W.length < 2) return; FMW.W = W; FMW.ws = ws; FMW.R = fmwModel(W, ws, null); FMW.d = 0; FMW.ld = -99; const ver = ++FMW.ver;
+  fmwFetch(W).then(v => { if (v && FMW.ver === ver && FMW.on) { FMW.R = fmwModel(W, ws, v); FMW.d = Math.min(FMW.d, FMW.R.len); FMW.ld = -99; fmwTick(true); } }); }
+
+function fmwDo(w){ const id = FMW.ids[FMW.arr];
+  if (w === 'exit') fmwClose();
+  else if (w === 'rc') { fmwFollow(1); FMW.z = 17.3; fmwTick(true, 600); }
+  else if (w === 'over') { const R = FMW.R, c = fmwSlice(R, FMW.d, R.len) || [[R.pts[0][0], R.pts[0][1]]], b = new maplibregl.LngLatBounds(); c.forEach(p => b.extend(p)); FMW.L.forEach((p, i) => { if (!FMW.seen[i]) b.extend([p.ln, p.la]); });
+    fmwFollow(0); const k = fmgK(); FMW.map.fitBounds(b, {padding:{top:(FMW.tb + 20) * k, bottom:(FMW.sh + 30) * k, left:40 * k, right:76 * k}, pitch:20, bearing:0, duration:700, maxZoom:17}); }
+  else if (w === 'north') { FMW.nup = FMW.nup ? 0 : 1; if (FMW.fol) fmwTick(true, 500); else FMW.map.easeTo({bearing:0, duration:450}); }
+  else if (w === 'play') { FMW.play = FMW.play ? 0 : 1; if (FMW.play) { if (FMW.d >= FMW.R.len - 1) FMW.d = 0; fmwFollow(1); fmwLoop(); } fmwSheet(); }
+  else if (w === 'spd') { FMW.spd = FMW.spd === 1 ? 10 : FMW.spd === 10 ? 40 : 1; fmwSheet(); }
+  else if (w === 'stamp' && id) { toggleStamp(id); save(); fmwSheet(); const p = FMW.root.querySelector('.fmw-ph.fmw-sd'); if (p) p.classList.add('fmw-pop'); }
+  else if (w === 'next') { FMW.seen[FMW.arr] = 1; FMW.arr = -1; FMW.d += 1; fmwPins(); fmwSheet(); FMW.ld = -99; fmwTick(true, 500); if (!FMW.live) { FMW.play = 1; fmwSheet(); fmwLoop(); } }
+  else if (w === 'finish') { FMW.seen[FMW.arr] = 1; wbS(); const R = FMW.R;
+    S.walks.unshift({at:Date.now(), m:Math.round(R.len), n:FMW.ids.length, min:Math.round(R.len / RTP.spd), from:FMW.from === 'you' ? nearPt().n : FMW.from, ids:FMW.ids.slice(), live:!!FMW.live});
+    S.walks = S.walks.slice(0, 30); save(); fmwClose(1); toast('Walk saved to My walks'); } }
+
+function fmwOpen(){ const ids = rtSync(); if (!ids.length) return; fmwRoot(); FMW.ids = ids; FMW.L = ids.map(idLL); if (FMW.L.some(p => !p)) return;
+  const o = fmwOrigin(FMW.L[0]); FMW.live = o.live && !FMW_TEST ? 1 : 0; FMW.from = o.live ? 'you' : o.n; const ws = (o.same ? [] : [-1]).concat(ids.map((x, i) => i)), W = (o.same ? [] : [o]).concat(FMW.L);
+  Object.assign(FMW, {W, ws, seen:{}, arr:-1, d:0, fol:1, nup:0, z:17.3, play:0, hb:null, hd:null, off:0, pos:null, ld:-99, on:1}); FMW.R = fmwModel(W, ws, null); const ver = ++FMW.ver;
+  FMW.root.hidden = false; fmwFollow(1); fmwSheet(); fmwMap(); fmwLayout(); if (FMW.ready) { fmwPins(); fmwTick(true); }
+  fmwFetch(W).then(v => { if (v && FMW.ver === ver && FMW.on) { FMW.R = fmwModel(W, ws, v); FMW.d = Math.min(FMW.d, FMW.R.len); FMW.ld = -99; fmwTick(true); } });
+  if (FMW.live) fmwWatch(); else setTimeout(() => { if (FMW.on && FMW.ver === ver && FMW.arr < 0 && !FMW.play) { FMW.play = 1; fmwSheet(); fmwLoop(); } }, 1400);
+  try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { FMW.wl = w; }, () => {}); } catch (e) {} }
+function fmwClose(fin){ FMW.on = 0; FMW.play = 0; FMW.ver++; cancelAnimationFrame(FMW.raf); if (FMW.watch != null) { try { navigator.geolocation.clearWatch(FMW.watch); } catch (e) {} FMW.watch = null; }
+  try { if (FMW.wl) FMW.wl.release(); } catch (e) {} FMW.wl = null; if (FMW.root) FMW.root.hidden = true;
+  if (FMW.back === 'sheet' && !fin) UI.sheet = {s:'myroute'}; FMW.back = ''; render(); }
+
+/* Try the walk / Start walking opens it, from the route sheet and the route page */
+{ const N0 = A.navstart; A.navstart = function(){ const ids = rtSync(); if (!fmvOK() || TOUR.on || !ids.length || ids.some(id => !idLL(id))) return N0.apply(this, arguments);
+    FMW.back = UI.sheet && UI.sheet.s === 'myroute' ? 'sheet' : ''; UI.sheet = null; render(); fmwOpen(); return 'skip'; }; }
+document.addEventListener('visibilitychange', () => { if (!FMW.on) return; if (document.hidden) cancelAnimationFrame(FMW.raf); else { if (FMW.play) fmwLoop();
+  if (navigator.wakeLock && !FMW.wl) navigator.wakeLock.request('screen').then(w => { FMW.wl = w; }, () => {}); } });
+
 addEventListener('hashchange', () => { const r = (location.hash.match(/^#s-([\w-]+)$/) || [])[1]; if (r) goRoute(r); });
 }
 </script>
@@ -7114,5 +7320,90 @@ html.fmg #emap{visibility:hidden}
 #toast.act span{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #toast.act button{flex:none;padding:9px 14px;border-radius:999px;background:#2FBF6B;color:#fff;font-size:13.5px}
 @media (prefers-reduced-motion:reduce){.fmv-pin em{transition:none}}
+</style>
+<style id="v26">
+/* v26: the walk in Tubudd's colours on the Wrinkles city: ink, lime, glass, a green glowing route */
+.fmw{position:absolute;inset:0;z-index:950;overflow:hidden;background:#EEF0EC;color:#141816;-webkit-tap-highlight-color:transparent}
+.fmw[hidden]{display:none}
+.fmw-map{position:absolute;inset:0}
+.fmw-gl{position:absolute;left:0;top:0}
+.fmw-gl .maplibregl-canvas{outline:none}
+/* the glass card: ink tile with a lime arrow, the street, the metres left */
+.fmw-top{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:3;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;box-sizing:border-box;min-height:84px;padding:12px 18px 12px 12px;border-radius:26px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 18px 36px -22px rgba(15,26,22,.55),inset 0 0 0 1px rgba(255,255,255,.8)}
+.fmw-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:#141816;color:#E0F354}
+.fmw-ic svg{width:34px;height:34px;fill:none;stroke:#E0F354;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fmw-tx{min-width:0}
+.fmw-tx small{display:block;font-size:14px;line-height:1.25;font-weight:600;color:#55615A}
+.fmw-tx b{display:block;margin-top:2px;font:800 22px/1.15 var(--fd);letter-spacing:-.015em;color:#141816;overflow-wrap:anywhere}
+.fmw-far{display:flex;align-items:baseline;gap:2px;padding-left:12px;border-left:1px solid rgba(20,24,22,.1)}
+.fmw-far[hidden]{display:none}
+.fmw-far b{font:800 34px/1 var(--fd);letter-spacing:-.04em;color:#141816}
+.fmw-far i{font-style:normal;font-size:14px;font-weight:700;color:#55615A}
+/* round glass buttons on the right, as on the small route map */
+.fmw-ctl{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 112px);z-index:3;display:grid;gap:10px}
+.fmw-c{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.86);color:#141816;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 22px -12px rgba(15,26,22,.55);cursor:pointer}
+.fmw-c svg{width:22px;height:22px}
+.fmw-n svg{transition:transform .2s}
+.fmw-rc{position:absolute;left:14px;bottom:calc(var(--fmw-sh,180px) + 12px);z-index:3;display:flex;align-items:center;gap:9px;height:46px;padding:0 18px 0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.9);color:#141816;font:700 15px var(--fd);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 22px -12px rgba(15,26,22,.55);cursor:pointer}
+.fmw-rc[hidden]{display:none}
+.fmw-rc svg{width:18px;height:18px;padding:5px;border-radius:50%;background:#141816;fill:#E0F354}
+/* you: a lime arrow on ink, breathing on the ground */
+.fmw-me{position:relative;width:46px;height:46px}
+.fmw-me svg{position:relative;display:block;width:46px;height:46px;filter:drop-shadow(0 5px 7px rgba(15,26,22,.35))}
+.fmw-halo{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(224,243,84,.55);animation:fmwhalo 2.2s ease-out infinite}
+@keyframes fmwhalo{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+/* the ink dock */
+.fmw-sheet{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:4;box-sizing:border-box;padding:14px 14px 14px;border-radius:30px;background:#141816;color:#fff;box-shadow:0 22px 40px -18px rgba(15,26,22,.7)}
+.fmw-chain{display:flex;align-items:center;gap:0;margin:2px 8px 14px}
+.fmw-chain b{flex:1;min-width:8px;height:2px;border-radius:2px;background:rgba(255,255,255,.16)}
+.fmw-k{position:relative;flex:none;width:28px;height:28px;border-radius:50%;overflow:visible;opacity:.5}
+.fmw-k img{display:block;width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #141816,0 0 0 3.5px rgba(255,255,255,.28)}
+.fmw-k i{position:absolute;right:-5px;bottom:-4px;display:grid;place-items:center;min-width:15px;height:15px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:#2B302D;color:#fff;font:800 9.5px/1 var(--fd);font-style:normal;box-shadow:0 0 0 2px #141816}
+.fmw-k i svg{width:10px;height:10px;fill:none;stroke:#141816;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.fmw-k.fmw-dn{opacity:.85}
+.fmw-k.fmw-dn img{filter:grayscale(.5)}
+.fmw-k.fmw-sd i{background:#E0F354;color:#141816}
+.fmw-k.fmw-cu{opacity:1;transform:scale(1.18)}
+.fmw-k.fmw-cu img{box-shadow:0 0 0 2px #141816,0 0 0 4px #E0F354}
+.fmw-k.fmw-cu i{background:#E0F354;color:#141816}
+.fmw-row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center}
+.fmw-ph{position:relative;display:block;width:56px;height:56px;border-radius:18px;background:#2B302D}
+.fmw-ph img{display:block;width:100%;height:100%;border-radius:18px;object-fit:cover}
+.fmw-ph > i{position:absolute;left:-6px;top:-6px;display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#E0F354;color:#141816;font:800 12px/1 var(--fd);font-style:normal;box-shadow:0 0 0 2.5px #141816}
+.fmw-eta{min-width:0}
+.fmw-eta b{display:flex;align-items:baseline;gap:5px;font:800 34px/1 var(--fd);letter-spacing:-.03em;color:#fff;white-space:nowrap}
+.fmw-eta b i{font-style:normal;font-size:16px;font-weight:700;letter-spacing:0;color:#E0F354}
+.fmw-eta small{display:block;margin-top:5px;font-size:14px;line-height:1.2;font-weight:600;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmw-x{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.fmw-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.fmw-to{margin:12px 2px 0;font-size:14px;line-height:1.3;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmw-to b{color:#fff}
+.fmw-sim{display:flex;align-items:center;gap:10px;margin-top:12px;padding:5px;border-radius:999px;background:rgba(255,255,255,.08)}
+.fmw-pl{flex:none;display:flex;align-items:center;gap:7px;height:40px;padding:0 16px 0 13px;border:0;border-radius:999px;background:#E0F354;color:#141816;font:800 14px var(--fd);cursor:pointer}
+.fmw-pl svg{width:14px;height:14px;fill:#141816}
+.fmw-from{flex:1;min-width:0;font-size:13px;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmw-sp{flex:none;min-width:50px;height:36px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:700 14px var(--fd);cursor:pointer}
+/* a stop reached: its photo, a lime stamp, and the way on */
+.fmw-arr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center}
+.fmw-arr .fmw-ph{width:64px;height:64px;border-radius:20px}
+.fmw-arr .fmw-ph img{border-radius:20px}
+.fmw-ph > em{position:absolute;right:-8px;bottom:-8px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#E0F354;box-shadow:0 0 0 3px #141816}
+.fmw-ph > em svg{width:17px;height:17px;fill:none;stroke:#141816;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fmw-ph.fmw-pop > em{animation:fmwpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fmwpop{from{transform:scale(.2) rotate(-30deg)}to{transform:none}}
+.fmw-at{min-width:0}
+.fmw-at small{display:block;font-size:13px;font-weight:700;color:#E0F354}
+.fmw-at b{display:block;margin-top:3px;font:800 22px/1.15 var(--fd);color:#fff}
+.fmw-at span{display:block;margin-top:3px;font-size:13.5px;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmw-btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;margin-top:16px}
+.fmw-b1,.fmw-b2{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 14px;border:0;border-radius:999px;font:800 15px var(--fd);cursor:pointer;white-space:nowrap;overflow:hidden}
+.fmw-b2{background:#E0F354;color:#141816}
+.fmw-b2 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fmw-b2.fmw-on{background:rgba(224,243,84,.14);color:#E0F354}
+.fmw-b1{background:#fff;color:#141816}
+.fmv-pin.done .fmv-ph{filter:grayscale(1);opacity:.6}
+.fmw button:focus-visible{outline:3px solid #E0F354;outline-offset:2px}
+@media (max-height:700px){.fmw-top{min-height:74px}.fmw-ic{width:48px;height:48px}.fmw-tx b{font-size:19px}.fmw-far b{font-size:28px}.fmw-chain{margin-bottom:10px}.fmw-ctl{top:calc(env(safe-area-inset-top,0px) + 98px)}}
+@media (prefers-reduced-motion:reduce){.fmw-halo{animation:none;opacity:.35}.fmw-n svg{transition:none}.fmw-ph.fmw-pop > em{animation:none}}
 </style>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { try { if (had && !sessionStorage.getItem('tb-sw')) { sessionStorage.setItem('tb-sw', '1'); location.reload(); } } catch (e) {} }); navigator.serviceWorker.register('../sw.js', {scope:'../', updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });</script></body></html>
