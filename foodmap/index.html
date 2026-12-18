@@ -4284,8 +4284,8 @@ const curShop = id => { const v = (UI.spick || {})[id]; return v && SHB[v] ? v :
 const locked = d => d.hidden && !unlocked();
 
 /* the dish stands where its chosen shop is: pins, route line, walking distance and "where" all follow the pick */
-function applyPick(id){ const d = BY[id]; if (!d) return; if (d.x0 == null) { d.x0 = d.x; d.y0 = d.y; d.area0 = d.area; }
-  const s = SHB[pickOf(id)]; if (s && s.d === id) { d.x = s.x; d.y = s.y; d.area = sName(s.n) + ', ' + s.a; } else { d.x = d.x0; d.y = d.y0; d.area = d.area0; } }
+function applyPick(id){ const d = BY[id]; if (!d) return; if (d.x0 == null) { d.x0 = d.x; d.y0 = d.y; } if (d.area0 == null && d.area != null) d.area0 = d.area;
+  const s = SHB[pickOf(id)]; if (s && s.d === id) { d.x = s.x; d.y = s.y; d.area = sName(s.n) + ', ' + s.a; } else { d.x = d.x0; d.y = d.y0; d.area = d.area0 || d.area || ''; } }
 function syncPicks(){ D.forEach(d => applyPick(d.id)); }
 function render_v10(){ syncPicks(); render_v9(); }
 
@@ -6238,6 +6238,7 @@ try { if ($('#mapx')) { renderMSheet(); fmDecor(); } } catch (e) {}
     .lg-no{min-height:46px;background:none;color:#4B5751;font-weight:700}
     .lg-alt{min-height:50px;border:1.5px solid #D5DBD6;border-radius:999px;background:#fff;color:#141816;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
     .lg-c p.lg-dx{font-size:12px;color:#7A857F}
+    .lg-hint{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:100001;box-sizing:border-box;max-width:calc(100% - 24px);padding:10px 16px;border-radius:999px;background:#141816;color:#fff;font:600 14px/1.3 Montserrat,system-ui,-apple-system,sans-serif;text-align:center;box-shadow:0 12px 28px -12px rgba(0,0,0,.5);transform:translateX(-50%);animation:lgin .2s ease-out}
     .lg-go:focus-visible,.lg-no:focus-visible{outline:3px solid #1A73E8;outline-offset:2px}
     @keyframes lgin{from{opacity:0}}
     @media (prefers-reduced-motion:reduce){.lg{animation:none}}<\/style>`); };
@@ -6255,7 +6256,7 @@ try { if ($('#mapx')) { renderMSheet(); fmDecor(); } } catch (e) {}
     el.querySelector('.lg-no').onclick = () => { ss('tb-loc-skip', '1'); close(false); };
     const alt = el.querySelector('.lg-alt'); if (alt) alt.onclick = () => { ss('tb-loc-skip', '1'); close(false); setTimeout(() => window.locGate.alt.run(), 50); };
     setTimeout(() => { const b = el.querySelector('.lg-go'); if (b && !b.disabled) b.focus({preventScroll:true}); }, 60); }
-  function close(ok, pos){ const el = document.getElementById('lg'); if (el) el.remove(); const L = cbs; cbs = []; L.forEach(f => { try { f(ok, pos); } catch (e) {} }); }
+  function close(ok, pos){ const el = document.getElementById('lg'); if (el) el.remove(); const h = document.getElementById('lg-hint'); if (h) h.remove(); const L = cbs; cbs = []; L.forEach(f => { try { f(ok, pos); } catch (e) {} }); }
   /* the tap itself asks the phone, which is when phones are most willing to show their own question */
   function ask(){ if (busy) return; if (!navigator.geolocation) { paint('nofix', 'This browser cannot share a location.'); return; }
     busy = 1; const was = mode; paint('wait'); let done = 0;
@@ -6265,13 +6266,26 @@ try { if ($('#mapx')) { renderMSheet(); fmDecor(); } } catch (e) {}
       if (err === 1) paint(INAPP ? 'inapp' : 'blocked', was === 'blocked' ? 'Still blocked. Check step 1 again, then tap Reload and try again.' : '');
       else paint('nofix'); }, t = setTimeout(() => fin(null, 3), 20000);
     try { navigator.geolocation.getCurrentPosition(p => fin(p), e => fin(null, e && e.code, e && e.message), {enableHighAccuracy:true, timeout:18000, maximumAge:30000}); } catch (e) { fin(null, 2); } }
+  /* at start the phone's own question comes up straight away, with nothing of ours in front of it: one tap on Allow and it is done.
+     A line at the top says what to tap. Only if the phone wants a tap first does our screen with its button show. */
+  const hint = on => { const h = document.getElementById('lg-hint'); if (!on) { if (h) h.remove(); return; } if (h) return; css();
+    document.body.insertAdjacentHTML('beforeend', `<div id="lg-hint" class="lg-hint" role="status">${VI ? 'Bấm <b>Cho phép</b> để Tubudd tìm quán ăn gần bạn' : 'Tap <b>Allow</b> so Tubudd can find food near you'}</div>`); };
+  function auto(){ let done = 0; const t0 = Date.now(); hint(1);
+    const fin = (pos, err, msg) => { if (done) return; done = 1; clearTimeout(t); hint(0); DX.m = msg || '';
+      if (pos) { ls('tb-loc-ok', '1'); try { localStorage.removeItem('tb-loc-no'); } catch (e) {} close(true, pos); return; }
+      DX.e = err === 1 ? 'denied' : err === 2 ? 'no position' : 'timed out';
+      if (err === 1 && Date.now() - t0 < 700) { if (!document.getElementById('lg')) paint('ask'); return; }
+      if (document.getElementById('lg')) return; if (err === 1) ls('tb-loc-no', String(Date.now())); close(false); },
+      t = setTimeout(() => { hint(0); if (!done && !document.getElementById('lg')) paint('ask'); }, 9000);
+    try { navigator.geolocation.getCurrentPosition(p => fin(p), e => fin(null, e && e.code, e && e.message), {enableHighAccuracy:true, timeout:15000, maximumAge:60000}); } catch (e) { fin(null, 2); } }
   /* at start: no screen when location is already allowed, or the person said not now in this visit */
   window.locGate = cb => { if (cb) cbs.push(cb);
     if (TEST) { close(true); return; } if (FRAMED || !navigator.geolocation) { close(false); return; }
     state().then(s => { if (s === 'granted') { try { localStorage.removeItem('tb-loc-no'); } catch (e) {} close(true); return; } if (ss('tb-loc-skip')) { close(false); return; }
       const no = +ls('tb-loc-no') || 0; if (no && Date.now() - no < 7 * 864e5) { close(false); return; }
-      if (s === 'denied') { paint(INAPP ? 'inapp' : 'blocked'); return; }
-      if (s !== 'prompt' && ls('tb-loc-ok')) { close(true); return; } paint(INAPP ? 'inapp' : 'ask'); }); };
+      if (INAPP) { paint('inapp'); return; }
+      if (s === 'denied') { ls('tb-loc-no', String(Date.now())); close(false); return; }
+      if (s !== 'prompt' && ls('tb-loc-ok')) { close(true); return; } auto(); }); };
   /* from a button ("Turn on", "Find me", "Try again"): always show the screen */
   window.locGate.open = (m, cb) => { if (cb) cbs.push(cb); if (FRAMED || !navigator.geolocation) { close(false); return; }
     state().then(s => { if (s === 'granted') { close(true); return; } paint(INAPP ? 'inapp' : s === 'denied' || m === 'blocked' || ls('tb-loc-no') ? 'blocked' : 'ask'); }); };
@@ -6319,7 +6333,7 @@ function fmrProject(){ const rid = dataRID, R = REG[rid]; if (!R || R._fmr) retu
   R.LMX.forEach(l => { const k = known(l[0]) || inv(l[1], l[2]); if (k) { const q = fmrXY(k.la, k.ln, rid); l[1] = q.x; l[2] = q.y; } });
   R.D.forEach(d => { const L = SHOPS[d.id] || []; L.forEach(s => { if (isFinite(s.la) && isFinite(s.ln)) { const q = fmrXY(s.la, s.ln, rid); s.x = q.x; s.y = q.y; } });
     const s = SHB[defShop(d.id)] || L.find(s => isFinite(s.la));
-    if (s && isFinite(s.x)) { d.x0 = d.x = s.x; d.y0 = d.y = s.y; } else { const k = inv(d.x0 != null ? d.x0 : d.x, d.y0 != null ? d.y0 : d.y); if (k) { put(d, k); d.x0 = d.x; d.y0 = d.y; } } });
+    if (d.area0 == null && d.area != null) d.area0 = d.area; if (s && isFinite(s.x)) { d.x0 = d.x = s.x; d.y0 = d.y = s.y; } else { const k = inv(d.x0 != null ? d.x0 : d.x, d.y0 != null ? d.y0 : d.y); if (k) { put(d, k); d.x0 = d.x; d.y0 = d.y; } } });
   R._fmr = 1; GEOF = null; PIN.sig = ''; }
 
 /* the view: a closer start than the drawn map, on you when you are in this city */
@@ -6511,7 +6525,7 @@ function fmgLib(){ return new Promise((ok, no) => { if (window.maplibregl) retur
 /* starting: the street style must answer and WebGL must work, else nothing changes */
 async function fmgStart(){ if (FMG.on || FMG.tried || !$('#mapx') || !fmgGL()) return; FMG.tried = 1;
   try { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000), r = await fetch(FMG_STYLE, {signal:ac.signal}); clearTimeout(t); if (!r.ok) return;
-    const style = await r.json(); await fmgLib(); if (!window.maplibregl || !$('#mapx')) return;
+    const style = await r.json(); FMG.style = JSON.stringify(style); await fmgLib(); if (!window.maplibregl || !$('#mapx')) return;
     if (!FMR.on) fmrOn(); if (!EM.V) emFit();
     const el = document.createElement('div'); el.id = 'fmgmap'; el.className = 'fmgmap'; FMG.el = el; $('#mapx').insertBefore(el, $('#mapx').firstChild); fmgFit();
     if (fmgZ(EM.V.s) < 15.6) EM.V.s = fmgS(15.6); const V = EM.V, map = new maplibregl.Map({container:el, style, center:fmgLL(V.cx, V.cy), zoom:fmgZ(V.s), attributionControl:false, pitch:50, maxPitch:60, pitchWithRotate:true,
@@ -6527,7 +6541,7 @@ async function fmgStart(){ if (FMG.on || FMG.tried || !$('#mapx') || !fmgGL()) r
   } catch (e) { if (FMG.el && !FMG.map) FMG.el.remove(); } }
 
 /* the Wrinkles look: a pale white-grey city tilted in 3D, white blocks, soft green parks, main roads in green instead of yellow, side streets white */
-function fmgWrinkles(){ const map = FMG.map, set = (id, p, v) => { if (map.getLayer(id)) try { map.setPaintProperty(id, p, v); } catch (e) {} };
+function fmgWrinkles(map = FMG.map){ const set = (id, p, v) => { if (map.getLayer(id)) try { map.setPaintProperty(id, p, v); } catch (e) {} };
   const MAJOR = /motorway|trunk|primary|secondary|tertiary|(^|_)link/, MINOR = /minor|street|service|track/;
   for (const l of map.getStyle().layers) { const id = l.id, t = l.type; if (/^fmg-/.test(id)) continue;
     if (t === 'background') set(id, 'background-color', '#EEF0EC');
@@ -6660,6 +6674,125 @@ function fmgClick(e){ const f = fmgPoi(e.point);
 { const Z1 = A.zin, Z2 = A.zout; A.zin = function(){ if (!FMG.on || !FMG.map) return Z1.apply(this, arguments); FMG.map.zoomIn({duration:250}); return 'skip'; };
   A.zout = function(){ if (!FMG.on || !FMG.map) return Z2.apply(this, arguments); FMG.map.zoomOut({duration:250}); return 'skip'; }; }
 setTimeout(() => { if ($('#mapx')) fmgStart(); }, 200);
+
+/* ---------- v25: My route the way Wrinkles draws it. A small tilted map of white blocks with the walk as a green line along the real
+   streets (OpenStreetMap's walking router), a glass card with the distance, the stops as photos, and where you are under it.
+   The sheet scrolls, pulls down to close, and its pop-up fits the screen. Without the street map the drawn map stays. ---------- */
+window.FMV = {map:null, el:null, ready:0, key:'', mk:[], rt:{}, busy:{}, fail:{}, sel:null, gl:null};
+const FMV_OSRM = 'https://routing.openstreetmap.de/routed-foot/route/v1/driving/';
+const fmvOK = () => { if (FMV.gl == null) FMV.gl = fmgGL(); return !!(FMG.on && FMG.style && window.maplibregl && FMV.gl); };
+const fmvIds = () => (S.route || []).filter(id => BY[id]);
+
+/* the walk along the streets between the stops, asked once and kept on the phone; a straight dashed line until it answers */
+function fmvWalk(L){ if (!L || L.length < 2) return Promise.resolve(null);
+  const k = L.map(p => p.la.toFixed(5) + ',' + p.ln.toFixed(5)).join(';'); if (FMV.rt[k]) return Promise.resolve(FMV.rt[k]);
+  try { const c = JSON.parse(localStorage.getItem('fmv-rt') || '{}')[k]; if (c && c.c) { FMV.rt[k] = c; return Promise.resolve(c); } } catch (e) {}
+  if (FMV.busy[k]) return FMV.busy[k]; if (Date.now() - (FMV.fail[k] || 0) < 30000) return Promise.resolve(null);
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 9000);
+  return FMV.busy[k] = fetch(FMV_OSRM + L.map(p => p.ln.toFixed(6) + ',' + p.la.toFixed(6)).join(';') + '?overview=full&geometries=geojson', {signal:ac.signal})
+    .then(r => r.ok ? r.json() : null).then(j => { const r = j && j.code === 'Ok' && j.routes && j.routes[0]; if (!r || !r.geometry || !r.geometry.coordinates) { FMV.fail[k] = Date.now(); return null; }
+      const v = {c:r.geometry.coordinates.map(([x, y]) => [+x.toFixed(6), +y.toFixed(6)]), m:Math.round(r.distance)}; FMV.rt[k] = v;
+      try { const o = JSON.parse(localStorage.getItem('fmv-rt') || '{}'); o[k] = v; const ks = Object.keys(o); while (ks.length > 12) delete o[ks.shift()]; localStorage.setItem('fmv-rt', JSON.stringify(o)); } catch (e) {}
+      return v; }).catch(() => { FMV.fail[k] = Date.now(); return null; }).finally(() => { clearTimeout(t); delete FMV.busy[k]; }); }
+
+/* the pieces of the sheet: the glass card, the round buttons, and where you are */
+const FMV_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+const FMV_CTL = `<div class="fmv-ctl"><button type="button" class="fmv-b" data-a="fmvfit" aria-label="Show the whole route"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3"/></svg></button>`
+  + `<button type="button" class="fmv-b" data-a="fmvzin" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`
+  + `<button type="button" class="fmv-b" data-a="fmvzout" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button></div>`;
+const fmvGlass = (n, m, min, t0) => `<div class="fmv-glass"><small>${n} stop${n === 1 ? '' : 's'}${t0 != null ? ', from ' + rtFmt(t0) : ''}</small><b>${(m / 1000).toFixed(1)}<i>km</i></b><span>${rtDur(min)} on foot</span></div>`;
+function fmvCur(ids){ const d = BY[ids[0]], ll = idLL(ids[0]), live = meHN() && UI.geo; let t;
+  if (live && ll && d) { const m = wsD({la:UI.geo.la, ln:UI.geo.ln}, ll), a = FMR.addr && FMR.addr.live && FMR.addr.t; t = `${a ? 'On ' + esc(a) + '. ' : ''}${wsKm(m)} to stop 1, ${esc(d.vn)}.`; }
+  else t = `Location is off, so times start from ${esc(nearPt().n)}.`;
+  return `<div class="fmv-cur"><span class="fmv-ci">${FMV_PIN}</span><span class="fmv-ct"><b>Current location</b><small>${t}</small></span>${live ? '' : '<button type="button" class="fmv-on" data-a="meloc">Turn on</button>'}</div>`; }
+
+/* the sheet: no line of numbers above the map any more, the glass card carries them */
+{ const R0 = routeSheetHTML; routeSheetHTML = function(){ const ids = rtSync(); if (!ids.length) return R0.apply(this, arguments);
+    const P = rtPlan(ids), wm = Math.max(5, Math.round(P.walkM / RTP.spd / 5) * 5), gl = fmvOK();
+    return `<div class="grab" aria-hidden="true"></div><div class="shead"><span class="h2">My route</span><button class="circ" data-a="sclose" aria-label="Close">${ic('close')}</button></div>
+   ${gl ? '' : `<p class="rs1"><b>${ids.length} stops</b>, ${(P.walkM / 1000).toFixed(1)} km, ${rtDur(wm)} on foot</p>`}<p class="rs2">${rtWhy(P)}</p>
+   <div class="rsmap${gl ? ' fmvbox' : ''}" id="rsmap">${gl ? fmvGlass(ids.length, P.walkM, wm, P.at[0] && P.at[0].t) + FMV_CTL : mapSVG('rsmapsvg')}</div>
+   ${fmvCur(ids)}${rtList(P, UI.sheet && UI.sheet.hl)}
+   <div class="rscta"><button class="btn" data-a="navstart">${ic('walk', 'wico')}<span>${walkLabel()}</span></button></div>`; }; }
+
+/* the list: a first stop that is far away says how far, without a count of steps nobody will walk */
+rtList = function(P, hl){ let prev = nearPt(); const from = prev && prev.n === 'you' ? 'you' : (prev && prev.n) || 'the start';
+  return `<ol class="rtl wsl">${P.at.map(({id, t, ok}, i) => { const d = BY[id], s = SHB[pickOf(id)], ll = idLL(id), m = ll ? wsD(prev, ll) : 0; if (ll) prev = ll;
+    const leg = i === 0 && m > 2000 ? `<i>${WS_I().pin}${wsKm(m)} from ${esc(from)}</i>` : `<i>${WS_I().walk}${wsKm(m)}</i><i>${WS_I().steps}${wsN(wsSteps(m))}</i>`;
+    return `<li class="wsr${id === hl ? ' new' : ''}"><span class="wsn">${i + 1}</span><button class="wsm" data-a="dish" data-v="${id}"><em>${esc(WS_CATN()[d.cat] || 'Food')}</em><b>${esc(d.vn)}</b><small>${s ? esc(sName(s.n)) + ', ' + s.r.toFixed(1) + '★' : SHOPS[id] ? 'Choose a shop' : esc(d.en)}${ok ? '' : ', past its best'}</small><span class="wsx"><i>${WS_I().clock}${rtFmt(t)}</i>${leg}</span></button><button class="mini" data-a="rsrm" data-v="${id}" aria-label="Remove ${esc(d.vn)} from my route">✕</button></li>`; }).join('')}</ol>`; };
+
+/* the small map: one map kept for the whole visit and moved into each new sheet, so it never starts from blank twice */
+function fmvStyle(map){ fmgWrinkles(map);
+  for (const l of map.getStyle().layers) { if (l.type !== 'symbol') continue; const sl = l['source-layer'] || '';
+    if (sl === 'transportation_name' || sl === 'water_name') { const j = JSON.stringify(map.getLayoutProperty(l.id, 'text-field') || ''); if (/name/.test(j)) map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name'], ['get', 'name:latin']]); }
+    else map.setLayoutProperty(l.id, 'visibility', 'none'); }
+  const first = map.getStyle().layers.find(l => l.type === 'symbol'), before = first ? first.id : undefined, lay = {'line-cap':'round', 'line-join':'round'}, real = ['!=', ['get', 's'], 1];
+  map.addSource('fmv-rt', {type:'geojson', data:{type:'FeatureCollection', features:[]}});
+  map.addLayer({id:'fmv-glow', type:'line', source:'fmv-rt', filter:real, layout:lay, paint:{'line-color':'#2FBF6B', 'line-width':18, 'line-blur':9, 'line-opacity':.38}}, before);
+  map.addLayer({id:'fmv-case', type:'line', source:'fmv-rt', layout:lay, paint:{'line-color':'#fff', 'line-width':10}}, before);
+  map.addLayer({id:'fmv-line', type:'line', source:'fmv-rt', filter:real, layout:lay, paint:{'line-color':'#2FBF6B', 'line-width':5.5}}, before);
+  map.addLayer({id:'fmv-dash', type:'line', source:'fmv-rt', filter:['==', ['get', 's'], 1], paint:{'line-color':'#2FBF6B', 'line-width':5, 'line-dasharray':[1.3, 1.1]}}, before); }
+const fmvBox = () => $('#rsmap.fmvbox') || (() => { const b = $('#rmap.fmvbox'); return b && b.offsetParent && !UI.sheet ? b : null; })();
+function fmvMount(){ const box = fmvBox(); if (!box || !fmvOK()) return; const k = fmgK(), W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+  if (!FMV.el) { FMV.el = document.createElement('div'); FMV.el.className = 'fmv'; }
+  const sig = [box.id, W, H, k].join(), resized = FMV.sig !== sig; FMV.sig = sig;
+  if (FMV.el.parentNode !== box) box.insertBefore(FMV.el, box.firstChild);
+  Object.assign(FMV.el.style, {width:W * k + 'px', height:H * k + 'px', transform:k === 1 ? '' : `scale(${1 / k})`, transformOrigin:'0 0'});
+  if (!FMV.map) { const p = idLL(fmvIds()[0]) || fmrHere();
+    const map = new maplibregl.Map({container:FMV.el, style:JSON.parse(FMG.style), center:[p.ln, p.la], zoom:14.5, pitch:48, bearing:-16, maxPitch:60, minZoom:11, maxZoom:19,
+      attributionControl:false, cooperativeGestures:true, pitchWithRotate:true, touchPitch:true, fadeDuration:0, renderWorldCopies:false});
+    FMV.map = map; map.on('load', () => { try { fmvStyle(map); FMV.ready = 1; FMV.key = ''; fmvDraw(); } catch (e) {} });
+    map.on('click', e => { if (!(e.originalEvent && e.originalEvent.target.closest && e.originalEvent.target.closest('.fmv-pin'))) fmvSel(null); }); return; }
+  FMV.map.resize(); if (resized) FMV.key = ''; fmvDraw(); }
+function fmvPins(ids){ FMV.mk.forEach(m => m.remove()); FMV.mk = ids.map((id, i) => { const d = BY[id], ll = idLL(id); if (!d || !ll) return null;
+    const e = document.createElement('button'); e.type = 'button'; e.className = 'fmv-pin' + (FMV.sel === id ? ' on' : ''); e.dataset.id = id; e.setAttribute('aria-label', `Stop ${i + 1}, ${d.vn}`);
+    e.innerHTML = `<span class="fmv-ph">${PH[id] ? `<img src="img/t-${PH[id]}.jpg" alt="">` : ''}</span><i>${i + 1}</i><em>${esc(d.vn)}</em>`;
+    e.addEventListener('click', ev => { ev.stopPropagation(); fmvSel(FMV.sel === id ? null : id); });
+    return new maplibregl.Marker({element:e, anchor:'bottom'}).setLngLat([ll.ln, ll.la]).addTo(FMV.map); }).filter(Boolean); }
+function fmvSel(id){ FMV.sel = id; FMV.mk.forEach(m => { const e = m.getElement(); e.classList.toggle('on', e.dataset.id === id); }); }
+function fmvLine(L, v){ const src = FMV.map && FMV.map.getSource('fmv-rt'); if (!src) return;
+  src.setData({type:'FeatureCollection', features:L.length > 1 ? [{type:'Feature', properties:{s:v ? 0 : 1}, geometry:{type:'LineString', coordinates:v ? v.c : L.map(p => [p.ln, p.la])}}] : []}); }
+/* fit the stops between the glass card, the buttons and the edges, on the tilted map: move and zoom out until every stop shows */
+function fmvFit(anim){ const map = FMV.map; if (!map) return; const L = fmvIds().map(idLL).filter(Boolean); if (!L.length) return;
+  const k = fmgK(), big = FMV.el && FMV.el.parentNode && FMV.el.parentNode.id === 'rmap', P = {top:(big ? 78 : 104) * k, bottom:(big ? 88 : 18) * k, left:30 * k, right:62 * k};
+  const box = map.getContainer(), W = box.clientWidth, H = box.clientHeight, X = {l:P.left, r:W - P.right, t:P.top, b:H - P.bottom}, c0 = {center:map.getCenter(), zoom:map.getZoom(), bearing:map.getBearing(), pitch:map.getPitch()};
+  const b = new maplibregl.LngLatBounds(); L.forEach(p => b.extend([p.ln, p.la])); const o = {center:b.getCenter(), zoom:17, bearing:-16, pitch:48};
+  try { const cam = map.cameraForBounds(b, {padding:P, bearing:-16}); if (cam) o.zoom = Math.min(17, cam.zoom); } catch (e) {}
+  for (let i = 0; i < 24; i++) { map.jumpTo(o); const ps = L.map(p => map.project([p.ln, p.la])), xs = ps.map(q => q.x), ys = ps.map(q => q.y);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), u = Math.max((x1 - x0) / (X.r - X.l), (y1 - y0) / (X.b - X.t));
+    const dx = (x0 + x1) / 2 - (X.l + X.r) / 2, dy = (y0 + y1) / 2 - (X.t + X.b) / 2, off = Math.abs(dx) > 2 || Math.abs(dy) > 2;
+    if (off) o.center = map.unproject([W / 2 + dx, H / 2 + dy]);
+    if (u > 1) o.zoom -= Math.log2(u) + .03; else if (u > 0 && u < .9 && o.zoom < 17) o.zoom = Math.min(17, o.zoom + Math.min(.6, Math.log2(1 / u) * .7)); else if (!off) break; }
+  if (anim) { map.jumpTo(c0); map.easeTo(Object.assign({}, o, {duration:600})); } else map.jumpTo(o); }
+function fmvDraw(){ const map = FMV.map; if (!map || !FMV.ready) return; const ids = fmvIds(), L = ids.map(idLL).filter(Boolean);
+  const key = ids.join() + '|' + L.map(p => p.la.toFixed(5) + ',' + p.ln.toFixed(5)).join(';'); if (key === FMV.key) return; FMV.key = key;
+  if (!ids.includes(FMV.sel)) FMV.sel = null; fmvPins(ids); fmvLine(L, FMV.rt[L.map(p => p.la.toFixed(5) + ',' + p.ln.toFixed(5)).join(';')] || null); fmvFit(false);
+  fmvWalk(L).then(v => { if (v && FMV.key === key) fmvLine(L, v); }); }
+Object.assign(A, {fmvfit:() => { fmvSel(null); fmvFit(true); return 'skip'; }, fmvzin:() => { if (FMV.map) FMV.map.zoomIn({duration:250}); return 'skip'; },
+  fmvzout:() => { if (FMV.map) FMV.map.zoomOut({duration:250}); return 'skip'; }});
+{ const RS = renderSheet; renderSheet = function(){ const r = RS.apply(this, arguments); if (UI.sheet && UI.sheet.s === 'myroute' && $('#rsmap.fmvbox')) requestAnimationFrame(fmvMount); return r; }; }
+{ const RN = render; render = function(){ const r = RN.apply(this, arguments); requestAnimationFrame(fmvMount); return r; }; }
+/* the route page shows the same small map in place of the drawn one */
+{ const V0 = vRoute; vRoute = function(){ const h = V0.apply(this, arguments); return fmvOK() ? h.replace('<div class="rmap rbig" id="rmap">', () => '<div class="rmap rbig fmvbox" id="rmap">' + FMV_CTL) : h; }; }
+
+/* the big map follows the same streets once the walk is known */
+{ const G0 = fmgRoute; fmgRoute = function(){ const r = G0.apply(this, arguments), map = FMG.map, k = FMG.rt; if (!map || !k || FMG.rtv === k) return r;
+    const L = fmvIds().map(idLL).filter(Boolean); if (L.length < 2) return r;
+    fmvWalk(L).then(v => { if (v && FMG.rt === k && map.getSource('fmg-route')) { FMG.rtv = k; map.getSource('fmg-route').setData({type:'Feature', properties:{}, geometry:{type:'LineString', coordinates:v.c}}); } });
+    return r; }; }
+
+/* any sheet pulls down to close: from its handle or title at any time, from anywhere once it is scrolled to the top */
+(() => { let st = null;
+  document.addEventListener('touchstart', e => { const sh = e.target.closest && e.target.closest('#sheetlayer .sheet'); if (!sh || e.touches.length > 1) { st = null; return; }
+    st = {sh, x0:e.touches[0].clientX, y0:e.touches[0].clientY, top:sh.scrollTop, head:!!e.target.closest('.grab,.shead'), dy:0, on:0, t:Date.now()}; }, {passive:true});
+  document.addEventListener('touchmove', e => { if (!st) return; const p = e.touches[0], dy = p.clientY - st.y0, dx = p.clientX - st.x0;
+    if (!st.on) { if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return; if (dy <= 0 || Math.abs(dx) > Math.abs(dy) || (!st.head && st.top > 0) || e.touches.length > 1) { st = null; return; }
+      st.on = 1; st.t = Date.now(); st.sh.style.transition = 'none'; }
+    if (e.cancelable) e.preventDefault(); st.dy = dy; st.sh.style.transform = `translateY(${Math.max(0, dy)}px)`; }, {passive:false});
+  const end = () => { const s = st; st = null; if (!s || !s.on) return; const v = s.dy / Math.max(1, Date.now() - s.t);
+    if (s.dy > 110 || (v > .55 && s.dy > 40)) { s.sh.style.transition = 'transform .2s ease-in'; s.sh.style.transform = 'translateY(105%)'; setTimeout(() => { UI.sheet = null; render(); }, 190); }
+    else { s.sh.style.transition = 'transform .22s cubic-bezier(.2,.8,.2,1)'; s.sh.style.transform = ''; } };
+  document.addEventListener('touchend', end, {passive:true}); document.addEventListener('touchcancel', end, {passive:true}); })();
 
 addEventListener('hashchange', () => { const r = (location.hash.match(/^#s-([\w-]+)$/) || [])[1]; if (r) goRoute(r); });
 }
@@ -6930,5 +7063,52 @@ html.fmg #emap{visibility:hidden}
 .mctl .meloc.fol{background:#1A73E8;color:#fff}
 .mctl .meloc.hdm{background:#1A73E8;color:#fff;box-shadow:0 0 0 4px rgba(26,115,232,.25)}
 .mctl .fmg-n svg{width:26px;height:26px;transition:transform .15s}
+</style>
+<style id="v25">
+/* v25: My route as a small Wrinkles map */
+.sheet .rs2{margin-top:6px}
+.rsmap.fmvbox{position:relative;height:320px;margin-top:12px;border-radius:26px;overflow:hidden;background:#EEF0EC;box-shadow:0 0 0 5px #F3F4F2,0 18px 30px -24px rgba(15,26,22,.45);isolation:isolate}
+.rsmap .fmv-glass{z-index:4}
+.rmap.fmvbox{background:#EEF0EC}
+.rmap.fmvbox > svg.map{visibility:hidden}
+.rmap.fmvbox .rmchips,.rmap.fmvbox .navgo{z-index:4}
+.rmap.fmvbox .fmv-ctl{top:58px}
+.fmv{position:absolute;left:0;top:0}
+.fmv .maplibregl-canvas{outline:none}
+.fmv .maplibregl-cooperative-gesture-screen{font-size:15px;border-radius:26px}
+.fmv-glass{position:absolute;left:12px;top:12px;z-index:2;min-width:124px;padding:10px 14px 11px;border-radius:18px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 10px 26px -14px rgba(15,26,22,.45),inset 0 0 0 1px rgba(255,255,255,.75);pointer-events:none;color:#141816}
+.fmv-glass small{display:block;font-size:12px;line-height:1.25;font-weight:600;color:#55615A;white-space:nowrap}
+.fmv-glass b{display:block;margin-top:7px;font:800 30px/1 var(--fd);letter-spacing:-.03em}
+.fmv-glass b i{margin-left:3px;font-style:normal;font-size:13px;font-weight:700;letter-spacing:0;color:#55615A}
+.fmv-glass span{display:block;margin-top:5px;font-size:12.5px;font-weight:700;color:#24914F;white-space:nowrap}
+.fmv-ctl{position:absolute;right:10px;top:12px;z-index:4;display:grid;gap:8px}
+.fmv-b{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#141816;box-shadow:0 8px 18px -10px rgba(15,26,22,.5);cursor:pointer}
+.fmv-b svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fmv-b:active{transform:scale(.94)}
+.maplibregl-marker.fmv-pin{position:absolute;top:0;left:0}
+.fmv-pin{display:block;width:40px;height:50px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fmv-ph{position:absolute;left:2px;top:0;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 3px #fff,0 10px 16px -8px rgba(15,26,22,.6)}
+.fmv-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.fmv-pin::after{content:'';position:absolute;left:50%;bottom:1px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#2FBF6B;box-shadow:0 0 0 2.5px #fff}
+.fmv-pin i{position:absolute;left:-5px;top:-6px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#141816;color:#fff;font:800 11.5px/20px var(--fd);font-style:normal;text-align:center;box-shadow:0 0 0 2px #fff}
+.fmv-pin em{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);max-width:180px;overflow:hidden;text-overflow:ellipsis;padding:6px 11px;border-radius:999px;background:#fff;color:#141816;font-size:12.5px;line-height:1.2;font-weight:700;font-style:normal;white-space:nowrap;box-shadow:0 8px 18px -10px rgba(15,26,22,.55);opacity:0;pointer-events:none;transition:opacity .15s}
+.fmv-pin.on em{opacity:1}
+.maplibregl-marker.fmv-pin.on{z-index:3}
+.fmv-cur{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px 10px 10px;border-radius:22px;background:#F2F3F1}
+.fmv-ci{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#fff}
+.fmv-ci svg{width:22px;height:22px;fill:none;stroke:#141816;stroke-width:1.8;stroke-linejoin:round}
+.fmv-ct{flex:1;min-width:0}
+.fmv-ct b{display:block;font-size:15px;line-height:1.2;font-weight:800;color:#141816}
+.fmv-ct small{display:block;margin-top:3px;font-size:13px;line-height:1.35;color:#6B756F;overflow-wrap:anywhere}
+.fmv-on{flex:none;padding:9px 14px;border:0;border-radius:999px;background:#2FBF6B;color:#fff;font:700 13.5px var(--fd);cursor:pointer}
+/* the walk button sits on a solid bar at the bottom, so nothing shows through under it */
+.sheet .rscta{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));z-index:5;margin:14px -20px calc(-24px - env(safe-area-inset-bottom,0px));padding:10px 20px calc(14px + env(safe-area-inset-bottom,0px));background:var(--card,#fff);box-shadow:0 -14px 18px -16px rgba(15,26,22,.32)}
+.sheet .grab{touch-action:none;cursor:grab}
+/* the "added, see route" pop-up: two lines at most, the button always whole */
+#toast{border-left:0}
+#toast.act{width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;padding:8px 8px 8px 16px;gap:12px;border-radius:22px;white-space:normal;font-size:14px;line-height:1.3;text-align:left}
+#toast.act span{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#toast.act button{flex:none;padding:9px 14px;border-radius:999px;background:#2FBF6B;color:#fff;font-size:13.5px}
+@media (prefers-reduced-motion:reduce){.fmv-pin em{transition:none}}
 </style>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { try { if (had && !sessionStorage.getItem('tb-sw')) { sessionStorage.setItem('tb-sw', '1'); location.reload(); } } catch (e) {} }); navigator.serviceWorker.register('../sw.js', {scope:'../', updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });</script></body></html>
