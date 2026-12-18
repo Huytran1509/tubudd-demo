@@ -6514,8 +6514,8 @@ async function fmgStart(){ if (FMG.on || FMG.tried || !$('#mapx') || !fmgGL()) r
     const style = await r.json(); await fmgLib(); if (!window.maplibregl || !$('#mapx')) return;
     if (!FMR.on) fmrOn(); if (!EM.V) emFit();
     const el = document.createElement('div'); el.id = 'fmgmap'; el.className = 'fmgmap'; FMG.el = el; $('#mapx').insertBefore(el, $('#mapx').firstChild); fmgFit();
-    if (fmgZ(EM.V.s) < 15.6) EM.V.s = fmgS(15.6); const V = EM.V, map = new maplibregl.Map({container:el, style, center:fmgLL(V.cx, V.cy), zoom:fmgZ(V.s), attributionControl:false, maxPitch:0, pitchWithRotate:false,
-      touchPitch:false, minZoom:9, maxZoom:19.5, fadeDuration:120, renderWorldCopies:false, dragRotate:true, cooperativeGestures:false});
+    if (fmgZ(EM.V.s) < 15.6) EM.V.s = fmgS(15.6); const V = EM.V, map = new maplibregl.Map({container:el, style, center:fmgLL(V.cx, V.cy), zoom:fmgZ(V.s), attributionControl:false, pitch:50, maxPitch:60, pitchWithRotate:true,
+      touchPitch:true, minZoom:9, maxZoom:19.5, fadeDuration:120, renderWorldCopies:false, dragRotate:true, cooperativeGestures:false});
     FMG.map = map; FMG.on = 1; document.documentElement.classList.add('fmg');
     map.on('load', () => { try { fmgStyle(); FMG.rt = null; fmgRoute(); fmgMe(); } catch (e) {} });
     map.on('move', fmgFromMap); map.on('rotate', fmgBtn);
@@ -6526,8 +6526,32 @@ async function fmgStart(){ if (FMG.on || FMG.tried || !$('#mapx') || !fmgGL()) r
     fmgMount(); emApply();
   } catch (e) { if (FMG.el && !FMG.map) FMG.el.remove(); } }
 
+/* the Wrinkles look: a pale white-grey city tilted in 3D, white blocks, soft green parks, main roads in green instead of yellow, side streets white */
+function fmgWrinkles(){ const map = FMG.map, set = (id, p, v) => { if (map.getLayer(id)) try { map.setPaintProperty(id, p, v); } catch (e) {} };
+  const MAJOR = /motorway|trunk|primary|secondary|tertiary|(^|_)link/, MINOR = /minor|street|service|track/;
+  for (const l of map.getStyle().layers) { const id = l.id, t = l.type; if (/^fmg-/.test(id)) continue;
+    if (t === 'background') set(id, 'background-color', '#EEF0EC');
+    else if (t === 'raster') map.setLayoutProperty(id, 'visibility', 'none');
+    else if (t === 'fill') { const c = /^park$/.test(id) ? '#DCEFD5' : /wood/.test(id) ? '#D3EACB' : /grass|pitch|track|cemetery/.test(id) ? '#DDEDD6' : /water/.test(id) ? '#CFE1EA'
+        : /hospital/.test(id) ? '#F4E7EC' : /residential/.test(id) ? '#EBEDE9' : /school/.test(id) ? '#EDEFE7' : /building/.test(id) ? '#F4F5F2' : /sand|aeroway/.test(id) ? '#ECEDE8' : null;
+      if (c) { set(id, 'fill-color', c); if (/residential/.test(id)) set(id, 'fill-opacity', .7); } }
+    else if (t === 'fill-extrusion') { set(id, 'fill-extrusion-color', '#FBFBF9'); set(id, 'fill-extrusion-opacity', .92); set(id, 'fill-extrusion-vertical-gradient', true); }
+    else if (t === 'line') { const cas = /casing/.test(id);
+      if (/waterway/.test(id)) set(id, 'line-color', '#BDD7E3');
+      else if (/park_outline/.test(id)) set(id, 'line-color', '#CFE6C6');
+      else if (/rail/.test(id)) set(id, 'line-color', '#C7CDC7');
+      else if (/path|pedestrian/.test(id)) set(id, 'line-color', cas ? '#D9DED8' : '#FFFFFF');
+      else if (/motorway/.test(id) && !/link/.test(id)) set(id, 'line-color', cas ? '#6DBB7C' : '#9AD8A5');
+      else if (MAJOR.test(id)) set(id, 'line-color', cas ? '#7FC48D' : '#B3E2BA');
+      else if (MINOR.test(id)) set(id, 'line-color', cas ? '#DADFD9' : '#FFFFFF');
+      else if (/boundary/.test(id)) set(id, 'line-color', '#C3C9C3'); }
+    else if (t === 'symbol') { const sl = l['source-layer'] || '';
+      if (sl === 'transportation_name') set(id, 'text-color', '#55615A'); else if (/water/.test(sl)) set(id, 'text-color', '#6F93A5'); else if (sl === 'place') set(id, 'text-color', '#3F4A44'); } }
+  try { map.setLight({anchor:'viewport', color:'#ffffff', intensity:.3, position:[1.2, 205, 35]}); } catch (e) {}
+  try { map.setSky({'sky-color':'#F3F6F2', 'horizon-color':'#FAFBF9', 'sky-horizon-blend':.6, 'horizon-fog-blend':.6, 'fog-color':'#F3F6F2', 'fog-ground-blend':.4}); } catch (e) {} }
+
 /* local street names, the route under the labels, and the circle of how sure the phone is */
-function fmgStyle(){ const map = FMG.map, L = map.getStyle().layers; let firstSym = null;
+function fmgStyle(){ const map = FMG.map, L = map.getStyle().layers; let firstSym = null; fmgWrinkles();
   for (const l of L) { if (l.type !== 'symbol') continue; if (!firstSym) firstSym = l.id; const tf = map.getLayoutProperty(l.id, 'text-field'), j = JSON.stringify(tf || '');
     if (/name/.test(j) && !/housenumber|"ref"|\{ref\}/.test(j)) map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name'], ['get', 'name:latin'], ['get', 'name_en']]); }
   /* calmer, like a phone map: no "Khu phố" quarter names, no bus-stop icons, and shops and cafés from a little further out */
@@ -6569,7 +6593,7 @@ const fmgPoi = pt => { const map = FMG.map; if (!map || !map.isStyleLoaded()) re
 
 /* a turned map: pins go where the map puts their real point */
 { const P0 = placePins; placePins = function(){ const r = P0.apply(this, arguments);
-    if (FMG.on && FMG.map && Math.abs(FMG.map.getBearing()) > .3) { const L = $('#pinl'), svg = $('#emap'), W = (svg && svg.clientWidth) || 390, H = (svg && svg.clientHeight) || 844;
+    if (FMG.on && FMG.map && (Math.abs(FMG.map.getBearing()) > .3 || FMG.map.getPitch() > .5)) { const L = $('#pinl'), svg = $('#emap'), W = (svg && svg.clientWidth) || 390, H = (svg && svg.clientHeight) || 844;
       if (L) for (const it of pinItems()) { const el = L.querySelector(`[data-v="${it.k}"]`); if (!el) continue; const p = fmgPx(it.x, it.y), off = p.x < -50 || p.x > W + 50 || p.y < -50 || p.y > H + 50;
         el.hidden = off; if (!off) el.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`; } }
     return r; }; }
@@ -6888,7 +6912,7 @@ svg.fmreal > :not(.fmt):not(defs):has(~ g.lm), svg.fmreal > g.lm, svg.fmreal #me
 </style>
 <style id="v24">
 /* ---------- v24: the map that moves like a phone map ---------- */
-.fmgmap{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;background:#F2EFE9}
+.fmgmap{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;background:#EEF0EC}
 html.fmg #emap{visibility:hidden}
 .fmgmap .maplibregl-canvas{outline:none}
 .fmgmap .maplibregl-ctrl-bottom-left,.fmgmap .maplibregl-ctrl-bottom-right{display:none}
