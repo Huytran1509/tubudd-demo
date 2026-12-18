@@ -2091,6 +2091,41 @@ textarea.in{min-height:86px;resize:vertical}
 .body.pz .w-cats em{font-size:11px}
 .tt3 .tag{font-size:11px}
 .su-city button em{font-size:11px}
+/* v27: sign up once, remembered on this phone */
+.su-you{gap:10px}
+.su-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.su-f>span{font-size:12.5px;font-weight:700;color:#56675F}
+.su-in{box-sizing:border-box;width:100%;min-width:0;min-height:50px;padding:0 14px;border:1.5px solid #E3E7E4;border-radius:16px;background:#F6F8F7;font:600 16px var(--xf,Montserrat),system-ui,sans-serif;color:var(--xk,#0F1A16);outline:none}
+.su-in:focus{border-color:var(--xk,#0F1A16);background:#fff}
+.su-in::placeholder{color:#9AA6A0;font-weight:500}
+.su-f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:360px){.su-f2{grid-template-columns:minmax(0,1fr)}}
+.su-err{padding:9px 12px;border-radius:14px;background:#FFF1EC;color:#A3330B;font-size:13px;font-weight:600;line-height:1.35}
+.su-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.su-dates label{display:flex;flex-direction:column;gap:6px;min-width:0}
+.su-dates span{font-size:12.5px;font-weight:700;color:#56675F}
+.su-dates input{box-sizing:border-box;width:100%;min-width:0;min-height:50px;padding:0 12px;border:1.5px solid #E3E7E4;border-radius:16px;background:#F6F8F7;font:600 16px var(--xf,Montserrat),system-ui,sans-serif;color:var(--xk,#0F1A16)}
+.su-rem{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:#F6F8F7;cursor:pointer}
+.su-rem input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--xk,#0F1A16)}
+.su-rem span{display:flex;flex-direction:column;min-width:0}
+.su-rem b{font-size:14.5px;color:var(--xk,#0F1A16)}
+.su-rem small{font-size:12.5px;color:#56675F;line-height:1.35}
+/* Me: the account */
+.tb-acc{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:12px;border-radius:22px;background:var(--xk,#141816);color:#fff}
+.tb-av{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--xl,#E0F354);color:var(--xk,#141816);font:800 20px var(--xf,Montserrat),system-ui,sans-serif}
+.tb-ai{display:flex;flex-direction:column;min-width:0}
+.tb-ai b{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-ai small{font-size:13px;color:rgba(255,255,255,.68);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-acts{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.tb-sw{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--xk,#141816);cursor:pointer}
+.tb-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.tb-sw i{flex:none;position:relative;width:44px;height:26px;border-radius:13px;background:#D5DBD7;transition:background .15s}
+.tb-sw i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.tb-sw input:checked + i{background:var(--xk,#141816)}
+.tb-sw input:checked + i::after{transform:translateX(18px);background:var(--xl,#E0F354)}
+.tb-sw input:focus-visible + i{outline:3px solid #1A73E8;outline-offset:2px}
+.tb-out{flex:none;min-height:42px;padding:0 16px;border:1.5px solid #E3E7E4;border-radius:999px;background:#fff;color:#B42318;font:700 13.5px var(--xf,Montserrat),system-ui,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.tb-sw i,.tb-sw i::after{transition:none}}
 </style>
 
 <div class="stage">
@@ -5397,7 +5432,7 @@ function pzHero(s, live){ const V = visaState(), d = tripDays(), arr = dpar(P.ar
   if (d < -7) return [null, 'Share your trip card.', {img:'img/bg-proof.jpg', cap:'Hà Nội, we’ll be back', stamp:'10% for a friend', v:'7', u:'nights', sm:'your trip card is ready', ns:'10% off for a friend', cta:['Trip card', 'nav', 'card']}];
   if (d === -7 && h < 12) return [null, 'Check-out at ' + HOSTD.out + '.', {img:'img/bg-trip.jpg', cap:'See you again, Hà Nội', stamp:'Out at ' + HOSTD.out, v:String(Math.max(0, 11 - h)), u:'h', sm:'to check-out', ns:'Your buddy books the car to Nội Bài', cta:['Book the airport car', 'book', 'FAST|PULSE']}];
   const slot = h < 11 ? ['breakfast', 'Phở at sunrise', 'Phở and bánh mì'] : h < 15 ? ['lunch', 'Hà Nội, first bún chả', 'Bún chả at lunch'] : h < 17 ? ['coffee', 'Egg coffee break', 'Egg coffee'] : h < 22 ? ['dinner', 'Hà Nội, dinner on a stool', 'Dinner on a stool'] : ['late', 'Hà Nội after dark', 'Late phở and bia hơi'];
-  return [null, `It’s ${slot[0]} time in Hà Nội.`, {img:h >= 17 ? 'img/bg-food.jpg' : 'img/bg-city.jpg', cap:slot[1], stamp:'Eat by the hour', v:String(1 - d), u:'of 8 days', sm:slot[2] + ' near your flat', cta:['Open the Food Map', 'food']}];
+  return [null, `It’s ${slot[0]} time in Hà Nội.`, {img:h >= 17 ? 'img/bg-food.jpg' : 'img/bg-city.jpg', cap:slot[1], stamp:'Eat by the hour', v:String(1 - d), u:'of ' + (window.TBN || 8) + ' days', sm:slot[2] + ' near your flat', cta:['Open the Food Map', 'food']}];
 }
 /* what comes next, from the saved trip */
 function pzPlan(){ const V = visaState(), arr = dpar(P.arrive) || addD(today(), 7), a = AR(), stay = ST(), t0 = today(), out = [];
@@ -6503,7 +6538,7 @@ Object.assign(A, {
   document.addEventListener('visibilitychange', () => { if (!document.hidden && HERE.st === 'ok' && Date.now() - HERE.q.at > 6e5) hereFind(); });
 
   /* ---------- trip setup: one screen, only the purpose has to be picked ---------- */
-  const TRIPN = 8;
+  let TRIPN = 8;
   const PURD = {tour:'Food, sights and a local friend', biz:'Meetings with an interpreter', relo:'Find an area and settle in', med:'A buddy at the hospital'};
   const SU = {pur:'', city:'', by:'', date:''};
   const suOpen = () => !P.setup || UI.su;
@@ -6850,6 +6885,78 @@ Object.assign(A, {
    from Places to see, and on the visit day Doctor card and Hospital visit the clinic (Doctor card stays in the two stages before) */
 Object.assign(BGI, {fast:'img/brand-joy.jpg', arrival:'img/x-arrival.jpg', hood:'img/x-stay.jpg', pass:'img/x-card.jpg'});
 if (PUR.med && PUR.med.t[2]) PUR.med.t[2] = PUR.med.t[2].map(k => k === 'medprep' ? 'askvn' : k);
+  /* ---------- v27: sign up once, and the phone remembers you. The first screen asks who you are (name, then an email or a phone),
+     why you come, where and when, arrive and leave. With "Remember me" on, the next visit opens straight to your trip with a
+     welcome back; off, the next visit starts fresh. Me shows the account, lets you edit the email and phone, and signs you out.
+     A prototype: all of it stays in this browser on this phone, nothing is sent to a server. ---------- */
+  const TB_SES = 'tb-visit';
+  const tbNew = (() => { try { return !sessionStorage.getItem(TB_SES); } catch (e) { return true; } })();
+  try { sessionStorage.setItem(TB_SES, '1'); } catch (e) {}
+  Object.assign(SU, {name:P.name || '', email:P.email || '', phone:P.phone || '', leave:P.leave || '', rem:P.remember !== false, err:''});
+  const tbEsc = v => esc(String(v == null ? '' : v));
+  const tbDays = (a, b) => Math.max(1, Math.round((dpar(b) - dpar(a)) / 864e5) + 1);
+  /* the trip lasts from the arrival day to the day you leave, not a fixed eight days */
+  const tbN = () => { const n = P.leave && P.arrive && dpar(P.leave) >= dpar(P.arrive) ? tbDays(P.arrive, P.leave) : 8; return n <= 120 ? n : 8; };
+  const tbSyncN = () => { TRIPN = tbN(); window.TBN = TRIPN; }; tbSyncN();
+  { const R0 = render; render = function(){ tbSyncN(); return R0.apply(this, arguments); }; }
+  function tbWipe(){ P = freshP(); D = freshD(); MYPROOF = {cards:[]}; MYVOTES = {v:{}}; PART = freshPart(); for (const k in LR) delete LR[k];
+    try { localStorage.removeItem(LK); localStorage.removeItem('tubudd-health'); } catch (e) {}
+    Object.assign(SU, {pur:'', city:'', by:'', date:dstr(today()), name:'', email:'', phone:'', leave:'', rem:true, err:''}); }
+  /* not remembered: a new visit starts from the first screen again */
+  if (P.setup && P.remember === false && tbNew) tbWipe();
+
+  /* the first screen: about you, then the trip with both days, then remember me */
+  { const H0 = suHTML; suHTML = function(){ let h = H0.apply(this, arguments);
+      const a = dpar(SU.date) || today(); if (!SU.leave || dpar(SU.leave) < a) SU.leave = dstr(addD(a, 7)); const l = dpar(SU.leave), n = tbDays(dstr(a), SU.leave);
+      const you = `<div class="su-sec su-you"><b>About you</b>
+        <label class="su-f"><span>Name</span><input id="su-n" class="su-in" autocomplete="name" maxlength="40" value="${tbEsc(SU.name)}" placeholder="Your name"></label>
+        <div class="su-f2"><label class="su-f"><span>Email</span><input id="su-e" class="su-in" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80" value="${tbEsc(SU.email)}" placeholder="you@mail.com"></label>
+        <label class="su-f"><span>Phone</span><input id="su-p" class="su-in" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${tbEsc(SU.phone)}" placeholder="+84 90 123 4567"></label></div>
+        ${SU.err ? `<small class="su-err" role="alert">${tbEsc(SU.err)}</small>` : '<small class="su-note">An email or a phone, so your buddy can reach you.</small>'}</div>`;
+      const when = `<div class="su-sec"><b>When is your trip?</b><div class="su-dates"><label><span>Arrive</span><input type="date" id="su-d" value="${dstr(a)}" min="${dstr(today())}"></label>
+        <label><span>Leave</span><input type="date" id="su-l" value="${dstr(l)}" min="${dstr(a)}"></label></div><small class="su-note">${ic('cal')}${n} day${n === 1 ? '' : 's'}, ${esc(dlab(a))} to ${esc(dlab(l))}.</small></div>`;
+      const rem = `<label class="su-rem"><input type="checkbox" id="su-r"${SU.rem ? ' checked' : ''}><span><b>Remember me on this phone</b><small>Next time Tubudd opens straight to your trip.</small></span></label>`;
+      h = h.replace(/<p>[^<]*<\/p>(\s*<\/div>)/, (m, t) => `<p>A few answers, once. Tubudd remembers them on this phone.</p>${t}`);
+      const i = h.indexOf('<div class="su-sec">'); if (i > -1) h = h.slice(0, i) + you + h.slice(i);
+      h = h.replace(/<div class="su-sec"><b>When do you arrive\?<\/b>[\s\S]*?<\/small><\/div>(\s*<button class="su-go")/, (m, t) => when + t);
+      h = h.replace('<button class="su-go"', rem + '<button class="su-go"');
+      return h.replace('Everything stays on this phone.', 'What you type stays in this browser on this phone.'); }; }
+  /* typing never loses the keyboard: the screen waits to redraw until you leave the field */
+  { const P0 = paintSU; paintSU = function(){ const f = document.activeElement; if (f && /^su-[nep]$/.test(f.id) && $('#setup')) { SU.pend = 1; return; } SU.pend = 0; return P0.apply(this, arguments); }; }
+  document.addEventListener('input', e => { const k = {'su-n':'name', 'su-e':'email', 'su-p':'phone'}[e.target.id]; if (k) { SU[k] = e.target.value; if (SU.err) { SU.err = ''; const er = $('#setup .su-err'); if (er) er.remove(); } } });
+  document.addEventListener('focusout', e => { if (/^su-[nep]$/.test(e.target.id || '') && SU.pend) setTimeout(() => { if (!/^su-[nep]$/.test((document.activeElement || {}).id || '')) paintSU(); }, 0); });
+  document.addEventListener('change', e => { const id = e.target.id;
+    if (id === 'su-d') { const a = dpar(e.target.value) || today(); if (!SU.leave || dpar(SU.leave) < a) SU.leave = dstr(addD(a, 7)); paintSU(); }
+    else if (id === 'su-l') { SU.leave = e.target.value || ''; paintSU(); }
+    else if (id === 'su-r') SU.rem = e.target.checked;
+    else if (id === 'm-rem') { P.remember = e.target.checked; savePriv(); render(); toast(P.remember ? 'Tubudd will remember you on this phone.' : 'Tubudd will forget you when you close it.'); }
+    else if (id === 'm-e' || id === 'm-p') { P[id === 'm-e' ? 'email' : 'phone'] = e.target.value.trim().slice(0, 80); savePriv(); } });
+  { const G0 = A.sugo; A.sugo = function(){ const n = (SU.name || '').trim(), em = (SU.email || '').trim(), ph = (SU.phone || '').replace(/[^\d+]/g, '');
+      const err = !n ? 'Add your name.' : !em && !ph ? 'Add an email or a phone number.' : em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) ? 'That email does not look right.' : ph && ph.replace('+', '').length < 8 ? 'That phone number looks too short.' : '';
+      if (err) { SU.err = err; paintSU(); const s = $('#setup .su-you'); if (s) s.scrollIntoView({block:'center', behavior:'smooth'}); return 'skip'; }
+      SU.err = ''; return G0.apply(this, arguments); }; }
+  { const S0 = suStart; suStart = function(){ const k = {name:(SU.name || '').trim().slice(0, 40), email:(SU.email || '').trim().slice(0, 80), phone:(SU.phone || '').trim().slice(0, 20), remember:SU.rem !== false, leave:SU.leave};
+      S0.apply(this, arguments); Object.assign(P, k); if (!P.leave || dpar(P.leave) < dpar(P.arrive)) P.leave = dstr(addD(dpar(P.arrive), 7)); D.name = k.name;
+      tbSyncN(); savePriv(); render(true); toast(`Welcome, ${k.name.split(/\s+/)[0]}. Your trip is set.`); }; }
+  { const N0 = A.newtrip; A.newtrip = function(){ const r = N0.apply(this, arguments); Object.assign(SU, {name:P.name || '', email:P.email || '', phone:P.phone || '', leave:'', rem:P.remember !== false, err:''}); paintSU(); return r; }; }
+
+  /* Me: who is signed in, remember me, sign out; email and phone under the name */
+  { const M0 = ROOT.me; ROOT.me = function(){ let h = M0.apply(this, arguments); if (!P.setup) return h;
+      const nm = (P.name || '').trim(), ini = (nm.match(/\S/g) || ['?']).slice(0, 1).join('').toUpperCase(), sub = [P.email, P.phone].filter(Boolean).map(tbEsc).join(' · ') || 'No email or phone yet';
+      const acc = `<div class="tb-acc"><span class="tb-av" aria-hidden="true">${tbEsc(ini)}</span><span class="tb-ai"><b>${tbEsc(nm || 'Traveller')}</b><small>${sub}</small></span></div>
+        <div class="tb-acts"><label class="tb-sw"><input type="checkbox" id="m-rem"${P.remember !== false ? ' checked' : ''}><i aria-hidden="true"></i><span>Remember me on this phone</span></label>
+        <button class="tb-out" data-a="tbout">${UI.outAsk ? 'Tap again to sign out' : 'Sign out'}</button></div>`;
+      const j = h.indexOf('<button class="su-new"'); h = j > -1 ? h.slice(0, j) + acc + h.slice(j) : acc + h;
+      h = h.replace(/(<input class="in" id="m-n"[^>]*>)/, (m) => `${m}<label class="lab" for="m-e">Email</label><input class="in" id="m-e" type="email" inputmode="email" autocomplete="email" autocapitalize="off" value="${tbEsc(P.email)}" placeholder="you@mail.com" maxlength="80">
+        <label class="lab" for="m-p">Phone</label><input class="in" id="m-p" type="tel" inputmode="tel" autocomplete="tel" value="${tbEsc(P.phone)}" placeholder="+84 90 123 4567" maxlength="20">`);
+      if (P.leave) h = h.replace(/ · \d+ days\. Tap to start a new trip\./, ` to ${esc(dlab(dpar(P.leave)))} · ${tbDays(P.arrive, P.leave)} days. Tap to start a new trip.`);
+      return h; }; }
+  let tbOutT = 0;
+  const tbOutTx = t => { const b = $('.tb-out'); if (b) b.textContent = t; };
+  A.tbout = () => { if (!UI.outAsk) { UI.outAsk = 1; tbOutTx('Tap again to sign out'); clearTimeout(tbOutT); tbOutT = setTimeout(() => { UI.outAsk = 0; tbOutTx('Sign out'); }, 4000); return 'skip'; }
+    clearTimeout(tbOutT); UI.outAsk = 0; tbWipe(); UI.su = false; UI.tab = 'home'; UI.stack = []; render(true); paintSU(); toast('Signed out on this phone.'); return 'skip'; };
+  /* back again: a short hello by name */
+  if (P.setup && tbNew && (P.name || '').trim()) setTimeout(() => { try { toast(`Welcome back, ${P.name.trim().split(/\s+/)[0]}.`); } catch (e) {} }, 1400);
 /* ---------- location first: ask before anything else. "Allow location" brings up the phone's own question; if the phone has
    already blocked this page, the screen shows exactly where to tap, in the phone's language. A website cannot open the phone's
    Settings itself, so the steps say where to go. ---------- */
