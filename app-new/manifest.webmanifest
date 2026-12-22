@@ -1,0 +1,47 @@
+{
+ "name": "Tubudd new version (student demo)",
+ "short_name": "Tubudd new",
+ "id": "./",
+ "start_url": "./",
+ "scope": "../",
+ "description": "Student concept demo of the Tubudd app, new version: Visa Rescue, Trip Memory, Verified Buddy, Real Reviews, QR Handshake, Stay Finder and Buddy Day Planner on a real street map.",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#EFF0EF",
+ "theme_color": "#EFF0EF",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "../icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Stay Finder",
+   "url": "./#hood"
+  },
+  {
+   "name": "Buddy Day Planner",
+   "url": "./#dayplan"
+  },
+  {
+   "name": "Visa Rescue",
+   "url": "./#visa"
+  }
+ ]
+}
