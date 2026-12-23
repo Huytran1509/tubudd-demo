@@ -719,6 +719,51 @@ input[type=search]::-webkit-search-decoration,input[type=search]::-webkit-search
 .lkstart .btn{border-radius:999px}
 #lkr{position:absolute;left:16px;right:16px;bottom:18px;width:auto;height:44px}
 .inl input,.inl input[type=search]{background:transparent;border:0;box-shadow:none;outline-offset:2px}.lkp{max-width:48%}
+/* Health, simple: one green card with the price in your money, the list, one button */
+.hh{position:relative;overflow:hidden;padding:18px 96px 18px 18px;border-radius:24px;color:var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 96'%3E%3Cpath d='M4 92C30 30 96 22 112 58c10 24-22 34-26 12C80 36 150 6 226 70' fill='none' stroke='%23fff' stroke-opacity='.4' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right -40px top -30px/220px auto,var(--fg1)}
+.hh>small{display:block;font:600 12.5px var(--f);color:#2C3A33}
+.hh>b{display:block;margin-top:4px;font:800 27px/1.1 var(--d);letter-spacing:-.01em}
+.hh em{display:block;margin-top:6px;font:500 12.5px/1.35 var(--f);font-style:normal;color:#2C3A33}
+.hh .hhm{position:absolute;right:6px;bottom:-12px;width:86px;height:auto;pointer-events:none}
+.stp{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.stp button{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink)}
+.stp button .ic{width:16px;height:16px}
+.stp span{min-width:18px;text-align:center;font:800 20px var(--d)}
+.stp em{flex-basis:100%;margin-top:0}
+.trips2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin:14px -78px 0 0}
+.trips2 span{padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.75)}
+.trips2 span b{display:block;font:700 13px var(--f)}.trips2 span small{display:block;font:500 11.5px var(--f);color:#3d4b45}
+.trips2 i{position:relative;text-align:center;font:600 11.5px var(--f);font-style:normal;color:#2C3A33;padding-bottom:10px}
+.trips2 i::after{content:'';position:absolute;left:0;right:0;bottom:3px;border-top:2px dashed rgba(15,26,22,.45)}
+.hh:has(.trips2){padding-right:18px}.hh:has(.trips2) .hhm{top:8px;bottom:auto;width:64px}.hh:has(.trips2)>small,.hh:has(.trips2)>b,.hh:has(.trips2) .stp{padding-right:70px}.trips2{margin-right:0}
+.hbk{border-radius:999px}.hint.ctr{text-align:center;margin-top:-4px}
+/* plain rows in one card, as in a profile */
+.mlist{border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.mrow{display:grid;grid-template-columns:22px minmax(0,1fr) auto 16px;gap:12px;align-items:center;width:100%;min-height:54px;padding:10px 16px;text-align:left;color:var(--ink)}
+.mrow+.mrow{box-shadow:inset 0 1px 0 var(--line)}
+.mrow>.ic{width:20px;height:20px}.mrow>.ch{width:16px;height:16px;color:var(--mut)}
+.mrow b{font:600 15px var(--f);min-width:0}
+.mrow small{font-size:12.5px;color:var(--mut);max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.mrow.dng b,.mrow.dng>.ic{color:var(--red)}
+details .mlist{margin-top:8px}
+.mehd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.mehd small{display:block;font:500 12.5px var(--f);color:var(--mut)}
+.mehd h1{font-size:22px;margin:0}
+.mehd .av.big{width:56px;height:56px;font-size:20px}
+.mecc{font:600 13px var(--f);padding:8px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);background:#fff}
+div.mst{cursor:default}
+/* less text everywhere: one-line rows, title-only checklists, step notes only on the step you are on */
+.row{padding:10px 12px;border-radius:18px;min-height:56px}
+.row .ri{width:36px;height:36px}
+.row>span{min-width:0}
+.row b{display:block;font:600 15px/1.3 var(--f)}
+.row small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+.row.st small{display:none}
+.row.st{min-height:48px;padding:6px 12px}
+.jr>li:not(.now) .jc>p{display:none}
+body[data-r="visa"] .csay-t{display:none}
+.alert small{display:none}
+.hero.a p{margin-top:4px}
 </style>
 </head>
 <body>
@@ -4015,12 +4060,17 @@ V.ask = () => { const C = U.chat || (U.chat = []), sug = ['Do I need cash?', `50
 A.askq = (v, el) => { const i = $('.askin input'), q = (el && el.classList.contains('chip') ? v : i.value).trim(); if (!q) return; const C = U.chat || (U.chat = []); C.push({q}); C.push(answer(q)); i.value = ''; U.askq = ''; up('chat'); const last = $$('.chat > div').pop(); if (last) last.scrollIntoView({block:'center', behavior:'smooth'}); };
 
 /* ---------- Me: your trip, what the app remembers, your data ---------- */
-V.me = () => { const r = visaRule();
-  return {t:'Me', tab:'me', up:'', h:`<div class="mehd"><span class="av big">${S.me.name ? esc(S.me.name.trim()[0].toUpperCase()) : ic('me')}</span><div><h1>${esc(S.me.name) || 'Guest'}</h1><p>${S.me.cc ? flag(S.me.cc) + ' ' + esc(cname(S.me.cc)) + ' · ' : ''}${myCur()}</p></div></div>
-   ${B.sec('Your trip', [B.row('go', 'me/trip', 'cal', 'Dates and details', S.trip.arrive ? `${dlab(dpar(S.trip.arrive))}${S.trip.leave ? ' to ' + dlab(dpar(S.trip.leave)) : ''}` : 'Not set'), B.row('go', 'me/stay', 'flat', 'Where you stay', S.trip.stay ? esc(S.trip.stay.n) : 'Not set. Used for routes and the driver card'), B.row('go', 'visa', 'doc', 'Visa', r ? visaLine().t : 'Not checked')].join(''))}
-   ${B.sec('Bookings and cases', (S.books.length || S.cases.length) ? S.books.map(b => B.row('go', 'buddy/trip/' + b.id, 'match', `${BUDS[b.bud].n} · ${(SERVICES.find(s => s[0] === b.svc) || [])[1]}`, `${dlab(dpar(b.day))} ${b.time}${b.off ? ' · cancelled' : S.met[b.id] ? ' · met' : ''}`, {img:bimg(b.bud)})).join('') + S.cases.map(c => B.row('go', 'visa/person', 'hand', 'Rescue case ' + c.id, c.open ? 'Open' : 'Closed')).join('') : '<p class="hint">Nothing booked yet.</p>')}
-   ${B.sec('Trip Memory', B.row('go', 'me/memory', 'memo', 'What Tubudd remembers', S.mem.on ? [S.mem.diet, S.mem.pace !== 'normal' ? S.mem.pace + ' pace' : '', ...(S.mem.likes || []).map(t => (TAGS.find(x => x[0] === t) || [])[1])].filter(Boolean).join(' · ') || 'Nothing yet' : 'Switched off'))}
-   ${B.sec('This device', [B.row('geo', '', 'target', 'Location', esc(geoLine())), B.row('medata', '', 'down', 'Download my data', 'Everything this app holds, as one file'), B.row('mewipe', '', 'trash', 'Erase everything', 'Removes your trip, bookings and records from this device', {cls:'dng'}), B.row('go', 'me/about', 'info', 'What is real in this prototype', 'Live data, samples and limits')].join(''))}`}; };
+V.me = () => { const r = visaRule(), ph = phase(), arr = S.trip.arrive ? dpar(S.trip.arrive) : null, lv = S.trip.leave ? dpar(S.trip.leave) : null, len = arr && lv ? days(arr, lv) + 1 : 0, setN = [S.me.cc, S.trip.arrive, S.visa.purpose].filter(Boolean).length;
+  const RC = 2 * Math.PI * 38, big = !arr ? setN : ph.k === 'before' ? ph.n : ph.k === 'here' ? ph.n : len, lab = !arr ? 'of 3 set' : ph.k === 'before' ? 'to go' : ph.k === 'here' ? (len ? `of ${len}` : 'day') : 'days', pct = !arr ? setN / 3 : ph.k === 'before' ? 1 - Math.min(ph.n, 30) / 30 : ph.k === 'here' && len ? Math.min(1, ph.n / len) : 1;
+  const title = !arr ? 'Set up your trip' : `${HT() ? 'Health trip' : S.visa.purpose === 'tour' ? 'Holiday' : S.visa.purpose === 'family' ? 'Family time' : 'Your trip'} in ${esc(CITY.n)}`;
+  const mrow = (a, v, i, t, val, cls) => `<button class="mrow${cls ? ' ' + cls : ''}" data-a="${a}" data-v="${v}">${ic(i)}<b>${t}</b><small>${val || ''}</small>${ic('chev', 'ch')}</button>`;
+  return {t:'Me', tab:'me', up:'', h:`<div class="mehd"><button class="av big" data-a="go" data-v="me/trip" aria-label="Edit my details">${S.me.name ? esc(S.me.name.trim()[0].toUpperCase()) : ic('me')}</button><div><small>My profile</small><h1>${esc(S.me.name) || 'Guest'}</h1></div><span class="mecc">${S.me.cc ? flag(S.me.cc) + ' ' : ''}${myCur()}</span></div>
+   <button class="next" data-a="go" data-v="hi"><span><small>A real person answers</small><b>Say Hi to your buddy team${ic('xarr')}</b></span><span class="nf">${['minh', 'lan', 'thao'].map(k => `<img src="${bimg(k)}" alt="">`).join('')}</span></button>
+   <button class="hw" data-a="go" data-v="me/trip"><span class="rg"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38" fill="none" stroke-width="9"/><circle cx="48" cy="48" r="38" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(RC * Math.max(pct, .04)).toFixed(1)} ${RC.toFixed(1)}" transform="rotate(-90 48 48)"/></svg><span><b>${big}</b><small>${lab}</small></span></span><span class="hwt"><b>${title}</b><small>${arr ? `Arrive ${dlab(arr)}${len ? ' · ' + plural(len, 'day') : ''}` : 'Passport, dates and why you travel'}</small><span class="hth">${['x-arrival', 'x-city', 'x-pho'].map(n => `<img src="img/${n}.jpg" alt="">`).join('')}<i>${ic('chev')}</i></span></span></button>
+   <div class="ms">${[[ph.k === 'before' ? ph.n : 0, 'Days to go'], [S.books.filter(b => !b.off).length, 'Bookings'], [S.plan ? S.plan.stops.length : 0, 'Stops planned'], [(S.his || []).length, 'Questions sent']].map(([n, t]) => `<div class="mst"><b>${n}</b><small>${t}</small></div>`).join('')}</div>
+   <div class="mlist">${mrow('go', 'me/trip', 'cal', 'Dates and details', arr ? dlab(arr) : 'Not set')}${mrow('go', 'me/stay', 'flat', 'Where you stay', S.trip.stay ? esc(S.trip.stay.n) : 'Not set')}${mrow('go', 'visa', 'doc', 'Visa', r ? esc(visaLine().t.replace('E-visa: ', '')) : 'Not checked')}${mrow('go', 'me/memory', 'memo', 'Trip Memory', S.mem.on ? 'On' : 'Off')}</div>
+   ${(S.books.length || S.cases.length) ? `<div class="mlist">${S.books.map(b => mrow('go', 'buddy/trip/' + b.id, 'match', `${BUDS[b.bud].n} · ${(SERVICES.find(s => s[0] === b.svc) || [])[1]}`, `${dlab(dpar(b.day))}${b.off ? ' · cancelled' : ''}`)).join('')}${S.cases.map(c => mrow('go', 'visa/person', 'hand', 'Rescue case ' + c.id, c.open ? 'Open' : 'Closed')).join('')}</div>` : ''}
+   <div class="mlist">${mrow('geo', '', 'target', 'Location', Live.geo.st === 'on' ? 'On' : 'Off')}${mrow('medata', '', 'down', 'Download my data', '')}${mrow('go', 'me/about', 'info', 'What is real here', '')}${mrow('mewipe', '', 'trash', 'Erase everything', '', 'dng')}</div>`}; };
 V['me/trip'] = () => ({t:'Your trip', tab:'me', up:'me', h:`<div class="wiz"><h1>Your trip</h1>${B.field('What should we call you?', B.inp('me.name', {ph:'First name is enough', x:' autocomplete="given-name"'}))}
   ${B.field('Passport', `<select data-m="me.cc" data-u="*"><option value="">Choose</option>${CC.map(c => [c, cname(c)]).sort((a, b) => a[1].localeCompare(b[1])).map(([c, n]) => `<option value="${c}"${S.me.cc === c ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`)}
   ${B.field('Show prices in', `<select data-m="me.cur" data-u="*">${CURS.map(c => `<option${myCur() === c ? ' selected' : ''}>${c}</option>`).join('')}</select>`)}
@@ -4807,12 +4857,11 @@ A.srcforget = () => { const s = Src.cur; try { localStorage.setItem(DK, JSON.str
 V.hi = () => { const H = U.hi || (U.hi = {msg:U.hiq || '', j:U.hij || ''}), sent = U.hisent, u = deskUrl(), who = crewOf(H.j);
   if (sent) { const txt = [`Hi Tubudd,`, sent.msg, '', `Name: ${S.me.name || 'not given'}`, `Reach me: ${S.me.contact || 'not given'}`, `Ref: ${sent.code || Src.cur.vid}`].join('\n');
     return {t:'Say Hi', up:'ask', tab:'', h:`<div class="verdict ok"><i>${ic('check')}</i><div><h1>${u ? 'Your Hi is in Tubudd’s inbox' : 'Your Hi is saved'}</h1><p>${u ? `A real person reads it and answers ${S.me.contact ? 'at ' + esc(S.me.contact) : 'you'}. Nobody promises a time they cannot keep.` : 'This prototype has no inbox connected, so the message is on this phone only. Send it yourself with the button below.'}</p></div></div>
-      <div class="sum col"><p class="pre">${esc(sent.msg)}</p>${sent.code ? `<p class="hint">Request code <b>${esc(sent.code)}</b>. The answer also shows here and on your tracker.</p>` : ''}</div><div data-part="reply">${replyCard()}</div><div class="row2"><button class="btn p" data-a="share" data-v="${esc(txt)}" data-t="Hi Tubudd">${ic('share')}Send it myself</button><button class="btn o" data-a="go" data-v="ask">Back to questions</button></div>`}; }
-  return {t:'Say Hi', up:'ask', tab:'', h:`${crewSay(who, 'Hi! Tell me once. A named person at Tubudd reads it and answers you.')}
+      <div class="sum col"><p class="pre">${esc(sent.msg)}</p>${sent.code ? `<p class="hint">Request code <b>${esc(sent.code)}</b>. The answer also shows here and on your tracker.</p>` : ''}</div><div data-part="reply">${replyCard()}</div>${heardAsk()}<div class="row2"><button class="btn p" data-a="share" data-v="${esc(txt)}" data-t="Hi Tubudd">${ic('share')}Send it myself</button><button class="btn o" data-a="go" data-v="ask">Back to questions</button></div>`}; }
+  return {t:'Say Hi', up:'ask', tab:'', h:`${crewSay(who, 'Hi! Ask once. A real person at Tubudd answers you.')}
     <div class="wiz">${B.field('Your question', `<textarea rows="3" data-m="~hi.msg" maxlength="300" placeholder="What do you need to know?">${esc(H.msg || '')}</textarea>`)}
     <div class="grid2">${B.field('Your first name', B.inp('me.name', {ph:'Emma', x:' autocomplete="given-name"'}))}${B.field('Where to reach you', B.inp('me.contact', {ph:'Email or WhatsApp', x:' autocomplete="email"'}))}</div>
-    ${heardAsk()}${hiOk()}<button class="btn p big" data-a="hisend">Send my Hi${ic('send')}</button>
-    ${B.note('Visa decisions belong to the immigration office and health decisions to your doctor. A person at Tubudd tells you what they can and cannot do.')}</div>`}; };
+    ${hiOk()}<button class="btn p big" data-a="hisend">Send my Hi${ic('send')}</button></div>`}; };
 A.hisend = () => { const H = U.hi || {}, m = (H.msg || '').trim(); if (m.length < 3) { toast('Write your question first.'); return; } if ((S.me.contact || '').trim().length < 5) { toast('Add an email or a WhatsApp number.'); return; } if (S.me.ok !== true) { toast('Tick the box so a person may answer you.'); return; }
   const code = reqCode('HI'); (S.his = S.his || []).push({id:uid(), code, t:Date.now(), msg:m.slice(0, 300)}); save(); Src.cur.hi = 1; trk('hi', H.j || '', 'Sent a question · ' + code, null, m); U.hisent = {msg:m, code}; setTimeout(replyLoad, 400); U.hi = null; render(); scrollTo(0, 0); };
 
@@ -4973,6 +5022,30 @@ A.carecur = () => sheet('Show prices in', `<div class="chips">${['AUD', 'USD', '
 A.carecurset = v => { S.me.cur = v; save(); closeSheet(); render(1); };
 A.carekind = v => { CAREK().kind = v; render(1); };
 A.careadd = v => { const r = CARE[+v]; if (!r) return; closeSheet(); const P = CARE_AT[r[1]], name = `${P.n} · ${r[2]}`; if (S.health.quotes.some(q => q.clinic === name)) { toast('Already in your comparison.'); return; } S.health.quotes.push({id:uid(), clinic:name, price:r[3], cur:'VND', incl:{}, brand:'', warr:'', visits:''}); save(); toast('Added. Open Compare quotes to see them side by side.'); };
+
+/* Health, one screen: what for, what it costs in your money, where, and a person to book it. The longer tools sit under one fold */
+A.hkind = v => { CAREK().kind = v; const t = v === 'implant' ? 'implant' : 'check'; if (S.health.treat !== t) { S.health.treat = t; save(); } render(1); };
+A.himpl = v => { U.impl = Math.max(1, Math.min(8, (U.impl || 1) + (+v))); up('hhero'); };
+V.health = () => { const k = CAREK(), cur = careCur(), rows = CARE.filter(r => r[0] === k.kind && (!CARE_AT[r[1]].city || CARE_AT[r[1]].city === CITY.k)), o = here() || CITY.start, n = U.impl || 1;
+  const per = rows.filter(r => /^One implant/i.test(r[2])), src = k.kind === 'implant' && per.length ? per : rows, m = k.kind === 'implant' && per.length ? n : 1;
+  const lo = src.length ? Math.min(...src.map(r => r[3])) * m : 0, hi = src.length ? Math.max(...src.map(r => r[4] || r[3])) * m : 0, rng = !src.length ? 'No prices yet' : careIn(lo) && careIn(hi) ? (lo === hi ? careIn(lo) : `${careIn(lo)} to ${careIn(hi)}`) : `${vnd(lo)} to ${vnd(hi)}`;
+  const H = S.health, ap = (H.appts || []), q = (H.quotes || []).length;
+  return {t:'Health', tab:'health', up:'', h:`<div data-part="reply">${replyCard()}</div>
+    <div class="seg" role="group" aria-label="What are you coming for?">${[['check', 'Health check'], ['implant', 'Dental implants']].map(([v, t]) => `<button data-a="hkind" data-v="${v}" aria-pressed="${k.kind === v}">${t}</button>`).join('')}</div>
+    <div class="hh" data-part="hhero"><small>${k.kind === 'implant' ? (per.length ? `${plural(n, 'implant')} with crown` : 'Dental implants') : 'Health check'} · ${esc(CITY.n)}</small><b>${rng}</b>
+      ${k.kind === 'implant' ? `${per.length ? `<div class="stp"><button data-a="himpl" data-v="-1" aria-label="One implant fewer">${ic('minus')}</button><span>${n}</span><button data-a="himpl" data-v="1" aria-label="One implant more">${ic('plus')}</button><em>List price × ${n}. A real quote needs your scan.</em></div>` : ''}
+        <div class="trips2"><span><b>Trip 1</b><small>The post goes in</small></span><i>3 to 6 months</i><span><b>Trip 2</b><small>The final tooth</small></span></div><em>Usually two trips. Your dentist decides the timing after scans.</em>`
+        : `<em>${plural(rows.length, 'package')} · half a day to one day · one visit</em>`}
+      <img class="hhm" src="img/mascot-an.webp" alt=""></div>
+    <div class="pkbar"><button class="chip" data-a="city" data-v="${CITY.k === 'sgn' ? 'han' : 'sgn'}">${ic('pin')}${esc(CITY.n)}</button><button class="chip" data-a="carecur">${cur}${ic('chev')}</button></div>
+    ${rows.length ? `<div class="pkl">${rows.map(r => { const P = CARE_AT[r[1]], far = P.la && o ? km(o, P) : null, meta = [r[5].replace(/^About /, ''), far != null && far < 60 ? fmtKm(far * 1.3) : ''].filter(Boolean).join(' · ');
+      return `<button class="pkr" data-a="careopen" data-v="${CARE.indexOf(r)}"><span><small>${esc(P.n)}${careShort(r) ? ' · ' + careShort(r) : ''}</small><b>${esc(r[2])}</b>${meta ? `<em>${meta}</em>` : ''}</span><strong>${carePrice(r)}</strong></button>`; }).join('')}</div>`
+      : `<div class="card"><b>No prices collected for ${esc(CITY.n)} yet</b><p class="hint">Tap the city above to switch.</p></div>`}
+    <button class="btn p big hbk" data-a="hhelp" data-v="book">${ic('hand')}Book it with a Health Buddy</button><p class="hint ctr">A person books the visit, comes with you and translates.</p>
+    <details class="jset pkd"><summary>How a visit goes</summary><ol class="vsteps">${CARE_STEPS[k.kind].map(([t, s], i) => `<li><i>${i + 1}</i><span><b>${t}</b><small>${s}</small></span></li>`).join('')}</ol></details>
+    <details class="jset pkd"><summary>More tools</summary><div class="mlist">${[['health/cost', 'coin', 'What it really costs', 'With flights and hotel'], ['health/quotes', 'list', 'Compare quotes', q ? plural(q, 'quote') : ''], ['health/ask', 'chat', 'Questions for a clinic', ''], ['health/appts', 'cal', 'Appointments', ap.length ? plural(ap.length, 'visit') : ''], ['health/prep', 'list', 'Before you fly', ''], ['health/docs', 'doc', 'Your records', ''], ['health/say', 'sound', 'Say it at the clinic', '']].map(([p, i, t, s]) => `<button class="mrow" data-a="go" data-v="${p}">${ic(i)}<b>${t}</b><small>${s}</small>${ic('chev', 'ch')}</button>`).join('')}</div></details>
+    ${B.src(`List prices from each provider’s page, read ${dlab(dpar(CARE_ON), 1)}, at today’s rate. Not quotes, not advice. Tubudd plans the trip; your dentist or doctor decides the treatment.`)}`,
+    on:() => { replyLoad(); }}; };
 
 /* ================= start ================= */
 if (!location.hash) history.replaceState(null, '', '#/');
