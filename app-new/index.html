@@ -534,12 +534,31 @@ h1{font:800 26px/1.12 var(--d);letter-spacing:-.02em}h2{font:800 19px/1.2 var(--
 /* inside a step card the buddy tip is narrow: face and words on one line, the button under them */
 .jr>li.now .btip{grid-template-columns:44px minmax(0,1fr)}.jr>li.now .btip>img{width:44px;height:44px}.jr>li.now .btip .btn{grid-column:1/-1;width:100%}
 @media(min-width:560px){.jr>li.now .btip{grid-template-columns:48px minmax(0,1fr) auto}.jr>li.now .btip .btn{grid-column:auto;width:auto}}
+
+/* ==== more Locally, more minimal: ink, lime and soft green only; orange kept for the logo and what is urgent; no small mascot faces ==== */
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:340px;background:linear-gradient(180deg,#EEF8C4 0%,#F2FAEA 46%,rgba(255,255,255,0) 100%);z-index:-1;pointer-events:none}
+#top{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}body.mapmode #top{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.opt .oi,.btip .oi,.treply .oi{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--ink);display:grid;place-items:center;flex:none;font-style:normal}.opt .oi .ic{width:21px;height:21px}
+.treply .oi{background:rgba(255,255,255,.12);color:var(--lime)}.btip .oi{background:rgba(255,255,255,.7)}
+.row .ri{background:var(--soft);color:var(--ink)}
+.csay-t{color:var(--mut);font:500 14.5px/1.45 var(--f);margin:2px 2px 12px}
+#hifab{padding:0 18px;font-weight:800}
+.chat .a{display:block}
+/* Today: one dark card, one lime, one soft green */
+.cc.pe,.cc.pe.tight,.cc.pe.risk{background:var(--ink)}.cc.pe b,.cc.pe.tight b,.cc.pe.risk b{color:#fff}.cc.pe small,.cc.pe.tight small,.cc.pe.risk small{color:#C9D4CD}.cc.pe>i{background:var(--lime);color:var(--ink)}
+.cc.pe.ok{background:var(--fg2)}.cc.pe.ok b,.cc.pe.ok small{color:var(--ink)}.cc.pe.ok>i{background:var(--ink);color:#fff}
+.next,.next.ok,.next.tight{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.next.tight{background:var(--limes)}.next.risk{background:var(--ink);color:#fff;box-shadow:none}.next.risk small,.next.risk em{color:#C9D4CD}
+.next small{font:600 12px var(--f);color:var(--mut)}
+/* result cards: soft green when fine, soft lime when tight, the one peach card when it is urgent */
+.verdict,.verdict.ok,.verdict.h{background:var(--fg2);border-color:transparent}.verdict.tight{background:var(--limes)}.verdict.risk{background:var(--ors)}
+.clock.tight,.clock.risk,.clock.ok{background:var(--ink)}
+.jt{background:var(--limes);color:var(--ink)}
 </style>
 </head>
 <body>
 <div id="app"><aside id="rail"></aside><div id="col"><header id="top"></header><main id="view"></main></div></div>
 <nav id="tabs" aria-label="Sections"></nav>
-<button id="hifab" data-a="go" data-v="ask" aria-label="Ask Tubudd anything">Hi<img src="img/face-tu.webp" alt=""></button>
+<button id="hifab" data-a="go" data-v="ask" aria-label="Ask Tubudd anything">Hi</button>
 <div id="sheet" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:24px">This app needs JavaScript.</p></noscript>
@@ -3362,7 +3381,7 @@ const hiBub = (t, cls) => `<span class="hib${cls ? ' ' + cls : ''}">${t}</span>`
 function crewHero(id, tone, eyebrow, title, sub, line, extra){ const c = CREW[id];
   return `<div class="chero ${tone}"><div class="ct"><span class="who">${esc(c.n)} · ${eyebrow}</span><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}${extra || ''}</div><div class="cm">${hiBub(line || c.line)}${crewImg(id)}</div><svg class="wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22c60-26 110 22 190 6s120-30 210-8v20H0z"/></svg></div>`; }
 /* a short line from a crew member inside a page */
-const crewSay = (id, t, cls) => `<div class="csay${cls ? ' ' + cls : ''}">${face(id)}<p>${t}</p></div>`;
+const crewSay = (id, t, cls) => `<p class="csay-t${cls ? ' ' + cls : ''}">${t}</p>`;   /* one quiet line; the small mascot faces are gone */
 
 /* ================= the street map =================
    Streets and buildings: OpenStreetMap through OpenFreeMap, drawn by MapLibre. Routes: OpenStreetMap's public routers.
@@ -3754,7 +3773,7 @@ function agenda(){ const L = [], t = today(), r = visaRule(), c = visaClock(), a
   add(l, '', 'plane', 'You fly home', '', 'me/trip');
   return L.sort((x, y) => (x.d - y.d) || x.tm.localeCompare(y.tm)); }
 V.welcome = () => ({t:'Welcome', bare:1, h:`<div class="welcome"><div class="wtop"><a class="logo"><img src="img/land0.png" alt=""><b>tubudd</b></a></div><div class="wpic"><img class="wimg" src="img/bg-welcome.jpg" alt="">${crewImg('tu', 'stk')}${hiBub('Hi!', 'stk')}</div><div class="wbody"><h1>Know someone.<br>Feel at home.</h1><p>A local who answers for your trip. Start with what you need first.</p>
-  <div class="opts">${[['buddy', 'tu', 'A day with a local', 'Plan a route, meet a verified buddy'], ['visa/check/1', 'vy', 'Sort out my visa', 'The rule for my passport and my real margin'], ['health', 'an', 'A health or dental trip', 'Plan visits, compare quotes, bring someone']].map(([p, i, t, s]) => `<button class="opt wide" data-a="start" data-v="${p}">${face(i)}<span><b>${t}</b><small>${s}</small></span>${ic('chev', 'ch')}</button>`).join('')}</div>
+  <div class="opts">${[['buddy', 'tu', 'A day with a local', 'Plan a route, meet a verified buddy'], ['visa/check/1', 'vy', 'Sort out my visa', 'The rule for my passport and my real margin'], ['health', 'an', 'A health or dental trip', 'Plan visits, compare quotes, bring someone']].map(([p, i, t, s]) => `<button class="opt wide" data-a="start" data-v="${p}"><i class="oi">${ic({tu:'match', vy:'doc', an:'steth'}[i] || 'spark')}</i><span><b>${t}</b><small>${s}</small></span>${ic('chev', 'ch')}</button>`).join('')}</div>
   <button class="lnk c" data-a="start" data-v="">Just look around</button><small class="fine">No account, no password. ${deskUrl() ? 'Tubudd notes which link brought you here, without your name.' : 'What you enter stays on this device.'} The four characters are drawings; the buddies are real people.</small></div></div>`});
 A.start = v => { S.seen = 1; if (!S.me.cc) { const g = guessCC(); if (g && !S.me.cur) S.me.cur = curOf(g); } save(); NAV = []; go(v, true); if (!v) render(); scrollTo(0, 0); };
 
@@ -3782,7 +3801,7 @@ V[''] = () => { if (!S.seen) return V.welcome(); const ph = phase(), NS = nextSt
       ${cc('mi', 'health', 'steth', T ? T[1] : 'Health or dental trip', T ? ((S.health.appts || []).length ? plural(S.health.appts.length, 'visit') + ' planned' : T[2]) : 'Plan it without guessing')}</div>
     <div class="lcs" data-part="lv-wx-fx">${lc('go', '<i class="hnd"></i>', `${CITY.k === 'sgn' ? 'Sài Gòn' : 'Hà Nội'} <b data-clock="hn"></b>`, 'map')}${!w ? lc('', ic('cloud'), '…') : !w.ok ? lc('', ic('cloud'), 'No forecast now') : lc('wxsheet', ic(WMO(w.current.weather_code)[1]), `<b>${Math.round(w.current.temperature_2m)}°</b> ${rs ? `rain ${rs.rain}% at ${pad(rs.h)}:00` : WMO(w.current.weather_code)[0].toLowerCase()}`)}${!aq || !aq.ok ? '' : lc('aqsheet', `<i class="aqd" style="background:${AQI(aq.current.us_aqi)[1]}"></i>`, `Air <b>${Math.round(aq.current.us_aqi)}</b>`)}${!one ? '' : lc('go', ic('coin'), `1 ${base} = <b>${Math.round(one).toLocaleString('en-US')} ₫</b>`, 'buddy/money')}</div>
     <div class="stamp" data-part="lv-wx-st">${w && w.ok ? B.live(ago(w._t), w._old || !Live.on) : w ? '<span class="lv old"><i></i>Live data cannot be reached right now</span>' : ''}</div>
-    <div data-part="lv-geo-next">${top ? `<button class="next ${top.k}" data-a="${top.a || 'go'}" data-v="${top.go || ''}">${face(crewOf(pillarOf(top.go || '') || (T ? 'health' : 'buddy')))}<span><small>${CREW[crewOf(pillarOf(top.go || '') || (T ? 'health' : 'buddy'))].n} · next best step</small><b>${top.t}</b><em>${top.s}</em></span>${ic('chev', 'ch')}</button>` : ''}</div>
+    <div data-part="lv-geo-next">${top ? `<button class="next ${top.k}" data-a="${top.a || 'go'}" data-v="${top.go || ''}"><span><small>Next best step</small><b>${top.t}</b><em>${top.s}</em></span>${ic('chev', 'ch')}</button>` : ''}</div>
     ${B.sec('For you now', `<div class="car">${forYou().map(x => `<button class="fy" data-a="go" data-v="${x.go}"><img src="img/${x.img}" alt="" loading="lazy"><span class="tg">${x.tag}</span><i class="ar">${ic('xarr')}</i><span class="ft"><b>${x.t}</b><small>${esc(x.s)}</small></span></button>`).join('')}</div>`)}
     ${(() => { const G = agenda(); return G.length ? B.sec('Your timeline', `<ol class="agenda">${G.slice(0, 6).map(x => `<li><button data-a="go" data-v="${x.go}"><time><b>${x.d.getDate()}</b><small>${MON[x.d.getMonth()]}</small></time><i>${ic(x.i)}</i><span><b>${esc(x.t)}</b><small>${+x.d === +today() ? 'Today' : days(today(), x.d) === 1 ? 'Tomorrow' : 'In ' + days(today(), x.d) + ' days'}${x.tm ? ' · ' + x.tm : ''}${x.s ? ' · ' + esc(x.s) : ''}</small></span></button></li>`).join('')}</ol>`) : ''; })()}
     ${NS.length > 1 ? B.sec('Also worth doing', NS.slice(1, 4).map(n => B.row(n.a || 'go', n.go || '', n.i, n.t, n.s)).join('')) : ''}
@@ -4371,7 +4390,7 @@ async function askAll(q){ const quick = askQuick(q); if (quick) return quick;
   const w = await askWiki(q); if (w) return w;
   return {a:'I looked in your trip, in Tubudd’s notes and in the open travel guides, and I did not find a clear answer. I would rather say so than guess.', src:'', none:1, hi:1, links:[['Search the web', 'https://www.google.com/search?q=' + encodeURIComponent(q + ' Vietnam')]]}; }
 
-const askMsg = (m, i) => m.q ? `<div class="q">${esc(m.q)}</div>` : `<div class="a${m.none ? ' none' : ''}${m.wait ? ' wait' : ''}">${face(m.who || 'tu')}<div class="ab"><b class="an">${CREW[m.who || 'tu'].n}</b><p>${m.a}</p>${m.src ? `<small>${esc(m.src)}</small>` : ''}
+const askMsg = (m, i) => m.q ? `<div class="q">${esc(m.q)}</div>` : `<div class="a${m.none ? ' none' : ''}${m.wait ? ' wait' : ''}"><div class="ab"><b class="an">Tubudd</b><p>${m.a}</p>${m.src ? `<small>${esc(m.src)}</small>` : ''}
   ${m.wait ? '' : `<div class="acts">${m.go || m.a2 ? `<button class="btn sm l" data-a="${m.a2 || 'go'}" data-v="${m.go || ''}">${m.gl || 'Open'}${ic('chev')}</button>` : ''}${m.big ? `<button class="btn sm o" data-a="big" data-v="${esc(m.big)}" data-en="${esc(m.en || '')}">${ic('expand')}${m.bigl || 'Show it big'}</button>` : ''}${m.say ? `<button class="btn sm o" data-a="say" data-v="${esc(m.say)}">${ic('sound')}Say it</button>` : ''}${(m.links || []).map(([t, u]) => `<a class="btn sm o" href="${esc(u)}" target="_blank" rel="noopener">${t}${ic('ext')}</a>`).join('')}${m.hi ? `<button class="btn sm p" data-a="askhi" data-v="${i}">${ic('hand')}Ask a real person</button>` : ''}<button class="ib sm" data-a="askread" data-v="${i}" aria-label="Read this answer aloud">${ic('sound')}</button></div>`}</div></div>`;
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 V.ask = () => { const C = U.chat || (U.chat = []), cur = myCur() === 'VND' ? 'USD' : myCur(), sug = C.length ? ['Is tap water safe to drink?', 'How do I say thank you in Vietnamese?', 'Where is the Temple of Literature?', `500k in ${cur}`, 'Will it rain today?', 'Can I use my card?'] : ['Do I need a visa?', 'Is tap water safe to drink?', 'How do I say thank you in Vietnamese?', `500k in ${cur}`, 'Will it rain today?', 'Where is the Temple of Literature?', 'What should I wear to a temple?', 'How many trips for implants?', 'Nearest pharmacy', 'How much is a buddy?'];
@@ -4586,7 +4605,7 @@ A.heard = v => { const h = HEARD.find(x => x[0] === v); if (!h) return; S.mem.he
    The e-visa tracker counts real working days, keeps a dated log, and shows what the Tubudd team answers. */
 const rail = steps => `<ol class="jr">${steps.filter(Boolean).map((s, i) => `<li class="${s.st}"><i class="jn">${s.st === 'done' ? ic('check') : i + 1}</i><div class="jc"><div class="jh"><b>${s.t}</b>${s.tag ? `<span class="jt">${s.tag}</span>` : ''}</div>${s.s ? `<p>${s.s}</p>` : ''}${s.st === 'now' || s.open ? (s.body || '') : ''}${s.st === 'now' && s.bud ? s.bud : ''}</div></li>`).join('')}</ol>`;
 /* the buddy for this step: a named person, one tap away */
-const budTip = (id, line, btn, a, v) => { const b = BUDS[id]; return `<div class="btip">${b ? `<img src="${bimg(id)}" alt="">` : face(id)}<span><small>${b ? esc(b.n) + ' · a buddy for this step' : esc(CREW[id].n)}</small><b>${line}</b></span><button class="btn sm p" data-a="${a}" data-v="${esc(v)}">${btn}</button></div>`; };
+const budTip = (id, line, btn, a, v) => { const b = BUDS[id]; return `<div class="btip">${b ? `<img src="${bimg(id)}" alt="">` : `<i class="oi">${ic('hand')}</i>`}<span><small>${b ? esc(b.n) + ' · a buddy for this step' : esc(CREW[id].n)}</small><b>${line}</b></span><button class="btn sm p" data-a="${a}" data-v="${esc(v)}">${btn}</button></div>`; };
 const railHead = (t, n, of, sub) => `<div class="jhead"><div><h2>${t}</h2><p>${sub}</p></div><span class="jprog"><b>${n}</b>/${of}</span></div><div class="jbar"><i style="width:${Math.round(n / of * 100)}%"></i></div>`;
 
 /* ---- what the Tubudd team answered, read live from the inbox ---- */
@@ -4596,7 +4615,7 @@ async function replyLoad(){ const u = deskUrl(); let r = replyLocal();
   if (u && Date.now() - Reply.t > 30000) { Reply.t = Date.now(); try { const j = await jfetch(`${u}?track=${encodeURIComponent(Src.cur.vid)}&_=${Date.now()}`, {ms:9000}); if (j && j.ok && (j.pub || j.by || (j.status && j.status !== 'new'))) r = {status:j.status, by:j.by, pub:j.pub, at:j.changed}; } catch (e) {} }
   const was = JSON.stringify(Reply.v); Reply.v = r || Reply.v; if (JSON.stringify(Reply.v) !== was) { if (Reply.v && Reply.v.pub && was !== 'null') toast('Tubudd answered you.'); up('reply'); } }
 const replyCard = () => { const r = Reply.v || replyLocal(); if (!r) return ''; const who = (r.by || '').trim(), bid = Object.keys(BUDS).find(k => BUDS[k].n.toLowerCase() === who.toLowerCase());
-  return `<div class="treply">${bid ? `<img src="${bimg(bid)}" alt="">` : face('vy')}<span><small>${who ? esc(who) + ' from Tubudd' : 'The Tubudd team'}${r.status === 'booked' ? ' · confirmed' : r.status === 'closed' ? ' · closed' : r.status === 'replied' ? ' · answered' : ''}</small><b>${r.pub ? esc(r.pub) : who ? `${esc(who)} is on it and will answer you.` : 'Your request has been read.'}</b></span></div>`; };
+  return `<div class="treply">${bid ? `<img src="${bimg(bid)}" alt="">` : `<i class="oi">${ic('chat')}</i>`}<span><small>${who ? esc(who) + ' from Tubudd' : 'The Tubudd team'}${r.status === 'booked' ? ' · confirmed' : r.status === 'closed' ? ' · closed' : r.status === 'replied' ? ' · answered' : ''}</small><b>${r.pub ? esc(r.pub) : who ? `${esc(who)} is on it and will answer you.` : 'Your request has been read.'}</b></span></div>`; };
 if (deskBC) deskBC.addEventListener('message', () => replyLoad());
 addEventListener('storage', e => { if (e.key === 'tubudd-desk-status') replyLoad(); });
 setInterval(() => { if (!document.hidden && deskRows().some(r => r.vid === Src.cur.vid && r.consent)) replyLoad(); }, 40000);
