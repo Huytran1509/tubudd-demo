@@ -613,16 +613,6 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:340px;background:
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .mst b{font-size:15.5px}.mst b:first-child{padding-right:0}
 /* colours and details carried over from the earlier Tubudd app: a warm banner with faces and a lime loop, a lime-to-green card with a round-ended ring and small photos */
-.next,.next.ok,.next.tight,.next.risk{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:17px 18px;border-radius:24px;background:linear-gradient(115deg,#F04E07 0%,#FD6A1E 46%,#FFBE98 100%);color:#fff;box-shadow:none}
-.next>span:first-child{position:relative;z-index:1;min-width:0}
-.next small,.next.risk small,.next.tight small,.next.ok small{display:block;font:600 12.5px var(--f);color:rgba(255,255,255,.94)}
-.next b{display:block;margin-top:4px;font:800 18.5px/1.18 var(--d);color:#fff}
-.next b .ic{display:inline-block;width:16px;height:16px;margin-left:6px;vertical-align:-1px}
-.next em,.next.risk em{display:block;margin-top:5px;font:600 13px/1.35 var(--f);font-style:normal;color:rgba(255,255,255,.94)}
-.next::after{content:'';position:absolute;right:-14px;bottom:-30px;width:230px;height:96px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 96'%3E%3Cpath d='M4 92C30 30 96 22 112 58c10 24-22 34-26 12C80 36 150 6 226 70' fill='none' stroke='%23E0F354' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain}
-.nf{display:flex;flex:none;position:relative;z-index:1;padding-left:12px}
-.nf img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-12px}
-@media(max-width:360px){.nf img:first-child{display:none}}
 .hw,.hw.tight{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:16px;border-radius:24px;background:var(--fg1);margin-top:0}
 .rg{position:relative;width:96px;height:96px;display:grid;place-items:center}
 .rg svg{position:absolute;inset:0;width:96px;height:96px}
@@ -644,19 +634,45 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:340px;background:
 .hw.risk .rg svg circle:last-child{stroke:var(--lime)}
 .hw.risk .hth i{background:var(--lime);color:var(--ink)}
 /* the Food Map: a card on the map screen, and the page itself inside the app */
-.fmc{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:16px;border-radius:24px;background:var(--fg1);color:var(--ink)}
-.fmc small{display:block;font:600 12.5px var(--f);color:#2C3A33}
-.fmc b{display:block;margin-top:3px;font:800 18px/1.18 var(--d)}
-.fmc b .ic{display:inline-block;width:15px;height:15px;margin-left:6px}
-.fmc em{display:block;margin-top:4px;font:500 12.5px/1.3 var(--f);font-style:normal;color:#2C3A33}
-.fmt{display:flex;flex:none}
-.fmt img{width:46px;height:46px;border-radius:14px;object-fit:cover;border:2px solid #fff;margin-left:-10px}
 .fmw{position:fixed;left:0;right:0;top:58px;height:60vh;z-index:5;background:#fff}
 .fmw iframe{display:block;width:100%;height:100%;border:0}
 #view.fmv{padding:0;min-height:60vh}
-.next .nf{flex:none;display:flex;gap:0}
-.next>span:first-child{flex:1}
 body[data-r="map"]:has(#view.fmv) #hifab{display:none}
+/* colour kept for one card a screen (the ring card); the rest follows the reference layout: white cards, hairlines, small tags, black pills */
+.next,.next.ok,.next.tight,.next.risk{display:block;width:100%;text-align:left;padding:16px;border-radius:22px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.next .nx-t{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.next small,.next.risk small,.next.tight small,.next.ok small{font:600 12.5px var(--f);color:var(--mut)}
+.next .ntag{flex:none;display:inline-block;padding:4px 10px;border-radius:999px;background:var(--ors);color:#A83A06;font:600 12px var(--f);font-style:normal}
+.next b{display:block;margin-top:6px;font:700 17.5px/1.2 var(--d);color:var(--ink)}
+.next em,.next.risk em{display:block;margin-top:4px;font:500 13px/1.4 var(--f);font-style:normal;color:var(--mut)}
+.next .nx-b{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.next .nf{display:flex;flex:none;padding-left:8px}
+.nf img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-8px}
+.next .npill{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font:600 13.5px var(--f)}
+.next .npill .ic{width:13px;height:13px}
+.sug{padding:14px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);text-align:center}
+.sug .sgc{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--mint);font:600 12px var(--f);color:var(--ink)}
+.sug .sgc .ic{width:12px;height:12px}
+.sug>b{display:block;margin-top:10px;font:700 17px/1.2 var(--d)}
+.sug>small{display:block;margin-top:3px;font:500 12.5px var(--f);color:var(--mut)}
+.sug .sgp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.sug .sgp img{width:100%;height:76px;border-radius:14px;object-fit:cover}
+.sug .btn{width:auto;min-width:170px;margin:0 auto;border-radius:999px}
+.next span.nx-t,.next span.nx-b,.next span.nf,.next span.npill{flex:initial}.next span.nx-t,.next span.nx-b{display:flex}.next span.nf{display:flex;gap:0}.next span.npill{display:inline-flex;gap:6px}
+/* friendly and light: one mascot a screen, a thin orange line, orange only in small touches */
+.next,.next.ok,.next.tight,.next.risk{position:relative;overflow:hidden;padding-right:112px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 96'%3E%3Cpath d='M4 92C30 30 96 22 112 58c10 24-22 34-26 12C80 36 150 6 226 70' fill='none' stroke='%23FD550A' stroke-opacity='.45' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right -26px bottom -18px/210px auto,linear-gradient(120deg,#fff 45%,#FFF3EA 100%)}
+.next .nm{position:absolute;right:8px;bottom:-16px;width:96px;height:auto;pointer-events:none}
+.next .nx-b{justify-content:flex-start}
+.hw,.hw.tight{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 96'%3E%3Cpath d='M4 92C30 30 96 22 112 58c10 24-22 34-26 12C80 36 150 6 226 70' fill='none' stroke='%23fff' stroke-opacity='.4' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right -40px top -30px/220px auto,var(--fg1)}
+.hw.risk{background:var(--ink)}
+.sug{text-align:left;position:relative;overflow:hidden}
+.sug .sgh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.sug .sgh b{display:block;margin-top:10px;font:700 17px/1.2 var(--d)}
+.sug .sgh small{display:block;margin-top:3px;font:500 12.5px var(--f);color:var(--mut)}
+.sug .sgm{flex:none;width:78px;height:auto;margin:-4px 2px -14px 0}
+.sug .sgc{background:var(--ors);color:#8A3105}
+.sug .sgc .ic{color:var(--or)}
+.sug .btn{width:100%;min-width:0}
 </style>
 </head>
 <body>
@@ -3904,9 +3920,9 @@ V[''] = () => { if (!S.seen) return V.welcome(); const ph = phase(), NS = nextSt
   const wt = (p, lab, i, t, s2, img) => `<button class="wt" data-a="go" data-v="${p}"><span class="wl">${lab}</span><i class="wi">${img ? `<img src="${img}" alt="">` : ic(i)}</i><b>${t}</b><small>${s2}</small><span class="wgo">Open${ic('xarr')}</span></button>`;
   return {t:'', tab:'', cls:'home', h:`<div class="hi"><div><small>${hello} · ${sub}</small><h1>${title}</h1></div><button class="datechip" data-a="go" data-v="me/trip">${ic('cal')}${S.trip.arrive ? dlab(dpar(S.trip.arrive)) : 'Add dates'}</button></div>
     <div class="srow"><button class="askbar" data-a="go" data-v="ask">${ic('search')}<span>Ask anything about your trip…</span></button><button class="ib sq" data-a="go" data-v="buddy/near/atm" aria-label="Near me">${ic('target')}</button></div>
-    <div data-part="lv-geo-next">${top ? `<button class="next ${top.k}" data-a="${top.a || 'go'}" data-v="${top.go || ''}"><span><small>Next best step</small><b>${top.t}${ic('xarr')}</b><em>${top.s}</em></span><span class="nf">${['minh', 'lan', 'thao'].map(k => `<img src="${bimg(k)}" alt="">`).join('')}</span></button>` : ''}</div>
     ${hero}
     <div class="ms" data-part="lv-wx-fx">${mst('go', 'map', '<i class="hnd"></i>', '<span data-clock="hn"></span>', CITY.k === 'sgn' ? 'Sài Gòn' : 'Hà Nội')}${!w ? mst('', '', ic('cloud'), '…', 'Weather') : !w.ok ? mst('', '', ic('cloud'), '–', 'No forecast') : mst('wxsheet', '', ic(WMO(w.current.weather_code)[1]), Math.round(w.current.temperature_2m) + '°', rs ? `Rain ${pad(rs.h)}:00` : WMO(w.current.weather_code)[0])}${!aq || !aq.ok ? '' : mst('aqsheet', '', `<i class="aqd" style="background:${AQI(aq.current.us_aqi)[1]}"></i>`, Math.round(aq.current.us_aqi), 'Air index')}${!one ? '' : mst('go', 'buddy/money', '', Math.round(one).toLocaleString('en-US'), `₫ per ${base}`)}</div>
+    <div data-part="lv-geo-next">${top ? `<button class="next ${top.k}" data-a="${top.a || 'go'}" data-v="${top.go || ''}"><span class="nx-t"><small>Next best step</small>${top.k === 'risk' ? '<i class="ntag">Urgent</i>' : top.k === 'tight' ? '<i class="ntag">Soon</i>' : ''}</span><b>${top.t}</b><em>${top.s}</em><span class="nx-b"><span class="npill">Open${ic('xarr')}</span></span><img class="nm" src="img/mascot-${crewOf((top.go || '').split('/')[0] || 'home')}.webp" alt=""></button>` : ''}</div>
     <div class="wts">${wt(b ? 'buddy/trip/' + b.id : 'buddy', 'Local Buddy', 'match', b ? `${BUDS[b.bud].n} meets you` : 'A day with a local', b ? `${dlab(dpar(b.day))} · ${b.time}` : 'Minh is free ' + DOW[(BUDS.minh.days.find(d => d >= today().getDay()) ?? BUDS.minh.days[0])], bimg(b ? b.bud : 'minh'))}${wt('health', 'Health', 'steth', T ? T[1] : 'Health or dental trip', T ? ((S.health.appts || []).length ? plural(S.health.appts.length, 'visit') + ' planned' : T[2]) : 'Plan it without guessing')}</div>
     <div class="stamp" data-part="lv-wx-st">${w && w.ok ? B.live(ago(w._t), w._old || !Live.on) : w ? '<span class="lv old"><i></i>Live data cannot be reached right now</span>' : ''}</div>
     ${B.sec('For you now', `<div class="car">${forYou().map(x => `<button class="fy" data-a="go" data-v="${x.go}"><img src="img/${x.img}" alt="" loading="lazy"><span class="tg">${x.tag}</span><i class="ar">${ic('xarr')}</i><span class="ft"><b>${x.t}</b><small>${esc(x.s)}</small></span></button>`).join('')}</div>`)}
@@ -4553,7 +4569,7 @@ V.map = k => { const X = U.ex || (U.ex = {kind:'food', meal:'now', sel:null}); i
   const head = X.kind === 'see' ? ['Sights', `${L.length} places · ${L.filter(x => openNow(x)[0]).length} open now`] : ['Food map', `${L.length} places for ${mealWord[X.meal === 'now' ? mn : X.meal]} · nearest first`];
   return {t:'Map', tab:'map', up:'', cls:'split', h:`<div class="mapcol"><div id="exmap" class="map"></div>${mapBtns()}</div><div class="listcol"><div class="rs-h"><div><h1>${head[0]}</h1><p data-part="exh">${head[1]}</p></div><span class="datechip" data-clock="hn-chip">${ic('clock')}<b data-clock="hn"></b></span></div>
     <div class="chips scroll">${[['map/food', 'food', 'Food'], ['map/see', 'pin', 'Sights'], ['buddy/near/atm', 'target', 'Near me'], ['buddy/stay', 'flat', 'Where to stay']].map(([p, i, t]) => `<button class="chip" data-a="go" data-v="${p}" aria-pressed="${p === 'map/' + X.kind}">${ic(i)}${t}</button>`).join('')}</div>
-    <button class="fmc" data-a="go" data-v="map/walk"><span><small>Hà Nội · 3D streets</small><b>Hanoi Food Map${ic('xarr')}</b><em>Food routes, real stalls, Try the walk</em></span><span class="fmt"><img src="img/x-pho.jpg" alt=""><img src="img/x-market.jpg" alt=""></span></button>
+    <div class="sug"><div class="sgh"><span><span class="sgc">${ic('check')}Tubudd suggested</span><b>Hanoi Food Map</b><small>Old Quarter · 3D streets · real stalls</small></span><img class="sgm" src="img/mascot-mi.webp" alt=""></div><span class="sgp">${['dish-banhcuon', 'dish-buncha', 'dish-banhmi'].map(n => `<img src="${pimg(n)}" alt="" loading="lazy">`).join('')}</span><button class="btn p" data-a="go" data-v="map/walk">${ic('walk')}Try the walk</button></div>
     <div class="citysw"><span>${ic('pin')}${CITY.n}${CITY.k === 'sgn' ? ' · District 7 and the centre' : ''}</span><button class="lnk" data-a="city" data-v="${CITY.k === 'sgn' ? 'han' : 'sgn'}">Switch to ${CITY.k === 'sgn' ? 'Hà Nội' : 'Hồ Chí Minh City'}</button></div>
     ${X.kind === 'food' ? `<div class="seg scroll meals">${MEALS.map(([m, t]) => `<button data-a="exmeal" data-v="${m}" aria-pressed="${X.meal === m}">${m === 'now' ? `Now: ${mealWord[mn].split(' ')[0]}` : t}</button>`).join('')}</div>${mn === 'late' && X.meal === 'now' ? '<p class="hint">Most of these kitchens are closed at this hour. Here is where to start tomorrow.</p>' : ''}` : ''}
     ${rain ? `<p class="hint wetl">${ic('rain')}Rain is likely around ${pad(rain.h)}:00 (${rain.rain}%). Pick somewhere close.</p>` : ''}
