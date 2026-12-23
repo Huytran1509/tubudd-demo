@@ -764,6 +764,30 @@ div.mst{cursor:default}
 body[data-r="visa"] .csay-t{display:none}
 .alert small{display:none}
 .hero.a p{margin-top:4px}
+/* Say Hi as a chat */
+.chd{display:flex;align-items:center;gap:10px;padding:2px 2px 6px}
+.chd .nf{display:flex;flex:none;padding-left:10px}
+.chd .nf img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-10px}
+.chd b{display:block;font:700 16px var(--d)}.chd small{display:block;font-size:12.5px;color:var(--mut)}
+.cth{display:grid;gap:8px;padding-bottom:96px}
+.cb{max-width:86%;padding:10px 14px;border-radius:20px;font-size:15px;line-height:1.42}
+.cb p{margin:0}
+.cb.me{justify-self:end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.cb.them{justify-self:start;background:var(--soft);border-bottom-left-radius:6px}
+.cb.person{background:#FFF3EA}
+.cb.wait p{color:var(--mut)}
+.cb .cw{display:flex;align-items:center;gap:6px;margin-bottom:3px;font:600 11.5px var(--f);color:var(--mut)}
+.cb .cw img{width:18px;height:18px;border-radius:50%;object-fit:cover}
+.cb small{display:block;margin-top:4px;font-size:11.5px;color:var(--mut)}
+.cb.me small{color:#C9D4CD;text-align:right}
+.cb.ask{justify-self:stretch;max-width:none;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.cin{display:flex;gap:8px;margin:8px 0 2px}
+.cin input{flex:1;min-width:0;height:44px;border-radius:999px;padding:0 14px;background:var(--soft);border:0;font-size:16px}
+.cin .btn{flex:none;border-radius:999px;min-height:44px;padding:0 18px}
+[data-part="reply"]:empty{display:none}
+.sos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sos a{padding:8px 6px;border-radius:16px}
+.sos b{font-size:17px}
 </style>
 </head>
 <body>
@@ -4017,13 +4041,12 @@ V[''] = () => { if (!S.seen) return V.welcome(); const ph = phase(), NS = nextSt
     <div class="ms" data-part="lv-wx-fx">${mst('go', 'map', '<i class="hnd"></i>', '<span data-clock="hn"></span>', CITY.k === 'sgn' ? 'Sài Gòn' : 'Hà Nội')}${!w ? mst('', '', ic('cloud'), '…', 'Weather') : !w.ok ? mst('', '', ic('cloud'), '–', 'No forecast') : mst('wxsheet', '', ic(WMO(w.current.weather_code)[1]), Math.round(w.current.temperature_2m) + '°', rs ? `Rain ${pad(rs.h)}:00` : WMO(w.current.weather_code)[0])}${!aq || !aq.ok ? '' : mst('aqsheet', '', `<i class="aqd" style="background:${AQI(aq.current.us_aqi)[1]}"></i>`, Math.round(aq.current.us_aqi), 'Air index')}${!one ? '' : mst('go', 'buddy/money', '', Math.round(one).toLocaleString('en-US'), `₫ per ${base}`)}</div>
     <div class="wts">${wt(b ? 'buddy/trip/' + b.id : 'buddy', 'Local Buddy', 'match', b ? `${BUDS[b.bud].n} meets you` : 'A day with a local', b ? `${dlab(dpar(b.day))} · ${b.time}` : 'Minh is free ' + DOW[(BUDS.minh.days.find(d => d >= today().getDay()) ?? BUDS.minh.days[0])], bimg(b ? b.bud : 'minh'))}${wt('health', 'Health', 'steth', T ? T[1] : 'Health or dental trip', T ? ((S.health.appts || []).length ? plural(S.health.appts.length, 'visit') + ' planned' : T[2]) : 'Plan it without guessing')}</div>
     <div class="stamp" data-part="lv-wx-st">${w && w.ok ? B.live(ago(w._t), w._old || !Live.on) : w ? '<span class="lv old"><i></i>Live data cannot be reached right now</span>' : ''}</div>
-    <button class="hic" data-a="go" data-v="hi"><b>Stuck on something?</b><em>Say Hi. A real person at Tubudd answers you.</em><span class="npill">Say Hi${ic('xarr')}</span><img class="nm" src="img/mascot-tu.webp" alt=""></button>
+    <button class="hic" data-a="go" data-v="hi"><b>Ask us anything</b><em>Answers now. A person follows up.</em><span class="npill">Chat${ic('xarr')}</span><img class="nm" src="img/mascot-tu.webp" alt=""></button>
     ${B.sec('For you now', `<div class="car">${forYou().map(x => `<button class="fy" data-a="go" data-v="${x.go}"><img src="img/${x.img}" alt="" loading="lazy"><span class="tg">${x.tag}</span><i class="ar">${ic('xarr')}</i><span class="ft"><b>${x.t}</b><small>${esc(x.s)}</small></span></button>`).join('')}</div>`)}
-    ${(() => { const G = agenda(); return G.length ? B.sec('Your timeline', `<ol class="agenda">${G.slice(0, 6).map(x => `<li><button data-a="go" data-v="${x.go}"><time><b>${x.d.getDate()}</b><small>${MON[x.d.getMonth()]}</small></time><i>${ic(x.i)}</i><span><b>${esc(x.t)}</b><small>${+x.d === +today() ? 'Today' : days(today(), x.d) === 1 ? 'Tomorrow' : 'In ' + days(today(), x.d) + ' days'}${x.tm ? ' · ' + x.tm : ''}${x.s ? ' · ' + esc(x.s) : ''}</small></span></button></li>`).join('')}</ol>`) : ''; })()}
-    ${NS.length > 1 ? B.sec('Also worth doing', NS.slice(1, 4).map(n => B.row(n.a || 'go', n.go || '', n.i, n.t, n.s)).join('')) : ''}
-    ${B.sec('Near you now', `<div data-part="lv-geo-near"><p class="hint">${ic('target')}${esc(geoLine())} ${geoBtn()}</p><div class="chips">${['atm', 'pharmacy', 'cafe', 'wc', 'hospital'].map(k => `<button class="chip" data-a="go" data-v="buddy/near/${k}">${ic(POI[k][1])}${POI[k][0]}</button>`).join('')}</div></div>`)}
+    ${(() => { const G = agenda(); return G.length ? B.sec('Your timeline', `<ol class="agenda">${G.slice(0, 3).map(x => `<li><button data-a="go" data-v="${x.go}"><time><b>${x.d.getDate()}</b><small>${MON[x.d.getMonth()]}</small></time><i>${ic(x.i)}</i><span><b>${esc(x.t)}</b><small>${+x.d === +today() ? 'Today' : days(today(), x.d) === 1 ? 'Tomorrow' : 'In ' + days(today(), x.d) + ' days'}${x.tm ? ' · ' + x.tm : ''}${x.s ? ' · ' + esc(x.s) : ''}</small></span></button></li>`).join('')}</ol>`) : ''; })()}
+    ${B.sec('Near you', `<div class="chips scroll" data-part="lv-geo-near">${['atm', 'pharmacy', 'cafe', 'wc', 'hospital'].map(k => `<button class="chip" data-a="go" data-v="buddy/near/${k}">${ic(POI[k][1])}${POI[k][0]}</button>`).join('')}</div>`)}
     <div class="sos">${SOS.map(([n, t]) => `<a href="tel:${n}"><b>${n}</b><small>${t}</small></a>`).join('')}</div>
-    ${B.src('Weather and air: Open-Meteo. Rates: daily market rates. Map: OpenStreetMap. Buddies and reviews in this prototype are samples.')}`}; };
+    ${B.src('Live data: Open-Meteo, market rates, OpenStreetMap. Buddies and reviews are samples.')}`}; };
 A.wxsheet = () => { const w = Live.wx; if (!w || !w.ok) return; const H = wxHours(12), D = w.daily;
   sheet(here() ? 'Weather where you are' : 'Weather in Hà Nội', `<div class="wxnow">${ic(WMO(w.current.weather_code)[1])}<b>${Math.round(w.current.temperature_2m)}°</b><span>${WMO(w.current.weather_code)[0]}<small>Feels ${Math.round(w.current.apparent_temperature)}° · humidity ${w.current.relative_humidity_2m}% · wind ${Math.round(w.current.wind_speed_10m)} km/h</small></span></div>
    <h3>Next 12 hours</h3><div class="hours">${H.map(x => `<div><small>${pad(x.h)}</small>${ic(WMO(x.code)[1])}<b>${Math.round(x.t)}°</b><i class="${x.rain >= 60 ? 'wet' : ''}">${x.rain}%</i></div>`).join('')}</div>
@@ -4065,7 +4088,7 @@ V.me = () => { const r = visaRule(), ph = phase(), arr = S.trip.arrive ? dpar(S.
   const title = !arr ? 'Set up your trip' : `${HT() ? 'Health trip' : S.visa.purpose === 'tour' ? 'Holiday' : S.visa.purpose === 'family' ? 'Family time' : 'Your trip'} in ${esc(CITY.n)}`;
   const mrow = (a, v, i, t, val, cls) => `<button class="mrow${cls ? ' ' + cls : ''}" data-a="${a}" data-v="${v}">${ic(i)}<b>${t}</b><small>${val || ''}</small>${ic('chev', 'ch')}</button>`;
   return {t:'Me', tab:'me', up:'', h:`<div class="mehd"><button class="av big" data-a="go" data-v="me/trip" aria-label="Edit my details">${S.me.name ? esc(S.me.name.trim()[0].toUpperCase()) : ic('me')}</button><div><small>My profile</small><h1>${esc(S.me.name) || 'Guest'}</h1></div><span class="mecc">${S.me.cc ? flag(S.me.cc) + ' ' : ''}${myCur()}</span></div>
-   <button class="next" data-a="go" data-v="hi"><span><small>A real person answers</small><b>Say Hi to your buddy team${ic('xarr')}</b></span><span class="nf">${['minh', 'lan', 'thao'].map(k => `<img src="${bimg(k)}" alt="">`).join('')}</span></button>
+   <button class="next" data-a="go" data-v="hi"><span><small>Answers now, a person follows up</small><b>Chat with the Tubudd team${ic('xarr')}</b></span><span class="nf">${['minh', 'lan', 'thao'].map(k => `<img src="${bimg(k)}" alt="">`).join('')}</span></button>
    <button class="hw" data-a="go" data-v="me/trip"><span class="rg"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38" fill="none" stroke-width="9"/><circle cx="48" cy="48" r="38" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(RC * Math.max(pct, .04)).toFixed(1)} ${RC.toFixed(1)}" transform="rotate(-90 48 48)"/></svg><span><b>${big}</b><small>${lab}</small></span></span><span class="hwt"><b>${title}</b><small>${arr ? `Arrive ${dlab(arr)}${len ? ' · ' + plural(len, 'day') : ''}` : 'Passport, dates and why you travel'}</small><span class="hth">${['x-arrival', 'x-city', 'x-pho'].map(n => `<img src="img/${n}.jpg" alt="">`).join('')}<i>${ic('chev')}</i></span></span></button>
    <div class="ms">${[[ph.k === 'before' ? ph.n : 0, 'Days to go'], [S.books.filter(b => !b.off).length, 'Bookings'], [S.plan ? S.plan.stops.length : 0, 'Stops planned'], [(S.his || []).length, 'Questions sent']].map(([n, t]) => `<div class="mst"><b>${n}</b><small>${t}</small></div>`).join('')}</div>
    <div class="mlist">${mrow('go', 'me/trip', 'cal', 'Dates and details', arr ? dlab(arr) : 'Not set')}${mrow('go', 'me/stay', 'flat', 'Where you stay', S.trip.stay ? esc(S.trip.stay.n) : 'Not set')}${mrow('go', 'visa', 'doc', 'Visa', r ? esc(visaLine().t.replace('E-visa: ', '')) : 'Not checked')}${mrow('go', 'me/memory', 'memo', 'Trip Memory', S.mem.on ? 'On' : 'Off')}</div>
@@ -4854,16 +4877,26 @@ A.srcforget = () => { const s = Src.cur; try { localStorage.setItem(DK, JSON.str
 { const me0 = V.me; V.me = () => { const o = me0(); o.h += B.sec('Privacy', B.row('go', 'me/source', 'shield', 'How you got here, and what is shared', `${DOORS[Src.cur.door].n}${S.me.ok === true ? ' · Tubudd may contact you' : ' · no name shared'}`)); return o; }; }
 
 /* ---- Say Hi: leave a message for a real person ---- */
-V.hi = () => { const H = U.hi || (U.hi = {msg:U.hiq || '', j:U.hij || ''}), sent = U.hisent, u = deskUrl(), who = crewOf(H.j);
-  if (sent) { const txt = [`Hi Tubudd,`, sent.msg, '', `Name: ${S.me.name || 'not given'}`, `Reach me: ${S.me.contact || 'not given'}`, `Ref: ${sent.code || Src.cur.vid}`].join('\n');
-    return {t:'Say Hi', up:'ask', tab:'', h:`<div class="verdict ok"><i>${ic('check')}</i><div><h1>${u ? 'Your Hi is in Tubudd’s inbox' : 'Your Hi is saved'}</h1><p>${u ? `A real person reads it and answers ${S.me.contact ? 'at ' + esc(S.me.contact) : 'you'}. Nobody promises a time they cannot keep.` : 'This prototype has no inbox connected, so the message is on this phone only. Send it yourself with the button below.'}</p></div></div>
-      <div class="sum col"><p class="pre">${esc(sent.msg)}</p>${sent.code ? `<p class="hint">Request code <b>${esc(sent.code)}</b>. The answer also shows here and on your tracker.</p>` : ''}</div><div data-part="reply">${replyCard()}</div>${heardAsk()}<div class="row2"><button class="btn p" data-a="share" data-v="${esc(txt)}" data-t="Hi Tubudd">${ic('share')}Send it myself</button><button class="btn o" data-a="go" data-v="ask">Back to questions</button></div>`}; }
-  return {t:'Say Hi', up:'ask', tab:'', h:`${crewSay(who, 'Hi! Ask once. A real person at Tubudd answers you.')}
-    <div class="wiz">${B.field('Your question', `<textarea rows="3" data-m="~hi.msg" maxlength="300" placeholder="What do you need to know?">${esc(H.msg || '')}</textarea>`)}
-    <div class="grid2">${B.field('Your first name', B.inp('me.name', {ph:'Emma', x:' autocomplete="given-name"'}))}${B.field('Where to reach you', B.inp('me.contact', {ph:'Email or WhatsApp', x:' autocomplete="email"'}))}</div>
-    ${hiOk()}<button class="btn p big" data-a="hisend">Send my Hi${ic('send')}</button></div>`}; };
-A.hisend = () => { const H = U.hi || {}, m = (H.msg || '').trim(); if (m.length < 3) { toast('Write your question first.'); return; } if ((S.me.contact || '').trim().length < 5) { toast('Add an email or a WhatsApp number.'); return; } if (S.me.ok !== true) { toast('Tick the box so a person may answer you.'); return; }
-  const code = reqCode('HI'); (S.his = S.his || []).push({id:uid(), code, t:Date.now(), msg:m.slice(0, 300)}); save(); Src.cur.hi = 1; trk('hi', H.j || '', 'Sent a question · ' + code, null, m); U.hisent = {msg:m, code}; setTimeout(replyLoad, 400); U.hi = null; render(); scrollTo(0, 0); };
+/* Say Hi is a chat. The assistant answers at once and says so; the same message goes to a person once the guest leaves a way to be reached; the person's answer lands in the same thread */
+const hiThread = () => S.hichat || (S.hichat = []);
+const hiPerson = () => { const r = Reply.v || replyLocal(); if (!r) return ''; const who = (r.by || '').trim(), bid = Object.keys(BUDS).find(k => BUDS[k].n.toLowerCase() === who.toLowerCase());
+  return `<div class="cb them person"><span class="cw">${bid ? `<img src="${bimg(bid)}" alt="">` : ''}${who ? esc(who) + ' · Tubudd' : 'Tubudd team'}</span><p>${r.pub ? esc(r.pub) : who ? `${esc(who)} is on it and will answer you here.` : 'Your message has been read.'}</p></div>`; };
+const hiMsg = m => m.me ? `<div class="cb me"><p>${esc(m.t)}</p>${m.code ? '<small>Sent to the team</small>' : ''}</div>` : `<div class="cb them${m.wait ? ' wait' : ''}"><span class="cw">Tubudd assistant</span><p>${m.a}</p>${m.src ? `<small>${esc(m.src)}</small>` : ''}</div>`;
+const hiEnd = () => setTimeout(() => scrollTo({top:document.documentElement.scrollHeight, behavior:'smooth'}), 60);
+const hiSendDesk = (mine, j) => { if (S.me.ok !== true) return; const code = reqCode('HI'); mine.code = code; (S.his = S.his || []).push({id:uid(), code, t:Date.now(), msg:mine.t}); Src.cur.hi = 1; trk('hi', j || '', 'Sent a question · ' + code, null, mine.t); setTimeout(replyLoad, 400); };
+V.hi = () => { const H = U.hi || (U.hi = {msg:U.hiq || '', j:U.hij || ''}), T = hiThread(), needOk = S.me.ok !== true && T.some(m => m.me), nm = S.me.name ? ' ' + esc(S.me.name.trim().split(' ')[0]) : '';
+  return {t:'Chat', up:'', tab:'', cls:'chatv', h:`<div class="chd"><span class="nf">${['minh', 'lan', 'thao'].map(k => `<img src="${bimg(k)}" alt="">`).join('')}</span><span><b>Tubudd team</b><small>The assistant answers now. A person follows up.</small></span></div>
+    <div class="cth" data-part="hith">${T.length ? T.map(hiMsg).join('') : `<div class="cb them"><span class="cw">Tubudd assistant</span><p>Hi${nm}! Ask anything about your trip.</p></div>`}
+      ${needOk ? `<div class="cb ask"><p><b>Want a person to answer too?</b></p><div class="cin"><input type="text" data-m="me.contact" placeholder="Email or WhatsApp" value="${esc(S.me.contact || '')}" autocomplete="email" enterkeyhint="done"><button class="btn sm p" data-a="hiok">OK</button></div><button class="lnk sm" data-a="go" data-v="me/source">What is kept</button></div>` : ''}
+      <div data-part="reply">${hiPerson()}</div></div>
+    <div class="askin hiin"><input type="text" placeholder="Message" data-m="~hi.msg" data-enter="hisend" value="${esc(H.msg || '')}" enterkeyhint="send" autocomplete="off" maxlength="300"><button class="ib p" data-a="hisend" aria-label="Send">${ic('send')}</button></div>`,
+    on:() => { replyLoad(); if (T.length) hiEnd(); }}; };
+A.hisend = async () => { const H = U.hi || (U.hi = {}), i = $('.hiin input'), m = ((i && i.value) || H.msg || '').trim(); if (U.hibusy) return; if (m.length < 2) { toast('Write a message first.'); return; }
+  U.hibusy = 1; const T = hiThread(), mine = {me:1, t:m.slice(0, 300), at:Date.now()}, ph = {a:'…', wait:1}; T.push(mine); T.push(ph); H.msg = ''; if (i) i.value = ''; hiSendDesk(mine, H.j); save(); if (NOW.p === 'hi') { render(1); hiEnd(); }
+  let r; try { r = await askAll(m); } catch (e) { r = {a:'', none:1}; }
+  Object.assign(ph, {a:r.none ? (S.me.ok === true ? 'I could not find that. A person at Tubudd has your message and answers here.' : 'I could not find that. Leave an email or WhatsApp below and a person answers you.') : r.a, src:r.none ? '' : r.src || '', wait:0});
+  U.hibusy = 0; while (T.length > 40) T.shift(); save(); if (NOW.p === 'hi') { up('hith'); hiEnd(); } };
+A.hiok = () => { if ((S.me.contact || '').trim().length < 5) { toast('Add an email or a WhatsApp number.'); return; } S.me.ok = true; const last = hiThread().filter(m => m.me).pop(); if (last && !last.code) hiSendDesk(last, (U.hi || {}).j); save(); toast('Sent to the Tubudd team.'); render(1); hiEnd(); };
 
 /* Trip Memory asks once where the guest heard of Tubudd: what they say, next to what the link tag says */
 const HEARD = [['friend', 'A friend or family'], ['social', 'TikTok or Instagram'], ['search', 'Google search'], ['video', 'YouTube'], ['place', 'A hotel, clinic or café'], ['qr', 'A QR code or poster'], ['other', 'Somewhere else']];
