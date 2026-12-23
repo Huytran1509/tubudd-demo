@@ -574,6 +574,44 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:340px;background:
 .lcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;margin:10px 0 0;padding:0}
 .lc{height:auto;min-height:60px;border-radius:22px;padding:10px 14px;white-space:normal;display:flex;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.3;text-align:left}
 .lc b{font:800 16px/1.1 var(--d)}
+/* widgets in the spirit of the reference: one soft hero with a progress ring, a row of small stat tiles, white tiles with a label, an icon and one small action */
+.hw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;border-radius:26px;background:var(--fg2);color:var(--ink);margin-top:4px}
+.ring{--p:0;flex:none;width:78px;height:78px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#F4FCF7 73%,transparent 75% 100%),conic-gradient(var(--ink) calc(var(--p)*1%),rgba(255,255,255,.75) 0)}
+.ring b{display:block;font:800 22px/1 var(--d)}
+.ring small{display:block;margin-top:2px;font:600 11.5px var(--f);color:var(--mut)}
+.ring.q .ic{width:26px;height:26px}
+.hwt small{display:block;font:600 12.5px var(--f);color:#3d4b45}
+.hwt b{display:block;font:700 18px/1.2 var(--d);margin:3px 0}
+.hwt em{display:block;font:500 13px/1.3 var(--f);font-style:normal;color:#3d4b45}
+.hw .ar{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-content:center}
+.hw .ar .ic{width:16px;height:16px}
+.hw.tight{background:var(--fg1)}
+.hw.risk{background:var(--ink);color:#fff}
+.hw.risk .hwt small,.hw.risk .hwt em,.hw.risk .ring small{color:#C9D4CD}
+.hw.risk .ar{background:var(--lime);color:var(--ink)}
+.hw.risk .ring{background:radial-gradient(closest-side,var(--ink) 73%,transparent 75% 100%),conic-gradient(var(--lime) calc(var(--p)*1%),rgba(255,255,255,.22) 0)}
+.ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.mst{position:relative;text-align:left;padding:12px 10px 10px;border-radius:18px;background:var(--soft);min-height:70px;color:var(--ink)}
+.mst b{display:block;font:800 16px/1.15 var(--d);font-variant-numeric:tabular-nums;padding-right:16px}
+.mst small{display:block;margin-top:5px;font:500 11.5px/1.25 var(--f);color:var(--mut)}
+.mst>.ic,.mst>i{position:absolute;top:11px;right:9px;width:14px;height:14px;color:var(--mut)}
+.mst>i.hnd,.mst>i.aqd{width:9px;height:9px;top:14px;right:11px;border-radius:50%}
+@media(max-width:350px){.ms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.wt{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:14px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);min-height:158px;color:var(--ink)}
+.wt .wl{font:600 12.5px var(--f);color:var(--mut);padding-right:40px}
+.wt .wi{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;overflow:hidden;display:grid;place-content:center;background:var(--soft)}
+.wt .wi img{width:100%;height:100%;object-fit:cover}
+.wt .wi .ic{width:17px;height:17px}
+.wt b{font:700 17px/1.2 var(--d);margin-top:24px;max-width:100%}
+.wt small{font:500 12.5px/1.35 var(--f);color:var(--mut);margin:4px 0 12px}
+.wgo{margin-top:auto;align-self:flex-end;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--mint);font:600 12.5px var(--f);color:var(--ink)}
+.wgo .ic{width:12px;height:12px}
+/* switches without a track: the chosen one is a black pill, the rest is plain text */
+.seg{background:none;padding:0;gap:4px}
+.seg button{color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.mst b{font-size:15.5px}.mst b:first-child{padding-right:0}
 </style>
 </head>
 <body>
@@ -3813,14 +3851,15 @@ function forYou(){ const r = visaRule(), c = visaClock(), vl = visaLine(), b = n
 V[''] = () => { if (!S.seen) return V.welcome(); const ph = phase(), NS = nextSteps(), top = NS[0], w = Live.wx, aq = Live.aq, rs = wxHours(12).find(x => x.rain >= 50), cur = myCur(), base = cur === 'VND' ? 'USD' : cur, one = conv(1, base, 'VND'), vl = visaLine(), b = nextBook(), hr = new Date().getHours(), T = HT(), r = visaRule();
   const hello = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + (first() ? ', ' + esc(first()) : ''), sub = ph.k === 'before' ? `${plural(ph.n, 'day')} to go` : ph.k === 'here' ? `day ${ph.n} in Vietnam` : ph.k === 'after' ? 'back home' : 'no dates yet';
   const title = T ? 'Health trip to ' + CITY.n : !r ? 'Your trip to Vietnam' : S.visa.purpose === 'tour' ? 'Holiday in ' + CITY.n : S.visa.purpose === 'family' ? 'Family time in Vietnam' : 'Your trip to Vietnam';
-  const cc = (cls, p, i, t, s, img) => `<button class="cc ${cls}" data-a="go" data-v="${p}">${img ? `<img src="${img}" alt="">` : `<i>${ic(i)}</i>`}<b>${t}</b><small>${s}</small></button>`;
-  const lc = (a, i, t, v) => `<button class="lc" data-a="${a}"${v ? ` data-v="${v}"` : ''}>${i}<span>${t}</span></button>`;
+  const vs = visaStep(), vgo = r ? (vl.k && vl.k !== 'ok' ? 'visa/time' : 'visa') : 'visa/check/1';
+  const hero = `<button class="hw ${r ? vl.k || '' : ''}" data-a="go" data-v="${vgo}">${vs ? `<span class="ring" style="--p:${Math.round(vs.n / vs.of * 100)}"><b>${vs.n}</b><small>of ${vs.of}</small></span>` : `<span class="ring q">${ic('clock')}</span>`}<span class="hwt"><small>${vs ? (vs.of === 6 ? 'E-visa tracker' : 'Your entry') : 'E-visa'}</small><b>${vs ? vs.t : 'Need a visa?'}</b><em>${!r ? 'Check in 30 seconds' : vl.k === 'ok' ? esc(vl.s || vl.t) : esc(vl.t.replace('E-visa: ', 'Timing is '))}</em></span><i class="ar">${ic('xarr')}</i></button>`;
+  const mst = (a, v, i, big, lab) => `<button class="mst" data-a="${a}"${v ? ` data-v="${v}"` : ''}>${i}<b>${big}</b><small>${lab}</small></button>`;
+  const wt = (p, lab, i, t, s2, img) => `<button class="wt" data-a="go" data-v="${p}"><span class="wl">${lab}</span><i class="wi">${img ? `<img src="${img}" alt="">` : ic(i)}</i><b>${t}</b><small>${s2}</small><span class="wgo">Open${ic('xarr')}</span></button>`;
   return {t:'', tab:'', cls:'home', h:`<div class="hi"><div><small>${hello} · ${sub}</small><h1>${title}</h1></div><button class="datechip" data-a="go" data-v="me/trip">${ic('cal')}${S.trip.arrive ? dlab(dpar(S.trip.arrive)) : 'Add dates'}</button></div>
     <div class="srow"><button class="askbar" data-a="go" data-v="ask">${ic('search')}<span>Ask anything about your trip…</span></button><button class="ib sq" data-a="go" data-v="buddy/near/atm" aria-label="Near me">${ic('target')}</button></div>
-    <div class="ccs">${cc('pe ' + vl.k, r ? (vl.k && vl.k !== 'ok' ? 'visa/time' : 'visa') : 'visa/check/1', 'clock', !r ? 'Need a visa?' : vl.k === 'ok' ? vl.t : vl.t.replace('E-visa: ', 'E-visa is '), !r ? 'Check in 30 seconds' : vl.k === 'ok' ? vl.s : 'Get a person on it')}
-      ${cc('li', b ? 'buddy/trip/' + b.id : 'buddy', 'match', b ? `${BUDS[b.bud].n} meets you` : 'A day with a local', b ? `${dlab(dpar(b.day))} · ${b.time}` : 'Minh is free ' + DOW[(BUDS.minh.days.find(d => d >= today().getDay()) ?? BUDS.minh.days[0])], bimg(b ? b.bud : 'minh'))}
-      ${cc('mi', 'health', 'steth', T ? T[1] : 'Health or dental trip', T ? ((S.health.appts || []).length ? plural(S.health.appts.length, 'visit') + ' planned' : T[2]) : 'Plan it without guessing')}</div>
-    <div class="lcs" data-part="lv-wx-fx">${lc('go', '<i class="hnd"></i>', `${CITY.k === 'sgn' ? 'Sài Gòn' : 'Hà Nội'} <b data-clock="hn"></b>`, 'map')}${!w ? lc('', ic('cloud'), '…') : !w.ok ? lc('', ic('cloud'), 'No forecast now') : lc('wxsheet', ic(WMO(w.current.weather_code)[1]), `<b>${Math.round(w.current.temperature_2m)}°</b> ${rs ? `rain ${rs.rain}% at ${pad(rs.h)}:00` : WMO(w.current.weather_code)[0].toLowerCase()}`)}${!aq || !aq.ok ? '' : lc('aqsheet', `<i class="aqd" style="background:${AQI(aq.current.us_aqi)[1]}"></i>`, `Air <b>${Math.round(aq.current.us_aqi)}</b>`)}${!one ? '' : lc('go', ic('coin'), `1 ${base} = <b>${Math.round(one).toLocaleString('en-US')} ₫</b>`, 'buddy/money')}</div>
+    ${hero}
+    <div class="ms" data-part="lv-wx-fx">${mst('go', 'map', '<i class="hnd"></i>', '<span data-clock="hn"></span>', CITY.k === 'sgn' ? 'Sài Gòn' : 'Hà Nội')}${!w ? mst('', '', ic('cloud'), '…', 'Weather') : !w.ok ? mst('', '', ic('cloud'), '–', 'No forecast') : mst('wxsheet', '', ic(WMO(w.current.weather_code)[1]), Math.round(w.current.temperature_2m) + '°', rs ? `Rain ${pad(rs.h)}:00` : WMO(w.current.weather_code)[0])}${!aq || !aq.ok ? '' : mst('aqsheet', '', `<i class="aqd" style="background:${AQI(aq.current.us_aqi)[1]}"></i>`, Math.round(aq.current.us_aqi), 'Air index')}${!one ? '' : mst('go', 'buddy/money', '', Math.round(one).toLocaleString('en-US'), `₫ per ${base}`)}</div>
+    <div class="wts">${wt(b ? 'buddy/trip/' + b.id : 'buddy', 'Local Buddy', 'match', b ? `${BUDS[b.bud].n} meets you` : 'A day with a local', b ? `${dlab(dpar(b.day))} · ${b.time}` : 'Minh is free ' + DOW[(BUDS.minh.days.find(d => d >= today().getDay()) ?? BUDS.minh.days[0])], bimg(b ? b.bud : 'minh'))}${wt('health', 'Health', 'steth', T ? T[1] : 'Health or dental trip', T ? ((S.health.appts || []).length ? plural(S.health.appts.length, 'visit') + ' planned' : T[2]) : 'Plan it without guessing')}</div>
     <div class="stamp" data-part="lv-wx-st">${w && w.ok ? B.live(ago(w._t), w._old || !Live.on) : w ? '<span class="lv old"><i></i>Live data cannot be reached right now</span>' : ''}</div>
     <div data-part="lv-geo-next">${top ? `<button class="next ${top.k}" data-a="${top.a || 'go'}" data-v="${top.go || ''}"><span><small>Next best step</small><b>${top.t}</b><em>${top.s}</em></span>${ic('chev', 'ch')}</button>` : ''}</div>
     ${B.sec('For you now', `<div class="car">${forYou().map(x => `<button class="fy" data-a="go" data-v="${x.go}"><img src="img/${x.img}" alt="" loading="lazy"><span class="tg">${x.tag}</span><i class="ar">${ic('xarr')}</i><span class="ft"><b>${x.t}</b><small>${esc(x.s)}</small></span></button>`).join('')}</div>`)}
@@ -4645,6 +4684,11 @@ setInterval(() => { if (!document.hidden && deskRows().some(r => r.vid === Src.c
 const DOORCODE = {qr:'QR', partner:'PT', search:'SE', video:'VD', follow:'FU', referral:'RF', direct:'DR'};
 const reqCode = p => `${p}-${DOORCODE[Src.cur.door] || 'DR'}-${uid().slice(0, 5)}`;   /* every request carries the door it came through */
 const vlog = () => (S.visa.log || []).slice(-4).reverse().map(l => `<li><time>${dlab(new Date(l.t))} ${pad(new Date(l.t).getHours())}:${pad(new Date(l.t).getMinutes())}</time>${(VST.find(x => x[0] === l.s) || [0, l.s])[1]}</li>`).join('');
+/* where the traveller stands on the way in: the Today widget shows it as a ring */
+const visaStep = () => { const r = visaRule(); if (!r) return null; const arr = S.trip.arrive ? dpar(S.trip.arrive) : null, here0 = arr && today() >= arr;
+  if (r.k !== 'evisa') return {n:here0 ? 3 : 2, of:r.last ? 4 : 3, t:here0 ? 'Arrival day' : 'Check your passport'};
+  const st = S.visa.status, docsN = VDOCS.filter(d => S.visa.docs[d[0]]).length, n = st === 'ok' ? (here0 ? 6 : 5) : st === 'fix' || st === 'applied' ? 4 : docsN < VDOCS.length ? 2 : 3;
+  return {n, of:6, t:['', '', 'Get the papers right', 'Apply and pay', st === 'fix' ? 'Fix it and resend' : 'The office is working', 'Granted: check and print', 'Arrival day'][n]}; };
 { const visa0 = V.visa; V.visa = () => { const r = visaRule(); if (!r) return visa0(); const base = visa0(), c = visaClock(), L = visaLine(), st = S.visa.status, docsN = VDOCS.filter(d => S.visa.docs[d[0]]).length, t = today(), arr = S.trip.arrive ? dpar(S.trip.arrive) : null, here0 = arr && t >= arr;
   const head = base.h.slice(0, base.h.indexOf('<div class="verdict'));   /* Khôi's line */
   const verdictEnd = base.h.indexOf('</div>', base.h.indexOf('<div class="verdict')) + 6, verdict = base.h.slice(base.h.indexOf('<div class="verdict'), verdictEnd);
