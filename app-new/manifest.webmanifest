@@ -1,47 +1,22 @@
 {
- "name": "Tubudd new version (student demo)",
- "short_name": "Tubudd new",
+ "name": "Tubudd (student demo)",
+ "short_name": "Tubudd",
  "id": "./",
  "start_url": "./",
  "scope": "../",
- "description": "Student concept demo of the Tubudd app, new version: Visa Rescue, Trip Memory, Verified Buddy, Real Reviews, QR Handshake, Stay Finder and Buddy Day Planner on a real street map.",
+ "description": "Student concept demo of the Tubudd app: Local Buddy, visa check and health trips, on live maps and live data.",
  "display": "standalone",
- "orientation": "portrait",
- "background_color": "#EFF0EF",
- "theme_color": "#EFF0EF",
+ "background_color": "#F5F6F2",
+ "theme_color": "#F5F6F2",
  "lang": "en",
  "icons": [
-  {
-   "src": "../icons/icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "../icons/icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "../icons/icon-maskable-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  }
+  {"src": "../icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "../icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
  ],
  "shortcuts": [
-  {
-   "name": "Stay Finder",
-   "url": "./#hood"
-  },
-  {
-   "name": "Buddy Day Planner",
-   "url": "./#dayplan"
-  },
-  {
-   "name": "Visa Rescue",
-   "url": "./#visa"
-  }
+  {"name": "Visa check", "url": "./#/visa"},
+  {"name": "Local Buddy", "url": "./#/buddy"},
+  {"name": "Health", "url": "./#/health"}
  ]
 }
