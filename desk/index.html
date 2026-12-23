@@ -51,7 +51,7 @@ table{border-collapse:collapse;width:100%}th{font:600 12.5px var(--f);color:var(
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:600 14px var(--f);text-decoration:none;white-space:nowrap}.btn.p{background:var(--ink);color:#fff}.btn.o{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}.btn.g{background:var(--bg);color:var(--ink)}.btn.sm{min-height:38px;font-size:13px}
 .empty{display:grid;justify-items:center;text-align:center;gap:4px;padding:24px 16px}.empty img{width:120px}.empty b{font:600 17px var(--f)}.empty p{color:var(--mut);max-width:38ch}
 .maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}@media(max-width:820px){.maker{grid-template-columns:minmax(0,1fr)}}
-.fld{display:grid;gap:5px}.fld label,.fld>span{font:600 13px var(--f)}.fld select,.fld input{width:100%}.flds{display:grid;gap:12px;align-content:start}
+.said{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.said>div{background:#F1F4F1;border-radius:14px;padding:10px 12px}.said small{display:block;font:600 12px var(--f);color:var(--mut)}.said b{font:600 14px var(--f)}.fld small.hint{font-weight:400}.fld{display:grid;gap:5px}.fld label,.fld>span{font:600 13px var(--f)}.fld select,.fld input{width:100%}.flds{display:grid;gap:12px;align-content:start}
 #linkout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}@media(max-width:560px){#linkout{grid-template-columns:minmax(0,1fr)}}
 .qr{width:170px;background:#fff;border-radius:18px;padding:8px;box-shadow:inset 0 0 0 1.5px var(--line)}.qr svg{display:block;width:100%;height:auto}
 .lk{display:grid;gap:10px}code{font:600 12.5px ui-monospace,Menlo,monospace;background:var(--bg);padding:3px 7px;border-radius:7px;overflow-wrap:anywhere}#lurl{display:block;padding:10px 12px;border-radius:12px}
@@ -2401,7 +2401,7 @@ const JOURNEYS = {visa:'Visa', buddy:'Local Buddy', health:'Health trip', ask:'A
 const STEPS = {
   visit:['Opened the app', 0], view:['Opened a section', 1], ask:['Asked a question', 1], visa_check:['Checked the visa rule', 2], visa_rescue:['Opened Visa Rescue', 2], plan:['Built a day plan', 2],
   buddy_view:['Looked at a buddy', 2], health_plan:['Planned the health visits', 2], quote:['Compared clinic quotes', 2], appt:['Saved an appointment', 2],
-  hi:['Said Hi: left a contact, with consent', 3], person:['Asked for a person on the visa', 3], booking:['Booked a buddy', 4], handshake:['Met the buddy (QR Handshake)', 5], review:['Left a review', 5]
+  hi:['Said Hi: left a contact, with consent', 3], person:['Asked for a person on the visa', 3], booking:['Booked a buddy', 4], handshake:['Met the buddy (QR Handshake)', 5], review:['Left a review', 5], said:['Told us where they heard of Tubudd', 1], visa_stage:['Moved a step on the e-visa tracker', 2]
 };
 const cleanTag = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
 /* read the tag on a link (or the page it was opened from) and decide which door it was */
@@ -2454,8 +2454,8 @@ async function load(){ ST.err = '';
   else { ST.rows = LS.get('tubudd-desk', []); ST.status = LS.get('tubudd-desk-status', {}); }
   ST.at = Date.now(); draw(); }
 function people(){ const since = ST.days ? Date.now() - ST.days * 864e5 : 0, M = new Map();
-  ST.rows.forEach(r => { if (!r || !r.vid || (!ST.tests && +r.test) || Date.parse(r.t) < since) return; let p = M.get(r.vid); if (!p) M.set(r.vid, p = {vid:r.vid, t0:r.t, t1:r.t, door:DOORS[r.door] ? r.door : 'direct', src:r.src || '', camp:r.camp || '', ref:r.ref || '', js:new Set(), w:0, top:'visit', name:'', contact:'', msg:'', consent:0, test:+r.test || 0, ev:[]});
-    p.ev.push(r); if (r.t > p.t1) p.t1 = r.t; if (r.j && JOURNEYS[r.j] && r.j !== 'ask') p.js.add(r.j); const w = (STEPS[r.k] || [0, 0])[1]; if (w >= p.w) { p.w = w; p.top = r.k; } if (+r.consent) { p.consent = 1; if (r.name) p.name = r.name; if (r.contact) p.contact = r.contact; if (r.msg) p.msg = r.msg; } });
+  ST.rows.forEach(r => { if (!r || !r.vid || (!ST.tests && +r.test) || Date.parse(r.t) < since) return; let p = M.get(r.vid); if (!p) M.set(r.vid, p = {vid:r.vid, t0:r.t, t1:r.t, door:DOORS[r.door] ? r.door : 'direct', src:r.src || '', camp:r.camp || '', ref:r.ref || '', js:new Set(), w:0, top:'visit', said:'', name:'', contact:'', msg:'', consent:0, test:+r.test || 0, ev:[]});
+    p.ev.push(r); if (r.k === 'said') p.said = r.d || ''; if (r.t > p.t1) p.t1 = r.t; if (r.j && JOURNEYS[r.j] && r.j !== 'ask') p.js.add(r.j); const w = (STEPS[r.k] || [0, 0])[1]; if (w >= p.w) { p.w = w; p.top = r.k; } if (+r.consent) { p.consent = 1; if (r.name) p.name = r.name; if (r.contact) p.contact = r.contact; if (r.msg) p.msg = r.msg; } });
   return [...M.values()].sort((a, b) => a.t1 < b.t1 ? 1 : -1); }
 
 /* ---- drawing ---- */
@@ -2481,8 +2481,8 @@ function draw(){ const P = people(), hi = P.filter(p => p.consent), book = P.fil
   drawLink(); drawSheet(); if (ST.open) drawOne(); }
 function drawOne(){ const p = people().find(x => x.vid === ST.open), el = $('#one'); if (!p) { el.hidden = true; ST.open = ''; return; } const s = ST.status[p.vid] || {};
   el.hidden = false; el.innerHTML = `<div class="sheet" role="dialog" aria-label="One visitor"><header><div><small>${DOORS[p.door].n}${p.src ? ' · ' + esc(p.src) : ''}${p.camp ? ' · ' + esc(p.camp) : ''}</small><h2>${p.consent ? esc(p.name || 'No name') : 'No name shared'}</h2>${p.consent && p.contact ? `<p>${esc(p.contact)}</p>` : ''}</div><button class="ib" data-a="close" aria-label="Close">${ic('x')}</button></header>
-    ${p.consent ? `<p class="ok">${ic('check')}Agreed to be contacted about this trip.</p>${p.msg ? `<blockquote>${esc(p.msg)}</blockquote>` : ''}<div class="fld"><label>Status</label><div class="seg sm">${STATUS.map(([k, t]) => `<button data-a="status" data-v="${k}" aria-pressed="${(s.status || 'new') === k}">${t}</button>`).join('')}</div></div><div class="fld"><label for="note">Note for the team</label><textarea id="note" rows="2" maxlength="300" placeholder="Who replied, and what was agreed">${esc(s.note || '')}</textarea></div>` : `<p class="hint">This visitor did not tick the consent box. You see the door and the steps under a random code, and nothing that says who they are. Do not try to contact them.</p>`}
-    <h3>What they did</h3><ol class="tl">${p.ev.slice().sort((a, b) => a.t < b.t ? 1 : -1).map(r => `<li><time>${when(r.t)}</time><b>${(STEPS[r.k] || [r.k])[0]}</b><small>${[JOURNEYS[r.j] && r.j ? JOURNEYS[r.j] : '', esc(r.d)].filter(Boolean).join(' · ')}</small></li>`).join('')}</ol>
+    ${p.consent ? `<p class="ok">${ic('check')}Agreed to be contacted about this trip.</p>${p.msg ? `<blockquote>${esc(p.msg)}</blockquote>` : ''}<div class="fld"><label>Status</label><div class="seg sm">${STATUS.map(([k, t]) => `<button data-a="status" data-v="${k}" aria-pressed="${(s.status || 'new') === k}">${t}</button>`).join('')}</div></div><div class="fld"><label for="by">Handled by</label><input id="by" maxlength="40" list="crewlist" placeholder="The buddy or teammate on this" value="${esc(s.by || '')}"><datalist id="crewlist">${['Lan', 'Minh', 'Thảo', 'Hà', 'Quân', 'Vy'].map(n => `<option value="${n}">`).join('')}</datalist></div><div class="fld"><label for="pub">Message the guest sees in their app</label><textarea id="pub" rows="3" maxlength="300" placeholder="e.g. Your photo is fine. I applied for you this morning; the answer is due Thursday.">${esc(s.pub || '')}</textarea><small class="hint">Shown in the guest’s tracker within a minute, signed with the name above. Write it as you would say it. No promises about the visa result.</small></div><div class="fld"><label for="note">Note for the team (never shown to the guest)</label><textarea id="note" rows="2" maxlength="300" placeholder="Who replied, and what was agreed">${esc(s.note || '')}</textarea></div>` : `<p class="hint">This visitor did not tick the consent box. You see the door and the steps under a random code, and nothing that says who they are. Do not try to contact them.</p>`}
+    <div class="said"><div><small>The link tag says</small><b>${DOORS[p.door].n}</b></div><div><small>The guest says</small><b>${p.said ? esc(p.said) : 'Not asked yet'}</b></div></div><h3>What they did</h3><ol class="tl">${p.ev.slice().sort((a, b) => a.t < b.t ? 1 : -1).map(r => `<li><time>${when(r.t)}</time><b>${(STEPS[r.k] || [r.k])[0]}</b><small>${[JOURNEYS[r.j] && r.j ? JOURNEYS[r.j] : '', esc(r.d)].filter(Boolean).join(' · ')}</small></li>`).join('')}</ol>
     <p class="hint">Visitor code <code>${esc(p.vid)}</code>${p.ref ? ` · came from ${esc(p.ref)}` : ''}${p.test ? ' · test visitor' : ''}</p>${ST.mode !== 'sample' ? `<button class="btn g" data-a="del" data-v="${esc(p.vid)}">${ic('trash')}Delete this visitor’s data</button>` : ''}</div>`; }
 function linkOf(){ const k = ST.link, u = new URL(APP); u.searchParams.set('door', k.door); if (cleanTag(k.src)) u.searchParams.set('src', cleanTag(k.src)); if (cleanTag(k.camp)) u.searchParams.set('camp', cleanTag(k.camp)); return u.href + '#/' + (k.to || ''); }
 function qrSvg(t){ try { const q = qrcode(0, 'M'); q.addData(t); q.make(); return q.createSvgTag({cellSize:6, margin:2, scalable:true}); } catch (e) { return ''; } }
@@ -2491,6 +2491,7 @@ const SCRIPT = key => `// Tubudd Hi Inbox: paste this into Extensions > Apps Scr
 // Execute as: Me.  Who has access: Anyone.
 const KEY = '${key}';   // only this page knows it; it is needed to read, change or delete
 const COLS = ['id','t','vid','sid','door','src','camp','medium','ref','land','k','j','d','name','contact','msg','cc','consent','test'];
+const SCOLS = ['vid', 'status', 'note', 'by', 'pub', 'changed'];
 function tab_(name, head) { const ss = SpreadsheetApp.getActiveSpreadsheet(); let s = ss.getSheetByName(name); if (!s) { s = ss.insertSheet(name); s.appendRow(head); s.setFrozenRows(1); } return s; }
 function clean_(v) { v = v == null ? '' : String(v).slice(0, 300); return /^[=+\\-@]/.test(v) ? "'" + v : v; }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -2507,10 +2508,10 @@ function doPost(e) {
     }
     if (b.key !== KEY) return out_({ok: false, error: 'key'});
     if (b.op === 'status') {
-      const s = tab_('Status', ['vid', 'status', 'note', 'changed']), n = s.getLastRow();
+      const s = tab_('Status', SCOLS), n = s.getLastRow();
       const ids = n > 1 ? s.getRange(2, 1, n - 1, 1).getValues().map(r => r[0]) : [], i = ids.indexOf(b.vid);
-      const row = [clean_(b.vid), clean_(b.status), clean_(b.note), new Date()];
-      if (i < 0) s.appendRow(row); else s.getRange(i + 2, 1, 1, 4).setValues([row]);
+      const row = [clean_(b.vid), clean_(b.status), clean_(b.note), clean_(b.by), clean_(b.pub), new Date()];
+      if (i < 0) s.appendRow(row); else s.getRange(i + 2, 1, 1, 6).setValues([row]);
       return out_({ok: true});
     }
     if (b.op === 'del') {   // a visitor asked to be forgotten
@@ -2522,11 +2523,16 @@ function doPost(e) {
   } finally { lock.releaseLock(); }
 }
 function doGet(e) {
+  if (e.parameter.track) {   // a guest's own app asks: has Tubudd answered me? Only the public message goes back, never the team note.
+    const t = tab_('Status', SCOLS), m = t.getLastRow(), v = String(e.parameter.track).slice(0, 60);
+    const r = m > 1 ? t.getRange(2, 1, m - 1, 6).getValues().filter(x => x[0] === v)[0] : null;
+    return out_(r ? {ok: true, status: r[1], by: r[3], pub: r[4], changed: r[5] instanceof Date ? r[5].toISOString() : r[5]} : {ok: true});
+  }
   if ((e.parameter.key || '') !== KEY) return out_({ok: false, error: 'key'});
   const s = tab_('Hi', COLS), n = s.getLastRow(), from = Math.max(2, n - 2999);
   const rows = n > 1 ? s.getRange(from, 1, n - from + 1, COLS.length).getValues().map(r => { const o = {}; COLS.forEach((c, i) => o[c] = r[i] instanceof Date ? r[i].toISOString() : r[i]); return o; }) : [];
-  const t = tab_('Status', ['vid', 'status', 'note', 'changed']), m = t.getLastRow(), status = {};
-  if (m > 1) t.getRange(2, 1, m - 1, 3).getValues().forEach(r => status[r[0]] = {status: r[1], note: r[2]});
+  const t = tab_('Status', SCOLS), m = t.getLastRow(), status = {};
+  if (m > 1) t.getRange(2, 1, m - 1, 5).getValues().forEach(r => status[r[0]] = {status: r[1], note: r[2], by: r[3], pub: r[4]});
   return out_({ok: true, rows: rows, status: status});
 }`;
 function drawSheet(){ let key = sheetKey(); if (!key) { key = 'k' + [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(36).padStart(2, '0')).join(''); try { localStorage.setItem('tubudd-desk-key', key); } catch (e) {} } const u = sheetUrl();
@@ -2555,13 +2561,14 @@ const A = {
   more:() => { ST.lim += 25; draw(); },
   refresh:() => load()
 };
-let stT = 0; function saveStatus(now){ if (ST.mode === 'sample') return; if (ST.mode === 'device') { LS.set('tubudd-desk-status', ST.status); return; } clearTimeout(stT); const v = ST.open, s = ST.status[v]; if (!v || !s) return; stT = setTimeout(() => post({op:'status', vid:v, status:s.status || 'new', note:s.note || ''}), now ? 0 : 700); }
+let stT = 0; function saveStatus(now){ if (ST.mode === 'sample') return; if (ST.mode === 'device') { LS.set('tubudd-desk-status', ST.status); try { deskOut.postMessage({status:1}); } catch (e) {} return; } clearTimeout(stT); const v = ST.open, s = ST.status[v]; if (!v || !s) return; stT = setTimeout(() => post({op:'status', vid:v, status:s.status || 'new', note:s.note || '', by:s.by || '', pub:s.pub || ''}), now ? 0 : 700); }
 document.addEventListener('click', e => { const m = e.target.closest('[data-mode]'); if (m) { A.mode(m.dataset.mode); return; } const el = e.target.closest('[data-a]'); if (!el) { if (e.target.id === 'one') A.close(); return; } const f = A[el.dataset.a]; if (f) { if (el.tagName === 'A' && !el.href) e.preventDefault(); f(el.dataset.v, el); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') A.close(); if (e.key === 'Enter' && e.target.matches('tr[data-a]')) A.open(e.target.dataset.v); });
-document.addEventListener('input', e => { const t = e.target; if (t.id === 'q') { ST.q = t.value; ST.qf = 1; draw(); ST.qf = 0; } if (t.id === 'note') { const s = ST.status[ST.open] || (ST.status[ST.open] = {}); s.note = t.value.slice(0, 300); saveStatus(); }
+document.addEventListener('input', e => { const t = e.target; if (t.id === 'q') { ST.q = t.value; ST.qf = 1; draw(); ST.qf = 0; } if (t.id === 'note' || t.id === 'pub' || t.id === 'by') { const s = ST.status[ST.open] || (ST.status[ST.open] = {}); s[t.id] = t.value.slice(0, t.id === 'by' ? 40 : 300); if (t.id !== 'note') s.at = Date.now(); saveStatus(); }
   if (t.dataset.l) { ST.link[t.dataset.l] = t.value; drawLink(); } });
 document.addEventListener('change', e => { const t = e.target; if (t.id === 'days') { ST.days = +t.value; try { localStorage.setItem('tubudd-desk-days', t.value); } catch (x) {} draw(); } if (t.id === 'tests') { ST.tests = t.checked; try { localStorage.setItem('tubudd-desk-tests', t.checked ? '1' : '0'); } catch (x) {} draw(); } });
 /* live: another tab of the app on this device tells this page at once; a sheet is asked again every 20 seconds */
+let deskOut = null; try { deskOut = new BroadcastChannel('tubudd-desk'); } catch (e) {}
 try { new BroadcastChannel('tubudd-desk').onmessage = () => { if (ST.mode === 'device') { load(); ping(); } }; } catch (e) {}
 addEventListener('storage', e => { if (e.key === 'tubudd-desk' && ST.mode === 'device') { load(); ping(); } });
 const ping = () => { const d = $('#live'); d.classList.remove('ping'); void d.offsetWidth; d.classList.add('ping'); };
