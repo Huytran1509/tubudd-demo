@@ -360,11 +360,81 @@ input[type=text],input[type=search],input[type=date],input[type=time],input[type
 }
 .cc{padding-top:66px}
 @media(max-width:360px){.rs-h h1{font-size:20px}.datechip{height:38px;padding:0 12px;font-size:12.5px}.hi h1{font-size:23px}.cc b{font-size:15.5px}}
+
+
+/* ================= the Hi crew: brand-book panels, mascots and the Hi bubble =================
+   Ink for words and the main button, lime for the Hi bubble and what is chosen, orange for the logo and urgent moments only,
+   fresh green for big cards and waves, cream for warm panels, mint for calm panels. */
+:root{--fresh:#2FBF6B;--fs:#C6F1D8;--cream:#FFFBEC;--cr:#FFF4C4}
+.face{width:40px;height:40px;border-radius:50%;background:var(--lime);object-fit:cover;flex:none;display:block}
+.crew{display:block;max-width:none;height:auto;filter:drop-shadow(0 6px 10px rgba(15,26,22,.14))}
+.crew.sm{width:120px;margin-bottom:-4px;filter:none}
+.hib{display:inline-block;background:var(--lime);color:var(--ink);font:700 13.5px/1.25 var(--f);padding:9px 13px;border-radius:18px 18px 4px 18px;box-shadow:0 2px 0 rgba(15,26,22,.14);max-width:164px;text-align:left}
+.hib.xl{font:800 34px/1 var(--d);padding:12px 20px;border-radius:26px 26px 26px 6px;max-width:none}
+.chero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:end;border-radius:28px;overflow:hidden;overflow:clip;padding:20px 0 0 20px;min-height:196px;isolation:isolate;color:var(--ink)}
+.chero.fresh{background:var(--fresh)}.chero.cream{background:var(--cr)}.chero.mint{background:var(--fs)}.chero.lime{background:var(--lime)}
+.chero .ct{display:grid;gap:7px;align-content:start;align-self:start;padding:2px 4px 40px 0;z-index:3}
+.chero .who{font:600 12.5px/1.3 var(--f);opacity:.82}
+.chero h1{font:600 23px/1.14 var(--f);letter-spacing:-.02em}
+.chero p{font-size:14px;line-height:1.4}
+.chero .cm{position:relative;z-index:1;align-self:end;height:100%;display:grid;align-content:end;justify-items:end}
+.chero .cm .crew{width:150px;margin:0 -4px -10px -6px}
+.chero .cm .hib{position:relative;z-index:2;margin:0 12px 2px 0;justify-self:end;font-size:12.5px;max-width:136px}
+.chero.lime .hib,.chero.cream .hib.w{background:#fff}
+.chero .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:22px;z-index:2;fill:var(--bg)}
+.chero .datechip{justify-self:start;margin-top:4px;background:rgba(255,255,255,.92);border-color:transparent}
+.chero.hm{min-height:206px}.chero.hm h1{font-size:25px}
+#view.home .chero{margin-top:2px}
+@media(min-width:720px){.chero{grid-template-columns:minmax(0,1fr) 210px;padding:28px 0 0 28px;min-height:230px}.chero .cm .crew{width:200px}.chero .cm .hib{font-size:14px;max-width:190px}.chero h1{font-size:28px}.chero p{font-size:15px;max-width:46ch}}
+@media(max-width:360px){.chero{grid-template-columns:minmax(0,1fr) 124px;padding:16px 0 0 16px}.chero .cm .crew{width:128px}.chero h1,.chero.hm h1{font-size:19px}.chero p{font-size:13px}.chero .cm .hib{font-size:11.5px;max-width:116px;padding:7px 10px}}
+.fine.c{text-align:center;display:block;color:var(--mut);font-size:12.5px}
+.csay{display:flex;gap:10px;align-items:flex-start}.csay p{background:#fff;border-radius:6px 20px 20px 20px;padding:11px 14px;font-size:14.5px;line-height:1.45;box-shadow:0 1px 2px rgba(15,26,22,.05)}
+/* cards on the home screen carry a face */
+.cc>img{background:var(--lime);border:0}.cc>img.ph{border:2px solid #fff}
+.cc.pe{background:var(--cr)}.cc.pe.tight{background:#FFE3A6}.cc.pe.risk{background:#FFC9B4}.cc.pe.ok{background:var(--cr)}.cc.mi{background:var(--fs)}
+.askbar .face{width:32px;height:32px;margin-left:-6px}
+.opt .face{width:44px;height:44px}
+/* welcome: the whole crew waves */
+.welcome.crewy{background:var(--fresh);color:var(--ink)}.welcome.crewy .logo b{color:var(--ink)}
+.wcrew{position:relative;height:46vh;min-height:300px;display:grid;align-content:end;justify-items:center;overflow:hidden;overflow:clip;padding-top:70px}
+.wcrew .hib.xl{position:absolute;top:84px;left:50%;transform:translateX(-128px) rotate(-6deg);z-index:3}
+.lineup{display:flex;align-items:flex-end;justify-content:center;margin-bottom:6px}.lineup .crew{width:34vw;max-width:190px;margin:0 -5.5vw;filter:drop-shadow(0 6px 10px rgba(15,26,22,.16))}.lineup .crew:nth-child(2),.lineup .crew:nth-child(3){z-index:2;width:38vw;max-width:210px}
+.wcrew .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:30px;fill:var(--bg);z-index:4}
+.welcome.crewy .wbody{margin-top:0;border-radius:0}
+@media(min-width:900px){.wcrew{height:100vh;align-content:center;padding-top:0}.wcrew .wave{display:none}.lineup .crew{width:15vw;margin:0 -2.4vw}.lineup .crew:nth-child(2),.lineup .crew:nth-child(3){width:17vw}.wcrew .hib.xl{top:22vh;transform:translateX(-16vw) rotate(-6deg)}}
+/* the chat: a crew face on every answer */
+.chat{gap:12px}
+.chat .a{display:flex;gap:9px;align-items:flex-start;background:none;border:0;padding:0;max-width:100%;border-radius:0}
+.chat .a .ab{background:#fff;border-radius:6px 20px 20px 20px;padding:11px 14px;display:grid;gap:7px;min-width:0;box-shadow:0 1px 2px rgba(15,26,22,.05)}
+.chat .a.none .ab{background:var(--cr)}.chat .a.none{background:none}
+.chat .a .an{font:600 12px var(--f);color:var(--mut)}.chat .a p{line-height:1.5;overflow-wrap:anywhere}
+.chat .a.wait p{color:var(--mut)}.chat .a.wait p::after{content:"";display:inline-block;width:18px;height:6px;margin-left:6px;background:radial-gradient(circle,var(--mut) 2.4px,transparent 3px) 0 0/6px 6px repeat-x;animation:dots 1s steps(4) infinite}
+@keyframes dots{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.acts .btn{min-height:40px;flex:none;white-space:nowrap;width:auto;display:inline-flex}.acts a.btn{text-decoration:none}.ib.sm{width:40px;height:40px;box-shadow:none;background:var(--bg)}.ib.sm .ic{width:18px;height:18px}
+.chat .q{border-radius:20px 20px 6px 20px;padding:11px 15px}
+.askhello{display:grid;justify-items:center;text-align:center;gap:8px;padding:6px 10px 0;position:relative}.askhello .crew{width:170px}.askhello .hib{position:absolute;top:8px;left:50%;transform:translateX(26px);border-radius:18px 18px 18px 4px}.askhello p{font-size:15px;max-width:36ch}.askhello small{color:var(--mut);font-size:12.5px;max-width:40ch}
+.askin .mic[aria-pressed=true]{background:var(--or);color:#fff}
+/* the consent box */
+.hiok{background:var(--cr);border-radius:18px;padding:12px 14px}.hiok span{font-size:14px;line-height:1.4}.chk.big.hiok{background:var(--cr)}
+.lnk.sm{font-size:13px;justify-self:start;margin-top:-6px}
+.clist .tr{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}.clist .tr:last-child{border:0}.clist .tr span{display:grid;gap:2px;min-width:0}.clist .tr b{font:600 14.5px/1.3 var(--f)}.clist .tr small,.clist .tr time{color:var(--mut);font-size:12.5px}.clist .tr time{white-space:nowrap}
+code{font:600 13px ui-monospace,Menlo,monospace;background:var(--bg);padding:2px 6px;border-radius:6px}
+.pre{white-space:pre-wrap}
+/* the Hi button that follows you: the crew is one tap away on every page */
+@media(max-width:959px){body:not(.mapmode):not([data-r=home]):not([data-r=ask]):not([data-r=hi]):not([data-r=welcome]) #view{padding-bottom:52px}}
+#hifab{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;align-items:center;gap:0;height:46px;padding:0 5px 0 13px;border-radius:999px 999px 6px 999px;background:var(--lime);color:var(--ink);font:800 15px var(--d);box-shadow:0 2px 0 rgba(15,26,22,.14),0 8px 22px rgba(15,26,22,.18)}
+#hifab img{width:36px;height:36px;border-radius:50%;margin-left:7px;background:#fff}
+body.mapmode #hifab,body[data-r=home] #hifab,body[data-r=ask] #hifab,body[data-r=hi] #hifab,body[data-r=welcome] #hifab,body[data-r=b] #hifab,body.lock #hifab{display:none}
+@media(min-width:960px){#hifab{bottom:22px;right:22px}}
+@media(max-width:959px) and (orientation:landscape) and (max-height:520px){#hifab{height:44px;font-size:15px}#hifab img{width:36px;height:36px}}
+@media(min-width:900px){.welcome.crewy{background:var(--bg)}.welcome.crewy .wcrew{background:var(--fresh)}}
+.prose .row2{margin-top:14px}.prose a.btn{text-decoration:none}
 </style>
 </head>
 <body>
 <div id="app"><aside id="rail"></aside><div id="col"><header id="top"></header><main id="view"></main></div></div>
 <nav id="tabs" aria-label="Sections"></nav>
+<button id="hifab" data-a="go" data-v="ask" aria-label="Ask Tubudd anything">Hi<img src="img/face-tu.webp" alt=""></button>
 <div id="sheet" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:24px">This app needs JavaScript.</p></noscript>
@@ -2670,6 +2740,39 @@ var qrcode = function() {
 </script>
 <script>
 "use strict";
+/* ================= The doors a Hi can come through =================
+   From the campaign system: one word, many doors, one inbox. This file is shared by the app and by the Hi Inbox page. */
+const DOORS = {
+  qr:       {n:'QR out of home', s:'Posters, standees, the airport, the street', c:'#FD550A'},
+  partner:  {n:'Partner places', s:'Hotels, clinics and offices', c:'#2FBF6B'},
+  search:   {n:'Search and answer pages', s:'Google, Bing, maps and answer sites', c:'#0E8A72'},
+  video:    {n:'Short video', s:'TikTok, Reels, Shorts, Facebook', c:'#0F1A16'},
+  follow:   {n:'Email and WhatsApp', s:'Follow-ups to people who already said Hi', c:'#9A5B00'},
+  referral: {n:'A past guest', s:'A friend passed the Hi on', c:'#B9C92A'},
+  direct:   {n:'No tag', s:'Typed the address, or the tag was lost on the way', c:'#9AA6A0'}
+};
+const JOURNEYS = {visa:'Visa', buddy:'Local Buddy', health:'Health trip', ask:'A question', '':'Looking around'};
+/* what each recorded step means, in the order of a trip. w = how far along the funnel it is */
+const STEPS = {
+  visit:['Opened the app', 0], view:['Opened a section', 1], ask:['Asked a question', 1], visa_check:['Checked the visa rule', 2], visa_rescue:['Opened Visa Rescue', 2], plan:['Built a day plan', 2],
+  buddy_view:['Looked at a buddy', 2], health_plan:['Planned the health visits', 2], quote:['Compared clinic quotes', 2], appt:['Saved an appointment', 2],
+  hi:['Said Hi: left a contact, with consent', 3], person:['Asked for a person on the visa', 3], booking:['Booked a buddy', 4], handshake:['Met the buddy (QR Handshake)', 5], review:['Left a review', 5]
+};
+const cleanTag = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+/* read the tag on a link (or the page it was opened from) and decide which door it was */
+function doorOf(q, ref){
+  const g = k => (q.get(k) || '').trim(), src = cleanTag(g('src') || g('utm_source')), med = cleanTag(g('utm_medium')), camp = cleanTag(g('camp') || g('utm_campaign')), rc = cleanTag(g('ref'));
+  let host = ''; try { host = ref ? new URL(ref).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+  let door = DOORS[g('door')] ? g('door') : '';
+  if (!door && rc) door = 'referral';
+  if (!door && (med || src)) { const a = med + ' ' + src;
+    door = /qr|ooh|print|poster|standee|flyer/.test(a) ? 'qr' : /partner|hotel|clinic|office|hostel|cowork/.test(a) ? 'partner' : /email|mail|newsletter|whatsapp|zalo|sms|crm/.test(a) ? 'follow' : /referr|friend|guest/.test(a) ? 'referral'
+      : /tiktok|reel|short|video|instagram|facebook|youtube|social|^fb\b|\big\b/.test(a) ? 'video' : /organic|search|google|bing|cpc|seo|maps|answer/.test(a) ? 'search' : ''; }
+  if (!door && host) door = /google\.|bing\.|duckduckgo|yahoo\.|coccoc|baidu|yandex|ecosia|perplexity|chatgpt|claude\.ai/.test(host) ? 'search' : /tiktok|instagram|facebook|fb\.|youtube|youtu\.be/.test(host) ? 'video' : /mail\.|outlook|wa\.me|whatsapp|zalo/.test(host) ? 'follow' : '';
+  const tagged = !!(door || src || camp || rc);
+  return {door:door || 'direct', src:src || rc || '', camp, medium:med, ref:/github\.io$/.test(host) ? '' : host, tagged};
+}
+
 /* icons, places, food stops, typical prices and phrase cards carried over from the earlier app */
 const IC = {
  home:'<path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/>', match:'<circle cx="9" cy="8.5" r="3.5"/><path d="M3 19c.8-3.2 3.1-5 6-5 1.3 0 2.5.3 3.4 1"/><path d="M17 20.5s-4.2-2.6-4.2-5.3a2.1 2.1 0 0 1 4.2-.8 2.1 2.1 0 0 1 4.2.8c0 2.7-4.2 5.3-4.2 5.3z"/>',
@@ -2954,7 +3057,7 @@ const FRESH = () => ({v:3, seen:0, me:{name:'', cc:'', cur:'', contact:''}, trip
   plan:null, books:[], cases:[], rev:[], met:{}, health:{treat:'', n:1, quotes:[], appts:[], prep:{}, cost:{}}, geoOk:false, rk:uid() + uid()});
 let S = FRESH();
 try { const o = JSON.parse(localStorage.getItem(LSK) || 'null'); if (o && o.v === 3) { const f = FRESH(); S = Object.assign(f, o); ['me', 'trip', 'visa', 'mem', 'health'].forEach(k => { S[k] = Object.assign(FRESH()[k], o[k] || {}); }); } } catch (e) {}
-let saveT = 0; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(LSK, JSON.stringify(S)); } catch (e) {} }, 120); };
+let saveT = 0; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(LSK, JSON.stringify(S)); } catch (e) {} if (window.onSave) window.onSave(); }, 120); };
 const getP = p => p.split('.').reduce((o, k) => (o == null ? o : o[k]), S);
 const setP = (p, v) => { const ks = p.split('.'), l = ks.pop(); const o = ks.reduce((o, k) => (o[k] == null ? (o[k] = {}) : o[k]), S); o[l] = v; save(); };
 const U = {};            /* state of the screen you are on; forgotten on reload */
@@ -3053,7 +3156,7 @@ function chrome(v){ const tab = v.tab == null ? '' : v.tab, home = NOW.p === '';
     : `<button class="ib" data-a="back" aria-label="Back">${ic('back')}</button><h1>${esc(v.t || '')}</h1><span class="grow"></span>${v.bar || ''}`;
   document.title = (v.t ? v.t + ' · ' : '') + 'Tubudd'; }
 let offFn = null;
-function render(keep){ const y = keep ? scrollY : null; if (offFn) { try { offFn(); } catch (e) {} offFn = null; } const c = build(); NOW.p = c.p; NOW.v = c.v; NOW.a = c.a; chrome(c.v);
+function render(keep){ const y = keep ? scrollY : null; if (offFn) { try { offFn(); } catch (e) {} offFn = null; } const c = build(); NOW.p = c.p; NOW.v = c.v; NOW.a = c.a; chrome(c.v); document.body.dataset.r = c.v.bare ? 'welcome' : (c.p.split('/')[0] || 'home'); if (window.onView) { try { window.onView(c.p); } catch (e) {} }
   document.body.classList.toggle('mapmode', /\bsplit\b/.test(c.v.cls || '')); const m = $('#view'); m.className = c.v.cls || ''; m.innerHTML = c.v.h || ''; if (c.v.on) { try { offFn = c.v.on(m) || null; } catch (e) { console.error(e); } }
   if (y != null) scrollTo(0, y); tickClock(); }
 /* swap only the named parts of the screen, so typing never loses its place */
@@ -3116,7 +3219,7 @@ const B = {
   field: (l, inner, hint) => `<label class="fld"><span>${l}</span>${inner}${hint ? `<small>${hint}</small>` : ''}</label>`,
   inp: (m, o = {}) => `<input ${o.type ? `type="${o.type}"` : ''} data-m="${m}" value="${esc((o.v != null ? o.v : getX(m)) ?? '')}"${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}${o.u ? ` data-u="${o.u}"` : ''}${o.min != null ? ` min="${o.min}"` : ''}${o.max != null ? ` max="${o.max}"` : ''}${o.step ? ` step="${o.step}"` : ''}${o.x || ''}>`,
   sec: (t, inner, more) => `<section class="sec"><div class="sech"><h2>${t}</h2>${more || ''}</div>${inner}</section>`,
-  empty: (i, t, p, btn) => `<div class="empty">${ic(i)}<h2>${t}</h2><p>${p}</p>${btn || ''}</div>`,
+  empty: (i, t, p, btn) => `<div class="empty">${crewImg('na', 'sm')}<h2>${t}</h2><p>${p}</p>${btn || ''}</div>`,
   kv: rows => `<dl class="kv">${rows.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
   src: t => `<p class="src">${t}</p>`,
   stars: n => `<span class="stars" aria-label="${n} of 5">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`
@@ -3129,6 +3232,26 @@ function tickClock(){ const p = hnParts(); $$('[data-clock]').forEach(e => { con
   else if (k.startsWith('to:')) { const ms = new Date(k.slice(3)) - Date.now(), a = Math.abs(ms), d = Math.floor(a / 864e5), h = Math.floor(a % 864e5 / 36e5), m = Math.floor(a % 36e5 / 6e4), s = Math.floor(a % 6e4 / 1000); e.textContent = (ms < 0 ? '−' : '') + (d ? d + 'd ' : '') + pad(h) + 'h ' + pad(m) + 'm' + (d ? '' : ' ' + pad(s) + 's'); } }); }
 setInterval(tickClock, 1000);
 setInterval(() => { loadWx(); }, 15 * 6e4);
+
+/* ================= The Hi crew =================
+   Four drawn characters from the Tubudd mascot board. They give each service a face that stays the same.
+   They are drawings: a real buddy always handles the chat and the service. */
+const CREW = {
+  tu:   {n:'Tú',   role:'Local Buddy',      line:'Hi! Follow me, it’s quicker this way.'},
+  khoi: {n:'Khôi', role:'Visa and timing',  line:'Hi. Your papers are on my desk.'},
+  an:   {n:'An',   role:'Health trips',     line:'Hi. I’ll be right here until you’re done.'},
+  na:   {n:'Na',   role:'Settling in',      line:'Hi, neighbour. One step at a time.'}
+};
+const crewOf = j => j === 'visa' ? 'khoi' : j === 'health' ? 'an' : j === 'home' || j === 'stay' || j === 'me' ? 'na' : 'tu';
+const face = (id, cls) => `<img class="face${cls ? ' ' + cls : ''}" src="img/face-${id}.webp" alt="${CREW[id].n}" width="40" height="40">`;
+const crewImg = (id, cls) => `<img class="crew${cls ? ' ' + cls : ''}" src="img/crew-${id}.webp" alt="" loading="eager">`;
+/* the Hi bubble: lime or white, ink words, one per layout. The tail points at whoever speaks */
+const hiBub = (t, cls) => `<span class="hib${cls ? ' ' + cls : ''}">${t}</span>`;
+/* the head of a section: the mascot waves hello on a brand panel */
+function crewHero(id, tone, eyebrow, title, sub, line, extra){ const c = CREW[id];
+  return `<div class="chero ${tone}"><div class="ct"><span class="who">${esc(c.n)} · ${eyebrow}</span><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}${extra || ''}</div><div class="cm">${hiBub(line || c.line)}${crewImg(id)}</div><svg class="wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22c60-26 110 22 190 6s120-30 210-8v20H0z"/></svg></div>`; }
+/* a short line from a crew member inside a page */
+const crewSay = (id, t, cls) => `<div class="csay${cls ? ' ' + cls : ''}">${face(id)}<p>${t}</p></div>`;
 
 /* ================= the street map =================
    Streets and buildings: OpenStreetMap through OpenFreeMap, drawn by MapLibre. Routes: OpenStreetMap's public routers.
@@ -3248,7 +3371,7 @@ function visaLine(){ const r = visaRule(); if (!r) return {t:'Do you need a visa
   return {t:`E-visa: ${VK[c.k][0].toLowerCase()}`, s:`${plural(c.wleft, 'working day')} before you fly${c.late ? ', and the answer is overdue' : ''}`, k:c.k}; }
 
 V.visa = () => { const r = visaRule(), c = visaClock(), L = visaLine();
-  if (!r) return {t:'Visa', tab:'visa', up:'', h:`<div class="hero v"><span class="eyebrow">${ic('doc')}Visa check</span><h1>Do you need a visa for Vietnam?</h1><p>Tell us your passport and your dates. You get the rule for you, the days you really have, and what to fix first.</p><button class="btn p big" data-a="go" data-v="visa/check/1">Start the check${ic('chev')}</button><small>4 short steps. Nothing leaves this phone.</small></div>
+  if (!r) return {t:'Visa', tab:'visa', up:'', h:`${crewHero('khoi', 'cream', 'Visa check', 'Do you need a visa for Vietnam?', 'Your passport and your dates in, the rule for you and your real margin out.')}<button class="btn p big" data-a="go" data-v="visa/check/1">Start the check${ic('chev')}</button><small class="fine c">4 short steps. Your passport details stay on this phone.</small>
     ${B.sec('Good to know', `<div class="facts">${[['coin', 'US$25 or US$50', 'The official fee, one or many entries'], ['clock', '3 working days', 'The time the law gives the office'], ['cal', 'Up to 90 days', 'The longest stay on an e-visa'], ['shield', 'evisa.gov.vn', 'The only official site']].map(([i, a, b]) => `<div>${ic(i)}<b>${a}</b><small>${b}</small></div>`).join('')}</div>`)}${B.src(`Rules checked ${dlab(dpar(CHECKED), 1)}.`)}`};
   const docsN = VDOCS.filter(d => S.visa.docs[d[0]]).length;
   const verdict = r.k === 'own' ? `<h1>No visa needed</h1><p>You hold a Vietnamese passport.</p>` : r.k === 'free' ? `<h1>No visa needed</h1><p>A ${esc(cname(S.me.cc))} passport enters visa-free for <b>${r.ex.d} days</b>${r.ex.tour ? ' on a holiday trip' : ''}. The day you land is day 1.${r.last ? ` Your last day is <b>${dlab(r.last, 1)}</b>.` : ''}</p>`
@@ -3258,7 +3381,8 @@ V.visa = () => { const r = visaRule(), c = visaClock(), L = visaLine();
   const clock = !c ? '' : c.noDate ? `<div class="alert tight">${ic('cal')}<span><b>When do you land?</b><small>Add your date and the app counts the working days for you.</small></span><button class="btn sm p" data-a="go" data-v="visa/check/3">Add date</button></div>`
     : c.done ? `<div class="alert ok">${ic('check')}<span><b>Granted. Print it or keep the PDF on your phone.</b><small>You may only enter at ${esc(portName())}. Lands ${dlab(c.f)}.</small></span></div>`
     : `<button class="clock ${c.k}" data-a="go" data-v="visa/time"><span class="ck">${ic(VK[c.k][2])}${VK[c.k][0]}</span><b data-clock="to:${dstr(c.f)}T00:00:00+07:00"></b><small>until ${dlab(c.f)} · ${plural(c.wleft, 'working day')} for the office</small><em>${c.k === 'ok' ? 'See the timeline' : 'Open Visa Rescue'}${ic('chev')}</em></button>`;
-  return {t:'Visa', tab:'visa', up:'', h:`<div class="verdict ${L.k}"><span class="pp">${flag(S.me.cc)} ${esc(cname(S.me.cc))} · ${esc((PURPOSES.find(p => p[0] === S.visa.purpose) || [])[1] || '')}<button class="lnk" data-a="go" data-v="visa/check/1">Change</button></span>${verdict}${r.ex && r.ex.chk ? `<p class="warnline">${ic('warn')}This rule changed lately. Confirm it with a Vietnamese embassy before you rely on it.</p>` : ''}</div>
+  const kl = r.k !== 'evisa' ? 'Hi. No visa to sort out. Keep your passport valid for 6 months after you land.' : S.visa.status === 'ok' ? 'Hi. Your e-visa is in. Print it and keep a copy on your phone.' : L.k === 'risk' ? 'Hi. This is close. Let’s put a person on it today.' : L.k === 'tight' ? 'Hi. Apply today and I’ll count the working days with you.' : 'Hi. You have time. Do it once, do it right.';
+  return {t:'Visa', tab:'visa', up:'', h:`${crewSay('khoi', kl)}<div class="verdict ${L.k}"><span class="pp">${flag(S.me.cc)} ${esc(cname(S.me.cc))} · ${esc((PURPOSES.find(p => p[0] === S.visa.purpose) || [])[1] || '')}<button class="lnk" data-a="go" data-v="visa/check/1">Change</button></span>${verdict}${r.ex && r.ex.chk ? `<p class="warnline">${ic('warn')}This rule changed lately. Confirm it with a Vietnamese embassy before you rely on it.</p>` : ''}</div>
     ${status}${clock}
     ${r.k === 'evisa' ? B.sec('Get it right the first time', [
         B.row('go', 'visa/time', 'clock', 'Visa Rescue', c && !c.noDate && !c.done ? `${VK[c.k][0]} · answer due ${dlab(c.due)}` : 'Your real margin in working days', {cls:c && c.k === 'risk' ? 'hot' : ''}),
@@ -3325,7 +3449,7 @@ V['visa/person'] = () => { const cs = S.cases.find(x => x.open), c = visaClock()
      ${B.field('What is wrong?', `<select data-m="~vp.what">${VPROBLEMS.map(([k, t]) => `<option value="${k}"${f.what === k ? ' selected' : ''}>${t}</option>`).join('')}</select>`)}
      <div class="grid2">${B.field('Your name', B.inp('me.name', {ph:'As in your passport', x:' autocomplete="name"'}))}${B.field('Where to reach you', B.inp('me.contact', {ph:'Email or WhatsApp'}))}</div>
      ${B.field('Anything else they should know', `<textarea rows="3" data-m="~vp.note" placeholder="For example: the form refused my photo twice">${esc(f.note || '')}</textarea>`)}
-     <label class="chk"><input type="checkbox" data-m="~vp.ok" data-u="vpb"${f.ok ? ' checked' : ''}><span>A person may read these details to help with my visa.</span></label>
+     <label class="chk"><input type="checkbox" data-m="~vp.ok" data-u="vpb"${f.ok ? ' checked' : ''}><span>A person may read these details to help with my visa.</span></label>${hiOk()}
      <div data-part="vpb"><button class="btn p big" data-a="vcopen"${U.vp.ok ? '' : ' disabled'}>Write up my case</button></div>
      ${B.note('No passport number is asked for here and none is stored.')}</div>`}; };
 function caseText(cs){ const c = visaClock(), r = visaRule(); return [`Tubudd rescue case ${cs.id}`, `Name: ${S.me.name || 'not given'}`, `Reach me: ${S.me.contact || 'not given'}`, `Passport: ${cname(S.me.cc)}`, `Purpose: ${(PURPOSES.find(p => p[0] === S.visa.purpose) || [])[1]}`, `Lands: ${S.trip.arrive ? dlab(dpar(S.trip.arrive), 1) : 'no date'} at ${portName()}`, `E-visa: ${(VST.find(x => x[0] === S.visa.status) || [])[1]}${S.visa.applied && S.visa.status !== 'none' ? ', paid ' + dlab(dpar(S.visa.applied), 1) : ''}${S.visa.code ? ', code ' + S.visa.code : ''}`,
@@ -3466,9 +3590,9 @@ function agenda(){ const L = [], t = today(), r = visaRule(), c = visaClock(), a
   if (r && r.k === 'free' && r.last) add(r.last, '', 'cal', 'Last day of your visa-free stay', 'Leaving later is an overstay', 'visa');
   add(l, '', 'plane', 'You fly home', '', 'me/trip');
   return L.sort((x, y) => (x.d - y.d) || x.tm.localeCompare(y.tm)); }
-V.welcome = () => ({t:'Welcome', bare:1, h:`<div class="welcome"><div class="wtop"><a class="logo"><img src="img/land0.png" alt=""><b>tubudd</b></a></div><img class="wimg" src="img/bg-welcome.jpg" alt=""><div class="wbody"><h1>Know someone.<br>Feel at home.</h1><p>A local who answers for your trip. Start with what you need first.</p>
-  <div class="opts">${[['buddy', 'match', 'A day with a local', 'Plan a route, meet a verified buddy'], ['visa/check/1', 'doc', 'Sort out my visa', 'The rule for my passport and my real margin'], ['health', 'steth', 'A health or dental trip', 'Plan visits, compare quotes, bring someone']].map(([p, i, t, s]) => `<button class="opt wide" data-a="start" data-v="${p}">${ic(i)}<span><b>${t}</b><small>${s}</small></span>${ic('chev', 'ch')}</button>`).join('')}</div>
-  <button class="lnk c" data-a="start" data-v="">Just look around</button><small class="fine">No account, no password. What you enter stays on this device.</small></div></div>`});
+V.welcome = () => ({t:'Welcome', bare:1, h:`<div class="welcome crewy"><div class="wtop"><a class="logo"><img src="img/land0.png" alt=""><b>tubudd</b></a></div><div class="wcrew">${hiBub('Hi!', 'xl')}<div class="lineup">${['an', 'tu', 'khoi', 'na'].map(k => crewImg(k)).join('')}</div><svg class="wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22c60-26 110 22 190 6s120-30 210-8v20H0z"/></svg></div><div class="wbody"><h1>Know someone.<br>Feel at home.</h1><p>A local who answers for your trip. Start with what you need first.</p>
+  <div class="opts">${[['buddy', 'tu', 'A day with a local', 'Plan a route, meet a verified buddy'], ['visa/check/1', 'khoi', 'Sort out my visa', 'The rule for my passport and my real margin'], ['health', 'an', 'A health or dental trip', 'Plan visits, compare quotes, bring someone']].map(([p, i, t, s]) => `<button class="opt wide" data-a="start" data-v="${p}">${face(i)}<span><b>${t}</b><small>${s}</small></span>${ic('chev', 'ch')}</button>`).join('')}</div>
+  <button class="lnk c" data-a="start" data-v="">Just look around</button><small class="fine">No account, no password. ${deskUrl() ? 'Tubudd notes which link brought you here, without your name.' : 'What you enter stays on this device.'} The four characters are drawings; the buddies are real people.</small></div></div>`});
 A.start = v => { S.seen = 1; if (!S.me.cc) { const g = guessCC(); if (g && !S.me.cur) S.me.cur = curOf(g); } save(); NAV = []; go(v, true); if (!v) render(); scrollTo(0, 0); };
 
 /* the big photo cards: what is worth opening now, most pressing first */
@@ -3486,13 +3610,14 @@ function forYou(){ const r = visaRule(), c = visaClock(), vl = visaLine(), b = n
 V[''] = () => { if (!S.seen) return V.welcome(); const ph = phase(), NS = nextSteps(), top = NS[0], w = Live.wx, aq = Live.aq, rs = wxHours(12).find(x => x.rain >= 50), cur = myCur(), base = cur === 'VND' ? 'USD' : cur, one = conv(1, base, 'VND'), vl = visaLine(), b = nextBook(), hr = new Date().getHours(), T = HT(), r = visaRule();
   const hello = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + (first() ? ', ' + esc(first()) : ''), sub = ph.k === 'before' ? `${plural(ph.n, 'day')} to go` : ph.k === 'here' ? `day ${ph.n} in Vietnam` : ph.k === 'after' ? 'back home' : 'no dates yet';
   const title = T ? 'Health trip to Hà Nội' : !r ? 'Your trip to Vietnam' : S.visa.purpose === 'tour' ? 'Holiday in Hà Nội' : S.visa.purpose === 'family' ? 'Family time in Vietnam' : 'Your trip to Vietnam';
-  const cc = (cls, p, i, t, s, img) => `<button class="cc ${cls}" data-a="go" data-v="${p}">${img ? `<img src="${img}" alt="">` : `<i>${ic(i)}</i>`}<b>${t}</b><small>${s}</small></button>`;
+  const cc = (cls, p, i, t, s, img) => `<button class="cc ${cls}" data-a="go" data-v="${p}"><img src="${img || 'img/face-' + i + '.webp'}" alt=""${img ? ' class="ph"' : ''}><b>${t}</b><small>${s}</small></button>`;
   const lc = (a, i, t, v) => `<button class="lc" data-a="${a}"${v ? ` data-v="${v}"` : ''}>${i}<span>${t}</span></button>`;
-  return {t:'', tab:'', cls:'home', h:`<div class="hi"><div><small>${hello} · ${sub}</small><h1>${title}</h1></div><button class="datechip" data-a="go" data-v="me/trip">${ic('cal')}${S.trip.arrive ? dlab(dpar(S.trip.arrive)) : 'Add dates'}</button></div>
-    <div class="srow"><button class="askbar" data-a="go" data-v="ask">${ic('search')}<span>Search answers, prices, the weather…</span></button><button class="ib sq" data-a="go" data-v="buddy/near/atm" aria-label="Near me">${ic('target')}</button></div>
-    <div class="ccs">${cc('pe ' + vl.k, r ? (vl.k && vl.k !== 'ok' ? 'visa/time' : 'visa') : 'visa/check/1', 'clock', !r ? 'Need a visa?' : vl.k === 'ok' ? vl.t : vl.t.replace('E-visa: ', 'E-visa is '), !r ? 'Check in 30 seconds' : vl.k === 'ok' ? vl.s : 'Get a person on it')}
-      ${cc('li', b ? 'buddy/trip/' + b.id : 'buddy', 'match', b ? `${BUDS[b.bud].n} meets you` : 'A day with a local', b ? `${dlab(dpar(b.day))} · ${b.time}` : 'Minh is free ' + DOW[(BUDS.minh.days.find(d => d >= today().getDay()) ?? BUDS.minh.days[0])], bimg(b ? b.bud : 'minh'))}
-      ${cc('mi', 'health', 'steth', T ? T[1] : 'Health or dental trip', T ? ((S.health.appts || []).length ? plural(S.health.appts.length, 'visit') + ' planned' : T[2]) : 'Plan it without guessing')}</div>
+  const hc = T ? 'an' : r && vl.k && vl.k !== 'ok' ? 'khoi' : 'tu', hl = hc === 'khoi' ? 'Hi. Let’s look at your visa first.' : hc === 'an' ? 'Hi. I’m with you at every desk.' : ph.k === 'here' ? 'Hi! Where to today?' : 'Hi! Ready when you are.';
+  return {t:'', tab:'', cls:'home', h:`<div class="chero ${hc === 'an' ? 'mint' : hc === 'khoi' ? 'cream' : 'fresh'} hm"><div class="ct"><span class="who">${hello} · ${sub}</span><h1>${title}</h1><button class="datechip" data-a="go" data-v="me/trip">${ic('cal')}${S.trip.arrive ? dlab(dpar(S.trip.arrive)) : 'Add dates'}</button></div><div class="cm">${hiBub(hl)}${crewImg(hc)}</div><svg class="wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22c60-26 110 22 190 6s120-30 210-8v20H0z"/></svg></div>
+    <div class="srow"><button class="askbar" data-a="go" data-v="ask">${face('tu')}<span>Ask anything about your trip…</span></button><button class="ib sq" data-a="go" data-v="buddy/near/atm" aria-label="Near me">${ic('target')}</button></div>
+    <div class="ccs">${cc('pe ' + vl.k, r ? (vl.k && vl.k !== 'ok' ? 'visa/time' : 'visa') : 'visa/check/1', 'khoi', !r ? 'Need a visa?' : vl.k === 'ok' ? vl.t : vl.t.replace('E-visa: ', 'E-visa is '), !r ? 'Check in 30 seconds' : vl.k === 'ok' ? vl.s : 'Get a person on it')}
+      ${cc('li', b ? 'buddy/trip/' + b.id : 'buddy', 'tu', b ? `${BUDS[b.bud].n} meets you` : 'A day with a local', b ? `${dlab(dpar(b.day))} · ${b.time}` : 'Minh is free ' + DOW[(BUDS.minh.days.find(d => d >= today().getDay()) ?? BUDS.minh.days[0])], b ? bimg(b.bud) : '')}
+      ${cc('mi', 'health', 'an', T ? T[1] : 'Health or dental trip', T ? ((S.health.appts || []).length ? plural(S.health.appts.length, 'visit') + ' planned' : T[2]) : 'Plan it without guessing')}</div>
     <div class="lcs" data-part="lv-wx-fx">${lc('go', '<i class="hnd"></i>', 'Hà Nội <b data-clock="hn"></b>', 'ask')}${!w ? lc('', ic('cloud'), '…') : !w.ok ? lc('', ic('cloud'), 'No forecast now') : lc('wxsheet', ic(WMO(w.current.weather_code)[1]), `<b>${Math.round(w.current.temperature_2m)}°</b> ${rs ? `rain ${rs.rain}% at ${pad(rs.h)}:00` : WMO(w.current.weather_code)[0].toLowerCase()}`)}${!aq || !aq.ok ? '' : lc('aqsheet', `<i class="aqd" style="background:${AQI(aq.current.us_aqi)[1]}"></i>`, `Air <b>${Math.round(aq.current.us_aqi)}</b>`)}${!one ? '' : lc('go', ic('coin'), `1 ${base} = <b>${Math.round(one).toLocaleString('en-US')} ₫</b>`, 'buddy/money')}</div>
     <div class="stamp" data-part="lv-wx-st">${w && w.ok ? B.live(ago(w._t), w._old || !Live.on) : w ? '<span class="lv old"><i></i>Live data cannot be reached right now</span>' : ''}</div>
     <div data-part="lv-geo-next">${top ? `<button class="next ${top.k}" data-a="${top.a || 'go'}" data-v="${top.go || ''}"><i>${ic(top.i)}</i><span><small>Next best step</small><b>${top.t}</b><em>${top.s}</em></span>${ic('chev', 'ch')}</button>` : ''}</div>
@@ -3565,10 +3690,11 @@ A.medata = () => download('tubudd-my-data.json', JSON.stringify(S, null, 2), 'ap
 A.mewipe = () => sheet('Erase everything?', `<p>This removes your trip, visa notes, bookings, cases, health plan and stored records from this device. It cannot be undone.</p><div class="row2"><button class="btn o" data-a="x">Keep it</button><button class="btn p dng" data-a="mewipe2">Erase</button></div>`);
 A.mewipe2 = async () => { try { localStorage.removeItem(LSK); Object.keys(localStorage).filter(k => k.startsWith(CK)).forEach(k => localStorage.removeItem(k)); sessionStorage.clear(); if (window.docsWipe) await docsWipe(); } catch (e) {} location.hash = ''; location.reload(); };
 V['me/about'] = () => ({t:'What is real here', tab:'me', up:'me', h:`<div class="prose"><h1>What is real in this prototype</h1>
-  <h3>Live, from real services</h3><ul><li>Your position, from this device, while the app is open</li><li>The street map, routes and walking times: OpenStreetMap, OpenFreeMap and OpenStreetMap’s public routers</li><li>Pharmacies, hospitals, dentists, ATMs and hotels near you: OpenStreetMap</li><li>Weather and air quality: Open-Meteo</li><li>Exchange rates: daily market rates</li><li>The clock, the countdowns and the working-day count, in Hà Nội time</li></ul>
+  <h3>Live, from real services</h3><ul><li>Your position, from this device, while the app is open</li><li>The street map, routes and walking times: OpenStreetMap, OpenFreeMap and OpenStreetMap’s public routers</li><li>Pharmacies, hospitals, dentists, ATMs and hotels near you: OpenStreetMap</li><li>Weather and air quality: Open-Meteo</li><li>Exchange rates: daily market rates</li><li>The clock, the countdowns and the working-day count, in Hà Nội time</li><li>Translations: MyMemory. Place search: OpenStreetMap</li><li>Answers the app’s own notes do not cover: the open travel guide Wikivoyage, then Wikipedia, with the page named each time</li><li>Listening and speaking: your phone’s own speech engine</li></ul>
   <h3>Worked out on this device</h3><ul><li>The visa rule for your passport, from rules checked on ${dlab(dpar(CHECKED), 1)}</li><li>Photo measurements and passport check digits</li><li>The signature on each buddy’s record, and the meeting code</li><li>Your day plan, cost comparisons and quote comparison</li></ul>
-  <h3>Samples</h3><ul><li>The six buddies, their checks and their reviews</li><li>Photos of people and places are made with AI</li><li>Bookings and rescue cases are saved on this device and not sent to Tubudd</li><li>Prices are the ranges Tubudd states or typical ranges, not quotes</li></ul>
-  <h3>Limits</h3><ul><li>Only Vietnam’s Immigration Department decides on a visa. Nobody can promise a date.</li><li>Nothing here is medical advice. A Health Buddy translates and keeps papers in order.</li><li>No AI model runs in this app. Answers come from checked notes and live data.</li></ul></div>`});
+  <h3>Samples</h3><ul><li>The six buddies, their checks and their reviews</li><li>Photos of people and places are made with AI</li><li>Bookings and rescue cases are saved on this device and not sent to Tubudd</li><li>Tú, Khôi, An and Na are drawn characters from the Tubudd mascot board. A real buddy always handles the chat and the service</li><li>Prices are the ranges Tubudd states or typical ranges, not quotes</li></ul>
+  <h3>Limits</h3><ul><li>Only Vietnam’s Immigration Department decides on a visa. Nobody can promise a date.</li><li>Nothing here is medical advice. A Health Buddy translates and keeps papers in order.</li><li>No AI model writes the answers. They are looked up in your trip, live data, checked notes and open guides. Text from the open guides is written by travellers and is not checked by Tubudd.</li></ul>
+  <h3>Where each Hi came from</h3><ul><li>The app notes which link or QR opened it and which steps you took, under a random code and without your name</li><li>Your name and contact are added only after you tick the consent box, and you can untick it</li><li>${deskUrl() ? 'These notes go to Tubudd’s own lead sheet' : 'No inbox is connected in this prototype, so the notes stay on this device'}</li></ul><div class="row2"><button class="btn o" data-a="go" data-v="me/source">See what is kept</button><a class="btn g" href="../desk/">For the Tubudd team: Hi Inbox</a></div></div>`});
 
 /* ================= Local Buddy, part 1: the hub, Buddy Day Planner, the walk, places near you, Stay Finder =================
    GeoAI: a spatial decision support system. The plan is scored from real coordinates, opening hours, your tastes,
@@ -3578,7 +3704,7 @@ const defDay = () => { const t = today(), a = dpar(S.trip.arrive); return dstr(a
 const soonest = () => hmf(clamp(Math.ceil((hnHour() * 60 + 45) / 30) * 30, 420, 1260));   /* the next half hour that leaves 45 minutes to get ready */
 const tooSoon = (day, time) => day === dstr(today()) && (hm(time) || 0) < hnHour() * 60 + 20;
 V.buddy = () => { const b = nextBook(), P = S.plan, past = S.books.filter(x => x !== b);
-  return {t:'Local Buddy', tab:'buddy', up:'', h:`<div class="hero b"><img src="img/x-lake.jpg" alt=""><div><span class="eyebrow">${ic('match')}Local Buddy</span><h1>A day with someone who lives here</h1><p>Plan it yourself in a minute, or walk it with a verified local.</p></div></div>
+  return {t:'Local Buddy', tab:'buddy', up:'', h:`${crewHero('tu', 'fresh', 'Local Buddy', 'A day with someone who lives here', 'Plan it yourself in a minute, or walk it with a verified local.')}
     ${b ? B.sec('Your next meeting', B.row('go', 'buddy/trip/' + b.id, 'qr', `${BUDS[b.bud].n} · ${dlab(dpar(b.day))} at ${b.time}`, S.met[b.id] ? 'Code checked. Have a good day.' : 'Scan the code before you go together', {img:bimg(b.bud), cls:'hot'})) : ''}
     <div class="duo"><button class="big2 l" data-a="go" data-v="${P ? 'buddy/day' : 'buddy/plan'}">${ic('route')}<b>${P ? 'Your day plan' : 'Plan my day'}</b><small>${P ? `${plural(P.stops.length, 'stop')} · ${dlab(dpar(P.day))}` : 'Buddy Day Planner'}</small></button><button class="big2 d" data-a="go" data-v="buddy/find">${ic('shield')}<b>Find a buddy</b><small>6 verified locals</small></button></div>
     ${B.sec('On the day', [B.row('go', 'buddy/near/atm', 'pin', 'Near me', 'ATMs, pharmacies, cafés and toilets on the live map'), B.row('go', 'buddy/say', 'sound', 'Say it in Vietnamese', 'Phrase cards that speak, and a translator'), B.row('go', 'buddy/money', 'coin', 'Money', 'Today’s rate, fair prices, split the bill'), B.row('go', 'buddy/safe', 'shield', 'Stay safe', 'Share where you are, emergency numbers')].join(''))}
@@ -3786,7 +3912,7 @@ V['buddy/book'] = n => { if (n && !/^\d$/.test(n)) { setTimeout(() => A.bkstart(
        <button class="btn p big" data-a="go" data-v="buddy/book/4"${mp ? '' : ' disabled'}>Next${ic('chev')}</button>`,
     () => `<h1>Who is coming?</h1><div class="stepper"><span>People</span><button data-a="bkppl" data-v="-1" aria-label="Fewer">${ic('minus')}</button><b>${k.people}</b><button data-a="bkppl" data-v="1" aria-label="More">${ic('plus')}</button></div>
        <label class="chk"><input type="checkbox" data-m="~bk.kids"${k.kids ? ' checked' : ''}><span>Children are coming</span></label><label class="chk"><input type="checkbox" data-m="~bk.slow"${k.slow ? ' checked' : ''}><span>Someone walks slowly or uses a wheelchair</span></label>
-       ${B.field('Your name', B.inp('me.name', {ph:'So your buddy can greet you', x:' autocomplete="given-name"'}))}${B.field('Anything your buddy should know', `<textarea rows="3" data-m="~bk.note" placeholder="For example: we land tired, please keep day one easy">${esc(k.note)}</textarea>`)}
+       <div class="grid2">${B.field('Your name', B.inp('me.name', {ph:'So your buddy can greet you', x:' autocomplete="given-name"'}))}${B.field('Where to reach you', B.inp('me.contact', {ph:'Email or WhatsApp', x:' autocomplete="email"'}), 'Optional')}</div>${hiOk()}${B.field('Anything your buddy should know', `<textarea rows="3" data-m="~bk.note" placeholder="For example: we land tired, please keep day one easy">${esc(k.note)}</textarea>`)}
        ${S.mem.on && (S.mem.diet || S.mem.avoid || S.mem.likes.length) ? B.note(`Trip Memory will tell ${BUDS[bud] ? BUDS[bud].n : 'your buddy'}: ${[S.mem.diet, S.mem.avoid ? 'avoid ' + S.mem.avoid : '', S.mem.pace !== 'normal' ? S.mem.pace + ' pace' : '', S.mem.likes.map(t => (TAGS.find(x => x[0] === t) || [])[1]).join(', ')].filter(Boolean).join('; ')}.`, 'memo') : ''}
        <button class="btn p big" data-a="go" data-v="buddy/book/5">Review${ic('chev')}</button>`,
     () => !bud || !mp ? `<h1>Something is missing</h1><p class="lead">Pick a buddy and a meeting place first.</p><button class="btn p" data-a="go" data-v="buddy/book/2">Go back</button>` : `<h1>Check and book</h1><div class="sum"><img src="${bimg(bud)}" alt=""><div><b>${BUDS[bud].n}</b><small>${s[1]}</small></div><strong>US$${price}</strong></div>
@@ -3849,10 +3975,10 @@ A.rvsend = async id => { const b = S.books.find(x => x.id === id), s = getU('rv.
 function phraseView(sets, title, tab, upTo, extra){ const keys = Object.keys(sets), c = sets[U.phc] ? U.phc : keys[0], T = U.tr || (U.tr = {q:'', dir:'en|vi'});
   return {t:title, tab, up:upTo, h:`${extra || ''}<div class="chips scroll">${keys.map(k => B.chip('set', '~phc=' + k, sets[k][0], c === k)).join('')}</div>
     <div class="phr">${sets[c][1].map(([vi, en]) => `<div class="ph"><button class="pht" data-a="big" data-v="${esc(vi)}" data-en="${esc(en)}"><b lang="vi">${esc(vi)}</b><small>${esc(en)}</small></button><button class="ib" data-a="say" data-v="${esc(vi)}" aria-label="Say it">${ic('sound')}</button></div>`).join('')}</div>
-    ${B.sec('Translate your own words', `<div class="seg">${[['en|vi', 'English to Vietnamese'], ['vi|en', 'Vietnamese to English']].map(([k, t]) => `<button data-a="set" data-v="~tr.dir=${k}" aria-pressed="${T.dir === k}">${t}</button>`).join('')}</div><div class="askin st"><input type="text" data-m="~tr.q" data-enter="trgo" value="${esc(T.q)}" placeholder="${T.dir === 'en|vi' ? 'Where is the nearest ATM?' : 'Gõ tiếng Việt ở đây'}" maxlength="200" enterkeyhint="go"><button class="ib p" data-a="trgo" aria-label="Translate">${ic('translate')}</button></div>
+    ${B.sec('Translate your own words', `<div class="seg">${[['en|vi', 'English to Vietnamese'], ['vi|en', 'Vietnamese to English']].map(([k, t]) => `<button data-a="set" data-v="~tr.dir=${k}" aria-pressed="${T.dir === k}">${t}</button>`).join('')}</div><div class="askin st"><input type="text" data-m="~tr.q" data-enter="trgo" value="${esc(T.q)}" placeholder="${T.dir === 'en|vi' ? 'Where is the nearest ATM?' : 'Gõ tiếng Việt ở đây'}" maxlength="200" enterkeyhint="go">${SR ? `<button class="ib mic" data-a="trmic" aria-label="${T.dir === 'en|vi' ? 'Speak English' : 'Let them speak Vietnamese'}" aria-pressed="false">${ic('mic')}</button>` : ''}<button class="ib p" data-a="trgo" aria-label="Translate">${ic('translate')}</button></div>${SR ? `<p class="hint">${T.dir === 'en|vi' ? 'Press the microphone and speak English. The phone answers in Vietnamese.' : 'Hold the phone out and press the microphone. They speak Vietnamese, you read English.'}</p>` : ''}
       <div data-part="trout">${T.busy ? '<p class="hint wait">Translating…</p>' : T.err ? `<p class="hint">${T.err}</p>` : T.out ? `<div class="ph big"><button class="pht" data-a="big" data-v="${esc(T.out)}" data-en="${esc(T.src)}"><b lang="${T.dir === 'en|vi' ? 'vi' : 'en'}">${esc(T.out)}</b><small>${esc(T.src)}</small></button>${T.dir === 'en|vi' ? `<button class="ib" data-a="say" data-v="${esc(T.out)}" aria-label="Say it">${ic('sound')}</button>` : ''}</div><p class="hint">Machine translation by MyMemory. Good for a taxi or a shop. For anything about your health or money, use a person.</p>` : ''}</div>`)}
     ${B.src('The phrase cards were written by Vietnamese speakers. The voice is your phone’s own Vietnamese voice, if it has one.')}`}; }
-A.trgo = async () => { const T = U.tr, q = (T.q || '').trim(); if (!q) return; T.busy = 1; T.err = ''; up('trout'); try { const j = await jfetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${encodeURIComponent(T.dir)}`, {ms:10000}); if (!j.responseData || !j.responseData.translatedText || j.responseStatus !== 200) throw new Error('tr'); T.out = j.responseData.translatedText; T.src = q; } catch (e) { T.err = 'The translation service cannot be reached right now. The phrase cards above work offline.'; T.out = ''; } T.busy = 0; up('trout'); };
+A.trgo = async () => { const T = U.tr, q = (T.q || '').trim(); if (!q) return; T.busy = 1; T.err = ''; up('trout'); try { const j = await jfetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${encodeURIComponent(T.dir)}`, {ms:10000}); if (!j.responseData || !j.responseData.translatedText || j.responseStatus !== 200) throw new Error('tr'); T.out = j.responseData.translatedText; T.src = q; if (T.spoke) { T.spoke = 0; setTimeout(() => say(T.out, T.dir === 'en|vi' ? 'vi-VN' : 'en-US'), 80); } } catch (e) { T.err = 'The translation service cannot be reached right now. The phrase cards above work offline.'; T.out = ''; } T.busy = 0; up('trout'); };
 const PSETS = {taxi:['Rides', PHR.taxi], food:['Food', PHR.food], shop:['Shops', PHR.shop], help:['Help', PHR.help], polite:['Polite basics', PHR.polite]};
 V['buddy/say'] = () => phraseView(PSETS, 'Say it in Vietnamese', 'buddy', 'buddy', S.trip.stay ? `<button class="showcard" data-a="big" data-v="${esc('Cho tôi đến địa chỉ này: ' + S.trip.stay.n + (S.trip.stay.ad ? ', ' + S.trip.stay.ad : ''))}" data-en="Please take me to this address.">${ic('car')}<span><b>${esc(S.trip.stay.n)}</b><small>Your address, to show a driver</small></span></button>` : '');
 
@@ -3876,17 +4002,25 @@ A.shareloc = () => { const p = Live.geo.p; if (p) shareIt({title:'Where I am', t
 let ctT = 0; A.cton = v => { U.ct = {end:Date.now() + +v * 6e4}; clearTimeout(ctT); ctT = setTimeout(() => { U.ct = null; try { navigator.vibrate && navigator.vibrate([200, 100, 200, 100, 400]); } catch (e) {} sheet('Check-in time', `<p>Your timer has ended. Let someone know you are fine.</p><div class="row2"><button class="btn p" data-a="share" data-v="I am fine. Checking in from Hà Nội.">${ic('share')}Send “I am fine”</button><button class="btn o" data-a="shareloc">${ic('target')}Send my position</button></div>`); if (NOW.p === 'buddy/safe') up('ct'); }, +v * 6e4); up('ct'); };
 A.ctoff = () => { clearTimeout(ctT); U.ct = null; up('ct'); };
 
+/* speak instead of typing: one press per sentence, each way. The words appear as they are heard */
+A.trmic = () => { const T = U.tr || (U.tr = {q:'', dir:'en|vi'}); if (!SR) { toast('This browser cannot listen. Type instead.'); return; } if (U.rec) { try { U.rec.stop(); } catch (e) {} return; }
+  const r = new SR(), i = $('.askin.st input'), btn = $('.askin.st .mic'); r.lang = T.dir === 'en|vi' ? (/^en/i.test(navigator.language || '') ? navigator.language : 'en-US') : 'vi-VN'; r.interimResults = true; r.maxAlternatives = 1; U.rec = r; let got = '';
+  r.onresult = e => { got = ''; for (let k = 0; k < e.results.length; k++) got += e.results[k][0].transcript; if (i) i.value = got; };
+  r.onerror = e => { toast(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'The microphone is blocked for this site. Type instead.' : e.error === 'no-speech' ? 'I did not hear anything.' : e.error === 'language-not-supported' ? 'This phone cannot listen in that language. Type instead.' : 'Listening stopped. Type instead.'); };
+  r.onend = () => { U.rec = null; if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.innerHTML = ic('mic'); } if (got.trim()) { T.q = got.trim().slice(0, 200); T.spoke = 1; A.trgo(); } };
+  try { r.start(); if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.innerHTML = ic('stop'); } if (i) { i.value = ''; i.placeholder = 'Listening…'; } } catch (e) { U.rec = null; toast('The microphone could not start.'); } };
+
 /* ================= Health: dental and health trips =================
    This part plans the trip around the treatment, compares what is written in quotes, keeps your papers on this phone
    and gets you to the door with someone who speaks Vietnamese. It gives no medical advice and names no clinic as better.
    Nothing here goes into Trip Memory, and nothing is uploaded. */
 const HT = () => TREATS.find(t => t[0] === S.health.treat);
 V.health = () => { const T = HT(), H = S.health, t = dstr(today()), ap = (H.appts || []).filter(a => a.day >= t).sort((x, y) => (x.day + x.time).localeCompare(y.day + y.time)), prepN = HPREP.filter(p => H.prep[p[0]]).length;
-  if (!T) return {t:'Health', tab:'health', up:'', h:`<div class="hero h"><img src="img/x-clinic.jpg" alt=""><div><span class="eyebrow">${ic('steth')}Health</span><h1>A health or dental trip, without guessing</h1><p>Plan the visits, compare quotes line by line, and bring someone who speaks Vietnamese.</p></div></div>
+  if (!T) return {t:'Health', tab:'health', up:'', h:`${crewHero('an', 'mint', 'Health trips', 'A health or dental trip, without guessing', 'Plan the visits, compare quotes line by line, and bring someone who speaks Vietnamese.')}
     <div class="wiz"><h2>What are you coming for?</h2><div class="opts">${TREATS.map(x => `<button class="opt wide" data-a="set" data-v="health.treat=${x[0]}" data-go="health/plan">${ic(x[0] === 'implant' || x[0] === 'crown' ? 'tooth' : x[0] === 'check' ? 'steth' : 'doc')}<span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div></div>
     ${B.sec('Right now', [B.row('go', 'health/near/pharmacy', 'pill', 'Pharmacies, hospitals and dentists near me', 'On the live map'), B.row('go', 'health/say', 'sound', 'Say it at the clinic', 'Cards that speak Vietnamese')].join(''))}<div class="sos"><a href="tel:115"><b>115</b><small>Ambulance</small></a></div>
     ${B.note('Tubudd does not give medical advice and does not say one clinic is better than another. Your dentist or doctor decides what is right for you.')}`};
-  return {t:'Health', tab:'health', up:'', h:`<div class="verdict h"><span class="pp">${ic(T[0] === 'check' ? 'steth' : 'tooth')}${T[1]}<button class="lnk" data-a="set" data-v="health.treat=">Change</button></span><h1>${T[2]}</h1><p>${T[3]}</p></div>
+  return {t:'Health', tab:'health', up:'', h:`${crewSay('an', 'Hi. I’ll be right here until you’re done. Tubudd plans the trip; your dentist or doctor decides the treatment.')}<div class="verdict h"><span class="pp">${ic(T[0] === 'check' ? 'steth' : 'tooth')}${T[1]}<button class="lnk" data-a="set" data-v="health.treat=">Change</button></span><h1>${T[2]}</h1><p>${T[3]}</p></div>
     ${ap[0] ? `<button class="next ok" data-a="go" data-v="health/appts"><i>${ic('cal')}</i><span><small>Next appointment</small><b>${esc(ap[0].title)}</b><em>${dlab(dpar(ap[0].day))} at ${ap[0].time}${ap[0].place ? ' · ' + esc(ap[0].place.n) : ''}</em></span>${ic('chev', 'ch')}</button>` : ''}
     ${B.sec('Before you book', [B.row('go', 'health/plan', 'cal', 'Shape of the trip', T[4] > 1 ? 'Two trips and the months between them' : 'How many days to allow'), B.row('go', 'health/cost', 'coin', 'What it really costs', 'Treatment, flights, hotel and a Health Buddy, against the price at home'), B.row('go', 'health/quotes', 'list', 'Compare quotes', H.quotes.length ? plural(H.quotes.length, 'quote') + ' entered' : 'Line by line, in your currency'), B.row('go', 'health/ask', 'chat', 'Questions to send a clinic', `${CLINICQ.length} questions, ready to copy`), B.row('go', 'health/prep', 'check', 'Before you fly', `${prepN} of ${HPREP.length} done`)].join(''))}
     ${B.sec('While you are here', [B.row('go', 'health/appts', 'cal', 'Appointments and Health Buddy', ap.length ? plural(ap.length, 'appointment') + ' ahead' : 'Add the first one'), B.row('go', 'health/say', 'sound', 'Say it at the clinic', 'Cards that speak Vietnamese'), B.row('go', 'health/docs', 'doc', 'My records', 'Quotes, X-rays and receipts, kept on this phone'), B.row('go', 'health/near/pharmacy', 'pill', 'Pharmacies, hospitals and dentists near me', 'On the live map')].join(''))}
@@ -3995,10 +4129,190 @@ const HSETS = Object.assign({}, Object.fromEntries(Object.entries(HPHR)), {feel:
 V['health/say'] = () => phraseView(HSETS, 'Say it at the clinic', 'health', 'health', B.note('For anything about your treatment, use a person who speaks both languages. These cards are for the desk, the chair and the pharmacy.', 'info'));
 V['health/near'] = k => nearView(k || 'pharmacy', ['pharmacy', 'hospital', 'dentist'], 'health', 'Near me', 'health');
 
+/* ================= Ask Tubudd: one box for any question =================
+   No AI model writes these answers. Each one is looked up, in this order:
+   1 your own trip in this app   2 live data (rate, weather, air, clock)   3 Tubudd's checked notes
+   4 a live translation or a live place search   5 the open travel guide Wikivoyage, then Wikipedia, with the page named
+   When nothing fits, it says so and hands the question to a real person. */
+IC.mic = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>';
+IC.stop = '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>';
+IC.expand = IC.expand || '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';
+IC.ext = IC.ext || '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>';
+const VIET = /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/i;
+const stripTags = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
+function askTopic(q, r){ const f = fold(q), g = r && r.go || ''; return /visa|passport|immigration|border|entry|exempt/.test(f) || g.startsWith('visa') ? 'visa' : /dent|implant|clinic|hospital|doctor|pharmac|medic|health|tooth|teeth|crown|vaccin/.test(f) || g.startsWith('health') ? 'health' : /hotel|stay|area|neighbou?rhood|apartment|sim|wifi|laundry/.test(f) ? 'home' : 'buddy'; }
+
+/* ---- answers that need no lookup ---- */
+function askQuick(q){ const f = ' ' + fold(q).replace(/[?!.,]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ', has = (...w) => w.some(x => f.includes(x)), n = S.me.name ? ' ' + esc(S.me.name.trim().split(' ')[0]) : '';
+  if (/^ (hi|hello|hey|xin chao|chao|good (morning|afternoon|evening)|yo) /.test(f) && f.trim().split(' ').length <= 3) return {a:`Hi${n}! Ask me about visas, money, getting around, food, a health trip, or anything about Vietnam. I look each answer up and tell you where it comes from.`, src:''};
+  if (/^ (thanks|thank you|cheers|cam on|ta) /.test(f)) return {a:'Any time. Have a good one.', src:''};
+  if (has(' who are you', ' are you a ', ' are you real', ' are you human', ' a robot', ' a bot', ' chatgpt', ' an ai')) return {a:'I am the Tubudd helper, drawn as one of the Hi crew. I am not a person and I am not an AI model that guesses: I look answers up in your trip, in live data, in Tubudd’s notes and in open travel guides. A real person at Tubudd handles bookings, visa cases and anything I cannot find.', src:'', hi:1};
+  if (has(' ambulance', ' emergency', ' police', ' robbed', ' stolen', ' mugged', ' fire ', ' accident', ' assault')) return {a:`In Vietnam call <b>115</b> for an ambulance, <b>113</b> for the police and <b>114</b> for fire. Calls are free. Operators may not speak English, so say the street name slowly or hand the phone to someone nearby.`, src:'Vietnam’s national emergency numbers', go:'buddy/safe', gl:'Open Stay safe'};
+  if (has(' lost my passport', ' lost passport', ' passport stolen', ' lost passport ')) return {a:'Three steps, in this order. <b>1</b> Get a police report from the station nearest to where it was lost. <b>2</b> Ask your embassy or consulate for an emergency travel document. <b>3</b> Take both to the Vietnam Immigration Department for an exit visa before you fly. The exit visa can take several working days, so start today.', src:`Guidance from the Australian, British and US embassies in Vietnam, checked ${dlab(dpar(CHECKED), 1)}. Your own embassy confirms the details.`, hi:1};
+  if (/ (chest pain|cannot breathe|can t breathe|bleeding|unconscious|overdose|seizure|stroke) /.test(f)) return {a:'Call <b>115</b> now or go to the nearest hospital. I cannot judge a health problem.', src:'', go:'health/near/hospital', gl:'Hospitals near me'};
+  if (/ (should i take|can i take|is it safe to take|what medicine|which medicine|diagnos|do i have|is it infected|dosage|dose) /.test(f)) return {a:'I cannot give medical advice. A pharmacist or a doctor has to see you. I can show pharmacies and hospitals near you, and a Health Buddy can go with you and translate.', src:'Tubudd does not give medical advice', go:'health/near/pharmacy', gl:'Pharmacies near me', hi:1};
+  if (has(' visa') && has(' guarantee', ' approved', ' approve ', ' speed up', ' faster', ' expedite', ' rush', ' urgent', ' promise', ' sure to get')) return {a:'Nobody can promise an e-visa or make the office work faster: the immigration office decides. The law gives it 3 working days after a complete application. What a person can do is check your papers for the usual causes of delay and tell you your real margin.', src:`Law on entry and exit, checked ${dlab(dpar(CHECKED), 1)}`, go:'visa/time', gl:'Open Visa Rescue', hi:1};
+  if (has(' my booking', ' my buddy', ' who is my', ' meeting my')) { const b = nextBook(); return b ? {a:`You meet <b>${BUDS[b.bud].n}</b> on ${dlab(dpar(b.day))} at ${b.time}. Scan the code together before you set off.`, src:'Your booking in this app', go:'buddy/trip/' + b.id, gl:'Open the booking'} : {a:'You have no buddy booked yet.', src:'Your bookings in this app', go:'buddy/find', gl:'Find a buddy'}; }
+  if (has(' my plan', ' my day', ' my route', ' my stops')) return S.plan ? {a:`Your day on ${dlab(dpar(S.plan.day))} has ${S.plan.stops.length} stops, starting at ${S.plan.start || '09:00'}: ${S.plan.stops.slice(0, 4).map(s => esc(s.sn || s.n)).join(', ')}${S.plan.stops.length > 4 ? ' and more' : ''}.`, src:'Your day plan in this app', go:'buddy/day', gl:'Open the plan'} : {a:'You have not planned a day yet. It takes about a minute.', src:'', go:'buddy/plan', gl:'Plan my day'};
+  if (has(' when do i land', ' when do i arrive', ' my flight', ' my trip', ' when do i leave', ' days to go', ' how many days until')) return S.trip.arrive ? {a:`You land on <b>${dlab(dpar(S.trip.arrive), 1)}</b>${S.trip.leave ? ' and leave on ' + dlab(dpar(S.trip.leave), 1) : ''}. ${days(today(), dpar(S.trip.arrive)) > 0 ? `That is ${days(today(), dpar(S.trip.arrive))} days from today.` : ''}`, src:'Your trip dates in this app', go:'me/trip', gl:'Change the dates'} : {a:'I do not have your dates yet.', src:'', go:'me/trip', gl:'Add my dates'};
+  if (has(' buddy cost', ' buddy price', ' how much is a buddy', ' price of a buddy', ' cost of a buddy', ' how much does a buddy', ' buddy fee', ' how much for a buddy')) { const R = Object.values(BUDS).map(b => b.rate).filter(Boolean), H = Object.values(BUDS).map(b => b.hrate).filter(Boolean); return {a:`The buddies in this prototype list <b>US$${Math.min(...R)} to ${Math.max(...R)}</b> for a day${H.length ? ` and <b>US$${Math.min(...H)} to ${Math.max(...H)}</b> for a health visit day` : ''}. Each buddy’s own rate is on their page, and you see the total before you book.`, src:'Sample profiles with proposed prices, not a live price list', go:'buddy/find', gl:'See the buddies'}; }
+  return null; }
+
+/* ---- a live translation ---- */
+async function askTranslate(q){ const s = q.trim().replace(/[?.!]+$/, ''); let m, text = '', dir = '';
+  if ((m = /^(?:how (?:do|can|would|to) (?:i|you|we) say|how to say|say|translate|what is|what's)\s+["“'‘]?(.+?)["”'’]?\s+(?:in|into|to)\s+vietnamese$/i.exec(s))) { text = m[1]; dir = 'en|vi'; }
+  else if ((m = /^(?:translate|what does)\s+["“'‘]?(.+?)["”'’]?(?:\s+mean(?:\s+in english)?|\s+(?:in|into|to)\s+english)?$/i.exec(s)) && (VIET.test(m[1]) || /^translate/i.test(s))) { text = m[1].replace(/\s+(?:in|into|to)\s+(?:vietnamese|english)$/i, ''); dir = VIET.test(text) ? 'vi|en' : 'en|vi'; }
+  else if (VIET.test(s) && s.split(/\s+/).length <= 14) { text = s; dir = 'vi|en'; }
+  if (!text) return null;
+  try { const j = await jfetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 200))}&langpair=${encodeURIComponent(dir)}`, {ms:10000}); if (!j.responseData || !j.responseData.translatedText || j.responseStatus !== 200) throw 0; const out = j.responseData.translatedText;
+    return {a:`${dir === 'en|vi' ? 'In Vietnamese' : 'In English'}: <b lang="${dir === 'en|vi' ? 'vi' : 'en'}">${esc(out)}</b>`, src:'Machine translation by MyMemory. Fine for a taxi or a shop; for health or money, use a person.', say:dir === 'en|vi' ? out : '', big:dir === 'en|vi' ? out : '', en:text, go:'buddy/say', gl:'More phrases'}; }
+  catch (e) { return {a:'The translation service cannot be reached right now. The phrase cards work without it.', src:'No live translation', go:'buddy/say', gl:'Open the phrase cards'}; } }
+
+/* ---- a live place search ---- */
+async function askPlace(q, loose){ const s = q.trim().replace(/[?.!]+$/, ''); let m = /^(?:where is|where's|where are|find|show me|address of|directions to|how (?:do i|can i|to) get to|take me to|how far is|how far to|how long to(?: walk to| get to)?)\s+(?:the\s+)?(.+?)(?:\s+from (?:here|me|my hotel))?$/i.exec(s);
+  if (!m && !loose) return null; const name = (m ? m[1] : s).replace(/\b(in|near) (hanoi|ha noi|vietnam)\b/gi, '').trim(); if (name.length < 3 || /^(the )?(nearest|closest)/i.test(name)) return null;
+  try { const R = await placeSearch(name + (/(hanoi|ha noi|saigon|ho chi minh|da nang|hue|hoi an|sapa|ha long|nha trang|da lat|phu quoc)/i.test(fold(name)) ? '' : ' Hanoi')); if (!R.length) return null; const p = R[0], o = startAt(), k = km(o, p) * 1.3;
+    return {a:`<b>${esc(p.n)}</b>${p.ad ? ', ' + esc(p.ad) : ''}. ${k < 60 ? `About ${fmtKm(k)} from ${here() ? 'you' : S.trip.stay ? 'where you stay' : 'Hoàn Kiếm lake'}: ${k < 2.5 ? `a ${walkMin(k / 1.3)}-minute walk` : `around ${Math.round(k * 3.2 + 3)} minutes by car`}.` : ''}`, src:'OpenStreetMap place search, live. Distance is a straight line plus a third for streets.', links:[['Open in Google Maps', `https://www.google.com/maps/search/?api=1&query=${p.la.toFixed(5)},${p.ln.toFixed(5)}`]], big:'Cho tôi đến ' + p.n + (p.ad ? ', ' + p.ad : ''), en:'Please take me to this place.', bigl:'Show a driver'}; }
+  catch (e) { return m ? {a:'The place search cannot be reached right now.', src:'No live search'} : null; } }
+
+/* ---- the open travel guide, then the encyclopedia ---- */
+const WIKI = {};   /* pages read in this session */
+const wapi = (site, p) => jfetch(`https://en.${site}.org/w/api.php?format=json&origin=*&${p}`, {ms:9000});
+async function wikiPage(site, title){ const k = site + '|' + title; if (WIKI[k] !== undefined) return WIKI[k]; try { const j = await wapi(site, `action=query&prop=extracts&explaintext=1&exsectionformat=wiki&redirects=1&titles=${encodeURIComponent(title)}`), pg = Object.values(j.query && j.query.pages || {})[0]; WIKI[k] = pg && pg.extract ? {title:pg.title, text:pg.extract} : null; } catch (e) { return null; } return WIKI[k]; }
+const stem = t => t.length > 5 ? t.slice(0, 5) : t;
+function bestPassage(q, pages){ const W = [...new Set(toks(q).filter(t => !/^(vietnam|hanoi|viet|nam|noi|best|good|safe|okay|tell|about|know|want|like|there|here)$/.test(t)).map(stem))]; if (!W.length) return null; let best = null;
+  pages.forEach((pg, pi) => { let sec = ''; pg.text.split(/\n+/).forEach(line => { const h = /^=+\s*(.+?)\s*=+$/.exec(line); if (h) { sec = h[1]; return; } const s = line.trim(); if (s.length < 70 || /^(go next|see also)$/i.test(sec)) return; const body = fold(s), hs = fold(sec); let hit = 0, sc = 0; W.forEach(t => { const inB = body.includes(t), inH = hs.includes(t); if (inB || inH) hit++; sc += (inB ? (t.length >= 5 ? 1.4 : 1) : 0) + (inH ? .8 : 0); });
+    if (hit < Math.min(2, W.length)) return; sc = sc / (1 + Math.log10(1 + s.length / 500)) + (pi === 0 ? .15 : 0); if (!best || sc > best.sc) best = {sc, hit, s, sec, title:pg.title}; }); });
+  if (!best) return null; const sents = (best.s.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)\s*/g) || [best.s]).map(x => x.trim()).filter(Boolean), scored = sents.map((x, i) => [W.filter(t => fold(x).includes(t)).length, i]); let i0 = scored.sort((a, b) => b[0] - a[0] || a[1] - b[1])[0][1], out = sents[i0], j = i0 + 1; while (j < sents.length && (out + ' ' + sents[j]).length <= 360) out += ' ' + sents[j++]; if (out.length > 420) out = out.slice(0, 400).replace(/\s+\S*$/, '') + '…';
+  return Object.assign(best, {out}); }
+async function askWiki(q){ const T = toks(q); if (!T.length) return null; const place = /(hanoi|ha noi|saigon|ho chi minh|da nang|hue\b|hoi an|sapa|ha long|nha trang|da lat|phu quoc|ninh binh|ha giang|mekong|can tho)/.exec(fold(q)); let pages = [], reached = false;
+  try { const base = await Promise.all(['Hanoi', 'Vietnam'].map(t => wikiPage('wikivoyage', t))); let hits = [];
+    try { const j = await wapi('wikivoyage', `action=query&list=search&srnamespace=0&srlimit=3&srsearch=${encodeURIComponent(T.join(' ') + (place ? '' : ' Vietnam'))}`); hits = (j.query && j.query.search || []).map(x => x.title).filter(t => !/^(Hanoi|Vietnam)$/.test(t)).slice(0, 2); reached = true; } catch (e) {}
+    const more = await Promise.all(hits.map(t => wikiPage('wikivoyage', t))); pages = [...more, ...base].filter(Boolean); if (pages.length) reached = true;
+    const b = bestPassage(q, pages); if (b && b.sc >= 1.6) return {a:esc(b.out), src:`Wikivoyage, “${b.title}”${b.sec ? ', section ' + b.sec : ''}. An open travel guide written by travellers. Tubudd has not checked it.`, links:[['Read the page', `https://en.wikivoyage.org/wiki/${encodeURIComponent(b.title.replace(/ /g, '_'))}${b.sec ? '#' + encodeURIComponent(b.sec.replace(/ /g, '_')) : ''}`]], open:1}; } catch (e) {}
+  try { const j = await wapi('wikipedia', `action=query&list=search&srnamespace=0&srlimit=2&srsearch=${encodeURIComponent(T.join(' '))}`), hit = (j.query && j.query.search || [])[0]; reached = true; if (hit) { const s = await jfetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`, {ms:9000}); const blob = fold(s.title + ' ' + (s.extract || ''));
+      if (s.type !== 'disambiguation' && s.extract && T.filter(t => t.length >= 4 && blob.includes(stem(t))).length >= Math.min(2, T.filter(t => t.length >= 4).length || 1)) { let out = s.extract; if (out.length > 420) out = out.slice(0, 400).replace(/\s+\S*$/, '') + '…'; return {a:esc(out), src:`Wikipedia, “${s.title}”. An open encyclopedia. Tubudd has not checked it.`, links:[['Read the article', s.content_urls && s.content_urls.desktop ? s.content_urls.desktop.page : `https://en.wikipedia.org/wiki/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`]], open:1}; } } } catch (e) {}
+  return reached ? null : {a:'I could not reach the open travel guides just now, and Tubudd’s own notes do not cover this.', src:'No connection to Wikivoyage or Wikipedia', none:1, hi:1}; }
+
+/* ---- one question, start to finish ---- */
+async function askAll(q){ const quick = askQuick(q); if (quick) return quick;
+  const tr = await askTranslate(q); if (tr) return tr;
+  const pl = await askPlace(q); if (pl) return pl;
+  const r = answer(q); if (!r.none) return r;
+  if (/how far|how long|distance|get to|walk to|where/i.test(q)) { const p2 = await askPlace(q.replace(/^(how far|how long|what is the distance)( is| to| does it take to (get|walk) to)?/i, '').trim(), 1); if (p2) return p2; }
+  const w = await askWiki(q); if (w) return w;
+  return {a:'I looked in your trip, in Tubudd’s notes and in the open travel guides, and I did not find a clear answer. I would rather say so than guess.', src:'', none:1, hi:1, links:[['Search the web', 'https://www.google.com/search?q=' + encodeURIComponent(q + ' Vietnam')]]}; }
+
+const askMsg = (m, i) => m.q ? `<div class="q">${esc(m.q)}</div>` : `<div class="a${m.none ? ' none' : ''}${m.wait ? ' wait' : ''}">${face(m.who || 'tu')}<div class="ab"><b class="an">${CREW[m.who || 'tu'].n}</b><p>${m.a}</p>${m.src ? `<small>${esc(m.src)}</small>` : ''}
+  ${m.wait ? '' : `<div class="acts">${m.go || m.a2 ? `<button class="btn sm l" data-a="${m.a2 || 'go'}" data-v="${m.go || ''}">${m.gl || 'Open'}${ic('chev')}</button>` : ''}${m.big ? `<button class="btn sm o" data-a="big" data-v="${esc(m.big)}" data-en="${esc(m.en || '')}">${ic('expand')}${m.bigl || 'Show it big'}</button>` : ''}${m.say ? `<button class="btn sm o" data-a="say" data-v="${esc(m.say)}">${ic('sound')}Say it</button>` : ''}${(m.links || []).map(([t, u]) => `<a class="btn sm o" href="${esc(u)}" target="_blank" rel="noopener">${t}${ic('ext')}</a>`).join('')}${m.hi ? `<button class="btn sm p" data-a="askhi" data-v="${i}">${ic('hand')}Ask a real person</button>` : ''}<button class="ib sm" data-a="askread" data-v="${i}" aria-label="Read this answer aloud">${ic('sound')}</button></div>`}</div></div>`;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+V.ask = () => { const C = U.chat || (U.chat = []), cur = myCur() === 'VND' ? 'USD' : myCur(), sug = C.length ? ['Is tap water safe to drink?', 'How do I say thank you in Vietnamese?', 'Where is the Temple of Literature?', `500k in ${cur}`, 'Will it rain today?', 'Can I use my card?'] : ['Do I need a visa?', 'Is tap water safe to drink?', 'How do I say thank you in Vietnamese?', `500k in ${cur}`, 'Will it rain today?', 'Where is the Temple of Literature?', 'What should I wear to a temple?', 'How many trips for implants?', 'Nearest pharmacy', 'How much is a buddy?'];
+  return {t:'Ask Tubudd', up:'', tab:'', h:`<div class="chat" data-part="chat">${C.length ? C.map(askMsg).join('') : `<div class="askhello">${crewImg('tu')}${hiBub('Hi! Ask me anything.')}<p>Your trip, visas, money, food, health trips, places, a phrase in Vietnamese, or anything about Vietnam.</p><small>I look every answer up and name the source. No AI model is guessing. When I cannot find it, a real person can.</small></div>`}</div>
+    <div class="chips sug">${sug.map(s => `<button class="chip" data-a="askq" data-v="${esc(s)}">${s}</button>`).join('')}</div>
+    <div class="askin"><input type="text" placeholder="${SR ? 'Type or speak a question' : 'Type a question'}" data-m="~askq" data-enter="askq" value="" enterkeyhint="send" autocomplete="off" maxlength="200">${SR ? `<button class="ib mic" data-a="askmic" aria-label="Speak your question" aria-pressed="false">${ic('mic')}</button>` : ''}<button class="ib p" data-a="askq" aria-label="Send">${ic('send')}</button></div>`,
+   on: () => { const i = $('.askin input'); if (i && innerWidth > 700) i.focus(); if (U.askgo) { const q = U.askgo; U.askgo = ''; A.askq(q, {classList:{contains:() => true}}); } return () => { if (U.rec) { try { U.rec.abort(); } catch (e) {} U.rec = null; } }; }}; };
+A.askq = async (v, el) => { const i = $('.askin input'), q = (el && el.classList.contains('chip') ? v : i ? i.value : '').trim(); if (!q || U.askbusy) return; const C = U.chat || (U.chat = []), spoke = U.spoke; U.spoke = 0; U.askbusy = 1;
+  C.push({q}); const ph = {a:'Looking it up…', wait:1, who:crewOf(askTopic(q))}; C.push(ph); if (i) i.value = ''; U.askq = ''; if (NOW.p !== 'ask') { U.askbusy = 0; return; } up('chat'); const sc = () => { const last = $$('.chat > div').pop(); if (last) last.scrollIntoView({block:'center', behavior:'smooth'}); }; sc();
+  let r; try { r = await askAll(q); } catch (e) { r = {a:'Something went wrong while I looked that up. Please ask again.', src:'', none:1, hi:1}; }
+  const topic = askTopic(q, r); Object.assign(ph, r, {wait:0, who:crewOf(topic), q0:q, j:topic === 'home' ? '' : topic}); if (!ph.a) ph.a = r.a; U.askbusy = 0;
+  trk('ask', 'ask', r.none ? 'No answer found: ' + topic : topic, 'ask-' + topic + (r.none ? '-none' : ''));
+  if (NOW.p === 'ask') { up('chat'); sc(); } if (spoke && !r.none) say(stripTags(ph.a), 'en-US'); };
+A.askread = v => { const m = (U.chat || [])[+v]; if (m) say(stripTags(m.a), 'en-US'); };
+A.askhi = v => { const m = (U.chat || [])[+v] || {}; U.hi = {msg:m.q0 || '', j:m.j || ''}; U.hisent = null; go('hi'); };
+A.askmic = (v, el) => { if (!SR) { toast('This browser cannot listen. Type your question.'); return; } if (U.rec) { try { U.rec.stop(); } catch (e) {} return; }
+  const r = new SR(), i = $('.askin input'), btn = $('.askin .mic'); r.lang = /^(en|vi)/i.test(navigator.language || '') ? navigator.language : 'en-US'; r.interimResults = true; r.maxAlternatives = 1; U.rec = r; let got = '';
+  r.onresult = e => { got = ''; for (let k = 0; k < e.results.length; k++) got += e.results[k][0].transcript; if (i) i.value = got; };
+  r.onerror = e => { toast(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'The microphone is blocked for this site. Type your question instead.' : e.error === 'no-speech' ? 'I did not hear anything.' : 'Listening stopped. Type your question instead.'); };
+  r.onend = () => { U.rec = null; if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.innerHTML = ic('mic'); } if (got.trim()) { U.spoke = 1; A.askq(); } };
+  try { r.start(); if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.innerHTML = ic('stop'); } if (i) i.placeholder = 'Listening…'; } catch (e) { U.rec = null; toast('The microphone could not start.'); } };
+
+/* ================= Where each Hi came from =================
+   The app notes which link or QR opened it and which steps were taken, under a random visitor code and without a name.
+   A name and a contact are added only after the person ticks the consent box.
+   Everything is kept on this device. It is sent on only to Tubudd's own Google Sheet, and only when one is connected. */
+const DESK_URL = '';   /* Tubudd's sheet endpoint for every visitor. Empty: nothing leaves the device. */
+const DK = 'tubudd-desk', DKS = 'tubudd-src';
+const deskUrl = () => { let u = ''; try { u = localStorage.getItem('tubudd-desk-url') || ''; } catch (e) {} u = u || DESK_URL; return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(u) ? u : ''; };
+const deskRows = () => { try { const r = JSON.parse(localStorage.getItem(DK) || '[]'); return Array.isArray(r) ? r : []; } catch (e) { return []; } };
+let deskBC = null; try { deskBC = new BroadcastChannel('tubudd-desk'); } catch (e) {}
+const Src = (() => { let s = null; try { s = JSON.parse(localStorage.getItem(DKS) || 'null'); } catch (e) {}
+  const q = new URLSearchParams(location.search), d = doorOf(q, document.referrer), now = Date.now(), nid = p => p + Math.random().toString(36).slice(2, 8) + now.toString(36).slice(-3);
+  const fresh = q.get('tv') === '1'; let isNew = false;   /* tv=1: the Hi Inbox opens the app as a new test visitor */
+  if (!s || !s.vid || fresh) s = {vid:nid('v-'), test:fresh ? 1 : 0};
+  if (fresh) { S.me.ok = false; S.me.name = ''; S.me.contact = ''; save(); }   /* a test visitor starts with no name and no consent */
+  const changed = d.tagged && (d.door !== s.door || d.src !== s.src || d.camp !== s.camp);
+  if (!s.sid || changed || fresh || now - (s.last || 0) > 30 * 60e3) {
+    /* a visit with no tag after a tagged one keeps the earlier door: the person already knows Tubudd from there */
+    const k = !d.tagged && s.sid ? {door:s.door, src:s.src, camp:s.camp, medium:s.medium, ref:s.ref} : d;
+    Object.assign(s, {sid:nid('s-'), door:k.door, src:k.src || '', camp:k.camp || '', medium:k.medium || '', ref:k.ref || '', land:(location.hash.replace(/^#\/?/, '').split('?')[0] || 'home').slice(0, 30), t:now, done:{}});
+    if (!s.first) s.first = {door:s.door, src:s.src, camp:s.camp, t:now}; isNew = true; }
+  s.last = now; s.done = s.done || {}; try { localStorage.setItem(DKS, JSON.stringify(s)); } catch (e) {}
+  /* take the tag off the address, so a shared or saved link does not carry it to someone else */
+  if ([...q.keys()].some(k => /^(door|src|camp|ref|tv|utm_)/.test(k))) { ['door', 'src', 'camp', 'ref', 'tv', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => q.delete(k)); try { history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (e) {} }
+  return {cur:s, isNew}; })();
+function trk(k, j, d, once, msg){ const s = Src.cur; if (once) { if (s.done[once]) return; s.done[once] = 1; } s.last = Date.now(); try { localStorage.setItem(DKS, JSON.stringify(s)); } catch (e) {}
+  const ok = S.me.ok === true, cut = (x, n) => String(x || '').replace(/\s+/g, ' ').trim().slice(0, n);
+  const row = {id:'e-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4), t:new Date().toISOString(), vid:s.vid, sid:s.sid, door:s.door, src:s.src, camp:s.camp, medium:s.medium, ref:s.ref, land:s.land, k, j:j || '', d:cut(d, 80),
+    name:ok ? cut(S.me.name, 60) : '', contact:ok ? cut(S.me.contact, 80) : '', msg:ok ? cut(msg, 300) : '', cc:ok ? S.me.cc || '' : '', consent:ok ? 1 : 0, test:s.test ? 1 : 0, sent:0};
+  const R = deskRows(); R.push(row); while (R.length > 600) R.shift(); try { localStorage.setItem(DK, JSON.stringify(R)); } catch (e) {}
+  if (deskBC) { try { deskBC.postMessage({row}); } catch (e) {} } deskSend(); }
+let deskBusy = 0;
+function deskSend(){ const u = deskUrl(); if (!u || deskBusy || navigator.onLine === false) return; const out = deskRows().filter(r => !r.sent).slice(0, 40); if (!out.length) return; deskBusy = 1;
+  fetch(u, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({op:'add', rows:out.map(r => { const x = Object.assign({}, r); delete x.sent; return x; })})})
+    .then(() => { const ids = new Set(out.map(r => r.id)), R = deskRows(); R.forEach(r => { if (ids.has(r.id)) r.sent = 1; }); try { localStorage.setItem(DK, JSON.stringify(R)); } catch (e) {} if (deskBC) { try { deskBC.postMessage({sent:1}); } catch (e) {} } })
+    .catch(() => {}).then(() => { deskBusy = 0; }); }
+addEventListener('online', deskSend);
+/* steps are read from what the person actually did: a screen opened, or something saved */
+const pillarOf = p => { const a = (p || '').split('/')[0]; return a === 'visa' || a === 'buddy' || a === 'health' ? a : a === 'ask' || a === 'hi' ? 'ask' : ''; };
+window.onView = p => { const j = pillarOf(p); if (j && j !== 'ask') trk('view', j, '', 'view-' + j);
+  if (p === 'visa/check/4') { const L = visaLine(); trk('visa_check', 'visa', L ? String(L.t).replace(/<[^>]+>/g, '') : '', 'vc'); }
+  if (p === 'visa/time') trk('visa_rescue', 'visa', '', 'vr');
+  if (/^buddy\/p\//.test(p)) trk('buddy_view', 'buddy', (BUDS[p.split('/')[2]] || {}).n || '', 'bv-' + p.split('/')[2]);
+  if (p === 'health/plan') trk('health_plan', 'health', '', 'hp'); };
+const tsnap = () => ({b:S.books.length, c:S.cases.length, p:S.plan ? 1 : 0, a:(S.health.appts || []).length, q:(S.health.quotes || []).length, r:(S.rev || []).length, m:Object.keys(S.met || {}).length, hi:S.me.ok === true && (S.me.contact || '').trim().length >= 5 ? 1 : 0});
+let tprev = null, tT = 0;
+window.onSave = () => { clearTimeout(tT); tT = setTimeout(() => { const n = tsnap(), o = tprev || n; tprev = n;
+  if (n.hi > o.hi && !Src.cur.hi) { Src.cur.hi = 1; trk('hi', pillarOf(NOW.p) || '', 'Left a contact'); }
+  if (n.b > o.b) { const b = S.books[S.books.length - 1]; trk('booking', 'buddy', `${(SERVICES.find(s => s[0] === b.svc) || [])[1] || 'Buddy'} · ${BUDS[b.bud].n}`); }
+  if (n.c > o.c) trk('person', 'visa', 'Asked for a person');
+  if (n.p > o.p) trk('plan', 'buddy', `${S.plan.stops.length} stops`, 'plan');
+  if (n.a > o.a) trk('appt', 'health', '');
+  if (n.q > o.q) trk('quote', 'health', '');
+  if (n.m > o.m) trk('handshake', 'buddy', '');
+  if (n.r > o.r) trk('review', 'buddy', ''); }, 900); };
+function trackBoot(){ tprev = tsnap(); if (Src.isNew) trk('visit', pillarOf(Src.cur.land), Src.cur.land); else deskSend(); }
+
+/* the consent box, used wherever a name or a contact is asked for */
+const hiOk = () => `<label class="chk hiok"><input type="checkbox" data-m="me.ok"${S.me.ok === true ? ' checked' : ''}><span>Tubudd may contact me about this trip, and may keep how I found Tubudd and which service I looked at.</span></label><button class="lnk sm" data-a="go" data-v="me/source">See what is kept</button>`;
+const doorLine = s => `${DOORS[s.door].n}${s.src ? ' · ' + esc(s.src) : ''}${s.camp ? ' · ' + esc(s.camp) : ''}`;
+V['me/source'] = () => { const s = Src.cur, mine = deskRows().filter(r => r.vid === s.vid), u = deskUrl();
+  return {t:'How you got here', tab:'me', up:'me', h:`${crewSay('na', 'Hi, neighbour. Here is everything this app has noted about how you found Tubudd. You decide what is shared.')}
+    ${B.kv([['The door you came through', doorLine(s)], s.ref ? ['The page before', esc(s.ref)] : null, ['First visit', dlab(new Date(s.first ? s.first.t : s.t), 1)], ['Your visitor code', `<code>${esc(s.vid)}</code>`], ['Steps noted', String(mine.length)]])}
+    <label class="chk big hiok"><input type="checkbox" data-m="me.ok" data-u="srcst"${S.me.ok === true ? ' checked' : ''}><span><b>Tubudd may contact me</b><small>Adds your first name and contact to the steps below, so a person can follow up. Untick to stop.</small></span></label>
+    <div data-part="srcst">${B.note(u ? (S.me.ok === true ? 'Your steps, name and contact go to Tubudd’s own lead sheet.' : 'Your steps go to Tubudd’s own lead sheet under the visitor code only. No name, no contact.') : 'No inbox is connected in this prototype, so nothing leaves this device.', u ? 'info' : 'shield')}</div>
+    ${B.sec('What was noted', mine.length ? `<div class="clist">${mine.slice(-8).reverse().map(r => `<div class="tr"><span><b>${(STEPS[r.k] || [r.k])[0]}</b><small>${JOURNEYS[r.j] || ''}${r.d ? ' · ' + esc(r.d) : ''}${r.consent ? ' · with your name' : ''}</small></span><time>${ago(Date.parse(r.t))}</time></div>`).join('')}</div>` : '<p class="hint">Nothing yet.</p>')}
+    <button class="btn g" data-a="srcforget">Forget it on this device</button>
+    ${B.src(`Never noted: your health details, your passport number, your exact location. To have Tubudd delete what it holds, give them the visitor code.`)}`}; };
+A.srcforget = () => { const s = Src.cur; try { localStorage.setItem(DK, JSON.stringify(deskRows().filter(r => r.vid !== s.vid))); } catch (e) {} s.done = {}; s.hi = 0; S.me.ok = false; save(); if (deskBC) { try { deskBC.postMessage({sent:1}); } catch (e) {} } toast('Forgotten on this device.'); render(1); };
+{ const me0 = V.me; V.me = () => { const o = me0(); o.h += B.sec('Privacy', B.row('go', 'me/source', 'shield', 'How you got here, and what is shared', `${DOORS[Src.cur.door].n}${S.me.ok === true ? ' · Tubudd may contact you' : ' · no name shared'}`)); return o; }; }
+
+/* ---- Say Hi: leave a message for a real person ---- */
+V.hi = () => { const H = U.hi || (U.hi = {msg:U.hiq || '', j:U.hij || ''}), sent = U.hisent, u = deskUrl(), who = crewOf(H.j);
+  if (sent) { const txt = [`Hi Tubudd,`, sent.msg, '', `Name: ${S.me.name || 'not given'}`, `Reach me: ${S.me.contact || 'not given'}`, `Ref: ${Src.cur.vid}`].join('\n');
+    return {t:'Say Hi', up:'ask', tab:'', h:`<div class="verdict ok"><i>${ic('check')}</i><div><h1>${u ? 'Your Hi is in Tubudd’s inbox' : 'Your Hi is saved'}</h1><p>${u ? `A real person reads it and answers ${S.me.contact ? 'at ' + esc(S.me.contact) : 'you'}. Nobody promises a time they cannot keep.` : 'This prototype has no inbox connected, so the message is on this phone only. Send it yourself with the button below.'}</p></div></div>
+      <div class="sum"><p class="pre">${esc(sent.msg)}</p></div><div class="row2"><button class="btn p" data-a="share" data-v="${esc(txt)}" data-t="Hi Tubudd">${ic('share')}Send it myself</button><button class="btn o" data-a="go" data-v="ask">Back to questions</button></div>`}; }
+  return {t:'Say Hi', up:'ask', tab:'', h:`${crewHero(who, who === 'an' ? 'mint' : who === 'khoi' ? 'cream' : 'fresh', 'a real person answers', 'Say Hi to a person', 'One message. A named person at Tubudd reads it.', 'Hi! Tell me once.')}
+    <div class="wiz">${B.field('Your question', `<textarea rows="3" data-m="~hi.msg" maxlength="300" placeholder="What do you need to know?">${esc(H.msg || '')}</textarea>`)}
+    <div class="grid2">${B.field('Your first name', B.inp('me.name', {ph:'Emma', x:' autocomplete="given-name"'}))}${B.field('Where to reach you', B.inp('me.contact', {ph:'Email or WhatsApp', x:' autocomplete="email"'}))}</div>
+    ${hiOk()}<button class="btn p big" data-a="hisend">Send my Hi${ic('send')}</button>
+    ${B.note('Visa decisions belong to the immigration office and health decisions to your doctor. A person at Tubudd tells you what they can and cannot do.')}</div>`}; };
+A.hisend = () => { const H = U.hi || {}, m = (H.msg || '').trim(); if (m.length < 3) { toast('Write your question first.'); return; } if ((S.me.contact || '').trim().length < 5) { toast('Add an email or a WhatsApp number.'); return; } if (S.me.ok !== true) { toast('Tick the box so a person may answer you.'); return; }
+  (S.his = S.his || []).push({id:uid(), t:Date.now(), msg:m.slice(0, 300)}); save(); Src.cur.hi = 1; trk('hi', H.j || '', 'Sent a question', null, m); U.hisent = {msg:m}; U.hi = null; render(); scrollTo(0, 0); };
+
 /* ================= start ================= */
 if (!location.hash) history.replaceState(null, '', '#/');
 if (!NAV.length || NAV[NAV.length - 1] !== path()) { NAV.push(path()); }
-render(); loadWx(); loadFx();
+render(); loadWx(); loadFx(); trackBoot();
 if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({name:'geolocation'}).then(p => { if (p.state === 'granted') geoStart(); }).catch(() => {});
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js', {scope:'../', updateViaCache:'none'}).catch(() => {});
 
