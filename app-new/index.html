@@ -560,6 +560,20 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:340px;background:
 .pk .pn{font-size:13.5px;color:#3d4b45;line-height:1.4}.pk .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.pk .row2 .btn{flex:0 1 auto;min-height:40px;padding:0 14px}.pk .mini{display:flex;flex-wrap:wrap;gap:6px}.pk .mini:empty{display:none}
 .steps{list-style:none;padding:0;display:grid;gap:10px}.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}.steps i{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 13px var(--f);font-style:normal}.steps b{display:block;font:700 15px var(--f)}.steps small{color:var(--mut);font-size:13.5px;line-height:1.4}
 .needs{list-style:none;padding:0;display:grid;gap:8px}.needs li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.4}.needs .ic{width:18px;height:18px;margin-top:2px;color:var(--ok)}
+/* prices, the simple way: one line each */
+.pkbar{display:flex;gap:8px;margin:2px 0 4px}.pkbar .chip .ic{width:15px;height:15px}.pkbar .chip:last-child .ic{transform:rotate(90deg);margin-left:2px}
+.pkl{display:grid;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.pkr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;text-align:left;border:0;background:none;border-top:1px solid var(--line);width:100%}.pkr:first-child{border-top:0}
+.pkr small{display:block;font:600 12px/1.3 var(--f);color:var(--mut)}.pkr b{display:block;font:700 15.5px/1.25 var(--f)}.pkr em{display:block;font:500 12.5px/1.3 var(--f);font-style:normal;color:var(--mut);margin-top:1px}
+.pkr strong{font:800 17px/1 var(--d);white-space:nowrap}
+.pkd{border:0!important;margin-top:8px}.pkd>summary{padding:12px 0}
+.pr.big{display:grid;gap:2px;margin:6px 0 4px}.pr.big b{font:800 30px/1.1 var(--d);letter-spacing:-.01em}.pr.big span{color:var(--mut);font-size:13.5px}
+#sheet .pn{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;color:#3d4b45;margin:4px 0}#sheet .pn .ic{width:17px;height:17px;margin-top:2px;flex:none}#sheet .btn.big{margin-top:12px}#sheet .row2{margin:8px 0 10px}
+/* Today as widgets (bento): one tall dark tile, two stacked beside it, then small live tiles in a grid */
+@media(max-width:560px){.ccs{grid-auto-flow:row;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-columns:auto;overflow:visible;margin:0;padding:0;gap:10px}.ccs .cc{border-radius:28px;min-height:0}.ccs .cc:first-child{grid-row:span 2;align-content:end}}
+.lcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;margin:10px 0 0;padding:0}
+.lc{height:auto;min-height:60px;border-radius:22px;padding:10px 14px;white-space:normal;display:flex;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.3;text-align:left}
+.lc b{font:800 16px/1.1 var(--d)}
 </style>
 </head>
 <body>
@@ -4695,7 +4709,7 @@ A.vhelp = v => { const M = {papers:'Can someone check my e-visa photo and passpo
     {t:'Visit days', st:is(5), s:up0[0] ? `Next: ${esc(up0[0].title)} · ${dlab(dpar(up0[0].day))} at ${up0[0].time}` : 'Leave-by time from the real route.', body:[B.row('go', 'health/appts', 'clock', 'When to leave', 'From the live route to the clinic'), B.row('go', 'health/say', 'sound', 'Say it at the clinic', 'Cards that speak Vietnamese')].join(''), bud:hb ? '' : budTip('ha', 'On the day I sit with you until you are done.', 'Book Hà', 'go', 'buddy/book/health')},
     {t:'Afterwards', st:is(6), s:T[4] > 1 ? 'Keep the paperwork for the second trip and for your dentist at home.' : 'Keep the paperwork for your doctor at home.', body:B.row('go', 'health/docs', 'doc', 'Your records', 'Add what the clinic gave you')}];
   const i = o.h.indexOf('<section class="sec">'); if (i < 0) return o; const j = o.h.indexOf('<div class="sos">'); o.h = o.h.slice(0, i) + `<div data-part="reply">${replyCard()}</div>${railHead('Your health trip', Math.min(cur, 6), 6, up0[0] ? `Next visit ${dlab(dpar(up0[0].day))}` : q ? 'Quotes in, no visit yet' : 'Start with the quotes')}${rail(steps)}` + (j > 0 ? o.h.slice(j) : ''); const on0 = o.on; o.on = el => { replyLoad(); return on0 ? on0(el) : undefined; }; return o; }; }
-A.hhelp = v => { U.hi = {msg:v === 'book' ? 'Can a Health Buddy book the visit for me and come with me on the day?' : 'Can a Health Buddy call the clinic for me and get the quote details in writing?', j:'health'}; U.hisent = null; go('hi'); };
+A.hhelp = v => { const open = !$('#sheet').hidden; closeSheet(); U.hi = {msg:v === 'book' ? 'Can a Health Buddy book the visit for me and come with me on the day?' : 'Can a Health Buddy call the clinic for me and get the quote details in writing?', j:'health'}; U.hisent = null; setTimeout(() => go('hi'), open ? 140 : 0); };
 
 /* ================= Health: published prices, packages, places, time and what they ask of you =================
    Every price below was read on the provider's own page on the date in CARE_ON and links to that page.
@@ -4711,19 +4725,19 @@ const CARE_AT = {
 };
 /* kind, place, package, from, to (VND), time needed, what the page says */
 const CARE = [
-  ['check', 'fv', 'Comprehensive check-up, Standard', 4800000, 0, 'About 3 to 4 hours', 'Price “from”, at the hospital in District 7.'],
-  ['check', 'fvc', 'Comprehensive check-up, Standard', 4450000, 0, '', 'Without the body composition analysis.'],
-  ['check', 'fvc', 'Comprehensive check-up, Extensive', 7450000, 0, '', 'Without the body composition analysis.'],
-  ['check', 'fv', 'Comprehensive check-up, Executive', 16700000, 0, 'About 4 to 6 hours', 'Price “from”. The most in-depth of the three.'],
-  ['check', 'fvc', 'Comprehensive check-up, Executive', 15700000, 0, '', 'Without body composition, eye pressure test and eye doctor.'],
+  ['check', 'fv', 'Standard check-up', 4800000, 0, 'About 3 to 4 hours', 'Price “from”, at the hospital in District 7.'],
+  ['check', 'fvc', 'Standard check-up', 4450000, 0, '', 'Without the body composition analysis.'],
+  ['check', 'fvc', 'Extensive check-up', 7450000, 0, '', 'Without the body composition analysis.'],
+  ['check', 'fv', 'Executive check-up', 16700000, 0, 'About 4 to 6 hours', 'Price “from”. The most in-depth of the three.'],
+  ['check', 'fvc', 'Executive check-up', 15700000, 0, '', 'Without body composition, eye pressure test and eye doctor.'],
   ['check', 'fv', 'Wellness check-up (men)', 41300000, 0, 'About 1 day', 'For women the page says from 44,900,000 ₫.'],
   ['check', 'hfh', 'Basic check-up', 4100000, 4600000, '', 'Men 4,100,000 ₫ · women 4,600,000 ₫.'],
   ['check', 'hfh', 'Advanced check-up', 6000000, 6800000, '', 'Men 6,000,000 ₫ · women 6,800,000 ₫.'],
   ['check', 'hfh', 'Executive health check-up', 10100000, 13000000, '', 'Men 10,100,000 ₫ · women 13,000,000 ₫. Add-ons are listed apart: gastroscopy 11,400,000 ₫, colonoscopy 14,000,000 ₫.'],
-  ['implant', 'elite', 'One implant, full package', 30000000, 46000000, '', 'Post, abutment and crown in the price. The top of the range is a Straumann implant.'],
+  ['implant', 'elite', 'One implant, all in', 30000000, 46000000, '', 'Post, abutment and crown in the price. The top of the range is a Straumann implant.'],
   ['implant', 'elite', 'All-on-4, one arch', 200000000, 240000000, '', 'Surgery and the final teeth on the implants.'],
-  ['implant', 'plat', 'One implant, full package', 18000000, 45000000, '', 'Post, abutment and crown. Bone grafting is extra: 5 to 10 million ₫ a tooth. The page says prices are current as of March 2026.'],
-  ['implant', 'vp', 'All-on implants, one jaw', 80000000, 259000000, '', 'A CT scan is listed apart at 1,000,000 ₫.']
+  ['implant', 'plat', 'One implant, all in', 18000000, 45000000, '', 'Post, abutment and crown. Bone grafting is extra: 5 to 10 million ₫ a tooth. The page says prices are current as of March 2026.'],
+  ['implant', 'vp', 'All-on, one jaw', 80000000, 259000000, '', 'A CT scan is listed apart at 1,000,000 ₫.']
 ];
 const CARE_STEPS = {
   check:[['Pick the package', 'Ask for the written list of what is in it. Two packages with the same name can differ by place.'], ['Book', 'FV says its check-ups are by appointment only. Give your name as it is in your passport.'], ['Pay', 'FV asks for payment in advance. Ask which cards they take and whether your insurer is accepted.'], ['Prepare', 'The hospital sends its own instructions, often no food for some hours before blood tests. Follow theirs, not a general rule.'], ['On the day', 'Passport, booking, your list of medicines. Allow the time on the card, plus the ride.'], ['Results', 'Ask when you get them, in which language, and who explains them to you.']],
@@ -4732,22 +4746,28 @@ const CARE_STEPS = {
 const careCur = () => (myCur() === 'VND' ? 'AUD' : myCur());
 const careIn = n => { const c = careCur(), v = conv(n, 'VND', c); return v == null ? '' : money(v, c); };
 const CAREK = () => U.care || (U.care = {kind:S.health.treat === 'implant' || S.health.treat === 'crown' ? 'implant' : 'check'});
-V['health/where'] = () => { const k = CAREK(), cur = careCur(), rows = CARE.filter(r => r[0] === k.kind && (!CARE_AT[r[1]].city || CARE_AT[r[1]].city === CITY.k)), rate = conv(1, cur, 'VND'), o = here() || CITY.start, hb = S.books.find(b => b.svc === 'health' && !b.off);
-  return {t:'Prices and places', tab:'health', up:'health', h:`<div class="wiz"><h1>What it costs, where, and how long</h1><p class="lead">List prices from each provider’s own page, in your money at today’s rate.</p>
+const careShort = r => ({fv:'District 7', fvc:'District 1', hfh:'Phương Mai'}[r[1]] || '');
+const carePrice = r => { const a = careIn(r[3]); return (r[4] ? 'from ' : '') + (a || vnd(r[3])); };
+/* simple on purpose: one line a package, the rest opens when you tap it */
+V['health/where'] = () => { const k = CAREK(), cur = careCur(), rows = CARE.filter(r => r[0] === k.kind && (!CARE_AT[r[1]].city || CARE_AT[r[1]].city === CITY.k)), o = here() || CITY.start;
+  return {t:'Prices and places', tab:'health', up:'health', h:`<div class="wiz"><h1>Prices and places</h1>
     <div class="seg" role="group" aria-label="What for">${[['check', 'Health check'], ['implant', 'Dental implants']].map(([v, n]) => `<button data-a="carekind" data-v="${v}" aria-pressed="${k.kind === v}">${n}</button>`).join('')}</div>
-    <div class="chips" aria-label="Show prices in">${['AUD', 'USD', 'CAD', 'GBP', 'EUR', 'NZD'].map(c => B.chip('set', 'me.cur=' + c, c, cur === c)).join('')}</div>
-    <p class="hint">${ic('pin')}${esc(CITY.n)} · <button class="lnk sm" data-a="city" data-v="${CITY.k === 'sgn' ? 'han' : 'sgn'}">Switch to ${CITY.k === 'sgn' ? 'Hà Nội' : 'Hồ Chí Minh City'}</button>${rate ? ` · 1 ${cur} = ${vnd(rate)}, live rate` : ' · the live rate is not available, so prices show in ₫ only'}</p>
-    ${rows.length ? `<div class="pks">${rows.map((r, i) => { const P = CARE_AT[r[1]], a = careIn(r[3]), b = r[4] ? careIn(r[4]) : '', far = P.la && o ? km(o, P) : null;
-      return `<article class="pk"><small>${esc(P.n)} · ${esc(P.ad)}</small><h2>${esc(r[2])}</h2><p class="pr"><b>${a ? (r[4] ? `${a} to ${b}` : a) : vnd(r[3]) + (r[4] ? ' to ' + vnd(r[4]) : '')}</b>${a ? `<span>${vnd(r[3])}${r[4] ? ' to ' + vnd(r[4]) : ''}</span>` : ''}</p>
-        <div class="mini">${r[5] ? `<span class="t">${ic('clock')}${r[5]}</span>` : ''}${far != null && far < 60 ? `<span>${fmtKm(far * 1.3)} from ${here() ? 'you' : esc(CITY.start.n)}</span>` : ''}</div><p class="pn">${esc(r[6])}</p>
-        <div class="row2"><button class="btn sm p" data-a="careadd" data-v="${CARE.indexOf(r)}">${ic('plus')}Compare</button>${P.la ? `<a class="btn sm o" href="${gmaps(P, P.n)}" target="_blank" rel="noopener">${ic('map')}Map</a>` : ''}<a class="btn sm o" href="${P.src}" target="_blank" rel="noopener">${ic('ext')}Source</a></div></article>`; }).join('')}</div>`
-      : `<div class="card"><b>No published prices collected for ${esc(CITY.n)} yet</b><p class="hint">Switch city above, or send a clinic the questions and compare the quotes you get.</p>${B.row('go', 'health/ask', 'chat', 'Questions to send a clinic', 'Answers in writing')}</div>`}
-    ${B.sec('How a visit goes', `<ol class="steps">${CARE_STEPS[k.kind].map(([t, s], i) => `<li><i>${i + 1}</i><span><b>${t}</b><small>${s}</small></span></li>`).join('')}</ol>`)}
-    ${B.sec('What they ask of you', `<ul class="needs">${(k.kind === 'check' ? ['An appointment: FV takes check-ups by appointment only.', 'Payment before the check-up at FV.', 'Tell them if you are or may be pregnant: FV does not do the X-ray parts in pregnancy.', 'Your passport, and your regular medicines written down.'] : ['A recent X-ray or CT scan, so the quote is for your mouth and not an average.', 'Your passport, and your regular medicines written down.', 'Time: your dentist sets the healing months between the two trips, not the app.']).map(x => `<li>${ic('check')}${x}</li>`).join('')}</ul>`)}
-    ${budTip('ha', hb ? 'I have your booking. I come to the desk with you and translate every form.' : 'I can book the visit in Vietnamese, sit with you on the day and get the results explained.', hb ? 'Booking' : 'Ask Hà', hb ? 'go' : 'hhelp', hb ? 'buddy/trip/' + hb.id : 'book')}
-    ${B.src(`Prices read on the providers’ own pages on ${dlab(dpar(CARE_ON), 1)}. They change, and only the provider’s written quote counts. This is a list, not a recommendation, and nothing here is medical advice.`)}</div>`}; };
+    <div class="pkbar"><button class="chip" data-a="city" data-v="${CITY.k === 'sgn' ? 'han' : 'sgn'}">${ic('pin')}${esc(CITY.n)}</button><button class="chip" data-a="carecur">${cur}${ic('chev')}</button></div>
+    ${rows.length ? `<div class="pkl">${rows.map(r => { const P = CARE_AT[r[1]], far = P.la && o ? km(o, P) : null, meta = [r[5].replace(/^About /, ''), far != null && far < 60 ? fmtKm(far * 1.3) : ''].filter(Boolean).join(' · ');
+      return `<button class="pkr" data-a="careopen" data-v="${CARE.indexOf(r)}"><span><small>${esc(P.n)}${careShort(r) ? ' · ' + careShort(r) : ''}</small><b>${esc(r[2])}</b>${meta ? `<em>${meta}</em>` : ''}</span><strong>${carePrice(r)}</strong></button>`; }).join('')}</div>`
+      : `<div class="card"><b>No prices collected for ${esc(CITY.n)} yet</b><p class="hint">Tap the city above to switch.</p></div>`}
+    <details class="jset pkd"><summary>How a visit goes</summary><ol class="steps">${CARE_STEPS[k.kind].map(([t, s], i) => `<li><i>${i + 1}</i><span><b>${t}</b><small>${s}</small></span></li>`).join('')}</ol></details>
+    ${B.src(`List prices from each provider’s page, read ${dlab(dpar(CARE_ON), 1)}, at today’s rate. Not quotes, not advice.`)}</div>`}; };
+A.careopen = v => { const r = CARE[+v]; if (!r) return; const P = CARE_AT[r[1]], a = careIn(r[3]), b = r[4] ? careIn(r[4]) : '';
+  sheet(r[2], `<p class="hint">${esc(P.n)} · ${esc(P.ad)}</p><p class="pr big"><b>${a ? (r[4] ? `${a} to ${b}` : a) : vnd(r[3])}</b><span>${vnd(r[3])}${r[4] ? ' to ' + vnd(r[4]) : ''}</span></p>
+    ${r[5] ? `<p class="pn">${ic('clock')}${r[5]}</p>` : ''}<p class="pn">${esc(r[6])}</p>
+    <button class="btn p big" data-a="hhelp" data-v="book">${ic('hand')}Book it with a buddy</button>
+    <div class="row2">${P.la ? `<a class="btn o" href="${gmaps(P, P.n)}" target="_blank" rel="noopener">${ic('map')}Map</a>` : ''}<a class="btn o" href="${P.src}" target="_blank" rel="noopener">${ic('ext')}Source</a></div>
+    <button class="lnk sm" data-a="careadd" data-v="${+v}">Add to my comparison</button>`); };
+A.carecur = () => sheet('Show prices in', `<div class="chips">${['AUD', 'USD', 'CAD', 'NZD', 'GBP', 'EUR'].map(c => `<button class="chip" data-a="carecurset" data-v="${c}" aria-pressed="${careCur() === c}">${c}</button>`).join('')}</div>`);
+A.carecurset = v => { S.me.cur = v; save(); closeSheet(); render(1); };
 A.carekind = v => { CAREK().kind = v; render(1); };
-A.careadd = v => { const r = CARE[+v]; if (!r) return; const P = CARE_AT[r[1]], name = `${P.n} · ${r[2]}`; if (S.health.quotes.some(q => q.clinic === name)) { toast('Already in your comparison.'); return; } S.health.quotes.push({id:uid(), clinic:name, price:r[3], cur:'VND', incl:{}, brand:'', warr:'', visits:''}); save(); toast('Added. Open Compare quotes to see them side by side.'); };
+A.careadd = v => { const r = CARE[+v]; if (!r) return; closeSheet(); const P = CARE_AT[r[1]], name = `${P.n} · ${r[2]}`; if (S.health.quotes.some(q => q.clinic === name)) { toast('Already in your comparison.'); return; } S.health.quotes.push({id:uid(), clinic:name, price:r[3], cur:'VND', incl:{}, brand:'', warr:'', visits:''}); save(); toast('Added. Open Compare quotes to see them side by side.'); };
 
 /* ================= start ================= */
 if (!location.hash) history.replaceState(null, '', '#/');
