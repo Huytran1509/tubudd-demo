@@ -496,6 +496,44 @@ body.mapmode #hifab,body[data-r=home] #hifab,body[data-r=ask] #hifab,body[data-r
 
 .sum.col{display:grid;gap:8px;align-items:start}.sum.col .hint b{font:600 13px var(--f)}
 .strip button.noph{background:var(--mint);color:var(--ink)}.strip button.noph.e{background:#FFE9DC}.strip button.noph::after{display:none}.strip button.noph .ic.big{position:absolute;right:10px;top:10px;width:30px;height:30px;opacity:.55}.strip button.noph i{background:var(--ink);color:#fff}
+
+/* ==== closer to the app the team settled on (Locally look): white page, bold display titles, orange + lime, fresh-green gradients, one simple mascot ==== */
+:root{--bg:#fff;--soft:#F5F7F5;--line:#E9EDE9;--d:'TB Display','Archivo',system-ui,sans-serif;--mint:#EAF4EE;--fg1:linear-gradient(135deg,#E8F86A 0%,#A9EB6C 48%,#4FD87D 100%);--fg2:linear-gradient(140deg,#EFFAF3 0%,#C6F1D8 48%,#7FE3A9 100%)}
+body{background:#fff}#top{background:rgba(255,255,255,.94)}
+h1{font:800 26px/1.12 var(--d);letter-spacing:-.02em}h2{font:800 19px/1.2 var(--d);letter-spacing:-.01em}.sec>h2,.sech h2{font-size:19px}
+.hi h1,.rs-h h1,.jhead h2,.wiz h1,.verdict h1{font-family:var(--d);font-weight:800}.jhead h2{font-size:22px}
+#top h1{font:700 16px/1 var(--f)}body.mapmode #top h1{font-weight:600}
+#top .ib,.datechip{box-shadow:inset 0 0 0 1px var(--line)}
+.row,.card,.opt,.chk.big,.clist,.agenda,.rev,.vrec,.sum,details{border:1px solid var(--line);box-shadow:none}
+.row{border-radius:18px;padding:12px 14px}.row .ri{width:40px;height:40px;border-radius:12px;background:var(--ors);color:#D94400;flex:none;display:grid;place-items:center}.row .ri .ic{width:20px;height:20px}.row .ri img{width:40px;height:40px;border-radius:12px;object-fit:cover}
+.row b{font-weight:700}.row small{color:var(--mut)}.row.hot{border-color:var(--or)}
+.chip{box-shadow:inset 0 0 0 1px var(--line)}.chip[aria-pressed=true]{box-shadow:none}
+#view input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),#view select,#view textarea{background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+/* the three cards on Today: orange for what is urgent, lime for the buddy, fresh green for the rest */
+.cc b{font:800 17px/1.15 var(--d)}.cc small{color:#22302A}
+.cc.pe,.cc.pe.risk{background:var(--or)}.cc.pe b,.cc.pe small{color:var(--ink)}.cc.pe.ok{background:var(--fg2)}.cc.li{background:var(--lime)}.cc.mi{background:var(--fg2)}
+/* the mascot: half a body peeking over the photo card, one white bubble */
+.masc{position:relative;z-index:0;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;height:138px;margin:2px 2px -34px}
+.masc img{flex:none;height:138px;width:auto;margin-right:6px;filter:drop-shadow(0 8px 14px rgba(23,32,28,.16))}
+.masc-b{position:relative;align-self:flex-start;margin:8px 0 0;max-width:62%;padding:11px 14px 12px;border-radius:20px 20px 6px 20px;background:#fff;color:var(--ink);font:500 13px/1.4 var(--f);box-shadow:0 6px 18px rgba(23,32,28,.1),inset 0 0 0 1px var(--line)}
+.masc-b b{display:block;margin-bottom:2px;font:800 16px/1.2 var(--d);letter-spacing:-.01em}
+.masc-b::after{content:"";position:absolute;right:-8px;bottom:12px;border:9px solid transparent;border-left-color:#fff;border-right:0;filter:drop-shadow(1px 0 0 var(--line))}
+.masc+.hero{position:relative;z-index:1}
+.hero.ph{min-height:214px;border-radius:26px}.hero.ph>div{padding:64px 18px 18px}.hero.ph h1{font:800 24px/1.12 var(--d);color:#fff}.hero.ph p{font-size:14px}
+.hero .tag.w{position:absolute;left:14px;top:14px;z-index:2;background:rgba(15,26,22,.5);color:#fff;border-radius:999px;padding:7px 13px;font:600 12.5px var(--f);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* a buddy for this step: the fresh-green card with a dark button, as on the arrival screen */
+.btip{grid-template-columns:48px minmax(0,1fr) auto;background:var(--fg1);border-radius:20px;padding:12px 14px}
+.btip>img{width:48px;height:48px;box-shadow:0 0 0 3px rgba(255,255,255,.9);background:var(--lime)}.btip small{color:#22302A}.btip b{font:700 14px/1.3 var(--f)}
+.btip .btn{grid-column:auto;width:auto;min-height:40px;padding:0 16px;border-radius:13px;background:var(--ink);color:#fff;font-weight:700}
+.jr>li.now .jc{box-shadow:0 0 0 1px var(--line),var(--sh)}.jr>li.now .btip .btn{width:auto}
+.csay p,.csay>p{box-shadow:inset 0 0 0 1px var(--line),0 6px 18px rgba(23,32,28,.08)}
+.treply{border-radius:20px}.jprog{font-family:var(--f)}
+.listcol{background:#fff}.strip button.noph{background:var(--mint)}
+@media(max-width:359px){.masc{height:118px;margin-bottom:-28px}.masc img{height:118px}.masc-b{font-size:12px;padding:9px 11px}.masc-b b{font-size:14.5px}.btip{grid-template-columns:40px minmax(0,1fr) auto;padding:10px}.btip>img{width:40px;height:40px}.btip .btn{padding:0 12px}}
+.cc.pe.tight,.cc.pe.risk{background:var(--or)}
+/* inside a step card the buddy tip is narrow: face and words on one line, the button under them */
+.jr>li.now .btip{grid-template-columns:44px minmax(0,1fr)}.jr>li.now .btip>img{width:44px;height:44px}.jr>li.now .btip .btn{grid-column:1/-1;width:100%}
+@media(min-width:560px){.jr>li.now .btip{grid-template-columns:48px minmax(0,1fr) auto}.jr>li.now .btip .btn{grid-column:auto;width:auto}}
 </style>
 </head>
 <body>
@@ -3308,11 +3346,16 @@ const CREW = {
   tu:   {n:'Tú',   role:'Local Buddy',      line:'Hi! Follow me, it’s quicker this way.'},
   khoi: {n:'Khôi', role:'Visa and timing',  line:'Hi. Your papers are on my desk.'},
   an:   {n:'An',   role:'Health trips',     line:'Hi. I’ll be right here until you’re done.'},
-  na:   {n:'Na',   role:'Settling in',      line:'Hi, neighbour. One step at a time.'}
+  na:   {n:'Na',   role:'Settling in',      line:'Hi, neighbour. One step at a time.'},
+  vy:   {n:'Vy',   role:'Visa and timing',  line:'Hi. I keep the clock on your e-visa.'},
+  mi:   {n:'Mi',   role:'Food and places',  line:'Hi! Hungry? I know where.'},
+  bin:  {n:'Bin',  role:'Arrival day',      line:'Hi! I’ll walk you from the gate to your ride.'}
 };
-const crewOf = j => j === 'visa' ? 'khoi' : j === 'health' ? 'an' : j === 'home' || j === 'stay' || j === 'me' ? 'na' : 'tu';
+/* the simple way the mascot shows up, as in the app the team settled on: half a body peeking over the photo card, saying hi in one white bubble */
+const masc = (id, hi, line) => `<div class="masc"><p class="masc-b"><b>${hi}</b>${line}</p><img src="img/mascot-${id}.webp" alt="${CREW[id].n}, a Tubudd mascot, waving hi" width="150" height="150"></div>`;
+const crewOf = j => j === 'visa' ? 'vy' : j === 'health' ? 'an' : j === 'map' || j === 'food' ? 'mi' : j === 'arrive' ? 'bin' : j === 'home' || j === 'stay' || j === 'me' ? 'na' : 'tu';
 const face = (id, cls) => `<img class="face${cls ? ' ' + cls : ''}" src="img/face-${id}.webp" alt="${CREW[id].n}" width="40" height="40">`;
-const crewImg = (id, cls) => `<img class="crew${cls ? ' ' + cls : ''}" src="img/crew-${id}.webp" alt="" loading="eager">`;
+const crewImg = (id, cls) => `<img class="crew${cls ? ' ' + cls : ''}" src="img/mascot-${id}.webp" alt="" loading="eager">`;
 /* the Hi bubble: lime or white, ink words, one per layout. The tail points at whoever speaks */
 const hiBub = (t, cls) => `<span class="hib${cls ? ' ' + cls : ''}">${t}</span>`;
 /* the head of a section: the mascot waves hello on a brand panel */
@@ -3491,7 +3534,7 @@ function visaLine(){ const r = visaRule(); if (!r) return {t:'Do you need a visa
   return {t:`E-visa: ${VK[c.k][0].toLowerCase()}`, s:`${plural(c.wleft, 'working day')} before you fly${c.late ? ', and the answer is overdue' : ''}`, k:c.k}; }
 
 V.visa = () => { const r = visaRule(), c = visaClock(), L = visaLine();
-  if (!r) return {t:'Visa', tab:'visa', up:'', h:`<div class="hero b stk"><img src="img/x-visa.jpg" alt=""><div><span class="eyebrow">${ic('doc')}E-visa</span><h1>Check it, apply, and track it to the gate</h1><p>The rule for your passport, your real margin, and a buddy at every step.</p></div>${crewImg('khoi', 'stk')}${hiBub('Hi. Papers first.', 'stk')}</div><button class="btn p big" data-a="go" data-v="visa/check/1">Start the check${ic('chev')}</button><small class="fine c">4 short steps. Your passport details stay on this phone.</small>
+  if (!r) return {t:'Visa', tab:'visa', up:'', h:`${masc('vy', 'Hi, I’m Vy!', 'Papers first. I keep the clock on your e-visa.')}<div class="hero b ph"><img src="img/x-visa.jpg" alt=""><span class="tag w">E-visa</span><div><h1>Check it, apply, and track it to the gate</h1><p>The rule for your passport, your real margin, and a buddy at every step.</p></div></div><button class="btn p big" data-a="go" data-v="visa/check/1">Start the check${ic('chev')}</button><small class="fine c">4 short steps. Your passport details stay on this phone.</small>
     ${B.sec('Good to know', `<div class="facts">${[['coin', 'US$25 or US$50', 'The official fee, one or many entries'], ['clock', '3 working days', 'The time the law gives the office'], ['cal', 'Up to 90 days', 'The longest stay on an e-visa'], ['shield', 'evisa.gov.vn', 'The only official site']].map(([i, a, b]) => `<div>${ic(i)}<b>${a}</b><small>${b}</small></div>`).join('')}</div>`)}${B.src(`Rules checked ${dlab(dpar(CHECKED), 1)}.`)}`};
   const docsN = VDOCS.filter(d => S.visa.docs[d[0]]).length;
   const verdict = r.k === 'own' ? `<h1>No visa needed</h1><p>You hold a Vietnamese passport.</p>` : r.k === 'free' ? `<h1>No visa needed</h1><p>A ${esc(cname(S.me.cc))} passport enters visa-free for <b>${r.ex.d} days</b>${r.ex.tour ? ' on a holiday trip' : ''}. The day you land is day 1.${r.last ? ` Your last day is <b>${dlab(r.last, 1)}</b>.` : ''}</p>`
@@ -3502,7 +3545,7 @@ V.visa = () => { const r = visaRule(), c = visaClock(), L = visaLine();
     : c.done ? `<div class="alert ok">${ic('check')}<span><b>Granted. Print it or keep the PDF on your phone.</b><small>You may only enter at ${esc(portName())}. Lands ${dlab(c.f)}.</small></span></div>`
     : `<button class="clock ${c.k}" data-a="go" data-v="visa/time"><span class="ck">${ic(VK[c.k][2])}${VK[c.k][0]}</span><b data-clock="to:${dstr(c.f)}T00:00:00+07:00"></b><small>until ${dlab(c.f)} · ${plural(c.wleft, 'working day')} for the office</small><em>${c.k === 'ok' ? 'See the timeline' : 'Open Visa Rescue'}${ic('chev')}</em></button>`;
   const kl = r.k !== 'evisa' ? 'Hi. No visa to sort out. Keep your passport valid for 6 months after you land.' : S.visa.status === 'ok' ? 'Hi. Your e-visa is in. Print it and keep a copy on your phone.' : L.k === 'risk' ? 'Hi. This is close. Let’s put a person on it today.' : L.k === 'tight' ? 'Hi. Apply today and I’ll count the working days with you.' : 'Hi. You have time. Do it once, do it right.';
-  return {t:'Visa', tab:'visa', up:'', h:`${crewSay('khoi', kl)}<div class="verdict ${L.k}"><span class="pp">${flag(S.me.cc)} ${esc(cname(S.me.cc))} · ${esc((PURPOSES.find(p => p[0] === S.visa.purpose) || [])[1] || '')}<button class="lnk" data-a="go" data-v="visa/check/1">Change</button></span>${verdict}${r.ex && r.ex.chk ? `<p class="warnline">${ic('warn')}This rule changed lately. Confirm it with a Vietnamese embassy before you rely on it.</p>` : ''}</div>
+  return {t:'Visa', tab:'visa', up:'', h:`${crewSay('vy', kl)}<div class="verdict ${L.k}"><span class="pp">${flag(S.me.cc)} ${esc(cname(S.me.cc))} · ${esc((PURPOSES.find(p => p[0] === S.visa.purpose) || [])[1] || '')}<button class="lnk" data-a="go" data-v="visa/check/1">Change</button></span>${verdict}${r.ex && r.ex.chk ? `<p class="warnline">${ic('warn')}This rule changed lately. Confirm it with a Vietnamese embassy before you rely on it.</p>` : ''}</div>
     ${status}${clock}
     ${r.k === 'evisa' ? B.sec('Get it right the first time', [
         B.row('go', 'visa/time', 'clock', 'Visa Rescue', c && !c.noDate && !c.done ? `${VK[c.k][0]} · answer due ${dlab(c.due)}` : 'Your real margin in working days', {cls:c && c.k === 'risk' ? 'hot' : ''}),
@@ -3711,7 +3754,7 @@ function agenda(){ const L = [], t = today(), r = visaRule(), c = visaClock(), a
   add(l, '', 'plane', 'You fly home', '', 'me/trip');
   return L.sort((x, y) => (x.d - y.d) || x.tm.localeCompare(y.tm)); }
 V.welcome = () => ({t:'Welcome', bare:1, h:`<div class="welcome"><div class="wtop"><a class="logo"><img src="img/land0.png" alt=""><b>tubudd</b></a></div><div class="wpic"><img class="wimg" src="img/bg-welcome.jpg" alt="">${crewImg('tu', 'stk')}${hiBub('Hi!', 'stk')}</div><div class="wbody"><h1>Know someone.<br>Feel at home.</h1><p>A local who answers for your trip. Start with what you need first.</p>
-  <div class="opts">${[['buddy', 'tu', 'A day with a local', 'Plan a route, meet a verified buddy'], ['visa/check/1', 'khoi', 'Sort out my visa', 'The rule for my passport and my real margin'], ['health', 'an', 'A health or dental trip', 'Plan visits, compare quotes, bring someone']].map(([p, i, t, s]) => `<button class="opt wide" data-a="start" data-v="${p}">${face(i)}<span><b>${t}</b><small>${s}</small></span>${ic('chev', 'ch')}</button>`).join('')}</div>
+  <div class="opts">${[['buddy', 'tu', 'A day with a local', 'Plan a route, meet a verified buddy'], ['visa/check/1', 'vy', 'Sort out my visa', 'The rule for my passport and my real margin'], ['health', 'an', 'A health or dental trip', 'Plan visits, compare quotes, bring someone']].map(([p, i, t, s]) => `<button class="opt wide" data-a="start" data-v="${p}">${face(i)}<span><b>${t}</b><small>${s}</small></span>${ic('chev', 'ch')}</button>`).join('')}</div>
   <button class="lnk c" data-a="start" data-v="">Just look around</button><small class="fine">No account, no password. ${deskUrl() ? 'Tubudd notes which link brought you here, without your name.' : 'What you enter stays on this device.'} The four characters are drawings; the buddies are real people.</small></div></div>`});
 A.start = v => { S.seen = 1; if (!S.me.cc) { const g = guessCC(); if (g && !S.me.cur) S.me.cur = curOf(g); } save(); NAV = []; go(v, true); if (!v) render(); scrollTo(0, 0); };
 
@@ -3824,7 +3867,7 @@ const defDay = () => { const t = today(), a = dpar(S.trip.arrive); return dstr(a
 const soonest = () => hmf(clamp(Math.ceil((hnHour() * 60 + 45) / 30) * 30, 420, 1260));   /* the next half hour that leaves 45 minutes to get ready */
 const tooSoon = (day, time) => day === dstr(today()) && (hm(time) || 0) < hnHour() * 60 + 20;
 V.buddy = () => { const b = nextBook(), P = S.plan, past = S.books.filter(x => x !== b);
-  return {t:'Local Buddy', tab:'buddy', up:'', h:`<div class="hero b stk"><img src="img/x-lake.jpg" alt=""><div><span class="eyebrow">${ic('match')}Local Buddy</span><h1>A day with someone who lives here</h1><p>Plan it yourself in a minute, or walk it with a verified local.</p></div>${crewImg('tu', 'stk')}${hiBub('Hi! Follow me.', 'stk')}</div>
+  return {t:'Local Buddy', tab:'buddy', up:'', h:`${masc('tu', 'Hi, I’m Tú!', 'Follow me. A day here is better with a local.')}<div class="hero b ph"><img src="img/x-lake.jpg" alt=""><span class="tag w">Local Buddy</span><div><h1>A day with someone who lives here</h1><p>Plan it yourself in a minute, or walk it with a verified local.</p></div></div>
     ${b ? B.sec('Your next meeting', B.row('go', 'buddy/trip/' + b.id, 'qr', `${BUDS[b.bud].n} · ${dlab(dpar(b.day))} at ${b.time}`, S.met[b.id] ? 'Code checked. Have a good day.' : 'Scan the code before you go together', {img:bimg(b.bud), cls:'hot'})) : ''}
     <div class="duo"><button class="big2 l" data-a="go" data-v="${P ? 'buddy/day' : 'buddy/plan'}">${ic('route')}<b>${P ? 'Your day plan' : 'Plan my day'}</b><small>${P ? `${plural(P.stops.length, 'stop')} · ${dlab(dpar(P.day))}` : 'Buddy Day Planner'}</small></button><button class="big2 d" data-a="go" data-v="buddy/find">${ic('shield')}<b>Find a buddy</b><small>6 verified locals</small></button></div>
     ${B.sec('On the day', [B.row('go', 'buddy/near/atm', 'pin', 'Near me', 'ATMs, pharmacies, cafés and toilets on the live map'), B.row('go', 'buddy/say', 'sound', 'Say it in Vietnamese', 'Phrase cards that speak, and a translator'), B.row('go', 'buddy/money', 'coin', 'Money', 'Today’s rate, fair prices, split the bill'), B.row('go', 'buddy/safe', 'shield', 'Stay safe', 'Share where you are, emergency numbers')].join(''))}
@@ -4141,7 +4184,7 @@ A.trmic = () => { const T = U.tr || (U.tr = {q:'', dir:'en|vi'}); if (!SR) { toa
    Nothing here goes into Trip Memory, and nothing is uploaded. */
 const HT = () => TREATS.find(t => t[0] === S.health.treat);
 V.health = () => { const T = HT(), H = S.health, t = dstr(today()), ap = (H.appts || []).filter(a => a.day >= t).sort((x, y) => (x.day + x.time).localeCompare(y.day + y.time)), prepN = HPREP.filter(p => H.prep[p[0]]).length;
-  if (!T) return {t:'Health', tab:'health', up:'', h:`<div class="hero h stk"><img src="img/x-clinic.jpg" alt=""><div><span class="eyebrow">${ic('steth')}Health</span><h1>A health or dental trip, without guessing</h1><p>Plan the visits, compare quotes line by line, and bring someone who speaks Vietnamese.</p></div>${crewImg('an', 'stk')}${hiBub('Hi. I stay till the end.', 'stk')}</div>
+  if (!T) return {t:'Health', tab:'health', up:'', h:`${masc('an', 'Hi, I’m An!', 'I stay with you until you are done.')}<div class="hero h ph"><img src="img/x-clinic.jpg" alt=""><span class="tag w">Health</span><div><h1>A health or dental trip, without guessing</h1><p>Plan the visits, compare quotes line by line, and bring someone who speaks Vietnamese.</p></div></div>
     <div class="wiz"><h2>What are you coming for?</h2><div class="opts">${TREATS.map(x => `<button class="opt wide" data-a="set" data-v="health.treat=${x[0]}" data-go="health/plan">${ic(x[0] === 'implant' || x[0] === 'crown' ? 'tooth' : x[0] === 'check' ? 'steth' : 'doc')}<span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div></div>
     ${B.sec('Right now', [B.row('go', 'health/near/pharmacy', 'pill', 'Pharmacies, hospitals and dentists near me', 'On the live map'), B.row('go', 'health/say', 'sound', 'Say it at the clinic', 'Cards that speak Vietnamese')].join(''))}<div class="sos"><a href="tel:115"><b>115</b><small>Ambulance</small></a></div>
     ${B.note('Tubudd does not give medical advice and does not say one clinic is better than another. Your dentist or doctor decides what is right for you.')}`};
@@ -4553,7 +4596,7 @@ async function replyLoad(){ const u = deskUrl(); let r = replyLocal();
   if (u && Date.now() - Reply.t > 30000) { Reply.t = Date.now(); try { const j = await jfetch(`${u}?track=${encodeURIComponent(Src.cur.vid)}&_=${Date.now()}`, {ms:9000}); if (j && j.ok && (j.pub || j.by || (j.status && j.status !== 'new'))) r = {status:j.status, by:j.by, pub:j.pub, at:j.changed}; } catch (e) {} }
   const was = JSON.stringify(Reply.v); Reply.v = r || Reply.v; if (JSON.stringify(Reply.v) !== was) { if (Reply.v && Reply.v.pub && was !== 'null') toast('Tubudd answered you.'); up('reply'); } }
 const replyCard = () => { const r = Reply.v || replyLocal(); if (!r) return ''; const who = (r.by || '').trim(), bid = Object.keys(BUDS).find(k => BUDS[k].n.toLowerCase() === who.toLowerCase());
-  return `<div class="treply">${bid ? `<img src="${bimg(bid)}" alt="">` : face('khoi')}<span><small>${who ? esc(who) + ' from Tubudd' : 'The Tubudd team'}${r.status === 'booked' ? ' · confirmed' : r.status === 'closed' ? ' · closed' : r.status === 'replied' ? ' · answered' : ''}</small><b>${r.pub ? esc(r.pub) : who ? `${esc(who)} is on it and will answer you.` : 'Your request has been read.'}</b></span></div>`; };
+  return `<div class="treply">${bid ? `<img src="${bimg(bid)}" alt="">` : face('vy')}<span><small>${who ? esc(who) + ' from Tubudd' : 'The Tubudd team'}${r.status === 'booked' ? ' · confirmed' : r.status === 'closed' ? ' · closed' : r.status === 'replied' ? ' · answered' : ''}</small><b>${r.pub ? esc(r.pub) : who ? `${esc(who)} is on it and will answer you.` : 'Your request has been read.'}</b></span></div>`; };
 if (deskBC) deskBC.addEventListener('message', () => replyLoad());
 addEventListener('storage', e => { if (e.key === 'tubudd-desk-status') replyLoad(); });
 setInterval(() => { if (!document.hidden && deskRows().some(r => r.vid === Src.cur.vid && r.consent)) replyLoad(); }, 40000);
