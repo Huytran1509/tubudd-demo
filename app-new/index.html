@@ -789,6 +789,62 @@ body[data-r="visa"] .csay-t{display:none}
 .sos a{padding:8px 6px;border-radius:16px}
 .sos b{font-size:17px}
 .wt{min-height:138px}.wt b{margin-top:18px}
+/* cut the words that do not help: intros, small print under checklists and forms, long bios; sources fold away */
+.lead{display:none}
+.chk.big small{display:none}
+.frow em{display:none}
+.bud .bi>small{display:none}
+.hero.b p{display:none}
+.note{font-size:12.5px;line-height:1.4;padding:10px 12px}
+pre.msg{max-height:132px;overflow:auto}
+.srcd{margin-top:4px}
+.srcd summary{list-style:none;display:inline-flex;align-items:center;min-height:36px;font:500 12.5px var(--f);color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.srcd summary::-webkit-details-marker{display:none}
+.srcd .src{margin:2px 0 0}
+.jr.one>li{padding-bottom:0}.jr.one>li::before,.jr.one>li::after{display:none}
+.jall{margin-top:10px}
+.jr.mini>li{padding-bottom:8px}.jr.mini .jh b{font:600 14.5px var(--f)}
+.todo li{padding:8px 12px}
+/* pass cards */
+.pass{position:relative;padding:16px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.ps-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ps-top small{font:600 12.5px var(--f);color:var(--mut)}
+.ps-st{flex:none;padding:5px 11px;border-radius:999px;background:var(--soft);font:600 12px var(--f)}
+.pass.applied .ps-st{background:var(--limes)}
+.pass.ok .ps-st{background:var(--ink);color:#fff}
+.pass.fix .ps-st{background:var(--ors);color:#A83A06}
+.ps-t{display:block;margin-top:8px;font:800 22px/1.15 var(--d)}
+.ps-dots{display:flex;gap:6px;margin-top:12px}
+.ps-dots i{flex:1;height:6px;border-radius:99px;background:#E3E8E2}
+.ps-dots i.d{background:var(--ink)}.ps-dots i.n{background:var(--or)}
+.ps-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.ps-kv small{display:block;font:500 11.5px var(--f);color:var(--mut)}
+.ps-kv b{display:block;font:700 14px/1.3 var(--f);overflow-wrap:anywhere}
+.ps-kv input{display:block;width:100%;height:26px;padding:0;border:0;border-bottom:1.5px dashed #C9D2CB;border-radius:0;background:none;font:700 16px ui-monospace,Menlo,monospace;color:var(--ink)}
+.ps-cut{position:relative;margin:14px -16px;border-top:2px dashed var(--line)}
+.ps-cut::before,.ps-cut::after{content:'';position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.ps-cut::before{left:-10px;clip-path:inset(0 0 0 50%)}.ps-cut::after{right:-10px;clip-path:inset(0 50% 0 0)}
+.ps-b{display:flex;gap:8px;align-items:center}
+.ps-b .btn{flex:1;border-radius:999px;min-height:46px;padding:0 12px}
+.ps-b .ib{flex:none}
+.ps-add{flex:none;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);font:600 13.5px var(--f);cursor:pointer}
+.ps-add .ic{width:17px;height:17px}
+.ps-img{flex:none;width:46px;height:46px;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center}
+.ps-img img{width:100%;height:100%;object-fit:cover}
+.ps-who{display:flex;gap:12px;align-items:center;margin-top:10px}
+.ps-who>img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+.ps-who .ps-t{margin-top:0;font-size:20px}.ps-who small{font-size:13px;color:var(--mut)}
+.ps-f{display:flex;flex:none;padding-left:12px}.ps-f img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-12px}
+/* a note is one line; tap it for the rest */
+details.note{display:block}
+details.note summary{list-style:none;display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+details.note summary::-webkit-details-marker{display:none}
+details.note summary span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+details.note[open] summary span{display:block}
+.ps-kv label{grid-column:1/-1}
+.ps-kv:has(label){grid-template-columns:repeat(2,minmax(0,1fr))}
+.ps-kv input,.ps-kv input:focus{background:none!important;box-shadow:none!important;outline-offset:4px;letter-spacing:.04em}
+.masc+.hero.b.ph{display:none}
 </style>
 </head>
 <body>
@@ -3573,7 +3629,7 @@ A.big = (v, el) => { sheet(el.dataset.t || 'Show this screen', `<div class="bigs
 const B = {
   row: (a, v, i, t, s, o = {}) => `<button class="row${o.cls ? ' ' + o.cls : ''}" data-a="${a}" data-v="${esc(v)}"${o.x || ''}><i class="ri"${o.col ? ` style="background:${o.col}"` : ''}>${o.img ? `<img src="${o.img}" alt="">` : ic(i)}</i><span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${o.end || ic('chev', 'ch')}</button>`,
   chip: (a, v, t, on, o = {}) => `<button class="chip" data-a="${a}" data-v="${esc(v)}" aria-pressed="${!!on}"${o.u ? ` data-u="${o.u}"` : ''}${o.go ? ` data-go="${o.go}"` : ''}>${o.i ? ic(o.i) : ''}${t}</button>`,
-  note: (t, i) => `<p class="note">${ic(i || 'info')}<span>${t}</span></p>`,
+  note: (t, i) => `<details class="note"><summary>${ic(i || 'info')}<span>${t}</span></summary></details>`,
   sample: t => `<span class="tag s">${t || 'Sample'}</span>`,
   live: (t, old) => `<span class="lv${old ? ' old' : ''}"><i></i>${old ? 'Saved ' : 'Live · '}${t}</span>`,
   steps: (n, of) => `<div class="steps" aria-label="Step ${n} of ${of}">${Array.from({length:of}, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}<small>${n} of ${of}</small></div>`,
@@ -3582,7 +3638,7 @@ const B = {
   sec: (t, inner, more) => `<section class="sec"><div class="sech"><h2>${t}</h2>${more || ''}</div>${inner}</section>`,
   empty: (i, t, p, btn) => `<div class="empty">${crewImg('na', 'sm')}<h2>${t}</h2><p>${p}</p>${btn || ''}</div>`,
   kv: rows => `<dl class="kv">${rows.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
-  src: t => `<p class="src">${t}</p>`,
+  src: t => `<details class="srcd"><summary>Sources</summary><p class="src">${t}</p></details>`,
   stars: n => `<span class="stars" aria-label="${n} of 5">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`
 };
 const bimg = k => `img/${k}.jpg`, pimg = n => n ? `../foodmap/img/${n}.jpg` : '';
@@ -3863,7 +3919,7 @@ V['visa/person'] = () => { const cs = S.cases.find(x => x.open), c = visaClock()
       <div class="row2"><button class="btn p" data-a="share" data-v="${esc(txt)}" data-t="Tubudd rescue case ${cs.id}">${ic('share')}Send it</button><button class="btn o" data-a="copy" data-v="${esc(txt)}">${ic('copy')}Copy</button></div></div>
       ${B.sec('What the person does', `<ol class="todo">${['Reads your case and replies with their own name', 'Looks at your papers for the usual causes: photo, name order, entry gate', 'Tells you plainly what can and cannot be done before your flight', 'Stays on the case until you have an answer or a new plan'].map(x => `<li>${x}</li>`).join('')}</ol>`)}
       ${B.note('This is a prototype: the case is saved on this phone and is not sent to Tubudd. “Send it” opens your own share menu. In the live service a named person would answer.', 'warn')}<button class="btn g" data-a="vcclose">Close this case</button>`}; }
-  return {t:'Put a person on it', tab:'visa', up:'visa/time', h:`<div class="wiz"><h1>Who will answer for my visa?</h1><p class="lead">A person, by name. You tell it once. They cannot speed up the office, and they will not promise a date.</p>
+  return {t:'Put a person on it', tab:'visa', up:'visa/time', h:`<div class="wiz"><h1>Who will answer for my visa?</h1>${B.note('Nobody can speed up the office or promise a date. A named person tells you your real options.')}
      ${B.field('What is wrong?', `<select data-m="~vp.what">${VPROBLEMS.map(([k, t]) => `<option value="${k}"${f.what === k ? ' selected' : ''}>${t}</option>`).join('')}</select>`)}
      <div class="grid2">${B.field('Your name', B.inp('me.name', {ph:'As in your passport', x:' autocomplete="name"'}))}${B.field('Where to reach you', B.inp('me.contact', {ph:'Email or WhatsApp'}))}</div>
      ${B.field('Anything else they should know', `<textarea rows="3" data-m="~vp.note" placeholder="For example: the form refused my photo twice">${esc(f.note || '')}</textarea>`)}
@@ -3963,8 +4019,8 @@ V['visa/arrive'] = () => { const r = visaRule(), ap = AIRPORTS.find(x => x[0] ==
   return {t:'Arrival day', tab:'visa', up:'visa', h:`<div class="hero a"><span class="eyebrow">${ic('plane')}${ap ? `${ap[1]} (${ap[0]})` : esc(S.trip.port)}</span><h1>${f ? dlab(f, 1) : 'The day you land'}</h1>${f && f >= today() ? `<p>In <b data-clock="to:${dstr(f)}T00:00:00+07:00"></b></p>` : ''}</div>
     ${c && !c.done && !c.noDate ? `<div class="alert ${c.k}">${ic(VK[c.k][2])}<span><b>Your e-visa is not marked as granted</b><small>Without it most airlines will not board you.</small></span><button class="btn sm p" data-a="go" data-v="visa/time">Check</button></div>` : ''}
     ${B.sec('Have in your hand', pap.map(([i, t, s]) => `<div class="row st"><i class="ri">${ic(i)}</i><span><b>${t}</b><small>${s}</small></span></div>`).join(''))}
-    ${B.sec('At the border', `<ol class="todo"><li>Follow “Arrivals / Nhập cảnh” to immigration. ${r && r.k === 'evisa' ? 'E-visa holders use the normal foreign-passport lanes.' : 'Use the foreign-passport lanes.'}</li><li>Hand over the passport${r && r.k === 'evisa' ? ' and the e-visa' : ''}. Check the stamp: it shows the last day you may stay.</li><li>Collect bags, then walk through customs.</li></ol>`)}
-    ${han ? B.sec('From Nội Bài into town', `${B.kv([['Ride-app car to the Old Quarter', `${vnd(ride.lo)} to ${vnd(ride.hi)}${inMy((ride.lo + ride.hi) / 2, 'VND') ? ` · about ${inMy((ride.lo + ride.hi) / 2, 'VND')}` : ''}`], ['Time', '35 to 50 minutes'], ['Tourist SIM at the airport', `${vnd(sim.lo)} to ${vnd(sim.hi)}`]])}<p class="hint">${ride.tip}</p>${B.row('go', 'buddy/book/air', 'hand', 'Have someone waiting', 'An airport buddy meets you at the exit with your name')}`) : ''}
+    ${B.sec('At the border', `<ol class="todo"><li>Follow “Arrivals / Nhập cảnh”.</li><li>Passport${r && r.k === 'evisa' ? ' and e-visa' : ''} to the officer. Check the date on the stamp.</li><li>Bags, then customs.</li></ol>`)}
+    ${han ? B.sec('From Nội Bài into town', `${B.kv([['Ride-app car to the Old Quarter', `${vnd(ride.lo)} to ${vnd(ride.hi)}${inMy((ride.lo + ride.hi) / 2, 'VND') ? ` · about ${inMy((ride.lo + ride.hi) / 2, 'VND')}` : ''}`], ['Time', '35 to 50 minutes'], ['Tourist SIM at the airport', `${vnd(sim.lo)} to ${vnd(sim.hi)}`]])}${B.row('go', 'buddy/book/air', 'hand', 'Have someone waiting', 'An airport buddy meets you at the exit with your name')}`) : ''}
     ${B.sec('Show the driver', `<button class="showcard" data-a="big" data-v="${esc(S.trip.stay ? 'Cho tôi đến địa chỉ này: ' + S.trip.stay.n + (S.trip.stay.ad ? ', ' + S.trip.stay.ad : '') : 'Cho tôi đến địa chỉ này.')}" data-en="Please take me to this address.">${ic('car')}<span><b lang="vi">Cho tôi đến địa chỉ này${S.trip.stay ? ': ' + esc(S.trip.stay.n) : '.'}</b><small>Please take me to this address. Tap to show it large.</small></span></button>${S.trip.stay ? '' : B.row('go', 'me/stay', 'flat', 'Add where you are staying', 'So the card shows your real address')}`)}
     ${B.src('Typical prices in Hà Nội in late 2026. Always check the price on the app screen before you get in.')}`}; };
 
@@ -4907,7 +4963,8 @@ A.heard = v => { const h = HEARD.find(x => x[0] === v); if (!h) return; S.mem.he
 /* ================= Trackers: each service is a route with stops =================
    You always see where you are, what to do now, and which buddy can take this step with you.
    The e-visa tracker counts real working days, keeps a dated log, and shows what the Tubudd team answers. */
-const rail = steps => `<ol class="jr">${steps.filter(Boolean).map((s, i) => `<li class="${s.st}"><i class="jn">${s.st === 'done' ? ic('check') : i + 1}</i><div class="jc"><div class="jh"><b>${s.t}</b>${s.tag ? `<span class="jt">${s.tag}</span>` : ''}</div>${s.s ? `<p>${s.s}</p>` : ''}${s.st === 'now' || s.open ? (s.body || '') : ''}${s.st === 'now' && s.bud ? s.bud : ''}</div></li>`).join('')}</ol>`;
+const rail = steps => { const L = steps.filter(Boolean), now = L.findIndex(s => s.st === 'now'), li = (s, i, full) => `<li class="${s.st}"><i class="jn">${s.st === 'done' ? ic('check') : i + 1}</i><div class="jc"><div class="jh"><b>${s.t}</b>${s.tag ? `<span class="jt">${s.tag}</span>` : ''}</div>${full ? (s.body || '') + (s.bud || '') : s.open ? (s.body || '') : ''}</div></li>`;
+  return `${now >= 0 ? `<ol class="jr one">${li(L[now], now, 1)}</ol>` : ''}<details class="jset jall"><summary>All ${L.length} steps</summary><ol class="jr mini">${L.map((s, i) => li(s, i, 0)).join('')}</ol></details>`; };   /* one step on screen: the one you are on. The rest sits behind one tap */
 /* the buddy for this step: a named person, one tap away */
 const budTip = (id, line, btn, a, v) => { const b = BUDS[id]; return `<div class="btip">${b ? `<img src="${bimg(id)}" alt="">` : `<i class="oi">${ic('hand')}</i>`}<span><small>${b ? esc(b.n) + ' · a buddy for this step' : esc(CREW[id].n)}</small><b>${line}</b></span><button class="btn sm p" data-a="${a}" data-v="${esc(v)}">${btn}</button></div>`; };
 const railHead = (t, n, of, sub) => { const C = 2 * Math.PI * 38; return `<div class="hw jhw"><span class="rg"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38" fill="none" stroke-width="9"/><circle cx="48" cy="48" r="38" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C * Math.max(n / of, .04)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 48 48)"/></svg><span><b class="jprog">${n}</b><small>of ${of}</small></span></span><span class="hwt"><b>${t}</b><small>${sub}</small></span></div>`; };
@@ -4933,15 +4990,35 @@ const visaStep = () => { const r = visaRule(); if (!r) return null; const arr = 
   if (r.k !== 'evisa') return {n:here0 ? 3 : 2, of:r.last ? 4 : 3, t:here0 ? 'Arrival day' : 'Check your passport'};
   const st = S.visa.status, docsN = VDOCS.filter(d => S.visa.docs[d[0]]).length, n = st === 'ok' ? (here0 ? 6 : 5) : st === 'fix' || st === 'applied' ? 4 : docsN < VDOCS.length ? 2 : 3;
   return {n, of:6, t:['', '', 'Get the papers right', 'Apply and pay', st === 'fix' ? 'Fix it and resend' : 'The office is working', 'Granted: check and print', 'Arrival day'][n]}; };
+/* Pass cards: every service shows its result as one ticket: status, the key facts, your own copy, and a person to send */
+let VDOC;   /* your own picture of the e-visa: undefined until looked up, null when there is none */
+async function vdocLoad(){ try { const all = await dbx('readonly', s => s.getAll()), d = all.filter(x => x.kind === 'E-visa').sort((a, b) => b.t - a.t)[0] || null; if (VDOC && VDOC.url) URL.revokeObjectURL(VDOC.url); VDOC = d ? {id:d.id, name:d.name, type:d.type, blob:d.blob, url:/^image\//.test(d.type) ? URL.createObjectURL(d.blob) : ''} : null; } catch (e) { VDOC = null; } if (NOW.p === 'visa') up('vpass'); }
+const passWho = () => { const r = Reply.v || replyLocal(); return r && (r.by || '').trim() ? esc(r.by.trim()) + ' is on it' : ''; };
+const visaPass = () => { const r = visaRule(), ev = r.k === 'evisa', st = ev ? S.visa.status || 'none' : 'ok', c = visaClock(), vs = visaStep(), arr = S.trip.arrive ? dpar(S.trip.arrive) : null, due = ev && st === 'applied' && c && c.due && !c.noDate;
+  return `<div class="pass ${st}" data-part="vpass"><div class="ps-top"><small>${flag(S.me.cc)} ${ev ? 'E-visa' : 'Entry'} · Vietnam</small><span class="ps-st">${ev ? (VST.find(x => x[0] === st) || VST[0])[1] : 'No visa needed'}</span></div>
+    <b class="ps-t">${esc(S.me.name || (ev ? 'Your e-visa' : 'Your entry'))}</b><div class="ps-dots">${Array.from({length:vs.of}, (_, i) => `<i class="${i + 1 < vs.n ? 'd' : i + 1 === vs.n ? 'n' : ''}"></i>`).join('')}</div>
+    <div class="ps-kv">${ev ? `<label><small>Code</small><input type="text" data-m="visa.code" placeholder="Add it" value="${esc(S.visa.code || '')}" autocapitalize="characters" autocomplete="off" maxlength="24"></label>` : `<span><small>Stay</small><b>${r.ex ? r.ex.d + ' days' : 'No limit'}</b></span>`}<span><small>Arrive</small><b>${arr ? dlab(arr) : 'Not set'}</b></span><span><small>${due ? 'Answer due' : 'Gate'}</small><b>${due ? dlab(c.due) : esc(portName().split(',')[0])}</b></span></div>
+    <div class="ps-cut"></div>
+    <div class="ps-b">${!ev ? '' : VDOC ? `<button class="ps-img" data-a="vdocopen" aria-label="Open my e-visa">${VDOC.url ? `<img src="${VDOC.url}" alt="">` : ic('doc')}</button>` : `<label class="ps-add">${ic('cam')}<span>Add photo</span><input type="file" accept="image/*,application/pdf" hidden data-file="evisa"></label>`}<button class="btn p" data-a="vsend">${ic('hand')}${passWho() || 'Send a buddy'}</button><button class="ib" data-a="go" data-v="visa/check/1" aria-label="Change passport or trip">${ic('pen')}</button></div></div>`; };
+A.vsend = () => { const arr = S.trip.arrive ? dlab(dpar(S.trip.arrive)) : ''; U.hi = {msg:`Please handle my e-visa with me.${S.visa.code ? ' Code ' + S.visa.code + '.' : ''}${arr ? ' I arrive ' + arr + '.' : ''}`, j:'visa'}; go('hi'); };
+A.vdocopen = () => { if (!VDOC) return; if (VDOC.url) sheet('My e-visa', `<img class="docbig" src="${VDOC.url}" alt=""><p class="hint">Kept on this phone only.</p><button class="btn o" data-a="vdocdel">${ic('trash')}Remove it</button>`, {wide:1}); else { const u = URL.createObjectURL(VDOC.blob); window.open(u, '_blank'); setTimeout(() => URL.revokeObjectURL(u), 60000); } };
+A.vdocdel = async () => { if (!VDOC) return; try { await dbx('readwrite', s => s.delete(VDOC.id)); } catch (e) {} closeSheet(); vdocLoad(); };
+const visaOn = on0 => el => { const off = on0 ? on0(el) : null; if (VDOC === undefined) vdocLoad(); replyLoad();
+  window.onFile = async (key, f, inp) => { if (key !== 'evisa') return; const file = inp.files[0]; if (!file) return; if (file.size > 15e6) { toast('That file is over 15 MB.'); return; } try { await dbx('readwrite', s => s.put({id:uid() + Date.now(), kind:'E-visa', name:file.name, type:file.type, size:file.size, t:Date.now(), blob:file})); toast('Saved on this phone.'); } catch (e) { toast('This browser cannot store the file here.'); } inp.value = ''; vdocLoad(); };
+  return () => { window.onFile = null; if (typeof off === 'function') off(); }; };
+const buddyPass = () => { const b = nextBook(), P = S.plan, faces = ['minh', 'lan', 'thao'].map(k => `<img src="${bimg(k)}" alt="">`).join('');
+  if (b) return `<div class="pass ok"><div class="ps-top"><small>Local Buddy · ${esc((SERVICES.find(s => s[0] === b.svc) || [])[1] || '')}</small><span class="ps-st">${S.met[b.id] ? 'Met' : 'Booked'}</span></div><div class="ps-who"><img src="${bimg(b.bud)}" alt=""><span><b class="ps-t">${esc(BUDS[b.bud].n)}</b><small>${dlab(dpar(b.day))} · ${b.time}</small></span></div><div class="ps-cut"></div><div class="ps-b"><button class="btn p" data-a="go" data-v="buddy/trip/${b.id}">${ic('qr')}Open my pass</button>${P ? `<button class="btn o" data-a="go" data-v="buddy/day">${ic('route')}My day</button>` : ''}</div></div>`;
+  if (P) return `<div class="pass applied"><div class="ps-top"><small>Your day</small><span class="ps-st">No buddy yet</span></div><b class="ps-t">${plural(P.stops.length, 'stop')} · ${dlab(dpar(P.day))}</b><div class="ps-cut"></div><div class="ps-b"><button class="btn p" data-a="go" data-v="buddy/day">${ic('route')}Open my day</button><button class="btn o" data-a="go" data-v="buddy/find">${ic('match')}Add a buddy</button></div></div>`;
+  return `<div class="pass"><div class="ps-top"><small>Local Buddy</small><span class="ps-st">Not booked</span></div><div class="ps-who"><span class="ps-f">${faces}</span><span><b class="ps-t">A day with a local</b><small>Six verified buddies</small></span></div><div class="ps-cut"></div><div class="ps-b"><button class="btn p" data-a="go" data-v="buddy/find">${ic('match')}Find a buddy</button><button class="btn o" data-a="go" data-v="buddy/plan">${ic('route')}Plan my day</button></div></div>`; };
 { const visa0 = V.visa; V.visa = () => { const r = visaRule(); if (!r) return visa0(); const base = visa0(), c = visaClock(), L = visaLine(), st = S.visa.status, docsN = VDOCS.filter(d => S.visa.docs[d[0]]).length, t = today(), arr = S.trip.arrive ? dpar(S.trip.arrive) : null, here0 = arr && t >= arr;
   const head = base.h.slice(0, base.h.indexOf('<div class="verdict'));   /* Khôi's line */
-  const verdictEnd = base.h.indexOf('</div>', base.h.indexOf('<div class="verdict')) + 6, verdict = base.h.slice(base.h.indexOf('<div class="verdict'), verdictEnd);
+  const verdictEnd = base.h.indexOf('</div>', base.h.indexOf('<div class="verdict')) + 6, verdict = base.h.slice(base.h.indexOf('<div class="verdict'), verdictEnd).replace(/<p>[\s\S]*?<\/p>/, '');
   if (r.k !== 'evisa') { const steps = [
       {t:'The rule for your passport', st:'done', s:r.k === 'own' ? 'Vietnamese passport: no visa.' : `Visa-free for ${r.ex.d} days${r.ex.tour ? ' on a holiday trip' : ''}.`},
       {t:'Check your passport', st:here0 ? 'done' : 'now', s:r.k === 'own' ? 'A valid Vietnamese passport is all you need.' : 'It must be valid for 6 months after you land.', body:B.row('go', 'visa/lines', 'scan', 'Passport lines check', 'Reads the expiry date and finds mistakes'), bud:budTip('lan', 'Not sure about a stamp or a date? Ask before you fly.', 'Ask', 'vhelp', 'passport')},
       {t:'Arrival day', st:here0 ? 'now' : 'later', s:esc(portName()), body:B.row('go', 'visa/arrive', 'plane', 'Arrival day', 'Papers, the queue, the way into town'), bud:budTip('lan', 'I meet you at the exit with your name on a board.', 'Book', 'go', 'buddy/book/air')},
       r.last ? {t:'Your last visa-free day', st:'later', s:dlab(r.last, 1), open:1, body:B.row('vcal', 'last', 'cal', 'Remind me two days before', 'Adds it to your phone’s calendar')} : null];
-    return Object.assign(base, {h:`${head}<div data-part="reply">${replyCard()}</div>${verdict}${railHead('Your entry, step by step', here0 ? 3 : 2, r.last ? 4 : 3, 'No visa to apply for')}${rail(steps)}${B.src(`Rules checked ${dlab(dpar(CHECKED), 1)} · ${esc(r.ex ? r.ex.basis : '')}. Only Vietnam’s Immigration Department decides at the border.`)}`}); }
+    return Object.assign(base, {on:visaOn(base.on), h:`${head}<div data-part="reply">${replyCard()}</div>${visaPass()}${rail(steps)}${B.src(`Rules checked ${dlab(dpar(CHECKED), 1)} · ${esc(r.ex ? r.ex.basis : '')}. Only Vietnam’s Immigration Department decides at the border.`)}`}); }
   const wd = S.visa.applied ? Math.min(3, wdays(dpar(S.visa.applied), t)) : 0, cur = st === 'ok' ? (here0 ? 6 : 5) : st === 'fix' ? 4 : st === 'applied' ? 4 : docsN < VDOCS.length ? 2 : 3, is = n => n < cur ? 'done' : n === cur ? 'now' : 'later';
   const cs = (S.cases || []).find(x => x.open), urgent = c && !c.noDate && !c.done && c.k !== 'ok';
   const clock = !c ? '' : c.noDate ? `<div class="alert tight">${ic('cal')}<span><b>When do you land?</b><small>Add your date and the tracker counts the working days.</small></span><button class="btn sm p" data-a="go" data-v="visa/check/3">Add date</button></div>` : c.done ? '' : `<button class="clock ${c.k}" data-a="go" data-v="visa/time"><span class="ck">${ic(VK[c.k][2])}${VK[c.k][0]}</span><b data-clock="to:${dstr(c.f)}T00:00:00+07:00"></b><small>until ${dlab(c.f)} · ${plural(c.wleft, 'working day')} for the office</small><em>${c.k === 'ok' ? 'See the timeline' : 'Open Visa Rescue'}${ic('chev')}</em></button>`;
@@ -4966,12 +5043,12 @@ const visaStep = () => { const r = visaRule(); if (!r) return null; const arr = 
     {t:'Arrival day', st:is(6), s:arr ? `${dlab(arr, 1)} · you may only enter at ${esc(portName())}` : 'Add your date', body:B.row('go', 'visa/arrive', 'plane', 'Arrival day', 'Papers in hand, the queue, the way into town'),
       bud:budTip('minh', 'You made it. A first day with someone who lives here?', 'See buddies', 'go', 'buddy/find')}];
   const log = vlog();
-  return Object.assign(base, {t:'E-visa', h:`${head}<div data-part="reply">${replyCard()}</div>${verdict}${railHead('E-visa tracker', Math.min(cur, 6), 6, st === 'ok' ? 'Granted' : st === 'applied' ? (c && c.due && !c.noDate ? `Answer due ${dlab(c.due)}` : 'Applied, waiting') : st === 'fix' ? 'Asked to fix' : 'Not applied yet')}
+  return Object.assign(base, {t:'E-visa', h:`${head}<div data-part="reply">${replyCard()}</div>${visaPass()}
     <details class="jset"><summary>Change where I am</summary>${seg}</details>${rail(steps)}
-    ${cs ? B.row('go', 'visa/person', 'hand', `Your Tubudd case ${cs.id}`, 'Open · a named person answers') : `<button class="btn o big" data-a="go" data-v="visa/person">${ic('hand')}Let a Tubudd buddy handle it</button>`}
+    ${cs ? B.row('go', 'visa/person', 'hand', `Your Tubudd case ${cs.id}`, 'Open') : ''}
     ${log ? `<details class="jset"><summary>History</summary><ol class="vlog">${log}</ol></details>` : ''}
     ${B.src(`Rules checked ${dlab(dpar(CHECKED), 1)}. The tracker counts the legal time; only Vietnam’s Immigration Department decides, and the real status is on the official lookup.`)}`,
-    on: () => { replyLoad(); }}); }; }
+    on:visaOn(base.on)}); }; }
 A.vhelp = v => { const M = {papers:'Can someone check my e-visa photo and passport page before I pay?', apply:'I would like help filling in the e-visa form, or for Tubudd to apply for me.', passport:'Can someone check my passport is fine for visa-free entry?'}; U.hi = {msg:M[v] || '', j:'visa'}; U.hisent = null; go('hi'); };
 { const vcal0 = A.vcal; A.vcal = v => { const c = visaClock(); if (v === 'due' && c && c.due) { addCal('tubudd-evisa-due', [{day:dstr(c.due), title:'Vietnam e-visa: the answer is due today', note:'Look it up on evisa.gov.vn with your registration code.'}]); return; } return vcal0(v); }; }
 { const vc0 = A.vcopen; A.vcopen = () => { const n = S.cases.length; vc0(); if (S.cases.length > n) { S.cases[0].id = reqCode('VR'); save(); } }; }
@@ -4986,7 +5063,7 @@ A.vhelp = v => { const M = {papers:'Can someone check my e-visa photo and passpo
     {t:'Meet: QR Handshake', st:is(4), s:'Scan your buddy’s code. Right person, then you go.', body:b ? B.row('go', 'buddy/meet/' + b.id, 'scan', 'Scan the code now', 'Uses your camera') : ''},
     {t:'The day', st:is(5), s:'Live route, phrases, fair prices, your position shared if you want.', body:[P ? B.row('go', 'buddy/walk', 'route', 'Follow the route', 'Stop by stop') : '', B.row('go', 'buddy/safe', 'shield', 'Stay safe', 'Share where you are')].join('')},
     {t:'Real Review', st:is(6), s:'Only people who met their buddy can write one.', body:b ? B.row('go', 'buddy/trip/' + b.id, 'star', 'Write your review', 'It carries proof of the meeting') : ''}];
-  const i = o.h.indexOf('<div class="duo">'); if (i < 0) return o; o.h = o.h.slice(0, i) + `<div data-part="reply">${replyCard()}</div>${railHead('Your buddy day', Math.min(cur, 6), 6, b ? `${BUDS[b.bud].n} · ${dlab(dpar(b.day))}` : P ? 'Day planned, no buddy yet' : 'Not started')}${rail(steps)}` + o.h.slice(i); const on0 = o.on; o.on = el => { replyLoad(); return on0 ? on0(el) : undefined; }; return o; }; }
+  const i = o.h.indexOf('<div class="duo">'); if (i < 0) return o; o.h = o.h.slice(0, i) + `<div data-part="reply">${replyCard()}</div>${buddyPass()}${rail(steps)}` + o.h.slice(i); const on0 = o.on; o.on = el => { replyLoad(); return on0 ? on0(el) : undefined; }; return o; }; }
 { const health0 = V.health; V.health = () => { const o = health0(), T = HT(); if (!T) return o; const H = S.health, t = dstr(today()), q = (H.quotes || []).length, ap = (H.appts || []), up0 = ap.filter(a => a.day >= t), prepN = HPREP.filter(p => H.prep[p[0]]).length, hb = S.books.find(b => b.svc === 'health' && !b.off);
   const cur = !q ? 2 : !ap.length ? 3 : prepN < HPREP.length && up0.length && up0[0].day > t ? 4 : up0.length ? 5 : 6, is = n => n < cur ? 'done' : n === cur ? 'now' : 'later';
   const steps = [
@@ -5049,7 +5126,7 @@ V['health/where'] = () => { const k = CAREK(), cur = careCur(), rows = CARE.filt
 A.careopen = v => { const r = CARE[+v]; if (!r) return; const P = CARE_AT[r[1]], a = careIn(r[3]), b = r[4] ? careIn(r[4]) : '';
   sheet(r[2], `<p class="hint">${esc(P.n)} · ${esc(P.ad)}</p><p class="pr big"><b>${a ? (r[4] ? `${a} to ${b}` : a) : vnd(r[3])}</b><span>${vnd(r[3])}${r[4] ? ' to ' + vnd(r[4]) : ''}</span></p>
     ${r[5] ? `<p class="pn">${ic('clock')}${r[5]}</p>` : ''}<p class="pn">${esc(r[6])}</p>
-    <button class="btn p big" data-a="hhelp" data-v="book">${ic('hand')}Book it with a buddy</button>
+    <button class="btn p big" data-a="hbook" data-v="${+v}">${ic('hand')}Book it with a buddy</button>
     <div class="row2">${P.la ? `<a class="btn o" href="${gmaps(P, P.n)}" target="_blank" rel="noopener">${ic('map')}Map</a>` : ''}<a class="btn o" href="${P.src}" target="_blank" rel="noopener">${ic('ext')}Source</a></div>
     <button class="lnk sm" data-a="careadd" data-v="${+v}">Add to my comparison</button>`); };
 A.carecur = () => sheet('Show prices in', `<div class="chips">${['AUD', 'USD', 'CAD', 'NZD', 'GBP', 'EUR'].map(c => `<button class="chip" data-a="carecurset" data-v="${c}" aria-pressed="${careCur() === c}">${c}</button>`).join('')}</div>`);
@@ -5064,7 +5141,7 @@ V.health = () => { const k = CAREK(), cur = careCur(), rows = CARE.filter(r => r
   const per = rows.filter(r => /^One implant/i.test(r[2])), src = k.kind === 'implant' && per.length ? per : rows, m = k.kind === 'implant' && per.length ? n : 1;
   const lo = src.length ? Math.min(...src.map(r => r[3])) * m : 0, hi = src.length ? Math.max(...src.map(r => r[4] || r[3])) * m : 0, rng = !src.length ? 'No prices yet' : careIn(lo) && careIn(hi) ? (lo === hi ? careIn(lo) : `${careIn(lo)} to ${careIn(hi)}`) : `${vnd(lo)} to ${vnd(hi)}`;
   const H = S.health, ap = (H.appts || []), q = (H.quotes || []).length;
-  return {t:'Health', tab:'health', up:'', h:`<div data-part="reply">${replyCard()}</div>
+  return {t:'Health', tab:'health', up:'', h:`<div data-part="reply">${healthPass()}</div>
     <div class="seg" role="group" aria-label="What are you coming for?">${[['check', 'Health check'], ['implant', 'Dental implants']].map(([v, t]) => `<button data-a="hkind" data-v="${v}" aria-pressed="${k.kind === v}">${t}</button>`).join('')}</div>
     <div class="hh" data-part="hhero"><small>${k.kind === 'implant' ? (per.length ? `${plural(n, 'implant')} with crown` : 'Dental implants') : 'Health check'} · ${esc(CITY.n)}</small><b>${rng}</b>
       ${k.kind === 'implant' ? `${per.length ? `<div class="stp"><button data-a="himpl" data-v="-1" aria-label="One implant fewer">${ic('minus')}</button><span>${n}</span><button data-a="himpl" data-v="1" aria-label="One implant more">${ic('plus')}</button><em>List price × ${n}. A real quote needs your scan.</em></div>` : ''}
@@ -5075,11 +5152,17 @@ V.health = () => { const k = CAREK(), cur = careCur(), rows = CARE.filter(r => r
     ${rows.length ? `<div class="pkl">${rows.map(r => { const P = CARE_AT[r[1]], far = P.la && o ? km(o, P) : null, meta = [r[5].replace(/^About /, ''), far != null && far < 60 ? fmtKm(far * 1.3) : ''].filter(Boolean).join(' · ');
       return `<button class="pkr" data-a="careopen" data-v="${CARE.indexOf(r)}"><span><small>${esc(P.n)}${careShort(r) ? ' · ' + careShort(r) : ''}</small><b>${esc(r[2])}</b>${meta ? `<em>${meta}</em>` : ''}</span><strong>${carePrice(r)}</strong></button>`; }).join('')}</div>`
       : `<div class="card"><b>No prices collected for ${esc(CITY.n)} yet</b><p class="hint">Tap the city above to switch.</p></div>`}
-    <button class="btn p big hbk" data-a="hhelp" data-v="book">${ic('hand')}Book it with a Health Buddy</button><p class="hint ctr">A person books the visit, comes with you and translates.</p>
+    <button class="btn p big hbk" data-a="hbook" data-v="-1">${ic('hand')}Book it with a Health Buddy</button><p class="hint ctr">A person books the visit, comes with you and translates.</p>
     <details class="jset pkd"><summary>How a visit goes</summary><ol class="vsteps">${CARE_STEPS[k.kind].map(([t, s], i) => `<li><i>${i + 1}</i><span><b>${t}</b><small>${s}</small></span></li>`).join('')}</ol></details>
     <details class="jset pkd"><summary>More tools</summary><div class="mlist">${[['health/cost', 'coin', 'What it really costs', 'With flights and hotel'], ['health/quotes', 'list', 'Compare quotes', q ? plural(q, 'quote') : ''], ['health/ask', 'chat', 'Questions for a clinic', ''], ['health/appts', 'cal', 'Appointments', ap.length ? plural(ap.length, 'visit') : ''], ['health/prep', 'list', 'Before you fly', ''], ['health/docs', 'doc', 'Your records', ''], ['health/say', 'sound', 'Say it at the clinic', '']].map(([p, i, t, s]) => `<button class="mrow" data-a="go" data-v="${p}">${ic(i)}<b>${t}</b><small>${s}</small>${ic('chev', 'ch')}</button>`).join('')}</div></details>
     ${B.src(`List prices from each provider’s page, read ${dlab(dpar(CARE_ON), 1)}, at today’s rate. Not quotes, not advice. Tubudd plans the trip; your dentist or doctor decides the treatment.`)}`,
     on:() => { replyLoad(); }}; };
+
+A.hbook = v => { const r = CARE[+v], P = r ? CARE_AT[r[1]] : null, open = !$('#sheet').hidden; closeSheet(); S.health.req = {i:r ? +v : -1, t:Date.now()}; save();
+  U.hi = {msg:r ? `I would like to book the ${r[2]} at ${P.n}. Can a Health Buddy book it and come with me?` : 'Can a Health Buddy book a visit for me and come with me on the day?', j:'health'}; setTimeout(() => go('hi'), open ? 140 : 0); };
+A.hreqx = () => { S.health.req = null; save(); render(1); };
+const healthPass = () => { const q = S.health.req; if (!q) return ''; const r = CARE[q.i], P = r ? CARE_AT[r[1]] : null, sent = (S.his || []).some(h => h.t >= q.t - 1000), who = passWho();
+  return `<div class="pass ${who ? 'ok' : sent ? 'applied' : ''}"><div class="ps-top"><small>Health · my request</small><span class="ps-st">${who || (sent ? 'Sent to the team' : 'Not sent yet')}</span></div><b class="ps-t">${r ? esc(r[2]) : 'A visit with a Health Buddy'}</b>${r ? `<div class="ps-kv"><span><small>Where</small><b>${esc(P.n)}</b></span><span><small>List price</small><b>${carePrice(r)}</b></span><span><small>Time</small><b>${esc(r[5].replace(/^About /, '') || 'Ask the clinic')}</b></span></div>` : ''}<div class="ps-cut"></div><div class="ps-b"><button class="btn p" data-a="go" data-v="hi">${ic('chat')}Open chat</button><button class="btn o" data-a="hreqx">Remove</button></div></div>`; };
 
 /* ================= start ================= */
 if (!location.hash) history.replaceState(null, '', '#/');
