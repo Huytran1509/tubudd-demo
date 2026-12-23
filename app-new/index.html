@@ -558,7 +558,7 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:340px;background:
 .pks{display:grid;gap:10px;margin-top:6px}.pk{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:6px}
 .pk>small{font:600 12px/1.35 var(--f);color:var(--mut)}.pk h2{font:800 17px/1.2 var(--d)}.pk .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.pk .pr b{font:800 24px/1.1 var(--d);letter-spacing:-.01em}.pk .pr span{font:500 13px var(--f);color:var(--mut)}
 .pk .pn{font-size:13.5px;color:#3d4b45;line-height:1.4}.pk .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.pk .row2 .btn{flex:0 1 auto;min-height:40px;padding:0 14px}.pk .mini{display:flex;flex-wrap:wrap;gap:6px}.pk .mini:empty{display:none}
-.steps{list-style:none;padding:0;display:grid;gap:10px}.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}.steps i{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 13px var(--f);font-style:normal}.steps b{display:block;font:700 15px var(--f)}.steps small{color:var(--mut);font-size:13.5px;line-height:1.4}
+.vsteps{list-style:none;padding:0;display:grid;gap:10px}.vsteps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}.vsteps i{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 13px var(--f);font-style:normal}.vsteps b{display:block;font:700 15px var(--f)}.vsteps small{color:var(--mut);font-size:13.5px;line-height:1.4}
 .needs{list-style:none;padding:0;display:grid;gap:8px}.needs li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.4}.needs .ic{width:18px;height:18px;margin-top:2px;color:var(--ok)}
 /* prices, the simple way: one line each */
 .pkbar{display:flex;gap:8px;margin:2px 0 4px}.pkbar .chip .ic{width:15px;height:15px}.pkbar .chip:last-child .ic{transform:rotate(90deg);margin-left:2px}
@@ -615,9 +615,9 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:340px;background:
 /* colours and details carried over from the earlier Tubudd app: a warm banner with faces and a lime loop, a lime-to-green card with a round-ended ring and small photos */
 .hw,.hw.tight{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:16px;border-radius:24px;background:var(--fg1);margin-top:0}
 .rg{position:relative;width:96px;height:96px;display:grid;place-items:center}
-.rg svg{position:absolute;inset:0;width:96px;height:96px}
-.rg svg circle:first-child{stroke:rgba(255,255,255,.6)}
-.rg svg circle:last-child{stroke:var(--ink)}
+.rg>svg{position:absolute;inset:0;width:96px;height:96px}
+.rg>svg circle:first-child{stroke:rgba(255,255,255,.6)}
+.rg>svg circle:last-child{stroke:var(--ink)}
 .rg>span{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1}
 .rg b{font:800 26px/1 var(--d)}
 .rg small{margin-top:3px;font:600 11px var(--f);color:#2C3A33}
@@ -630,8 +630,8 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:340px;background:
 .hth i .ic{width:16px;height:16px}
 .hw.risk{background:var(--ink);color:#fff}
 .hw.risk .hwt>small,.hw.risk .rg small{color:#C9D4CD}
-.hw.risk .rg svg circle:first-child{stroke:rgba(255,255,255,.2)}
-.hw.risk .rg svg circle:last-child{stroke:var(--lime)}
+.hw.risk .rg>svg circle:first-child{stroke:rgba(255,255,255,.2)}
+.hw.risk .rg>svg circle:last-child{stroke:var(--lime)}
 .hw.risk .hth i{background:var(--lime);color:var(--ink)}
 /* the Food Map: a card on the map screen, and the page itself inside the app */
 .fmw{position:fixed;left:0;right:0;top:58px;height:60vh;z-index:5;background:#fff}
@@ -680,6 +680,45 @@ body[data-r="map"]:has(#view.fmv) #hifab{display:none}
 .hic .nm{position:absolute;right:8px;bottom:-16px;width:96px;height:auto;pointer-events:none}
 .jhw .jprog{border:0;padding:0;font:800 26px/1 var(--d)}.jhw .hwt b{font-size:19px}
 .verdict,.verdict.ok,.verdict.h,.verdict.tight{background:linear-gradient(120deg,#fff 30%,#FFF3EA 100%);box-shadow:inset 0 0 0 1px var(--line)}.verdict.risk{background:var(--ors);box-shadow:none}.jhw{margin-top:2px}
+/* fixes seen on a real phone */
+.rg.q>svg circle:last-child{display:none}
+input[type=search]{-webkit-appearance:none;appearance:none;background:none;border:0;border-radius:0;box-shadow:none}
+input[type=search]::-webkit-search-decoration,input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.citysw span{min-width:0}.citysw .lnk{flex:none;white-space:nowrap}
+.sug .sgm{width:64px;margin:0}
+/* SmartMap: two actions, the built route, the 3D walk row */
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.acts .btn{border-radius:999px;min-height:46px;padding:0 10px;font-size:14px}
+.trip{padding:16px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.trh{display:flex;align-items:center;justify-content:space-between}.trh b{font:700 17px var(--d)}
+.trl{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.trl li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center}
+.trl i{width:26px;height:26px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font:700 12px var(--f);font-style:normal}
+.trl b{display:block;font:600 14.5px/1.25 var(--f)}.trl small{font-size:12.5px;color:var(--mut)}
+.trip p{margin:0 0 12px}.trip .btn{border-radius:999px}
+.walk3{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.walk3 img{width:56px;height:56px;border-radius:14px;object-fit:cover}
+.walk3 b{display:block;font:700 15.5px var(--d)}.walk3 small{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--mut)}
+.walk3 .ch{width:18px;height:18px;color:var(--mut)}
+/* Look around: the camera with names over the street */
+.lk{background:#0F1A16;overflow:hidden}
+.lk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lk.nocam video{display:none}
+.lk.nocam{background:linear-gradient(180deg,#22352D,#0F1A16)}
+.lkc{position:absolute;inset:0}
+.lkp{position:absolute;transform:translate(-50%,-50%);max-width:62%;padding:8px 12px;border-radius:16px;background:rgba(255,255,255,.94);color:var(--ink);text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.25);min-height:44px}
+.lkp b{display:block;font:700 13.5px/1.2 var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lkp small{display:block;font:500 12px var(--f);color:var(--mut);white-space:nowrap}
+.lkp.near{background:var(--lime)}.lkp.near small{color:#3d4b45}
+.lke{position:absolute;top:50%;display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 10px;border-radius:999px;background:rgba(15,26,22,.7);color:#fff;font:700 13px var(--f)}
+.lke.l{left:8px}.lke.r{right:8px}.lke .ic{width:14px;height:14px}
+.lktop{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:baseline;gap:10px;padding:10px 14px;border-radius:18px;background:rgba(15,26,22,.72);color:#fff}
+.lktop b{font:800 16px var(--d);flex:none}.lktop small{font:500 12.5px/1.3 var(--f);color:#DCE5DF}
+.lkstart{position:absolute;left:16px;right:16px;bottom:20px;padding:18px;border-radius:24px;background:#fff;color:var(--ink);display:grid;gap:10px}
+.lkstart b{font:800 19px/1.2 var(--d)}.lkstart p{margin:0;font-size:14px;line-height:1.45;color:#3d4b45}.lkstart small{font-size:12.5px;color:var(--mut)}
+.lkstart .btn{border-radius:999px}
+#lkr{position:absolute;left:16px;right:16px;bottom:18px;width:auto;height:44px}
+.inl input,.inl input[type=search]{background:transparent;border:0;box-shadow:none;outline-offset:2px}.lkp{max-width:48%}
 </style>
 </head>
 <body>
@@ -3911,8 +3950,8 @@ function forYou(){ const r = visaRule(), c = visaClock(), vl = visaLine(), b = n
     {k:'plan', go:P ? 'buddy/day' : 'buddy/plan', img:'x-city.jpg', tag:P ? plural(P.stops.length, 'stop') : 'Live map', t:'Buddy Day Planner', s:P ? `Your day, ${dlab(dpar(P.day))}` : 'A real route around what you like', w:ph.k === 'here' ? 7 : 5},
     {k:'find', go:b ? 'buddy/trip/' + b.id : 'buddy/find', img:'cast-couple.jpg', tag:b ? dlab(dpar(b.day)) : 'Verified', t:b ? `${BUDS[b.bud].n} meets you` : 'Find a buddy', s:b ? `${b.time} · ${S.met[b.id] ? 'code checked' : 'scan the code first'}` : 'Six locals with signed records', w:b && days(today(), dpar(b.day)) <= 1 ? 10 : 4.5},
     {k:'health', go:H.treat ? 'health' : 'health', img:'x-clinic.jpg', tag:H.treat ? (H.appts || []).length ? plural(H.appts.length, 'visit') : 'Planned' : 'Honest totals', t:'Health trip', s:H.treat ? (TREATS.find(x => x[0] === H.treat) || [])[1] : 'Dental and health visits, with someone at your side', w:H.treat ? 6.5 : 4},
-    {k:'fm', go:'map/walk', img:'x-pho.jpg', tag:'Try the walk', t:'Hanoi Food Map', s:'Food routes through the old streets, in 3D', w:CITY.k === 'sgn' ? 1.8 : ph.k === 'here' ? 6.8 : 4.8},
-    {k:'near', go:'buddy/near/atm', img:'x-market.jpg', tag:'Live map', t:'Near me', s:'ATMs, pharmacies and cafés around you', w:ph.k === 'here' ? 6 : 2},
+    {k:'fm', go:'map/look', img:'x-market.jpg', tag:'Camera', t:'Look around', s:'Hold up your phone: names and distances over the street', w:ph.k === 'here' ? 6.8 : 4.8},
+    {k:'near', go:'buddy/near/atm', img:'x-city.jpg', tag:'Live map', t:'Near me', s:'ATMs, pharmacies and cafés around you', w:ph.k === 'here' ? 6 : 2},
     {k:'say', go:'buddy/say', img:'x-phrase.jpg', tag:'Speaks', t:'Say it in Vietnamese', s:'Phrase cards and a translator', w:ph.k === 'here' ? 5.5 : 1.5},
     {k:'stay', go:'buddy/stay', img:'x-stay.jpg', tag:S.trip.stay ? 'Saved' : 'Free', t:'Stay Finder', s:S.trip.stay ? S.trip.stay.n : 'Which part of Hà Nội fits you', w:S.trip.stay || ph.k === 'here' ? 1 : 3.5},
     {k:'arr', go:'visa/arrive', img:'x-arrival.jpg', tag:'Arrival', t:'The day you land', s:'Papers, the queue and the way into town', w:ph.k === 'before' && ph.n <= 5 ? 6.2 : 1.2}];
@@ -3921,8 +3960,9 @@ V[''] = () => { if (!S.seen) return V.welcome(); const ph = phase(), NS = nextSt
   const hello = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + (first() ? ', ' + esc(first()) : ''), sub = ph.k === 'before' ? `${plural(ph.n, 'day')} to go` : ph.k === 'here' ? `day ${ph.n} in Vietnam` : ph.k === 'after' ? 'back home' : 'no dates yet';
   const title = T ? 'Health trip to ' + CITY.n : !r ? 'Your trip to Vietnam' : S.visa.purpose === 'tour' ? 'Holiday in ' + CITY.n : S.visa.purpose === 'family' ? 'Family time in Vietnam' : 'Your trip to Vietnam';
   const vs = visaStep(), vgo = r ? (vl.k && vl.k !== 'ok' ? 'visa/time' : 'visa') : 'visa/check/1';
-  const RC = 2 * Math.PI * 38, rpct = vs ? vs.n / vs.of : .04;
-  const hero = `<button class="hw ${r && vl.k === 'risk' ? 'risk' : ''}" data-a="go" data-v="${vgo}"><span class="rg"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38" fill="none" stroke-width="9"/><circle cx="48" cy="48" r="38" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(RC * Math.max(rpct, .04)).toFixed(1)} ${RC.toFixed(1)}" transform="rotate(-90 48 48)"/></svg><span>${vs ? `<b>${vs.n}</b><small>of ${vs.of}</small>` : ic('clock')}</span></span><span class="hwt"><b>${vs ? vs.t : 'Need a visa?'}</b><small>${!r ? 'Check in 30 seconds' : (vs.of === 6 ? 'E-visa tracker' : 'Your entry') + ' · ' + (vl.k === 'ok' ? esc(vl.s || vl.t) : esc(vl.t.replace('E-visa: ', 'timing is ')))}</small><span class="hth">${['x-visa', 'x-arrival', 'x-city'].map(n => `<img src="img/${n}.jpg" alt="">`).join('')}<i>${ic('chev')}</i></span></span></button>`;
+  const setN = [S.me.cc, S.trip.arrive, S.visa.purpose].filter(Boolean).length, hv = vs || {n:setN, of:3, t:'Set up your trip'};
+  const RC = 2 * Math.PI * 38, rpct = hv.n / hv.of;
+  const hero = `<button class="hw ${r && vl.k === 'risk' ? 'risk' : ''}" data-a="go" data-v="${r ? vgo : setN ? 'visa/check/1' : 'me/trip'}"><span class="rg${rpct ? '' : ' q'}"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38" fill="none" stroke-width="9"/><circle cx="48" cy="48" r="38" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(RC * Math.max(rpct, .04)).toFixed(1)} ${RC.toFixed(1)}" transform="rotate(-90 48 48)"/></svg><span><b>${hv.n}</b><small>of ${hv.of}</small></span></span><span class="hwt"><b>${hv.t}</b><small>${!r ? 'Passport, dates and why you travel' : (vs.of === 6 ? 'E-visa tracker' : 'Your entry') + ' · ' + (vl.k === 'ok' ? esc(vl.s || vl.t) : esc(vl.t.replace('E-visa: ', 'timing is ')))}</small><span class="hth">${['x-visa', 'x-arrival', 'x-city'].map(n => `<img src="img/${n}.jpg" alt="">`).join('')}<i>${ic('chev')}</i></span></span></button>`;
   const mst = (a, v, i, big, lab) => `<button class="mst" data-a="${a}"${v ? ` data-v="${v}"` : ''}>${i}<b>${big}</b><small>${lab}</small></button>`;
   const wt = (p, lab, i, t, s2, img) => `<button class="wt" data-a="go" data-v="${p}"><span class="wl">${lab}</span><i class="wi">${img ? `<img src="${img}" alt="">` : ic(i)}</i><b>${t}</b><small>${s2}</small><span class="wgo">Open${ic('xarr')}</span></button>`;
   return {t:'', tab:'', cls:'home', h:`<div class="hi"><div><small>${hello} · ${sub}</small><h1>${title}</h1></div><button class="datechip" data-a="go" data-v="me/trip">${ic('cal')}${S.trip.arrive ? dlab(dpar(S.trip.arrive)) : 'Add dates'}</button></div>
@@ -4554,36 +4594,77 @@ const mealWord = {br:'breakfast', lu:'lunch', co:'coffee and something sweet', d
 const eatObj = e => ({id:e[0], type:e[1], dish:e[2], n:e[3], ad:e[4], la:e[5], ln:e[6], rate:e[7], price:e[8], ph:e[9]});
 const priceMy = p => { const m = /(\d+)(?:[–-](\d+))?k/.exec(p || ''); if (!m || myCur() === 'VND') return ''; const a = conv(+m[1] * 1000, 'VND', myCur()), b = m[2] ? conv(+m[2] * 1000, 'VND', myCur()) : null; return a == null ? '' : b != null ? `${money(a, myCur())} to ${money(b, myCur()).replace(/^[^\d]+/, '')}` : money(a, myCur()); };
 const openNow = s => { if (!s.o || s.oq) return [1, 'Check the hours']; if (s.o[0] === 0 && s.o[1] === 24) return [1, 'Open all day']; const p = hnParts(), h = p.hour + p.minute / 60, wd = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay(); if ((s.off || []).includes(wd)) return [0, 'Closed today']; return h >= s.o[0] && h < s.o[1] ? [1, `Open now, until ${s.o[1]}:00`] : [0, h < s.o[0] ? `Opens at ${s.o[0]}:00` : `Closed now, opens ${s.o[0]}:00`]; };
-function exList(){ const X = U.ex, o = here() || startAt();
-  if (X.kind === 'see') return DS.map(s => ({id:s.k, n:s.sn || s.n, full:s.n, ad:s.ad, la:s.la, ln:s.ln, ph:s.ph, w:s.w, d:s.d, o:s.o, oq:s.oq, off:s.off, tags:s.t, vi:s.vi, see:1})).map(x => Object.assign(x, {km:km(o, x)})).sort((a, b) => a.km - b.km);
-  const m = X.meal === 'now' ? mealNow() : X.meal, want = m === 'late' ? 'br' : m;
+function exKind(kind, meal){ const o = here() || startAt();
+  if (kind === 'see') return DS.map(s => ({id:s.k, n:s.sn || s.n, full:s.n, ad:s.ad, la:s.la, ln:s.ln, ph:s.ph, w:s.w, d:s.d, o:s.o, oq:s.oq, off:s.off, tags:s.t, vi:s.vi, see:1})).map(x => Object.assign(x, {km:km(o, x)})).sort((a, b) => a.km - b.km);
+  const m = !meal || meal === 'now' ? mealNow() : meal, want = m === 'late' ? 'br' : m;
   return EAT.map(eatObj).filter(e => mealOk(e.type, want)).map(x => Object.assign(x, {km:km(o, x)})).sort((a, b) => (a.km + (a.rate ? 0 : .6) + (CHAIN.test(a.n) ? 3 : 0)) - (b.km + (b.rate ? 0 : .6) + (CHAIN.test(b.n) ? 3 : 0))).slice(0, 30); }   /* places Tubudd checked come first unless a live one is clearly nearer; thirty is enough to scroll */
+function exList(){ const X = U.ex; if (X.kind !== 'all') return exKind(X.kind, X.meal); return exKind('food', 'now').slice(0, 10).concat(exKind('see').slice(0, 8)).sort((a, b) => a.km - b.km).slice(0, 16); }   /* around you: food and sights together, nearest first */
 let XM = null;
 function exDraw(fit){ if (!XM) return; const X = U.ex, L = exList(); XM.unmark('x'); L.slice(0, 14).forEach((x, i) => { if (X.sel === x.id) XM.mark('x' + x.id, x, `<b>${X.route ? Math.round(X.route.min) + ' min' : '…'}</b><small>${esc(x.n.slice(0, 22))}</small>`, 'bub'); else XM.mark('x' + x.id, x, `${x.ph ? `<img src="${pimg(x.ph)}" alt=""><b>${i + 1}</b>` : `<i>${i + 1}</i>`}${i < 6 ? `<em>${esc(x.n.length > 20 ? x.n.slice(0, 19) + '…' : x.n)}</em>` : ''}`, 'pm' + (x.ph ? '' : ' nop') + (x.see ? '' : ' eat'), () => A.exsel(x.id)); });
-  const s = L.find(x => x.id === X.sel); if (s && X.route) { XM.line('xr', X.route.coords, '#0F1A16', X.route.est); XM.fit([here() || startAt(), s]); } else { XM.line('xr', []); if (fit) XM.fit((here() ? [here()] : []).concat(L.slice(0, 6)), null, 15.6); } }
+  const s = L.find(x => x.id === X.sel); if (s && X.route) { XM.line('xr', X.route.coords, '#0F1A16', X.route.est); XM.fit([here() || startAt(), s]); } else { XM.line('xr', []); if (X.trip && X.trip.r) { XM.line('xt', X.trip.r.coords, '#FD550A', X.trip.r.est); if (fit) XM.fit([here() || startAt()].concat(L.filter(x => X.trip.ids.includes(x.id)))); return; } XM.line('xt', []); if (fit) XM.fit((here() ? [here()] : []).concat(L.slice(0, 6)), null, 15.6); } }
 const exCard = (x, i) => { const X = U.ex, on = X.sel === x.id, d = x.km * 1.3, pm = x.see ? '' : priceMy(x.price), op = x.see ? openNow(x) : null;
   return `<li class="rs-stop${on ? ' hl' : ''}" data-ex="${esc(x.id)}"><i class="num">${i + 1}</i><div class="rs-card${x.ph ? '' : ' noph'}">${x.ph ? `<img src="${pimg(x.ph)}" alt="" loading="lazy">` : ''}<div><button class="exb" data-a="exsel" data-v="${esc(x.id)}"><b>${esc(x.n)}</b></button><small>${ic('pin')}${esc(x.ad)}</small>${x.see ? `<p>${esc(x.w || '')}</p>` : ''}
     <div class="mini">${x.see ? `<span class="t ${op[0] ? '' : 'off'}">${op[1]}</span><span>about ${x.d} min inside</span>` : `<span class="t">${esc(x.dish)}</span>${x.price ? `<span>${esc(x.price)} ₫${pm ? ' · ' + pm : ''}</span>` : ''}${x.rate ? `<span>★ ${x.rate}</span>` : '<span>live from the map</span>'}`}<span>${d < 2.5 ? `${walkMin(x.km)} min on foot` : `${fmtKm(d)} away`}</span></div>
     ${on ? `<div class="pla">${X.route ? `<span class="lv${X.route.est ? ' old' : ''}"><i></i>${X.route.est ? 'Estimate: ' : 'By real streets: '}${fmtKm(X.route.km)}, ${Math.round(X.route.min)} min</span>` : '<span class="lv wait"><i></i>Routing…</span>'}<a class="btn sm p" href="${gdir(x)}" target="_blank" rel="noopener">${ic('route')}Directions</a><button class="btn sm o" data-a="exadd" data-v="${esc(x.id)}">${ic('plus')}${S.plan ? 'Add to my day' : 'Plan a day here'}</button><button class="btn sm o" data-a="big" data-v="${esc('Cho tôi đến ' + (x.vi || x.n) + ', ' + x.ad)}" data-en="Please take me to this place.">${ic('car')}Show a driver</button></div>` : ''}</div></div></li>`; };
-/* The Hanoi Food Map inside the app: the same page as before, with its routes and "Try the walk". The app's bars stay around it */
-V['map/walk'] = () => ({t:'Food Map', tab:'map', up:'map', cls:'fmv', bar:`<a class="ib" href="../foodmap/#s-src-APP" target="_blank" rel="noopener" aria-label="Open the Food Map full screen">${ic('share')}</a>`,
-  h:`<div class="fmw" id="fmw"><iframe id="fmf" src="../foodmap/#s-src-APP" title="Hanoi Food Map" allow="geolocation; fullscreen"></iframe></div>`,
-  on:() => { const w = $('#fmw'), f = $('#fmf'), tb = $('#tabs');
-    const fit = () => { const t = $('#top').getBoundingClientRect(), bar = !tb.hidden && getComputedStyle(tb).display !== 'none', btm = bar ? tb.getBoundingClientRect().top : innerHeight, left = bar ? 0 : Math.max(0, Math.round($('#view').getBoundingClientRect().left) - 16); w.style.top = Math.round(t.bottom) + 'px'; w.style.height = Math.max(200, Math.round(btm - t.bottom)) + 'px'; w.style.left = left + 'px'; };
-    f.addEventListener('load', () => { try { f.contentDocument.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[href="../app/"]'); if (a) { ev.preventDefault(); ev.stopPropagation(); go(''); } }, true); } catch (er) {} });
-    fit(); addEventListener('resize', fit); const t1 = setTimeout(fit, 300); scrollTo(0, 0);
-    return () => { removeEventListener('resize', fit); clearTimeout(t1); }; }});
-V.map = k => { const X = U.ex || (U.ex = {kind:'food', meal:'now', sel:null}); if (k === 'food' || k === 'see') { if (X.kind !== k) { X.kind = k; X.sel = null; X.route = null; } } const L = exList(), mn = mealNow(), w = Live.wx, rain = w && w.ok ? wxHours(3).find(h => h.rain >= 60) : null;
-  const head = X.kind === 'see' ? ['Sights', `${L.length} places · ${L.filter(x => openNow(x)[0]).length} open now`] : ['Food map', `${L.length} places for ${mealWord[X.meal === 'now' ? mn : X.meal]} · nearest first`];
-  return {t:'Map', tab:'map', up:'', cls:'split', h:`<div class="mapcol"><div id="exmap" class="map"></div>${mapBtns()}</div><div class="listcol"><div class="rs-h"><div><h1>${head[0]}</h1><p data-part="exh">${head[1]}</p></div><span class="datechip" data-clock="hn-chip">${ic('clock')}<b data-clock="hn"></b></span></div>
-    <div class="chips scroll">${[['map/food', 'food', 'Food'], ['map/see', 'pin', 'Sights'], ['buddy/near/atm', 'target', 'Near me'], ['buddy/stay', 'flat', 'Where to stay']].map(([p, i, t]) => `<button class="chip" data-a="go" data-v="${p}" aria-pressed="${p === 'map/' + X.kind}">${ic(i)}${t}</button>`).join('')}</div>
-    <div class="sug"><div class="sgh"><span><span class="sgc">${ic('check')}Tubudd suggested</span><b>Hanoi Food Map</b><small>Old Quarter · 3D streets · real stalls</small></span><img class="sgm" src="img/mascot-mi.webp" alt=""></div><span class="sgp">${['dish-banhcuon', 'dish-buncha', 'dish-banhmi'].map(n => `<img src="${pimg(n)}" alt="" loading="lazy">`).join('')}</span><button class="btn p" data-a="go" data-v="map/walk">${ic('walk')}Try the walk</button></div>
+/* a screen that fills the space between the app's bars */
+const fillFix = w => { const tb = $('#tabs'); const fit = () => { const t = $('#top').getBoundingClientRect(), bar = !tb.hidden && getComputedStyle(tb).display !== 'none', btm = bar ? tb.getBoundingClientRect().top : innerHeight, left = bar ? 0 : Math.max(0, Math.round($('#view').getBoundingClientRect().left) - 16); w.style.top = Math.round(t.bottom) + 'px'; w.style.height = Math.max(200, Math.round(btm - t.bottom)) + 'px'; w.style.left = left + 'px'; };
+  fit(); addEventListener('resize', fit); const t1 = setTimeout(fit, 300); scrollTo(0, 0); return () => { removeEventListener('resize', fit); clearTimeout(t1); }; };
+/* The 3D walk through Hà Nội's old streets: the earlier Tubudd map page, inside the app, with its routes and "Try the walk" */
+V['map/walk'] = () => ({t:'3D walk', tab:'map', up:'map', cls:'fmv', bar:`<a class="ib" href="../foodmap/#s-src-APP" target="_blank" rel="noopener" aria-label="Open the 3D walk full screen">${ic('share')}</a>`,
+  h:`<div class="fmw" id="fmw"><iframe id="fmf" src="../foodmap/#s-src-APP" title="3D walk, Hà Nội" allow="geolocation; fullscreen"></iframe></div>`,
+  on:() => { const f = $('#fmf'); f.addEventListener('load', () => { try { f.contentDocument.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[href="../app/"]'); if (a) { ev.preventDefault(); ev.stopPropagation(); go(''); } }, true); } catch (er) {} }); return fillFix($('#fmw')); }});
+
+/* Look around: the camera with the names of nearby places laid over the street, by compass. Nothing is recorded */
+const brg = (a, b) => { const r = Math.PI / 180, y = Math.sin((b.ln - a.ln) * r) * Math.cos(b.la * r), x = Math.cos(a.la * r) * Math.sin(b.la * r) - Math.sin(a.la * r) * Math.cos(b.la * r) * Math.cos((b.ln - a.ln) * r); return (Math.atan2(y, x) / r + 360) % 360; };
+const CARD8 = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+const lookList = () => { const o = here() || startAt(), A0 = exKind('food', 'now').slice(0, 14).concat(exKind('see').slice(0, 10)).sort((a, b) => a.km - b.km), N = A0.filter(x => x.km <= 1.5); return (N.length >= 4 ? N : A0.slice(0, 12)).slice(0, 24).map(x => Object.assign(x, {b:brg(o, x)})); };
+const lookDist = x => x.km < 1 ? Math.max(10, Math.round(x.km * 100) * 10) + ' m' : fmtKm(x.km);
+V['map/look'] = () => ({t:'Look around', tab:'map', up:'map', cls:'fmv',
+  h:`<div class="fmw lk" id="fmw"><video id="lkv" playsinline muted></video><div class="lkc" id="lkc"></div>
+    <div class="lktop"><b id="lkh">Look around</b><small id="lks">Hold the phone up and turn slowly</small></div>
+    <div class="lkstart" id="lkstart"><b>See what is around you</b><p>Hold your phone up to the street. The places Tubudd knows show up in the direction they are, with the distance.</p><button class="btn p" data-a="lookon">${ic('cam')}Turn on camera and compass</button><small>Nothing is recorded or sent. A phone compass can be a few degrees off.</small></div>
+    <input type="range" id="lkr" min="0" max="359" value="0" hidden aria-label="Turn left and right"></div>`,
+  on:() => { const off1 = fillFix($('#fmw')), L = U.look = {st:null, hd:null, last:-99, t:0, dead:false, onO:null};
+    return () => { L.dead = true; off1(); if (L.st) L.st.getTracks().forEach(t => t.stop()); if (L.onO) { removeEventListener('deviceorientationabsolute', L.onO); removeEventListener('deviceorientation', L.onO); } U.look = null; }; }});
+function lookDraw(){ const L = U.look, c = $('#lkc'); if (!L || L.hd == null || !c) return; const h = L.hd, P = lookList(), vis = []; let left = 0, right = 0;
+  P.forEach(x => { const d = ((x.b - h + 540) % 360) - 180; if (Math.abs(d) <= 34) vis.push([d, x]); else if (d < 0) left++; else right++; }); vis.sort((a, b) => a[1].km - b[1].km);
+  c.innerHTML = vis.slice(0, 6).map(([d, x], i) => `<button class="lkp${i ? '' : ' near'}" style="left:${Math.min(75, Math.max(25, 50 + d / 34 * 44)).toFixed(1)}%;top:${66 - i * 10}%" data-a="lookpick" data-v="${esc(x.id)}"><b>${esc(x.n.length > 24 ? x.n.slice(0, 23) + '…' : x.n)}</b><small>${x.see ? 'Sight' : esc(x.dish)} · ${lookDist(x)}</small></button>`).join('') + (left ? `<span class="lke l">${ic('back')}${left}</span>` : '') + (right ? `<span class="lke r">${right}${ic('chev')}</span>` : '');
+  $('#lkh').textContent = `${CARD8[Math.round(h / 45) % 8]} · ${Math.round(h)}°`; $('#lks').textContent = vis.length ? `${plural(vis.length, 'place')} this way${here() ? '' : ' · from the city centre, location is off'}` : 'Nothing Tubudd knows this way. Turn slowly.'; }
+const lookSet = h => { const L = U.look; if (!L || L.dead) return; L.hd = (h % 360 + 360) % 360; const n = Date.now(); if (Math.abs(L.hd - L.last) < 1.5 || n - L.t < 140) return; L.last = L.hd; L.t = n; lookDraw(); };
+A.lookon = async () => { const L = U.look; if (!L) return; $('#lkstart').hidden = true;
+  try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch (er) {}
+  try { L.st = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:'environment'}}}); if (L.dead) { L.st.getTracks().forEach(t => t.stop()); return; } const v = $('#lkv'); v.srcObject = L.st; await v.play(); } catch (er) { const w = $('#fmw'); if (w) w.classList.add('nocam'); toast('No camera here. The compass view still works.'); }
+  if (L.dead) return; L.onO = ev => { const h = ev.webkitCompassHeading != null ? ev.webkitCompassHeading : ev.absolute && ev.alpha != null ? 360 - ev.alpha : null; if (h == null) return; L.got = 1; lookSet(h); };
+  addEventListener('deviceorientationabsolute', L.onO); addEventListener('deviceorientation', L.onO);
+  setTimeout(() => { if (L.got || L.dead) return; const r = $('#lkr'); if (!r) return; r.hidden = false; r.oninput = () => { L.last = -99; L.t = 0; lookSet(+r.value); }; lookSet(0); $('#lks').textContent = 'No compass on this device. Drag the slider to turn.'; }, 2500);
+  if (!here() && Live.geo.st !== 'wait' && A.geo) A.geo(); };
+A.lookpick = v => { const x = lookList().find(y => y.id === v); if (!x) return; sheet(x.n, `<p class="hint">${ic('pin')}${esc(x.ad || '')}</p><p>${x.see ? esc(x.w || '') : esc(x.dish) + (x.price ? ' · ' + esc(x.price) + ' ₫' : '')}</p><p><span class="lv"><i></i>${walkMin(x.km)} min on foot · about ${fmtKm(x.km * 1.3)}</span></p><div class="row2"><a class="btn p" href="${gdir(x)}" target="_blank" rel="noopener">${ic('route')}Directions</a><button class="btn o" data-a="looksee" data-v="${esc(x.id)}">${ic('map')}On the map</button></div>`); };
+A.looksee = v => { const x = lookList().find(y => y.id === v); closeSheet(); U.ex = Object.assign(U.ex || {meal:'now'}, {kind:x && x.see ? 'see' : 'food', meal:'now', sel:null, route:null, trip:null}); setTimeout(() => { go('map'); setTimeout(() => A.exsel(v), 800); }, 160); };
+
+/* Build a route: a short walk through the nearest picks, by real streets */
+const gdirs = (o, P) => `https://www.google.com/maps/dir/?api=1${here() ? '' : `&origin=${o.la.toFixed(6)},${o.ln.toFixed(6)}`}&destination=${P[P.length - 1].la.toFixed(6)},${P[P.length - 1].ln.toFixed(6)}${P.length > 1 ? '&waypoints=' + P.slice(0, -1).map(p => p.la.toFixed(6) + ',' + p.ln.toFixed(6)).join('%7C') : ''}&travelmode=walking`;
+A.extrip = async () => { const X = U.ex, o = here() || startAt(); if (X.trip) { X.trip = null; up('ext'); exDraw(1); return; }
+  const L = exList().filter(x => !x.see || openNow(x)[0]), near = L.filter(x => x.km < 3), pool = (near.length >= 3 ? near : L).slice(0, 12), f = pool.filter(x => !x.see), s = pool.filter(x => x.see), pick = [];
+  while (pick.length < 4 && (f.length || s.length)) { if (s.length && (pick.length % 2 === 0 || !f.length)) pick.push(s.shift()); else pick.push(f.shift()); }
+  if (pick.length < 2) { toast('Not enough places near you for a route yet.'); return; }
+  const ord = [], rest = pick.slice(); let cur = o; while (rest.length) { rest.sort((a, b) => km(cur, a) - km(cur, b)); cur = rest.shift(); ord.push(cur); }
+  X.trip = {ids:ord.map(x => x.id), stops:ord, r:null}; X.sel = null; X.route = null; up('ext', 'exl'); exDraw();
+  const r = await routeOf([o].concat(ord), 'foot'); if (U.ex !== X || !X.trip) return; X.trip.r = r; up('ext'); exDraw(1); const el = $('[data-part="ext"]'); if (el) el.scrollIntoView({block:'nearest', behavior:'smooth'}); };
+const tripCard = () => { const T = U.ex.trip, o = here() || startAt(); if (!T) return ''; return `<div class="trip"><div class="trh"><b>Your route</b><button class="lnk" data-a="extrip">Clear</button></div><ol class="trl">${T.stops.map((x, i) => `<li><i>${i + 1}</i><span><b>${esc(x.n)}</b><small>${x.see ? 'Sight' : esc(x.dish)}</small></span></li>`).join('')}</ol><p>${T.r ? `<span class="lv${T.r.est ? ' old' : ''}"><i></i>${T.r.est ? 'Estimate: ' : 'By real streets: '}${fmtKm(T.r.km)}, ${Math.round(T.r.min)} min on foot${here() ? '' : ' from the city centre'}</span>` : '<span class="lv wait"><i></i>Routing…</span>'}</p><a class="btn p" href="${gdirs(o, T.stops)}" target="_blank" rel="noopener">${ic('route')}Open turn-by-turn</a></div>`; };
+
+V.map = k => { const X = U.ex || (U.ex = {kind:'all', meal:'now', sel:null}); if (k === 'food' || k === 'see' || k === 'all') { if (X.kind !== k) { X.kind = k; X.sel = null; X.route = null; X.trip = null; } } const L = exList(), mn = mealNow(), w = Live.wx, rain = w && w.ok ? wxHours(3).find(h => h.rain >= 60) : null;
+  const head = X.kind === 'all' ? ['Around you', `${L.length} places · food and sights · nearest first`] : X.kind === 'see' ? ['Sights', `${L.length} places · ${L.filter(x => openNow(x)[0]).length} open now`] : ['Food', `${L.length} places for ${mealWord[X.meal === 'now' ? mn : X.meal]} · nearest first`];
+  return {t:'SmartMap', tab:'map', up:'', cls:'split', h:`<div class="mapcol"><div id="exmap" class="map"></div>${mapBtns()}</div><div class="listcol"><div class="rs-h"><div><h1>${head[0]}</h1><p data-part="exh">${head[1]}</p></div><span class="datechip" data-clock="hn-chip">${ic('clock')}<b data-clock="hn"></b></span></div>
+    <div class="chips scroll">${[['map/all', 'target', 'Around you'], ['map/food', 'food', 'Food'], ['map/see', 'pin', 'Sights'], ['buddy/near/cafe', 'food', 'Café'], ['buddy/near/atm', 'coin', 'ATM'], ['buddy/near/pharmacy', 'pill', 'Pharmacy'], ['buddy/near/hospital', 'steth', 'Clinic'], ['buddy/stay', 'flat', 'Stay']].map(([p, i, t]) => `<button class="chip" data-a="go" data-v="${p}" aria-pressed="${p === 'map/' + X.kind}">${ic(i)}${t}</button>`).join('')}</div>
+    <div class="acts"><button class="btn p" data-a="extrip">${ic('route')}Build a route</button><button class="btn o" data-a="go" data-v="map/look">${ic('cam')}Look around</button></div>
+    <div data-part="ext">${tripCard()}</div>
+    ${CITY.k === 'sgn' ? '' : `<button class="walk3" data-a="go" data-v="map/walk"><img src="${pimg('dish-buncha')}" alt="" loading="lazy"><span><b>Walk it in 3D</b><small>The old streets in 3D, with a food route you can try from here</small></span>${ic('chev', 'ch')}</button>`}
     <div class="citysw"><span>${ic('pin')}${CITY.n}${CITY.k === 'sgn' ? ' · District 7 and the centre' : ''}</span><button class="lnk" data-a="city" data-v="${CITY.k === 'sgn' ? 'han' : 'sgn'}">Switch to ${CITY.k === 'sgn' ? 'Hà Nội' : 'Hồ Chí Minh City'}</button></div>
     ${X.kind === 'food' ? `<div class="seg scroll meals">${MEALS.map(([m, t]) => `<button data-a="exmeal" data-v="${m}" aria-pressed="${X.meal === m}">${m === 'now' ? `Now: ${mealWord[mn].split(' ')[0]}` : t}</button>`).join('')}</div>${mn === 'late' && X.meal === 'now' ? '<p class="hint">Most of these kitchens are closed at this hour. Here is where to start tomorrow.</p>' : ''}` : ''}
     ${rain ? `<p class="hint wetl">${ic('rain')}Rain is likely around ${pad(rain.h)}:00 (${rain.rain}%). Pick somewhere close.</p>` : ''}
     <p class="hint" data-part="lv-geo-ex">${ic('target')}${esc(geoLine())} ${geoBtn()}</p>
     <ol class="rs ex" data-part="exl">${L.map(exCard).join('')}</ol>
-    ${B.src(X.kind === 'food' ? 'Places with a star come from the Tubudd Food Map: the star is the Google Maps rating, checked 8 Dec 2026, and the price is per person. Places marked “live from the map” are restaurants and cafés OpenStreetMap shows around you right now; Tubudd has not tried them. Photos show the dish, not the shop.' : CITY.k === 'sgn' ? 'Each place is looked up on OpenStreetMap when the app runs. A place the map cannot find is left out. Opening hours can change on holidays.' : 'Opening hours are the usual ones and can change on holidays. Check before a long ride.')}</div>`,
+    ${B.src(X.kind !== 'see' ? 'SmartMap sorts by distance from where you stand, opening hours and the time of day. Places with a star were checked by Tubudd: the star is the Google Maps rating, checked 8 Dec 2026, and the price is per person. Places marked “live from the map” are restaurants and cafés OpenStreetMap shows around you right now; Tubudd has not tried them. Photos show the dish, not the shop.' : CITY.k === 'sgn' ? 'Each place is looked up on OpenStreetMap when the app runs. A place the map cannot find is left out. Opening hours can change on holidays.' : 'Opening hours are the usual ones and can change on holidays. Check before a long ride.')}</div>`,
     on: el => { let dead = false; mapOpen($('#exmap', el), {center:startAt(), zoom:14}).then(h => { if (dead) { h.off(); return; } XM = h; MAPC.h = h; MAPC.fit = () => h.fit((here() ? [here()] : []).concat(exList().slice(0, 6)), null, 15.6); h.me(here()); exDraw(1); }); liveFood();
       let gt = 0; window.onGeo = () => { if (XM) XM.me(here()); clearTimeout(gt); gt = setTimeout(() => { if (NOW.p.split('/')[0] === 'map') { up('exl', 'exh'); exDraw(); } }, 400); };
       const tk = setInterval(() => { if (U.ex.meal === 'now' && U.ex.mn !== mealNow()) { U.ex.mn = mealNow(); render(1); } else if (U.ex.kind === 'see') up('exl', 'exh'); }, 60000); U.ex.mn = mealNow();
@@ -4880,7 +4961,7 @@ V['health/where'] = () => { const k = CAREK(), cur = careCur(), rows = CARE.filt
     ${rows.length ? `<div class="pkl">${rows.map(r => { const P = CARE_AT[r[1]], far = P.la && o ? km(o, P) : null, meta = [r[5].replace(/^About /, ''), far != null && far < 60 ? fmtKm(far * 1.3) : ''].filter(Boolean).join(' · ');
       return `<button class="pkr" data-a="careopen" data-v="${CARE.indexOf(r)}"><span><small>${esc(P.n)}${careShort(r) ? ' · ' + careShort(r) : ''}</small><b>${esc(r[2])}</b>${meta ? `<em>${meta}</em>` : ''}</span><strong>${carePrice(r)}</strong></button>`; }).join('')}</div>`
       : `<div class="card"><b>No prices collected for ${esc(CITY.n)} yet</b><p class="hint">Tap the city above to switch.</p></div>`}
-    <details class="jset pkd"><summary>How a visit goes</summary><ol class="steps">${CARE_STEPS[k.kind].map(([t, s], i) => `<li><i>${i + 1}</i><span><b>${t}</b><small>${s}</small></span></li>`).join('')}</ol></details>
+    <details class="jset pkd"><summary>How a visit goes</summary><ol class="vsteps">${CARE_STEPS[k.kind].map(([t, s], i) => `<li><i>${i + 1}</i><span><b>${t}</b><small>${s}</small></span></li>`).join('')}</ol></details>
     ${B.src(`List prices from each provider’s page, read ${dlab(dpar(CARE_ON), 1)}, at today’s rate. Not quotes, not advice.`)}</div>`}; };
 A.careopen = v => { const r = CARE[+v]; if (!r) return; const P = CARE_AT[r[1]], a = careIn(r[3]), b = r[4] ? careIn(r[4]) : '';
   sheet(r[2], `<p class="hint">${esc(P.n)} · ${esc(P.ad)}</p><p class="pr big"><b>${a ? (r[4] ? `${a} to ${b}` : a) : vnd(r[3])}</b><span>${vnd(r[3])}${r[4] ? ' to ' + vnd(r[4]) : ''}</span></p>
