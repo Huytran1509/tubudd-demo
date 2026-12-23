@@ -341,6 +341,25 @@ input[type=text],input[type=search],input[type=date],input[type=time],input[type
 #sheet .sh{border-radius:30px 30px 0 0}@media(min-width:720px){#sheet .sh{border-radius:30px}}
 @media(max-width:959px){body.mapmode.sheetup #top{background:var(--bg);padding-bottom:10px;box-shadow:0 1px 0 var(--line)}body.mapmode.sheetup #top .ib,body.mapmode.sheetup #top h1{box-shadow:0 1px 2px rgba(15,26,22,.06)}}
 @media(min-width:960px){#top .logo{display:none}}
+.mapbox.tiling::after{content:"Loading the street map…";position:absolute;left:50%;top:44%;transform:translateX(-50%);z-index:2;background:rgba(255,255,255,.94);border-radius:999px;padding:8px 16px;font:500 13px var(--f);color:#3d4b45;box-shadow:0 1px 4px rgba(15,26,22,.15);white-space:nowrap;pointer-events:none}
+@media(max-width:959px){.mapcol .mapbox.tiling::after{top:auto;bottom:calc(52% + 6px);left:14px;transform:none}}
+/* small text buttons: a finger-sized hit area, same look */
+.lnk{padding-block:12px;margin-block:-12px}#top .logo{min-height:44px}
+/* a phone held sideways: the map takes the right half, the list the left, and bars stop sticking so they cannot cover the page */
+@media(max-width:959px) and (orientation:landscape) and (max-height:520px){
+ .stick,.askin{position:static}
+ body.mapmode #top{right:50%}
+ .mapcol{inset:0 0 calc(64px + env(safe-area-inset-bottom,0px)) 50%}
+ .listcol{margin:70px 0 0 -16px;width:50vw;min-height:0;border-radius:0;box-shadow:none;padding:6px 16px 16px}.listcol::before{display:none}
+ #view.split.nav .listcol{margin-top:70px}
+ .mapbtns{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ .navtop{left:calc(50% + 12px);top:12px;max-width:calc(50% - 24px)}
+ .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{bottom:0!important}
+ .mapcol .mapbox.tiling::after{bottom:12px}
+ body.mapmode.sheetup #top{background:none;box-shadow:none}
+}
+.cc{padding-top:66px}
+@media(max-width:360px){.rs-h h1{font-size:20px}.datechip{height:38px;padding:0 12px;font-size:12.5px}.hi h1{font-size:23px}.cc b{font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -3001,8 +3020,8 @@ const rainAt = (day, hour) => { const w = Live.wx; if (!w || !w.ok) return null;
 /* ---------- your position: the phone's own, watched while the app is open ---------- */
 let geoW = null, geoAsk = 0, revT = 0, revP = null;
 function geoStart(byUser){ const G = Live.geo; if (!navigator.geolocation) { G.st = 'none'; upLive('geo'); return; } if (geoW != null) return; if (byUser) geoAsk = Date.now(); G.st = G.p ? 'on' : 'wait'; upLive('geo');
-  geoW = navigator.geolocation.watchPosition(pos => { const p = {la:pos.coords.latitude, ln:pos.coords.longitude}, moved = !G.p || km(G.p, p) > .008, first = G.st !== 'on'; G.p = p; G.acc = Math.round(pos.coords.accuracy || 0); G.t = Date.now(); G.st = 'on'; if (!S.geoOk) { S.geoOk = true; save(); }
-    if (first) { loadWx(); } if (first || moved) { geoAddr(); upLive('geo'); if (window.onGeo) window.onGeo(p, first); } },
+  geoW = navigator.geolocation.watchPosition(pos => { const p = {la:pos.coords.latitude, ln:pos.coords.longitude}, moved = !G.p || km(G.p, p) > .008, first = G.st !== 'on', was = G.acc || 0; G.p = p; G.acc = Math.round(pos.coords.accuracy || 0); const sharper = was > 0 && G.acc > 0 && G.acc < was * .7; /* the fix got clearly better while standing still */ G.t = Date.now(); G.st = 'on'; if (!S.geoOk) { S.geoOk = true; save(); }
+    if (first) { loadWx(); } if (first || moved || sharper) { geoAddr(); upLive('geo'); if (window.onGeo) window.onGeo(p, first); } },
   err => { G.st = err.code === 1 ? 'denied' : G.p ? 'on' : 'fail'; if (err.code === 1) { navigator.geolocation.clearWatch(geoW); geoW = null; S.geoOk = false; save(); } upLive('geo'); if (byUser && err.code === 1) toast('Location is blocked for this site. Allow it in your browser settings, then tap again.'); },
   {enableHighAccuracy:true, maximumAge:4000, timeout:20000}); }
 async function geoAddr(){ const p = Live.geo.p; if (!p || !inVN(p)) { Live.geo.addr = ''; return; } if (revP && km(revP, p) < .12) return; if (Date.now() - revT < 6000) return; revT = Date.now(); revP = p;
@@ -3128,7 +3147,8 @@ function mapLook(map){ const set = (id, p, v) => { if (map.getLayer(id)) try { m
     else if (t === 'line') { const cas = /casing/.test(id); if (/waterway/.test(id)) set(id, 'line-color', '#BDD7E3'); else if (/park_outline/.test(id)) set(id, 'line-color', '#CFE6C6'); else if (/rail/.test(id)) set(id, 'line-color', '#C7CDC7'); else if (/path|pedestrian/.test(id)) set(id, 'line-color', cas ? '#D9DED8' : '#FFFFFF');
       else if (/motorway/.test(id) && !/link/.test(id)) set(id, 'line-color', cas ? '#6DBB7C' : '#9AD8A5'); else if (MAJOR.test(id)) set(id, 'line-color', cas ? '#7FC48D' : '#B3E2BA'); else if (MINOR.test(id)) set(id, 'line-color', cas ? '#DADFD9' : '#FFFFFF'); else if (/boundary/.test(id)) set(id, 'line-color', '#C3C9C3'); }
     else if (t === 'symbol') { const sl = l['source-layer'] || ''; if (sl === 'transportation_name') set(id, 'text-color', '#55615A'); else if (/water/.test(sl)) set(id, 'text-color', '#6F93A5'); else if (sl === 'place') set(id, 'text-color', '#3F4A44'); } } }
-const phoneMap = el => innerWidth < 960 && !!el.closest('.mapcol');
+const sideways = () => matchMedia('(orientation:landscape) and (max-height:520px)').matches;
+const phoneMap = el => innerWidth < 960 && !sideways() && !!el.closest('.mapcol');
 /* open a map inside el. Returns a small handle; every call is safe before the style has loaded */
 async function mapOpen(el, o = {}){ const H = {map:null, ok:false, marks:{}, q:[], dead:false};
   const ready = f => { if (H.dead) return; if (H.ok) f(); else H.q.push(f); };
@@ -3136,19 +3156,24 @@ async function mapOpen(el, o = {}){ const H = {map:null, ok:false, marks:{}, q:[
   H.unmark = pre => ready(() => { Object.keys(H.marks).forEach(k => { if (!pre || k.startsWith(pre)) { H.marks[k].remove(); delete H.marks[k]; } }); });
   H.me = p => ready(() => { if (!p) return; if (H.marks.__me) H.marks.__me.setLngLat([p.ln, p.la]); else { const e = document.createElement('div'); e.className = 'mk me'; e.innerHTML = '<i></i>'; H.marks.__me = new maplibregl.Marker({element:e, anchor:'center'}).setLngLat([p.ln, p.la]).addTo(H.map); } });
   H.line = (id, coords, col, dash) => ready(() => { const d = {type:'Feature', geometry:{type:'LineString', coordinates:coords || []}}; const s = H.map.getSource(id); if (s) { s.setData(d); H.map.setPaintProperty(id, 'line-dasharray', dash ? [1, 1.6] : [1, 0]); if (col) H.map.setPaintProperty(id, 'line-color', col); } else { H.map.addSource(id, {type:'geojson', data:d}); H.map.addLayer({id:id + '-c', type:'line', source:id, layout:{'line-cap':'round', 'line-join':'round'}, paint:{'line-color':'#fff', 'line-width':8, 'line-opacity':.9}}); H.map.addLayer({id, type:'line', source:id, layout:{'line-cap':'round', 'line-join':'round'}, paint:{'line-color':col || '#0F1A16', 'line-width':4.5, 'line-dasharray':dash ? [1, 1.6] : [1, 0]}}); } });
-  H.fit = (pts, padv) => ready(() => { pts = (pts || []).filter(Boolean); if (!pts.length) return; const ph = phoneMap(el), pd = padv || (ph ? {top:el.closest('.nav') ? 196 : 112, left:72, right:72, bottom:Math.round(el.clientHeight * .56) + 24} : {top:80, left:96, right:96, bottom:96}); if (pts.length === 1) { H.map.easeTo({center:[pts[0].ln, pts[0].la], zoom:Math.max(H.map.getZoom(), 15.5), duration:500, padding:ph ? pd : 0}); return; } const b = new maplibregl.LngLatBounds(); pts.forEach(p => b.extend([p.ln, p.la])); H.map.fitBounds(b, {padding:pd, maxZoom:16.5, duration:500}); });
+  H.fit = (pts, padv) => ready(() => { pts = (pts || []).filter(Boolean); if (!pts.length) return; H.lastFit = [pts, padv]; const ph = phoneMap(el), pd = padv || (ph ? {top:el.closest('.nav') ? 196 : 112, left:72, right:72, bottom:Math.round(el.clientHeight * .56) + 24} : el.clientWidth < 520 ? 52 : {top:80, left:96, right:96, bottom:96}); if (pts.length === 1) { H.map.easeTo({center:[pts[0].ln, pts[0].la], zoom:Math.max(H.map.getZoom(), 15.5), duration:500, padding:ph ? pd : 0}); return; } const b = new maplibregl.LngLatBounds(); pts.forEach(p => b.extend([p.ln, p.la])); H.map.fitBounds(b, {padding:pd, maxZoom:16.5, duration:500}); });
   H.to = (p, z) => ready(() => H.map.easeTo({center:[p.ln, p.la], zoom:z || Math.max(H.map.getZoom(), 15.5), duration:500, padding:phoneMap(el) ? {top:96, left:0, right:0, bottom:Math.round(el.clientHeight * .5)} : 0}));
   H.tidy = () => { if (!H.ok || H.dead) return; const taken = [], hit = (r, q) => !(r.right < q.left || r.left > q.right || r.bottom < q.top || r.top > q.bottom); const ms = Object.values(H.marks).map(k => k.getElement());
     ms.forEach(e => { const s = e.querySelector('img,i') || e; taken.push(s.getBoundingClientRect()); });
     ms.forEach(e => { const em = e.querySelector('em'); if (!em) return; em.style.visibility = ''; const r = em.getBoundingClientRect(), own = (e.querySelector('img,i') || e).getBoundingClientRect(); const bad = taken.some(q => q !== own && !(q.left === own.left && q.top === own.top) && hit(r, q)); if (bad) em.style.visibility = 'hidden'; else taken.push(r); }); };
   let tt = 0; H.tidySoon = () => { clearTimeout(tt); tt = setTimeout(H.tidy, 60); };
   H.resize = () => ready(() => H.map.resize());
-  H.off = () => { H.dead = true; try { H.ro && H.ro.disconnect(); H.map && H.map.remove(); } catch (e) {} };
+  H.off = () => { H.dead = true; if (H.onSize) removeEventListener('resize', H.onSize); try { H.ro && H.ro.disconnect(); H.map && H.map.remove(); } catch (e) {} };
   el.classList.add('mapbox'); el.innerHTML = '<div class="mapwait">Loading the street map…</div>';
   try { await mlLoad(); if (H.dead) return H; if (!maplibregl.supported || maplibregl.supported() !== false) {
       const c = o.center || HN; el.innerHTML = ''; H.map = new maplibregl.Map({container:el, style:STYLE, center:[c.ln, c.la], zoom:o.zoom || 14, attributionControl:{compact:true}, dragRotate:false, pitchWithRotate:false, cooperativeGestures:!!o.coop});
-      H.map.touchZoomRotate.disableRotation(); if (!phoneMap(el)) H.map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'top-right');
-      H.map.on('moveend', () => H.tidySoon()); H.map.on('load', () => { try { mapLook(H.map); const at = el.querySelector('.maplibregl-ctrl-attrib'); if (at) at.classList.remove('maplibregl-compact-show'); } catch (e) {} H.ok = true; H.q.splice(0).forEach(f => { try { f(); } catch (e) { console.error(e); } }); });
+      H.map.touchZoomRotate.disableRotation(); if (innerWidth >= 960) H.map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'top-right');
+      /* the phone was turned: the map has a new shape, so show the same places again inside it */
+      let mode = phoneMap(el) + '|' + sideways(), rt = 0; H.onSize = () => { const now = phoneMap(el) + '|' + sideways(); if (now === mode) return; mode = now; clearTimeout(rt); rt = setTimeout(() => { if (H.dead || !H.ok) return; H.map.resize(); if (H.lastFit) H.fit(H.lastFit[0], H.lastFit[1]); }, 350); }; addEventListener('resize', H.onSize);
+      H.map.on('moveend', () => H.tidySoon()); /* markers, the route line and the fit need only the style, not every tile: on a slow connection the tiles can take many seconds */
+      const go = () => { if (H.ok || H.dead) return; try { mapLook(H.map); const at = el.querySelector('.maplibregl-ctrl-attrib'); if (at) at.classList.remove('maplibregl-compact-show'); } catch (e) {} H.ok = true; H.q.splice(0).forEach(f => { try { f(); } catch (e) { console.error(e); } }); };
+      el.classList.add('tiling'); const tiled = () => el.classList.remove('tiling'); H.map.once('idle', tiled); H.map.on('load', tiled); setTimeout(tiled, 30000);
+      H.map.once('style.load', go); H.map.on('load', go);
       H.map.on('error', e => { if (!H.ok && e && e.error && /style|Failed to fetch|NetworkError/i.test(String(e.error.message || ''))) el.insertAdjacentHTML('beforeend', '<div class="mapwait err">The map tiles cannot be reached right now. The list below still works.</div>'); });
       if (o.onTap) H.map.on('click', e => o.onTap({la:e.lngLat.lat, ln:e.lngLat.lng}));
       if (window.ResizeObserver) { H.ro = new ResizeObserver(() => { try { H.map.resize(); } catch (e) {} }); H.ro.observe(el); } } }
