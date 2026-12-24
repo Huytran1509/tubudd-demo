@@ -882,7 +882,7 @@ details.note[open] summary span{display:block}
 
 /* ---- stock photos and the three-card papers screen ---- */
 .uph{display:block;position:relative;overflow:hidden;background:linear-gradient(135deg,#EEF3EE,#DDE9E2);border-radius:16px}.uph img{display:block;width:100%;height:100%;object-fit:cover}
-.pkr{grid-template-columns:56px minmax(0,1fr) auto}.pkr>.uph{width:56px;height:56px;border-radius:16px}
+.pkr{grid-template-columns:52px minmax(0,1fr) auto;gap:11px}.pkr>.uph{width:52px;height:52px;border-radius:15px}
 .shph{position:relative;margin:0 0 14px}.shph .uph{aspect-ratio:2/1;border-radius:22px}.shph small{position:absolute;right:10px;bottom:10px;background:rgba(15,26,22,.62);color:#fff;font:600 11px/1 var(--f);padding:6px 9px;border-radius:999px}
 .pph{position:relative;border-radius:26px;overflow:hidden;min-height:132px;display:grid;align-items:end;background:#26302C}.pph .uph{position:absolute;inset:0;border-radius:0;background:#26302C}.pph .uph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,26,22,.08) 0%,rgba(15,26,22,.72) 100%)}
 .pph>div{position:relative;display:grid;gap:8px;padding:18px;color:#fff}.pph b{font:800 26px/1.05 var(--d);letter-spacing:-.02em}.pph small{font:500 12.5px/1.3 var(--f);opacity:.86}
@@ -5566,8 +5566,8 @@ V['health/where'] = () => { const k = CAREK(), cur = careCur(), rows = CARE.filt
   return {t:'Prices and places', tab:'health', up:'health', h:`<div class="wiz"><h1>Prices and places</h1>
     <div class="seg" role="group" aria-label="What for">${[['check', 'Health check'], ['implant', 'Dental implants']].map(([v, n]) => `<button data-a="carekind" data-v="${v}" aria-pressed="${k.kind === v}">${n}</button>`).join('')}</div>
     <div class="pkbar"><button class="chip" data-a="city" data-v="${CITY.k === 'sgn' ? 'han' : 'sgn'}">${ic('pin')}${esc(CITY.n)}</button><button class="chip" data-a="carecur">${cur}${ic('chev')}</button></div>
-    ${rows.length ? `<div class="pkl">${rows.map(r => { const P = CARE_AT[r[1]], far = P.la && o ? km(o, P) : null, meta = [r[5].replace(/^About /, ''), far != null && far < 60 ? fmtKm(far * 1.3) : ''].filter(Boolean).join(' · ');
-      return `<button class="pkr" data-a="careopen" data-v="${CARE.indexOf(r)}">${phimg(carePh(r), 168, 168)}<span><small>${esc(P.n)}${careShort(r) ? ' · ' + careShort(r) : ''}</small><b>${esc(r[2])}</b>${meta ? `<em>${meta}</em>` : ''}</span><strong>${carePrice(r)}</strong></button>`; }).join('')}</div>`
+    ${rows.length ? `<div class="pkl">${rows.map(r => { const P = CARE_AT[r[1]], far = P.la && o ? km(o, P) : null, meta = [careShort(r), r[5].replace(/^About /, ''), far != null && far < 60 ? fmtKm(far * 1.3) : ''].filter(Boolean).join(' · ');
+      return `<button class="pkr" data-a="careopen" data-v="${CARE.indexOf(r)}">${phimg(carePh(r), 168, 168)}<span><small>${esc(P.n)}</small><b>${esc(r[2])}</b>${meta ? `<em>${meta}</em>` : ''}</span><strong>${carePrice(r)}</strong></button>`; }).join('')}</div>`
       : `<div class="card"><b>No prices collected for ${esc(CITY.n)} yet</b><p class="hint">Tap the city above to switch.</p></div>`}
     <details class="jset pkd"><summary>How a visit goes</summary><ol class="vsteps">${CARE_STEPS[k.kind].map(([t, s], i) => `<li><i>${i + 1}</i><span><b>${t}</b><small>${s}</small></span></li>`).join('')}</ol></details>
     ${B.src(`List prices from each provider’s page, read ${dlab(dpar(CARE_ON), 1)}, at today’s rate. Not quotes, not advice.`)}</div>`}; };
@@ -5597,8 +5597,8 @@ V.health = () => { const k = CAREK(), cur = careCur(), rows = CARE.filter(r => r
         : `<em>${plural(rows.length, 'package')} · half a day to one day · one visit</em>`}
       <img class="hhm" src="img/mascot-an.webp" alt=""></div>
     <div class="pkbar"><button class="chip" data-a="city" data-v="${CITY.k === 'sgn' ? 'han' : 'sgn'}">${ic('pin')}${esc(CITY.n)}</button><button class="chip" data-a="carecur">${cur}${ic('chev')}</button></div>
-    ${rows.length ? `<div class="pkl">${rows.map(r => { const P = CARE_AT[r[1]], far = P.la && o ? km(o, P) : null, meta = [r[5].replace(/^About /, ''), far != null && far < 60 ? fmtKm(far * 1.3) : ''].filter(Boolean).join(' · ');
-      return `<button class="pkr" data-a="careopen" data-v="${CARE.indexOf(r)}">${phimg(carePh(r), 168, 168)}<span><small>${esc(P.n)}${careShort(r) ? ' · ' + careShort(r) : ''}</small><b>${esc(r[2])}</b>${meta ? `<em>${meta}</em>` : ''}</span><strong>${carePrice(r)}</strong></button>`; }).join('')}</div>`
+    ${rows.length ? `<div class="pkl">${rows.map(r => { const P = CARE_AT[r[1]], far = P.la && o ? km(o, P) : null, meta = [careShort(r), r[5].replace(/^About /, ''), far != null && far < 60 ? fmtKm(far * 1.3) : ''].filter(Boolean).join(' · ');
+      return `<button class="pkr" data-a="careopen" data-v="${CARE.indexOf(r)}">${phimg(carePh(r), 168, 168)}<span><small>${esc(P.n)}</small><b>${esc(r[2])}</b>${meta ? `<em>${meta}</em>` : ''}</span><strong>${carePrice(r)}</strong></button>`; }).join('')}</div>`
       : `<div class="card"><b>No prices collected for ${esc(CITY.n)} yet</b><p class="hint">Tap the city above to switch.</p></div>`}
     <button class="btn p big hbk" data-a="hbook" data-v="-1">${ic('hand')}Book it with a Health Buddy</button><p class="hint ctr">A person books the visit, comes with you and translates.</p>
     <details class="jset pkd"><summary>How a visit goes</summary><ol class="vsteps">${CARE_STEPS[k.kind].map(([t, s], i) => `<li><i>${i + 1}</i><span><b>${t}</b><small>${s}</small></span></li>`).join('')}</ol></details>
