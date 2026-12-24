@@ -867,6 +867,14 @@ details.note[open] summary span{display:block}
 .rs-lab{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font:600 11.5px var(--f);opacity:.92}
 .rsc p{margin:12px 0 0;font:600 14.5px/1.4 var(--f)}
 .ctabs{margin-bottom:6px}.ctabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.ctabs .ic{width:15px;height:15px}
+/* live chat with the desk */
+.chd .pon{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1FA463;margin-right:6px;box-shadow:0 0 0 3px rgba(31,164,99,.18)}.chd .pon.off{background:#B9C2BC;box-shadow:none}
+.cb.auto{background:none;box-shadow:inset 0 0 0 1px var(--line)}.cb.auto p{color:var(--mut);font-size:14px}
+.cb.ty{display:inline-flex;gap:5px;padding:14px 16px;width:auto}.cb.ty i{width:7px;height:7px;border-radius:50%;background:#9AA7A0;animation:tyb 1.1s infinite ease-in-out}.cb.ty i:nth-child(2){animation-delay:.15s}.cb.ty i:nth-child(3){animation-delay:.3s}
+@keyframes tyb{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.cb.ty i{animation:none}}
+.ctabs .un{width:9px;height:9px;border-radius:50%;background:var(--or);margin-left:2px}
+.ctabs .un[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -4123,7 +4131,7 @@ V[''] = () => { if (!S.seen) return V.welcome(); const ph = phase(), NS = nextSt
     <div class="ms" data-part="lv-wx-fx">${mst('go', 'map', '<i class="hnd"></i>', '<span data-clock="hn"></span>', CITY.k === 'sgn' ? 'Sài Gòn' : 'Hà Nội')}${!w ? mst('', '', ic('cloud'), '…', 'Weather') : !w.ok ? mst('', '', ic('cloud'), '–', 'No forecast') : mst('wxsheet', '', ic(WMO(w.current.weather_code)[1]), Math.round(w.current.temperature_2m) + '°', rs ? `Rain ${pad(rs.h)}:00` : WMO(w.current.weather_code)[0])}${!aq || !aq.ok ? '' : mst('aqsheet', '', `<i class="aqd" style="background:${AQI(aq.current.us_aqi)[1]}"></i>`, Math.round(aq.current.us_aqi), 'Air index')}${!one ? '' : mst('go', 'buddy/money', '', Math.round(one).toLocaleString('en-US'), `₫ per ${base}`)}</div>
     <div class="wts">${wt(vgo, 'E-visa', 'doc', !r ? 'Need a visa?' : vs && vs.of === 6 ? `Step ${vs.n} of 6` : 'No visa needed', !r ? 'Check in 30 seconds' : esc(vs ? vs.t : ''))}${wt(b ? 'buddy/trip/' + b.id : 'buddy', 'Local Buddy', 'match', b ? `${BUDS[b.bud].n} meets you` : 'A day with a local', b ? `${dlab(dpar(b.day))} · ${b.time}` : 'Plan it or meet a buddy', bimg(b ? b.bud : 'minh'))}${wt('health', 'Health', 'steth', 'Health and dental', 'Prices in your money')}${wt('map', 'SmartMap', 'map', 'Around you', 'Food, sights, routes')}</div>
     <div class="stamp" data-part="lv-wx-st">${w && w.ok ? B.live(ago(w._t), w._old || !Live.on) : w ? '<span class="lv old"><i></i>Live data cannot be reached right now</span>' : ''}</div>
-    <button class="hic" data-a="go" data-v="ask"><b>Ask the AI assistant</b><em>Or switch to a real person.</em><span class="npill">Chat${ic('xarr')}</span><img class="nm" src="img/mascot-tu.webp" alt=""></button>
+    <button class="hic" data-a="go" data-v="${S.hiun ? 'hi' : 'ask'}"><b>${S.hiun ? 'Tubudd answered you' : 'Ask the AI assistant'}</b><em>${S.hiun ? 'Open the chat with the team.' : 'Or switch to a real person.'}</em><span class="npill">Chat${ic('xarr')}</span><img class="nm" src="img/mascot-tu.webp" alt=""></button>
     ${B.sec('For you now', `<div class="car">${forYou().map(x => `<button class="fy" data-a="go" data-v="${x.go}"><img src="img/${x.img}" alt="" loading="lazy"><span class="tg">${x.tag}</span><i class="ar">${ic('xarr')}</i><span class="ft"><b>${x.t}</b><small>${esc(x.s)}</small></span></button>`).join('')}</div>`)}
     ${(() => { const G = agenda(); return G.length ? B.sec('Your timeline', `<ol class="agenda">${G.slice(0, 3).map(x => `<li><button data-a="go" data-v="${x.go}"><time><b>${x.d.getDate()}</b><small>${MON[x.d.getMonth()]}</small></time><i>${ic(x.i)}</i><span><b>${esc(x.t)}</b><small>${+x.d === +today() ? 'Today' : days(today(), x.d) === 1 ? 'Tomorrow' : 'In ' + days(today(), x.d) + ' days'}${x.tm ? ' · ' + x.tm : ''}${x.s ? ' · ' + esc(x.s) : ''}</small></span></button></li>`).join('')}</ol>`) : ''; })()}
     ${B.sec('Near you', `<div class="chips scroll" data-part="lv-geo-near">${['atm', 'pharmacy', 'cafe', 'wc', 'hospital'].map(k => `<button class="chip" data-a="go" data-v="buddy/near/${k}">${ic(POI[k][1])}${POI[k][0]}</button>`).join('')}</div>`)}
@@ -4170,7 +4178,7 @@ V.me = () => { const r = visaRule(), ph = phase(), arr = S.trip.arrive ? dpar(S.
   const title = !arr ? 'Set up your trip' : `Your trip in ${esc(CITY.n)}`;
   const mrow = (a, v, i, t, val, cls) => `<button class="mrow${cls ? ' ' + cls : ''}" data-a="${a}" data-v="${v}">${ic(i)}<b>${t}</b><small>${val || ''}</small>${ic('chev', 'ch')}</button>`;
   return {t:'Me', tab:'me', up:'', h:`<div class="mehd"><button class="av big" data-a="go" data-v="me/trip" aria-label="Edit my details">${S.me.name ? esc(S.me.name.trim()[0].toUpperCase()) : ic('me')}</button><div><small>My profile</small><h1>${esc(S.me.name) || 'Guest'}</h1></div><span class="mecc">${S.me.cc ? flag(S.me.cc) + ' ' : ''}${myCur()}</span></div>
-   <button class="next" data-a="go" data-v="hi"><span><small>Real people</small><b>Chat with the Tubudd team${ic('xarr')}</b></span><span class="nf">${['minh', 'lan', 'thao'].map(k => `<img src="${bimg(k)}" alt="">`).join('')}</span></button>
+   <button class="next" data-a="go" data-v="hi"><span><small>${S.hiun ? 'New answer' : 'Real people'}</small><b>${S.hiun ? 'Tubudd answered you' : 'Chat with the Tubudd team'}${ic('xarr')}</b></span><span class="nf">${['minh', 'lan', 'thao'].map(k => `<img src="${bimg(k)}" alt="">`).join('')}</span></button>
    <button class="hw" data-a="go" data-v="me/trip"><span class="rg"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38" fill="none" stroke-width="9"/><circle cx="48" cy="48" r="38" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(RC * Math.max(pct, .04)).toFixed(1)} ${RC.toFixed(1)}" transform="rotate(-90 48 48)"/></svg><span><b>${big}</b><small>${lab}</small></span></span><span class="hwt"><b>${title}</b><small>${arr ? `Arrive ${dlab(arr)}${len ? ' · ' + plural(len, 'day') : ''}` : 'Passport, dates and why you travel'}</small><span class="hth">${['x-arrival', 'x-city', 'x-pho'].map(n => `<img src="img/${n}.jpg" alt="">`).join('')}<i>${ic('chev')}</i></span></span></button>
    <div class="ms">${[[ph.k === 'before' ? ph.n : 0, 'Days to go'], [S.books.filter(b => !b.off).length, 'Bookings'], [S.plan ? S.plan.stops.length : 0, 'Stops planned'], [(S.his || []).length, 'Questions sent']].map(([n, t]) => `<div class="mst"><b>${n}</b><small>${t}</small></div>`).join('')}</div>
    <div class="mlist">${mrow('go', 'me/trip', 'cal', 'Dates and details', arr ? dlab(arr) : 'Not set')}${mrow('go', 'me/stay', 'flat', 'Where you stay', S.trip.stay ? esc(S.trip.stay.n) : 'Not set')}${mrow('go', 'visa', 'doc', 'Visa', r ? esc(visaLine().t.replace('E-visa: ', '')) : 'Not checked')}${mrow('go', 'me/memory', 'memo', 'Trip Memory', S.mem.on ? 'On' : 'Off')}</div>
@@ -4408,7 +4416,7 @@ V['buddy/p'] = (id, sub) => { const b = BUDS[id]; if (!b) return V['buddy/find']
 A.vbtam = async id => { const name = BUDS[id].n + 'x'; U.tam = Object.assign({id, name}, await vbCheck(id, name)); up('vb'); };
 
 /* ---- booking, five small steps. Each has its own address, so Back goes one step back and nothing is lost ---- */
-const BK = () => U.bk || (U.bk = {svc:'day', bud:'', day:BF().day, time:'09:00', people:1, kids:false, slow:false, meet:null, note:''});
+const BK = () => U.bk || (U.bk = {svc:'day', bud:'', day:(d => d === dstr(today()) && new Date().getHours() >= 8 ? dstr(addD(today(), 1)) : d)(BF().day), time:'09:00', people:1, kids:false, slow:false, meet:null, note:''});   /* when 09:00 today is gone or close, the first day offered is tomorrow */
 A.bkstart = (v, el, ev, rep) => { const [svc, bud] = v.split('|'), k = BK(); if (svc) k.svc = SERVICES.some(s => s[0] === svc) ? svc : 'day'; if (bud) k.bud = bud; if (k.svc === 'air') { k.day = S.trip.arrive && S.trip.arrive >= dstr(today()) ? S.trip.arrive : k.day; k.meet = {n:'Nội Bài airport, arrivals exit', la:21.2187, ln:105.8042}; } if (k.svc === 'health' && k.bud && !BUDS[k.bud].hrate) k.bud = ''; go('buddy/book/' + (svc ? 2 : 1), rep); };
 V['buddy/book'] = n => { if (n && !/^\d$/.test(n)) { setTimeout(() => A.bkstart(n + '|', null, null, true), 0); return {t:'Book', tab:'buddy', h:''}; } n = clamp(+n || 1, 1, 5); const k = BK(), s = svcOf(k.svc), d = dpar(k.day);
   const cands = Object.keys(BUDS).map(id => match(id, {day:k.day, svc:k.svc, tags:BF().tags, lang:BF().lang})).filter(m => m.ok).sort((a, b) => (b.free - a.free) || b.s - a.s), bud = k.bud && BUDS[k.bud] ? k.bud : '';
@@ -4725,7 +4733,7 @@ async function askAll(q){ const quick = askQuick(q); if (quick) return quick;
 const askMsg = (m, i) => m.q ? `<div class="q">${esc(m.q)}</div>` : `<div class="a${m.none ? ' none' : ''}${m.wait ? ' wait' : ''}"><div class="ab"><b class="an">Tubudd</b><p>${m.a}</p>${m.src ? `<small>${esc(m.src)}</small>` : ''}
   ${m.wait ? '' : `<div class="acts">${m.go || m.a2 ? `<button class="btn sm l" data-a="${m.a2 || 'go'}" data-v="${m.go || ''}">${m.gl || 'Open'}${ic('chev')}</button>` : ''}${m.big ? `<button class="btn sm o" data-a="big" data-v="${esc(m.big)}" data-en="${esc(m.en || '')}">${ic('expand')}${m.bigl || 'Show it big'}</button>` : ''}${m.say ? `<button class="btn sm o" data-a="say" data-v="${esc(m.say)}">${ic('sound')}Say it</button>` : ''}${(m.links || []).map(([t, u]) => `<a class="btn sm o" href="${esc(u)}" target="_blank" rel="noopener">${t}${ic('ext')}</a>`).join('')}${m.hi ? `<button class="btn sm p" data-a="askhi" data-v="${i}">${ic('hand')}Ask a real person</button>` : ''}<button class="ib sm" data-a="askread" data-v="${i}" aria-label="Read this answer aloud">${ic('sound')}</button></div>`}</div></div>`;
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const chatTabs = m => `<div class="seg ctabs" role="group" aria-label="Who do you want to talk to?"><button data-a="go" data-v="ask" aria-pressed="${m === 'ai'}">${ic('search')}AI assistant</button><button data-a="go" data-v="hi" aria-pressed="${m === 'p'}">${ic('hand')}Real person</button></div>`;
+const chatTabs = m => `<div class="seg ctabs" role="group" aria-label="Who do you want to talk to?"><button data-a="go" data-v="ask" aria-pressed="${m === 'ai'}">${ic('search')}AI assistant</button><button data-a="go" data-v="hi" aria-pressed="${m === 'p'}">${ic('hand')}Real person<i class="un"${S.hiun ? '' : ' hidden'}></i></button></div>`;
 V.ask = () => { const C = U.chat || (U.chat = []), cur = myCur() === 'VND' ? 'USD' : myCur(), sug = C.length ? ['Is tap water safe to drink?', 'How do I say thank you in Vietnamese?', 'Where is the Temple of Literature?', `500k in ${cur}`, 'Will it rain today?', 'Can I use my card?'] : ['Do I need a visa?', 'Is tap water safe to drink?', 'How do I say thank you in Vietnamese?', `500k in ${cur}`, 'Will it rain today?', 'Where is the Temple of Literature?', 'What should I wear to a temple?', 'How many trips for implants?', 'Nearest pharmacy', 'How much is a buddy?'];
   return {t:'Chat', up:'', tab:'', h:`${chatTabs('ai')}<div class="chat" data-part="chat">${C.length ? C.map(askMsg).join('') : `<div class="askhello">${crewImg('tu')}${hiBub('Hi! Ask me anything.')}<small>Automatic answers, looked up and sourced. For a booking or your own case, use Real person.</small></div>`}</div>
     <div class="chips sug">${sug.map(s => `<button class="chip" data-a="askq" data-v="${esc(s)}">${s}</button>`).join('')}</div>
@@ -4895,6 +4903,76 @@ const mealOk = (t, m) => (t || '').split(' ').includes(m) || (t === 'ld' && (m =
 /* the day planner waits, at most twelve seconds, until the District 7 places are on the map */
 async function sgWait(){ sgResolve(); const t = Date.now(); while (sgBusy && Date.now() - t < 12000) await new Promise(r => setTimeout(r, 250)); if (CITY.k === 'sgn') cityApply('sgn'); }
 
+/* ================= Live chat relay =================
+   This prototype has no server of its own, so the chat between a guest and the Tubudd desk travels through public MQTT brokers.
+   Every payload is sealed end to end (ECDH P-256, then AES-GCM): the brokers, and anyone listening on them, see only ciphertext.
+   Each side keeps its part of a thread as one retained message, so the other side gets it the next time it connects.
+   Not sealed: that somebody wrote, and when. Before real customers use it, move to a private backend. */
+const RL = (() => {
+  let NS = 'tb1/3777f370c6b1c714'; try { const t = localStorage.getItem('tubudd-relay-ns') || ''; if (/^[a-z0-9]{6,24}$/.test(t)) NS = 'tb1/' + t; } catch (e) {}   /* a test can use a room of its own */
+  const enc = new TextEncoder(), dec = new TextDecoder(), C = (window.crypto || {}).subtle, EC = {name:'ECDH', namedCurve:'P-256'};
+  /* brokers checked from this site on 24 Dec 2026: the first two keep retained messages, the third only passes live ones */
+  let urls = ['wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt', 'wss://broker.emqx.io:8084/mqtt'], keeps = 2;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { urls = []; try { urls = JSON.parse(localStorage.getItem('tubudd-relay') || '[]'); } catch (e) {} keeps = urls.length; }   /* on a test address the relay is off unless a test turns it on */
+  const ok = !!(urls.length && C && window.WebSocket);
+  const b64 = u => { u = new Uint8Array(u); let s = ''; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const ub64 = s => { const b = atob(String(s).replace(/-/g, '+').replace(/_/g, '/')), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  /* ---- a small MQTT 3.1.1 client: connect, subscribe, publish, keep alive, come back ---- */
+  const str = s => { const b = enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
+  const pkt = (h, parts) => { let n = 0; parts.forEach(p => n += p.length); const L = []; let r = n; do { let d = r % 128; r = Math.floor(r / 128); if (r) d |= 128; L.push(d); } while (r);
+    const o = new Uint8Array(1 + L.length + n); o[0] = h; o.set(L, 1); let at = 1 + L.length; parts.forEach(p => { o.set(p, at); at += p.length; }); return o; };
+  const links = [], subs = new Set(), onMsg = [], onUp = [], onChange = []; let will = null, started = 0;
+  function link(url, keep){ const K = {url, keep, ws:null, up:0, upAt:0, buf:new Uint8Array(0), pid:0, wait:{}, back:1500, t:0, last:0};
+    const drop = () => { K.up = 0; K.ws = null; Object.values(K.wait).forEach(w => w(0)); K.wait = {}; onChange.forEach(f => f()); clearTimeout(K.t); K.t = setTimeout(K.open, K.back); K.back = Math.min(30000, K.back * 1.7); };
+    const got = (type, flags, body) => { K.last = Date.now();
+      if (type === 2) { if (body[1] !== 0) return; K.up = 1; K.upAt = Date.now(); K.back = 1500; if (subs.size) { const parts = [[0, 1]]; subs.forEach(f => parts.push(str(f), [0])); K.ws.send(pkt(0x82, parts)); } onChange.forEach(f => f()); onUp.forEach(f => f(K)); }
+      else if (type === 3) { const tl = (body[0] << 8) | body[1], qos = (flags >> 1) & 3, topic = dec.decode(body.subarray(2, 2 + tl)), data = body.subarray(2 + tl + (qos ? 2 : 0));
+        if (qos === 1) K.ws.send(pkt(0x40, [[body[2 + tl], body[3 + tl]]])); if (topic.startsWith(NS + '/')) onMsg.forEach(f => { try { f(topic.slice(NS.length + 1), data, K); } catch (e) {} }); }
+      else if (type === 4) { const id = (body[0] << 8) | body[1], w = K.wait[id]; if (w) { delete K.wait[id]; w(1); } } };
+    K.open = () => { clearTimeout(K.t); if (K.ws) return; let ws; try { ws = new WebSocket(url, ['mqtt']); } catch (e) { return drop(); } K.ws = ws; ws.binaryType = 'arraybuffer'; K.buf = new Uint8Array(0);
+      ws.onopen = () => { K.last = Date.now(); const id = str('tb' + b64(crypto.getRandomValues(new Uint8Array(9)))); ws.send(pkt(0x10, [str('MQTT'), [4, will ? 0x26 : 2, 0, 30], id].concat(will ? [str(will[0]), str(will[1])] : []))); };
+      ws.onmessage = m => { if (K.ws !== ws) return; const add = new Uint8Array(m.data), all = new Uint8Array(K.buf.length + add.length); all.set(K.buf); all.set(add, K.buf.length); let at = 0;
+        for (;;) { if (all.length - at < 2) break; let len = 0, mul = 1, i = at + 1, done = 0; for (; i < all.length && i < at + 5; i++) { len += (all[i] & 127) * mul; mul *= 128; if (!(all[i] & 128)) { done = 1; i++; break; } } if (!done || all.length - i < len) break;
+          got(all[at] >> 4, all[at] & 15, all.subarray(i, i + len)); at = i + len; }
+        K.buf = all.slice(at); };
+      ws.onclose = () => { if (K.ws === ws) drop(); }; ws.onerror = () => {}; };
+    K.pub = (topic, bytes, retain) => new Promise(res => { if (!K.up) return res(0); const id = K.pid = (K.pid % 65000) + 1; K.wait[id] = res; setTimeout(() => { if (K.wait[id]) { delete K.wait[id]; res(0); } }, 7000);
+      try { K.ws.send(pkt(0x32 | (retain ? 1 : 0), [str(topic), [id >> 8, id & 255], bytes])); } catch (e) { delete K.wait[id]; res(0); } });
+    K.say = (topic, bytes) => { if (K.up) { try { K.ws.send(pkt(0x30, [str(topic), bytes])); } catch (e) {} } };
+    K.sub = f => { if (K.up) { try { K.ws.send(pkt(0x82, [[0, 1], str(f), [0]])); } catch (e) {} } };
+    K.beat = () => { if (!K.ws) return; if (K.up && Date.now() - K.last > 70000) { try { K.ws.close(); } catch (e) {} return; } if (K.up) { try { K.ws.send(new Uint8Array([0xC0, 0])); } catch (e) {} } };
+    /* back on screen: a phone may have cut the line without saying so. Ask for a sign of life, and start again if none comes. */
+    K.kick = () => { if (!K.ws) { K.back = 1500; K.open(); return; } if (!K.up) return; const l = K.last; K.beat(); setTimeout(() => { const ws = K.ws; if (ws && K.up && K.last === l) { ws.onclose = null; try { ws.close(); } catch (e) {} drop(); K.back = 1500; K.open(); } }, 4000); };
+    return K; }
+  const start = w => { if (started || !ok) return; started = 1; will = w || null; urls.forEach((u, i) => links.push(link(u, i < keeps))); links.forEach(K => K.open()); setInterval(() => links.forEach(K => K.beat()), 25000);
+    const kick = () => { if (!document.hidden) links.forEach(K => K.kick()); }; document.addEventListener('visibilitychange', kick); addEventListener('online', kick); addEventListener('pageshow', kick); };
+  const txt = o => enc.encode(typeof o === 'string' ? o : JSON.stringify(o));
+  return {ok, NS, b64, ub64, start, up:() => links.filter(K => K.up).length, links,
+    /* true once a broker that keeps messages has been connected long enough to have handed over what it holds */
+    settled:() => links.some(K => K.keep && K.up && Date.now() - K.upAt > 3000),
+    sub:f => { f = NS + '/' + f; if (!subs.has(f)) { subs.add(f); links.forEach(K => K.sub(f)); } },
+    on:f => onMsg.push(f), onup:f => onUp.push(f), onchange:f => onChange.push(f),
+    /* kept on the brokers for whoever connects next; true once at least one broker has it */
+    put:(topic, o, only) => Promise.all((only ? [only] : links).map(K => K.pub(NS + '/' + topic, txt(o), 1))).then(r => r.some(Boolean)),
+    clear:topic => Promise.all(links.map(K => K.pub(NS + '/' + topic, new Uint8Array(0), 1))),
+    say:(topic, o) => links.forEach(K => K.say(NS + '/' + topic, txt(o))),
+    read:data => { try { return JSON.parse(dec.decode(data)); } catch (e) { return null; } },
+    /* ---- keys and sealing ---- */
+    gen:async () => { const k = await C.generateKey(EC, true, ['deriveKey']); return {jwk:await C.exportKey('jwk', k.privateKey), pub:b64(await C.exportKey('raw', k.publicKey))}; },
+    priv:jwk => C.importKey('jwk', jwk, EC, false, ['deriveKey']),
+    shared:async (pk, pub) => C.deriveKey({name:'ECDH', public:await C.importKey('raw', ub64(pub), EC, false, [])}, pk, {name:'AES-GCM', length:256}, false, ['encrypt', 'decrypt']),
+    seal:async (key, o) => { const iv = crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await C.encrypt({name:'AES-GCM', iv}, key, enc.encode(JSON.stringify(o)))), all = new Uint8Array(12 + ct.length); all.set(iv); all.set(ct, 12); return b64(all); },
+    open:async (key, s) => { try { const u = ub64(s); return JSON.parse(dec.decode(await C.decrypt({name:'AES-GCM', iv:u.subarray(0, 12)}, key, u.subarray(12)))); } catch (e) { return null; } },
+    tid:async pub => [...new Uint8Array(await C.digest('SHA-256', ub64(pub))).subarray(0, 10)].map(b => b.toString(16).padStart(2, '0')).join(''),
+    /* the desk's own key is made on the desk and locked with a passcode only the desk team knows */
+    deskMake:async pass => { const k = await C.generateKey(EC, true, ['deriveKey']), salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), n = 310000;
+      const wk = await C.deriveKey({name:'PBKDF2', salt, iterations:n, hash:'SHA-256'}, await C.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']), {name:'AES-GCM', length:256}, false, ['encrypt']);
+      return {v:1, p:b64(await C.exportKey('raw', k.publicKey)), w:{s:b64(salt), i:b64(iv), n, c:b64(await C.encrypt({name:'AES-GCM', iv}, wk, await C.exportKey('pkcs8', k.privateKey)))}}; },
+    deskOpen:async (rec, pass) => { try { const w = rec.w, wk = await C.deriveKey({name:'PBKDF2', salt:ub64(w.s), iterations:w.n, hash:'SHA-256'}, await C.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']), {name:'AES-GCM', length:256}, false, ['decrypt']);
+      return await C.importKey('pkcs8', await C.decrypt({name:'AES-GCM', iv:ub64(w.i)}, wk, ub64(w.c)), EC, false, ['deriveKey']); } catch (e) { return null; } },
+    recOk:r => !!(r && r.v === 1 && typeof r.p === 'string' && r.p.length > 80 && r.p.length < 100 && r.w && r.w.s && r.w.i && r.w.c && r.w.n >= 100000 && r.w.n <= 2000000)};
+})();
+
 /* ================= Where each Hi came from =================
    The app notes which link or QR opened it and which steps were taken, under a random visitor code and without a name.
    A name and a contact are added only after the person ticks the consent box.
@@ -4949,7 +5027,7 @@ window.onSave = () => { clearTimeout(tT); tT = setTimeout(() => { const n = tsna
   if (n.q > o.q) trk('quote', 'health', '');
   if (n.m > o.m) trk('handshake', 'buddy', '');
   if (n.r > o.r) trk('review', 'buddy', ''); }, 900); };
-function trackBoot(){ tprev = tsnap(); if (Src.isNew) trk('visit', pillarOf(Src.cur.land), Src.cur.land); else deskSend(); }
+function trackBoot(){ tprev = tsnap(); if (Src.isNew) trk('visit', pillarOf(Src.cur.land), Src.cur.land); else deskSend();  setTimeout(chatStart, 1500); }
 
 /* the consent box, used wherever a name or a contact is asked for */
 const hiOk = () => `<label class="chk hiok"><input type="checkbox" data-m="me.ok"${S.me.ok === true ? ' checked' : ''}><span>Tubudd may contact me about this trip, and may keep how I found Tubudd and which service I looked at.</span></label><button class="lnk sm" data-a="go" data-v="me/source">See what is kept</button>`;
@@ -4958,11 +5036,11 @@ V['me/source'] = () => { const s = Src.cur, mine = deskRows().filter(r => r.vid 
   return {t:'How you got here', tab:'me', up:'me', h:`${crewSay('na', 'Hi, neighbour. Here is everything this app has noted about how you found Tubudd. You decide what is shared.')}
     ${B.kv([['The door you came through', doorLine(s)], s.ref ? ['The page before', esc(s.ref)] : null, ['First visit', dlab(new Date(s.first ? s.first.t : s.t), 1)], ['Your visitor code', `<code>${esc(s.vid)}</code>`], ['Steps noted', String(mine.length)]])}
     <label class="chk big hiok"><input type="checkbox" data-m="me.ok" data-u="srcst"${S.me.ok === true ? ' checked' : ''}><span><b>Tubudd may contact me</b><small>Adds your first name and contact to the steps below, so a person can follow up. Untick to stop.</small></span></label>
-    <div data-part="srcst">${B.note(u ? (S.me.ok === true ? 'Your steps, name and contact go to Tubudd’s own lead sheet.' : 'Your steps go to Tubudd’s own lead sheet under the visitor code only. No name, no contact.') : 'No inbox is connected in this prototype, so nothing leaves this device.', u ? 'info' : 'shield')}</div>
+    <div data-part="srcst">${B.note(u ? (S.me.ok === true ? 'Your steps, name and contact go to Tubudd’s own lead sheet.' : 'Your steps go to Tubudd’s own lead sheet under the visitor code only. No name, no contact.') : 'No inbox is connected in this prototype, so nothing leaves this device.', u ? 'info' : 'shield')}${RL.ok ? B.note('Chat with the team is sealed on this device before it leaves. Only the Tubudd desk can open it. It travels through a public message relay.', 'shield') : ''}</div>
     ${B.sec('What was noted', mine.length ? `<div class="clist">${mine.slice(-8).reverse().map(r => `<div class="tr"><span><b>${(STEPS[r.k] || [r.k])[0]}</b><small>${JOURNEYS[r.j] || ''}${r.d ? ' · ' + esc(r.d) : ''}${r.consent ? ' · with your name' : ''}</small></span><time>${ago(Date.parse(r.t))}</time></div>`).join('')}</div>` : '<p class="hint">Nothing yet.</p>')}
     <button class="btn g" data-a="srcforget">Forget it on this device</button>
     ${B.src(`Never noted: your health details, your passport number, your exact location. To have Tubudd delete what it holds, give them the visitor code.`)}`}; };
-A.srcforget = () => { const s = Src.cur; try { localStorage.setItem(DK, JSON.stringify(deskRows().filter(r => r.vid !== s.vid))); } catch (e) {} s.done = {}; s.hi = 0; S.me.ok = false; save(); if (deskBC) { try { deskBC.postMessage({sent:1}); } catch (e) {} } toast('Forgotten on this device.'); render(1); };
+A.srcforget = () => { const s = Src.cur; chatForget(); try { localStorage.setItem(DK, JSON.stringify(deskRows().filter(r => r.vid !== s.vid))); } catch (e) {} s.done = {}; s.hi = 0; S.me.ok = false; save(); if (deskBC) { try { deskBC.postMessage({sent:1}); } catch (e) {} } toast('Forgotten on this device.'); render(1); };
 { const me0 = V.me; V.me = () => { const o = me0(); o.h += B.sec('Privacy', B.row('go', 'me/source', 'shield', 'How you got here, and what is shared', `${DOORS[Src.cur.door].n}${S.me.ok === true ? ' · Tubudd may contact you' : ' · no name shared'}`)); return o; }; }
 
 /* ---- Say Hi: leave a message for a real person ---- */
@@ -4970,19 +5048,68 @@ A.srcforget = () => { const s = Src.cur; try { localStorage.setItem(DK, JSON.str
 const hiThread = () => S.hichat || (S.hichat = []);
 const hiPerson = () => { const r = Reply.v || replyLocal(); if (!r) return ''; const who = (r.by || '').trim(), bid = Object.keys(BUDS).find(k => BUDS[k].n.toLowerCase() === who.toLowerCase());
   return `<div class="cb them person"><span class="cw">${bid ? `<img src="${bimg(bid)}" alt="">` : ''}${who ? esc(who) + ' · Tubudd' : 'Tubudd team'}</span><p>${r.pub ? esc(r.pub) : who ? `${esc(who)} is on it and will answer you here.` : 'Your message has been read.'}</p></div>`; };
-const hiMsg = m => `<div class="cb me"><p>${esc(m.t)}</p>${m.code ? '<small>Sent</small>' : ''}</div>`;
+/* ---- the person chat goes to the desk over the relay (relay.js), sealed, once the guest has left a contact ---- */
+const DESK_PUB = '';   /* the desk's public key, pinned here once the desk is set up. Empty: the first desk key seen on the relay is kept on this device. */
+const Chat = {me:null, key:null, desk:'', on:null, onBy:{}, ty:0, sent:'', busy:0, again:0, go:0};
+const mid = () => 'm' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const chatMine = () => hiThread().filter(m => m.me && m.code);
+const chatPin = () => { try { return localStorage.getItem('tubudd-chat-desk') || ''; } catch (e) { return ''; } };
+async function chatMe(){ if (Chat.me) return Chat.me; let k = null; try { k = JSON.parse(localStorage.getItem('tubudd-chat-key') || 'null'); } catch (e) {}
+  if (!k || !k.jwk || !k.pub) { k = await RL.gen(); try { localStorage.setItem('tubudd-chat-key', JSON.stringify(k)); } catch (e) {} }
+  Chat.me = {pk:await RL.priv(k.jwk), pub:k.pub, tid:await RL.tid(k.pub)}; return Chat.me; }
+async function chatDesk(pub){ if (!pub || Chat.desk === pub || (DESK_PUB && pub !== DESK_PUB)) return; const pin = chatPin(); if (!DESK_PUB && pin && pin !== pub) return;   /* a different desk key later on is not trusted */
+  try { const me = await chatMe(); Chat.key = await RL.shared(me.pk, pub); Chat.desk = pub; if (!pin) localStorage.setItem('tubudd-chat-desk', pub); } catch (e) { return; } chatFlush(1); chatDraw(); }
+function chatStart(){ if (Chat.go || !RL.ok || S.me.ok !== true || !chatMine().length) return; Chat.go = 1; { let ch = 0; hiThread().forEach(m => { if (!m.id) { m.id = mid(); ch = 1; } }); if (ch) save(); }
+  chatMe().then(me => { RL.on(chatIn); RL.onup(() => { Chat.sent = ''; chatFlush(); }); RL.onchange(() => { RL.links.forEach(K => { if (!K.up) delete Chat.onBy[K.url]; }); chatOn(); chatDraw(); }); RL.start(); ['desk', 'on', 'out/' + me.tid, 'lv/' + me.tid].forEach(RL.sub); const pin = DESK_PUB || chatPin(); if (pin) chatDesk(pin); }).catch(() => { Chat.go = 0; }); }
+/* a person is at the desk if any broker still connected says so, and said so recently */
+const chatOn = () => { const v = Object.values(Chat.onBy); Chat.on = v.length ? v.some(Boolean) : Chat.on === null ? null : false; };
+async function chatIn(topic, data, K){ const me = Chat.me; if (!me) return; const o = RL.read(data);
+  if (topic === 'desk') { if (RL.recOk(o)) chatDesk(o.p); return; }
+  if (topic === 'on') { Chat.onBy[K.url] = !!(o && o.on && Date.now() - o.t < 25 * 60e3); chatOn(); chatDraw(); return; }
+  if (!Chat.key || !o || !o.c) return; const d = await RL.open(Chat.key, o.c); if (!d) return;   /* anything not sealed with the desk's key is dropped here */
+  if (topic === 'lv/' + me.tid) { if (d.k === 'ty') { Chat.ty = Date.now() + 6000; chatDraw(1); setTimeout(() => chatDraw(), 6200); } return; }
+  if (topic === 'out/' + me.tid) chatMerge(d); }
+function chatMerge(d){ const T = hiThread(); let fresh = 0;
+  (Array.isArray(d.m) ? d.m : []).slice(-30).forEach(x => { if (!x || !x.i || typeof x.t !== 'string' || T.some(m => m.id === x.i)) return; const last = T[T.length - 1];
+    T.push({d:1, id:String(x.i).slice(0, 24), t:x.t.slice(0, 600), at:Math.max(+x.a || 0, last ? (last.at || 0) + 1 : 0), by:String(x.by || '').slice(0, 40)}); fresh++; });
+  T.sort((a, b) => (a.at || 0) - (b.at || 0)); while (T.length > 60) T.shift();
+  if (d.seen) { const k = T.findIndex(m => m.me && m.id === d.seen); if (k >= 0) T.forEach((m, i) => { if (m.me && m.code && i <= k) m.st = 'seen'; }); }
+  if (fresh) { Chat.ty = 0; if (NOW.p === 'hi' && !document.hidden) chatRead(); else { S.hiun = (S.hiun || 0) + fresh; toast('Tubudd answered. Open Chat.'); } }
+  save(); chatDraw(fresh); }
+function chatRead(){ const last = hiThread().filter(m => m.d).pop(); if (S.hiun) { S.hiun = 0; save(); } if (last && S.hiseen !== last.id) { S.hiseen = last.id; save(); chatFlush(); } }
+const chatState = () => { const s = Src.cur;
+  return {vid:s.vid, name:(S.me.name || '').slice(0, 60), contact:(S.me.contact || '').slice(0, 80), cc:S.me.cc || '', door:s.door, src:s.src || '', camp:s.camp || '', test:s.test ? 1 : 0, m:chatMine().slice(-30).map(m => ({i:m.id || (m.id = mid()), t:m.t, a:m.at, c:m.code, j:m.j || ''})), seen:S.hiseen || '', at:Date.now()}; };
+let chatT = 0;
+function chatFlush(now){ clearTimeout(chatT); chatT = setTimeout(async () => { if (!Chat.go || !Chat.key || !RL.up() || S.me.ok !== true) return; if (Chat.busy) { Chat.again = 1; return; }
+  const st = chatState(), sig = st.m.map(m => m.i).join() + '|' + st.seen + '|' + st.contact + '|' + st.name; if (sig === Chat.sent) return; Chat.busy = 1;
+  try { if (await RL.put('in/' + Chat.me.tid, {v:1, p:Chat.me.pub, c:await RL.seal(Chat.key, st)})) { Chat.sent = sig; const ids = new Set(st.m.map(m => m.i)); hiThread().forEach(m => { if (m.me && ids.has(m.id) && !m.st) m.st = 's'; }); save(); chatDraw(); } } catch (e) {}
+  Chat.busy = 0; if (Chat.again) { Chat.again = 0; chatFlush(); } }, now ? 0 : 250); }
+/* redraw the open chat; a field the guest is typing in is left alone */
+function chatDraw(end){ if (NOW.p !== 'hi') { const b = $('.ctabs .un'); if (b) b.hidden = !S.hiun; if (end && (NOW.p === '' || NOW.p === 'me')) render(1); return; } const a = document.activeElement; up('hihd'); if (!(a && a.closest && a.closest('.cth'))) up('hith'); if (end) hiEnd(); }
+function chatForget(){ try { if (Chat.me && RL.up()) RL.clear('in/' + Chat.me.tid); localStorage.removeItem('tubudd-chat-key'); } catch (e) {} Chat.me = null; Chat.key = null; Chat.desk = ''; Chat.sent = ''; }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && NOW.p === 'hi' && Chat.go) { chatRead(); chatDraw(); } });
+
+const hiStat = m => !m.code ? '' : m.st === 'seen' ? 'Seen' : m.st === 's' || !RL.ok ? 'Sent' : navigator.onLine === false ? 'Waiting for a connection' : Chat.go && RL.up() && !Chat.desk ? 'Waiting for the desk' : 'Sending…';
+const hiMsg = m => { if (m.d) { const who = (m.by || '').trim(), bid = Object.keys(BUDS).find(k => BUDS[k].n.toLowerCase() === who.toLowerCase());
+    return `<div class="cb them person"><span class="cw">${bid ? `<img src="${bimg(bid)}" alt="">` : ''}${who ? esc(who) + ' · Tubudd' : 'Tubudd team'}</span><p>${esc(m.t)}</p></div>`; }
+  const st = hiStat(m); return `<div class="cb me"><p>${esc(m.t)}</p>${st ? `<small>${st}</small>` : ''}</div>`; };
 const hiEnd = () => setTimeout(() => scrollTo({top:document.documentElement.scrollHeight, behavior:'smooth'}), 60);
-const hiSendDesk = (mine, j) => { if (S.me.ok !== true) return; const code = reqCode('HI'); mine.code = code; (S.his = S.his || []).push({id:uid(), code, t:Date.now(), msg:mine.t}); Src.cur.hi = 1; trk('hi', j || '', 'Sent a question · ' + code, null, mine.t); setTimeout(replyLoad, 400); };
-V.hi = () => { const H = U.hi || (U.hi = {msg:U.hiq || '', j:U.hij || ''}), T = hiThread().filter(m => m.me), needOk = S.me.ok !== true && T.length > 0, sent = T.length && T[T.length - 1].code;
-  return {t:'Chat', up:'', tab:'', cls:'chatv', h:`${chatTabs('p')}<div class="chd"><span class="nf">${['minh', 'lan', 'thao'].map(k => `<img src="${bimg(k)}" alt="">`).join('')}</span><span><b>Tubudd team</b><small>Real people. They answer here.</small></span></div>
+const hiSendDesk = (mine, j) => { if (S.me.ok !== true) return; const code = reqCode('HI'); mine.code = code; mine.id = mine.id || mid(); mine.j = j || ''; (S.his = S.his || []).push({id:uid(), code, t:Date.now(), msg:mine.t}); Src.cur.hi = 1; trk('hi', j || '', 'Sent a question · ' + code, null, mine.t); setTimeout(replyLoad, 400); chatStart(); chatFlush(); };
+/* the line under the guest's last message says what is true right now: nobody pretends to be a person */
+const hiAuto = T => { const last = T[T.length - 1]; if (!last || !last.me || !last.code) return ''; if (!RL.ok) return hiPerson() ? '' : `<div class="cb them"><span class="cw">Tubudd team</span><p>Got it. A person answers here.</p></div>`;
+  const line = navigator.onLine === false ? 'You are offline. Your message goes out when you are back online.' : Chat.on ? 'A person is at the desk now. They answer here.' : 'The desk is closed right now. Your message is saved, and the answer shows up here.';
+  return Chat.ty > Date.now() ? '' : `<div class="cb them auto"><span class="cw">Tubudd desk · automatic</span><p>${line}</p></div>`; };
+V.hi = () => { const H = U.hi || (U.hi = {msg:U.hiq || '', j:U.hij || ''}), T = hiThread().filter(m => m.me || m.d), needOk = S.me.ok !== true && T.length > 0;
+  return {t:'Chat', up:'', tab:'', cls:'chatv', h:`${chatTabs('p')}<div class="chd"><span class="nf">${['minh', 'lan', 'thao'].map(k => `<img src="${bimg(k)}" alt="">`).join('')}</span><span data-part="hihd"><b>Tubudd team</b><small>${RL.ok && Chat.go && Chat.on != null ? (Chat.on ? '<i class="pon"></i>At the desk now' : '<i class="pon off"></i>Desk closed. They answer when it opens.') : 'Real people. They answer here.'}</small></span></div>
     <div class="cth" data-part="hith">${T.length ? T.map(hiMsg).join('') : `<div class="cb them"><span class="cw">Tubudd team</span><p>Write to us about a booking, your visa or a visit. A person answers here.</p></div>`}
-      ${needOk ? `<div class="cb ask"><p><b>Where can a person reach you?</b></p><div class="cin"><input type="text" data-m="me.contact" placeholder="Email or WhatsApp" value="${esc(S.me.contact || '')}" autocomplete="email" enterkeyhint="done"><button class="btn sm p" data-a="hiok">Send</button></div><button class="lnk sm" data-a="go" data-v="me/source">What is kept</button></div>` : sent && !hiPerson() ? `<div class="cb them"><span class="cw">Tubudd team</span><p>Got it. A person answers here.</p></div>` : ''}
+      ${needOk ? `<div class="cb ask"><p><b>Where can a person reach you?</b></p><div class="cin"><input type="text" data-m="me.contact" placeholder="Email or WhatsApp" value="${esc(S.me.contact || '')}" autocomplete="email" enterkeyhint="done"><button class="btn sm p" data-a="hiok">Send</button></div><button class="lnk sm" data-a="go" data-v="me/source">What is kept</button></div>` : hiAuto(T)}
+      ${Chat.ty > Date.now() ? '<div class="cb them ty" aria-label="Typing"><i></i><i></i><i></i></div>' : ''}
       <div data-part="reply">${hiPerson()}</div></div>
     <div class="askin hiin"><input type="text" placeholder="Message a person" data-m="~hi.msg" data-enter="hisend" value="${esc(H.msg || '')}" enterkeyhint="send" autocomplete="off" maxlength="300"><button class="ib p" data-a="hisend" aria-label="Send">${ic('send')}</button></div>`,
-    on:() => { replyLoad(); if (T.length) hiEnd(); if (H.auto && H.msg) { H.auto = 0; setTimeout(() => A.hisend(), 250); } }}; };
+    on:() => { replyLoad(); chatStart(); chatRead(); if (T.length) hiEnd(); if (H.auto && H.msg) { H.auto = 0; setTimeout(() => A.hisend(), 250); } }}; };
 A.hisend = () => { const H = U.hi || (U.hi = {}), i = $('.hiin input'), m = ((i && i.value) || H.msg || '').trim(); if (m.length < 2) { toast('Write a message first.'); return; }
-  const T = hiThread(), mine = {me:1, t:m.slice(0, 300), at:Date.now()}; T.push(mine); H.msg = ''; if (i) i.value = ''; hiSendDesk(mine, H.j); while (T.length > 40) T.shift(); save(); if (NOW.p === 'hi') { render(1); hiEnd(); } };
-A.hiok = () => { if ((S.me.contact || '').trim().length < 5) { toast('Add an email or a WhatsApp number.'); return; } S.me.ok = true; const last = hiThread().filter(m => m.me).pop(); if (last && !last.code) hiSendDesk(last, (U.hi || {}).j); save(); toast('Sent to the Tubudd team.'); render(1); hiEnd(); };
+  const T = hiThread(), mine = {me:1, id:mid(), t:m.slice(0, 300), at:Date.now()}; T.push(mine); H.msg = ''; if (i) i.value = ''; hiSendDesk(mine, H.j); while (T.length > 60) T.shift(); save(); if (NOW.p === 'hi') { render(1); hiEnd(); } };
+A.hiok = () => { if ((S.me.contact || '').trim().length < 5) { toast('Add an email or a WhatsApp number.'); return; } S.me.ok = true; hiThread().filter(m => m.me && !m.code).slice(-5).forEach(m => hiSendDesk(m, (U.hi || {}).j)); save(); toast('Sent to the Tubudd team.'); render(1); hiEnd(); };
 
 /* Trip Memory asks once where the guest heard of Tubudd: what they say, next to what the link tag says */
 const HEARD = [['friend', 'A friend or family'], ['social', 'TikTok or Instagram'], ['search', 'Google search'], ['video', 'YouTube'], ['place', 'A hotel, clinic or café'], ['qr', 'A QR code or poster'], ['other', 'Somewhere else']];
