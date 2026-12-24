@@ -941,6 +941,10 @@ details.note[open] summary span{display:block}
 .shb{grid-auto-rows:max-content}
 .cxp>.plg.pic img,.rs-card>.plg.pic img,.cpc .plg.pic img,.cpr .plg.pic img{inset:0;width:100%;height:100%;object-fit:cover}
 .lkg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lkc .lkp{max-width:46%;padding:6px 11px;min-height:40px}.lkc .lkp b{font-size:13px;display:block}.lkc .lkp small{font-size:11.5px}
+.pcd{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}.pcd-p{display:block;width:76px;height:76px;border-radius:20px;overflow:hidden}.pcd-p>img,.pcd-p>.plg{width:100%;height:100%;border-radius:0;object-fit:cover;display:grid}
+.pcd b{display:block;font:800 17px/1.2 var(--d)}.pcd small{display:flex;align-items:center;gap:6px;font:500 13px/1.35 var(--f);color:var(--mut)}.pcd small .ic{width:14px;height:14px;flex:none}
+.pcxs{display:flex;flex-wrap:wrap;gap:6px}.pcx{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;border-radius:999px;background:var(--soft,#F5F7F5);font:600 12.5px/1 var(--f);color:var(--ink)}.pcx .ic{width:14px;height:14px}.pcx.g{background:var(--oks);color:var(--ok)}.pcx.w{background:var(--ambs);color:var(--amb)}
 </style>
 </head>
 <body>
@@ -5069,14 +5073,18 @@ const lookDist = x => x.km < 1 ? Math.max(10, Math.round(x.km * 100) * 10) + ' m
 V['map/look'] = () => ({t:'Look around', tab:'map', up:'map', cls:'fmv',
   h:`<div class="fmw lk" id="fmw"><video id="lkv" playsinline muted></video><canvas class="lkg" id="lkg"></canvas><div class="lkc" id="lkc"></div>
     <div class="lktop"><b id="lkh">Look around</b><small id="lks">Hold the phone up and turn slowly</small></div>
-    <div class="lkstart" id="lkstart"><b>See what is around you</b><p>Hold your phone up to the street. The places Tubudd knows show up in the direction they are, with the distance.</p><button class="btn p" data-a="lookon">${ic('cam')}Turn on camera and compass</button><small>Nothing is recorded or sent. A phone compass can be a few degrees off.</small></div>
+    <div class="lkstart" id="lkstart"><b>See what is around you</b><p>Hold your phone up and turn. Each place stands as a hologram where it really is: buildings from the map’s own outline, food places as a sign with their picture.</p><button class="btn p" data-a="lookon">${ic('cam')}Turn on camera and compass</button><small>Nothing is recorded or sent. A phone compass can be a few degrees off.</small></div>
     <input type="range" id="lkr" min="0" max="359" value="0" hidden aria-label="Turn left and right"></div>`,
   on:() => { const off1 = fillFix($('#fmw')), L = U.look = {st:null, hd:null, last:-99, t:0, dead:false, onO:null};
     return () => { L.dead = true; off1(); if (L.raf) cancelAnimationFrame(L.raf); if (L.st) L.st.getTracks().forEach(t => t.stop()); if (L.onO) { removeEventListener('deviceorientationabsolute', L.onO); removeEventListener('deviceorientation', L.onO); } U.look = null; }; }});
+/* how near a place is, from 1 (at your feet) to 0 (2.5 km away): it sets how large and how low its hologram stands */
+const lookK = x => clamp(1 - Math.log(Math.max(x.km * 1000, 60) / 60) / Math.log(2500 / 60), 0, 1);
 function lookDraw(){ const L = U.look, c = $('#lkc'); if (!L || L.hd == null || !c) return; const h = L.hd, P = lookList(), vis = []; let left = 0, right = 0;
-  P.forEach(x => { const d = ((x.b - h + 540) % 360) - 180; if (Math.abs(d) <= 34) vis.push([d, x]); else if (d < 0) left++; else right++; }); vis.sort((a, b) => a[1].km - b[1].km); L.tg = vis.length ? {x:vis[0][1]} : null; if (L.tg) holoGet(L.tg.x);
-  c.innerHTML = vis.slice(0, 4).map(([d, x], i) => `<button class="lkp${i ? '' : ' near'}" style="left:${Math.min(75, Math.max(25, 50 + d / 34 * 44)).toFixed(1)}%;top:${i ? 15 + (i - 1) * 8.5 : 73}%" data-a="lookpick" data-v="${esc(x.id)}"><b>${esc(x.n.length > 24 ? x.n.slice(0, 23) + '…' : x.n)}</b><small>${x.see ? 'Sight' : esc(x.dish)} · ${lookDist(x)}</small></button>`).join('') + (left ? `<span class="lke l">${ic('back')}${left}</span>` : '') + (right ? `<span class="lke r">${right}${ic('chev')}</span>` : '');
-  $('#lkh').textContent = `${CARD8[Math.round(h / 45) % 8]} · ${Math.round(h)}°`; $('#lks').textContent = vis.length ? `${plural(vis.length, 'place')} this way${here() ? '' : ' · from the map’s start point, location is off'}` : 'Nothing Tubudd knows this way. Turn slowly.'; }
+  P.forEach(x => { const d = ((x.b - h + 540) % 360) - 180; if (Math.abs(d) <= 40) vis.push(x); else if (d < 0) left++; else right++; }); vis.sort((a, b) => a.km - b.km);
+  const V5 = vis.slice(0, 5); L.vis = V5; V5.forEach(x => { if (x.see) holoGet(x); });
+  const sig = V5.map(x => x.id + ((HOLO[x.id] || {}).st || '')).join('|') + '/' + left + '/' + right;
+  if (sig !== L.sig) { L.sig = sig; c.innerHTML = V5.map((x, i) => { const M = HOLO[x.id]; return `<button class="lkp${i ? '' : ' near'}" data-lk="${esc(x.id)}" data-a="lookpick" data-v="${esc(x.id)}" style="display:none"><b>${esc(x.n.length > 22 ? x.n.slice(0, 21) + '…' : x.n)}</b><small>${x.see ? (M && M.st === 'ok' ? plural(M.lv, 'floor') : 'Sight') : esc(x.dish)} · ${lookDist(x)}</small></button>`; }).join('') + (left ? `<span class="lke l">${ic('back')}${left}</span>` : '') + (right ? `<span class="lke r">${right}${ic('chev')}</span>` : ''); }
+  $('#lkh').textContent = `${CARD8[Math.round(h / 45) % 8]} · ${Math.round(h)}°`; $('#lks').textContent = V5.length ? `${plural(V5.length, 'place')} this way${here() ? '' : ' · from the map’s start point, location is off'}` : 'Nothing Tubudd knows this way. Turn slowly.'; }
 /* ---- Hologram: the real outline of the building you face, from OpenStreetMap, raised to its mapped height and drawn in light.
    Nothing is modelled by hand: a place with no outline on the map shows a ring and says so. ---- */
 const HOLO = {};
@@ -5094,26 +5102,48 @@ function holoPick(els, x){ const kx = 111320 * Math.cos(x.la * Math.PI / 180), k
 async function holoGet(x){ if (HOLO[x.id]) return; HOLO[x.id] = {st:'wait'}; const r = x.see ? 90 : 40, q = `[out:json][timeout:10];(way(around:${r},${x.la.toFixed(6)},${x.ln.toFixed(6)})[building];relation(around:${r},${x.la.toFixed(6)},${x.ln.toFixed(6)})[building];);out tags geom 24;`;
   try { const d = await cached('holo2:' + x.id, 30 * 864e5, async () => { let last; for (const u of OVP) { try { const j = await jfetch(u + '?data=' + encodeURIComponent(q), {ms:12000}); if (j && j.elements) return holoPick(j.elements, x) || {none:1}; } catch (er) { last = er; } } throw last || new Error('overpass'); });
     HOLO[x.id] = d && d.pts ? Object.assign({st:'ok'}, d) : {st:'none'}; } catch (er) { HOLO[x.id] = {st:'none', err:1}; setTimeout(() => { if (HOLO[x.id] && HOLO[x.id].err) delete HOLO[x.id]; }, 20000); } }
+/* a picture for the sign that floats over each hologram: the place's photo, its logo, or a photo of that kind of food */
+const lookImg = x => x.ph ? pimg(x.ph) : x.see ? (SPOTIM[x.id] ? WMF(SPOTIM[x.id], 240) : '') : logoOf(x.n) ? WMF(logoOf(x.n), 200) : picSrc(foodPic(x.n, /caf/i.test(x.dish || '')), 240);
+const LIMG = new Map(), limg = src => { if (!src) return null; let i = LIMG.get(src); if (!i) { i = new Image(); i.decoding = 'async'; i.src = src; LIMG.set(src, i); } return i.complete && i.naturalWidth ? i : null; };
+/* three small shapes for places with no building of their own: a bowl, a cup, a pin. Each is a profile turned round its axis */
+const GLYPH = {bowl:[[.34, 0], [.52, .06], [.8, .26], [.98, .5], [1, .58]], cup:[[.5, 0], [.54, .08], [.64, .8], [.66, .92]], pin:[[.03, 0], [.1, .42], [.42, .82], [.56, 1.12], [.46, 1.42], [.2, 1.6], [.02, 1.64]]};
+function holoOne(g, it, t, still, near){ const {x, cx, gy, R} = it, lime = '224,243,84', M = x.see ? HOLO[x.id] : null, b = x.b * Math.PI / 180 + (still ? .5 : t / 5200);
+  const cone = g.createLinearGradient(0, gy + R * .3, 0, gy - R * .2); cone.addColorStop(0, `rgba(${lime},.32)`); cone.addColorStop(1, `rgba(${lime},0)`);
+  g.beginPath(); g.moveTo(cx - R * .12, gy + R * .3); g.lineTo(cx + R * .12, gy + R * .3); g.lineTo(cx + R, gy); g.lineTo(cx - R, gy); g.closePath(); g.fillStyle = cone; g.fill();
+  const pad = (r, a, w, dash) => { g.beginPath(); g.setLineDash(dash || []); g.lineDashOffset = dash ? -t / 40 : 0; g.ellipse(cx, gy, r, r * .36, 0, 0, 7); g.strokeStyle = `rgba(${lime},${a})`; g.lineWidth = w; g.stroke(); g.setLineDash([]); };
+  if (near) { g.shadowColor = `rgba(${lime},.9)`; g.shadowBlur = 10; } pad(R, .85, near ? 2 : 1.4); g.shadowBlur = 0; pad(R * .66, .4, 1, [4, 7]);
+  let top = gy;
+  if (M && M.st === 'ok') { const diag = Math.max(8, ...M.pts.map(p => Math.hypot(p[0], p[1]))) * 2, s = Math.min(R * 1.7 / diag, R * 1.5 / (M.h * .93)), cb = Math.cos(b), sb = Math.sin(b);
+    const pr = (p, z) => [cx + (p[0] * cb - p[1] * sb) * s, gy - ((p[0] * sb + p[1] * cb) * .36 + z * .93) * s], ring = z => { g.beginPath(); M.pts.forEach((p, i) => { const q = pr(p, z); if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath(); };
+    const n = clamp(M.lv, 1, near ? 16 : 8); ring(0); g.fillStyle = `rgba(${lime},.10)`; g.fill();
+    const stp = M.pts.length > 30 ? 2 : 1; g.beginPath(); M.pts.forEach((p, i) => { if (i % stp) return; const a = pr(p, 0), c = pr(p, M.h); g.moveTo(a[0], a[1]); g.lineTo(c[0], c[1]); }); g.strokeStyle = `rgba(${lime},.34)`; g.lineWidth = 1; g.stroke();
+    for (let k = 0; k <= n; k++) { ring(M.h * k / n); g.strokeStyle = `rgba(${lime},${(.3 + .55 * k / n).toFixed(2)})`; g.lineWidth = k === n ? 2 : 1; if (k === n) { g.fillStyle = `rgba(${lime},.2)`; g.fill(); if (near) { g.shadowColor = `rgba(${lime},.9)`; g.shadowBlur = 12; } } g.stroke(); g.shadowBlur = 0; }
+    if (!still) { ring(M.h * ((t / 2400) % 1)); g.strokeStyle = 'rgba(248,255,205,.95)'; g.lineWidth = 2; g.stroke(); }
+    top = Math.min(...M.pts.map(p => pr(p, M.h)[1])); }
+  else { const P = GLYPH[x.see ? 'pin' : /caf/i.test(x.dish || '') ? 'cup' : 'bowl'], u = R * .6, Y = z => gy - z * u * .93;
+    P.forEach(([r, z], i) => { g.beginPath(); g.ellipse(cx, Y(z), Math.max(.5, r * u), Math.max(.2, r * u * .36), 0, 0, 7); g.strokeStyle = `rgba(${lime},${(.4 + .5 * i / P.length).toFixed(2)})`; g.lineWidth = i === P.length - 1 ? 2 : 1; if (i === P.length - 1 && !x.see) { g.fillStyle = `rgba(${lime},.2)`; g.fill(); } g.stroke(); });
+    g.beginPath(); for (let j = 0; j < 8; j++) { const th = b * 2 + j * Math.PI / 4, c = Math.cos(th), s2 = Math.sin(th); P.forEach(([r, z], i) => { const X = cx + r * u * c, Yy = Y(z) - r * u * .36 * s2; if (i) g.lineTo(X, Yy); else g.moveTo(X, Yy); }); } g.strokeStyle = `rgba(${lime},.42)`; g.lineWidth = 1; g.stroke();
+    if (!still) { const zz = P[P.length - 1][1] * ((t / 2000) % 1); let r = P[0][0]; for (let i = 1; i < P.length; i++) if (zz >= P[i - 1][1] && zz <= P[i][1]) r = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * (zz - P[i - 1][1]) / (P[i][1] - P[i - 1][1] || 1); g.beginPath(); g.ellipse(cx, Y(zz), Math.max(.5, r * u), Math.max(.2, r * u * .36), 0, 0, 7); g.strokeStyle = 'rgba(248,255,205,.95)'; g.lineWidth = 2; g.stroke(); }
+    top = Y(P[P.length - 1][1]) - P[P.length - 1][0] * u * .36; }
+  /* the sign: the place's own picture, held in a ring of light above the model */
+  const im = limg(lookImg(x)); if (!im) return; const br = R * (M && M.st === 'ok' ? .3 : .4), by = top - br - 8 + (still ? 0 : Math.sin(t / 900 + cx) * 3), logo = !x.ph && !x.see && !!logoOf(x.n);
+  g.save(); g.beginPath(); g.arc(cx, by, br, 0, 7); g.clip(); g.fillStyle = logo ? '#fff' : '#1b2622'; g.fillRect(cx - br, by - br, br * 2, br * 2);
+  const iw = im.naturalWidth, ih = im.naturalHeight, k = logo ? Math.min(br * 1.5 / iw, br * 1.5 / ih) : Math.max(br * 2 / iw, br * 2 / ih); g.globalAlpha *= .94; g.drawImage(im, cx - iw * k / 2, by - ih * k / 2, iw * k, ih * k);
+  if (!still) { const sy = by - br + ((t / 14) % (br * 2.6)); g.fillStyle = 'rgba(248,255,205,.22)'; g.fillRect(cx - br, sy, br * 2, 5); } g.restore();
+  g.beginPath(); g.arc(cx, by, br, 0, 7); g.strokeStyle = `rgba(${lime},.95)`; g.lineWidth = 2; if (near) { g.shadowColor = `rgba(${lime},.9)`; g.shadowBlur = 10; } g.stroke(); g.shadowBlur = 0;
+  g.beginPath(); g.moveTo(cx, by + br); g.lineTo(cx, top); g.strokeStyle = `rgba(${lime},.5)`; g.lineWidth = 1; g.stroke(); }
+/* every place in view stands where it really is: turn towards it and it slides in, turn away and it slides out */
 function holoDraw(ts){ const L = U.look; if (!L || L.dead) return; L.raf = requestAnimationFrame(holoDraw); const cv = $('#lkg'); if (!cv) return;
   const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); const T = L.tg; if (!T || L.hd == null) return;
-  const M = HOLO[T.x.id] || {st:'wait'}, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, t = still ? 0 : ts, d = ((T.x.b - L.hd + 540) % 360) - 180;
-  L.hx = L.hx == null || L.hid !== T.x.id ? d : L.hx + (d - L.hx) * .18; L.hid = T.x.id;   /* eased, so the model glides instead of jumping with the compass */
-  const cx = W * clamp(.5 + L.hx / 34 * .44, .26, .74), gy = H * .60, R = Math.min(W * .36, 170), lime = '224,243,84';
-  g.lineJoin = 'round'; g.lineCap = 'round'; g.globalAlpha = still ? 1 : .9 + .1 * Math.sin(t / 70) * Math.sin(t / 310);
-  const cone = g.createLinearGradient(0, gy + 44, 0, gy - R * .2); cone.addColorStop(0, `rgba(${lime},.34)`); cone.addColorStop(1, `rgba(${lime},0)`);
-  g.beginPath(); g.moveTo(cx - R * .12, gy + 44); g.lineTo(cx + R * .12, gy + 44); g.lineTo(cx + R, gy); g.lineTo(cx - R, gy); g.closePath(); g.fillStyle = cone; g.fill();
-  const pad = (r, a, w, dash) => { g.beginPath(); g.setLineDash(dash || []); g.lineDashOffset = dash ? -t / 40 : 0; g.ellipse(cx, gy, r, r * .36, 0, 0, 7); g.strokeStyle = `rgba(${lime},${a})`; g.lineWidth = w; g.stroke(); g.setLineDash([]); };
-  g.shadowColor = `rgba(${lime},.9)`; g.shadowBlur = 10; pad(R, .85, 2); g.shadowBlur = 0; pad(R * .66, .4, 1, [4, 7]); pad(R * 1.18, .22, 1);
-  const say = (a, b, y) => { g.shadowColor = 'rgba(0,0,0,.65)'; g.shadowBlur = 6; g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '700 13px system-ui,-apple-system,sans-serif'; g.fillText(a, cx, y - (b ? 16 : 0)); if (b) { g.font = '500 11px system-ui,-apple-system,sans-serif'; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(b, cx, y); } g.shadowBlur = 0; };
-  if (M.st !== 'ok') { const p = still ? 1 : .5 + .5 * Math.sin(t / 350); pad(R * (.3 + .25 * p), .7 * (1 - p * .6), 2); say(M.st === 'wait' ? 'Reading the building outline…' : 'No building outline on the map here', M.st === 'wait' ? '' : 'The hologram needs one from OpenStreetMap', gy - R * .36 - 18); g.globalAlpha = 1; return; }
-  const diag = Math.max(8, ...M.pts.map(p => Math.hypot(p[0], p[1]))) * 2, s = Math.min(R * 1.7 / diag, H * .34 / (M.h * .93)), b = T.x.b * Math.PI / 180 + (still ? .5 : t / 5200), cb = Math.cos(b), sb = Math.sin(b);
-  const pr = (p, z) => [cx + (p[0] * cb - p[1] * sb) * s, gy - ((p[0] * sb + p[1] * cb) * .36 + z * .93) * s], ring = z => { g.beginPath(); M.pts.forEach((p, i) => { const q = pr(p, z); if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath(); };
-  const n = clamp(M.lv, 1, 16); ring(0); g.fillStyle = `rgba(${lime},.10)`; g.fill();
-  const stp = M.pts.length > 30 ? 2 : 1; g.beginPath(); M.pts.forEach((p, i) => { if (i % stp) return; const a = pr(p, 0), c = pr(p, M.h); g.moveTo(a[0], a[1]); g.lineTo(c[0], c[1]); }); g.strokeStyle = `rgba(${lime},.34)`; g.lineWidth = 1; g.stroke();
-  for (let k = 0; k <= n; k++) { ring(M.h * k / n); g.strokeStyle = `rgba(${lime},${(.3 + .55 * k / n).toFixed(2)})`; g.lineWidth = k === n ? 2.2 : 1; if (k === n) { g.shadowColor = `rgba(${lime},.9)`; g.shadowBlur = 12; g.fillStyle = `rgba(${lime},.2)`; g.fill(); } g.stroke(); g.shadowBlur = 0; }
-  if (!still) { ring(M.h * ((t / 2400) % 1)); g.strokeStyle = 'rgba(248,255,205,.95)'; g.lineWidth = 2.4; g.shadowColor = '#F6FFC2'; g.shadowBlur = 16; g.stroke(); g.shadowBlur = 0; }
-  say(`${plural(M.lv, 'floor')} · about ${M.w} m wide`, `Outline: OpenStreetMap${M.est ? ' · height estimated' : ''}`, Math.min(...M.pts.map(p => pr(p, M.h)[1])) - 14); g.globalAlpha = 1; }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); if (L.hd == null || !L.vis) return;
+  const still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), t = still ? 0 : ts;
+  L.eh = L.eh == null ? L.hd : (L.eh + ((((L.hd - L.eh + 540) % 360) - 180) * .22) + 360) % 360;   /* eased, so the models glide instead of jumping with the compass */
+  const items = L.vis.map(x => { const d = ((x.b - L.eh + 540) % 360) - 180, k = lookK(x); const bd = x.see && (HOLO[x.id] || {}).st === 'ok'; return {x, d, k, R:Math.min(W * .27, 124) * (.5 + .5 * k), cx:W * (.5 + d / 34 * .5), gy:H * (.44 + .24 * k), tall:bd ? 1.7 : x.see ? 1.8 : /caf/i.test(x.dish || '') ? 1.4 : 1.2}; });
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  /* two places in the same direction: the farther one stands higher, above the nearer one's sign. No room left: it waits until you turn */
+  const put = []; items.forEach(it => { let guard = 0; for (let i = 0; i < put.length && guard < 6; i++) { const p = put[i]; if (Math.abs(it.cx - p.cx) < (it.R + p.R) * .8 && it.gy > p.gy - (p.R * p.tall + it.R * .36 + 54)) { it.gy = p.gy - (p.R * p.tall + it.R * .36 + 56); i = -1; guard++; } } it.hide = it.gy - it.R * it.tall < 58; if (!it.hide) put.push(it); });
+  items.slice().sort((a, b) => b.x.km - a.x.km).forEach(it => { if (it.hide || it.cx < -it.R || it.cx > W + it.R) return; g.globalAlpha = still ? 1 : .9 + .1 * Math.sin(t / 70 + it.cx) * Math.sin(t / 310); holoOne(g, it, t, still, it.x === L.vis[0]); }); g.globalAlpha = 1;
+  items.forEach(it => { const bt = $(`#lkc [data-lk="${CSS.escape(it.x.id)}"]`); if (!bt) return; const on = !it.hide && it.cx > 30 && it.cx < W - 30; bt.style.display = on ? '' : 'none'; if (on) { bt.style.left = it.cx.toFixed(1) + 'px'; bt.style.top = Math.min(H - 34, it.gy + it.R * .36 + 30).toFixed(1) + 'px'; } }); }
 const lookSet = h => { const L = U.look; if (!L || L.dead) return; L.hd = (h % 360 + 360) % 360; const n = Date.now(); if (Math.abs(L.hd - L.last) < 1.5 || n - L.t < 140) return; L.last = L.hd; L.t = n; lookDraw(); };
 A.lookon = async () => { const L = U.look; if (!L) return; $('#lkstart').hidden = true;
   try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch (er) {}
@@ -5122,7 +5152,7 @@ A.lookon = async () => { const L = U.look; if (!L) return; $('#lkstart').hidden 
   addEventListener('deviceorientationabsolute', L.onO); addEventListener('deviceorientation', L.onO); L.raf = requestAnimationFrame(holoDraw);
   setTimeout(() => { if (L.got || L.dead) return; const r = $('#lkr'); if (!r) return; r.hidden = false; r.oninput = () => { L.last = -99; L.t = 0; lookSet(+r.value); }; lookSet(0); $('#lks').textContent = 'No compass on this device. Drag the slider to turn.'; }, 2500);
   if (!here() && Live.geo.st !== 'wait' && A.geo) A.geo(); };
-A.lookpick = v => { const x = lookList().find(y => y.id === v); if (!x) return; sheet(x.n, `<p class="hint">${ic('pin')}${esc(x.ad || '')}</p><p>${x.see ? esc(x.w || '') : esc(x.dish) + (x.price ? ' · ' + esc(x.price) + ' ₫' : '')}</p><p><span class="lv"><i></i>${walkMin(x.km)} min on foot · about ${fmtKm(x.km * 1.3)}</span></p><div class="row2"><a class="btn p" href="${gdir(x)}" target="_blank" rel="noopener">${ic('route')}Directions</a><button class="btn o" data-a="looksee" data-v="${esc(x.id)}">${ic('map')}On the map</button></div>`); };
+A.lookpick = v => { const x = lookList().find(y => y.id === v); if (!x) return; U.lkid = v; sheet(x.n, placeCard(x)); if (/^osm-/.test(v) && !OSMT[v]) placeTags(x).then(() => { const bd = $('#sheet .shb'); if (U.lkid === v && bd && !$('#sheet').hidden) bd.innerHTML = placeCard(x); }); };
 A.looksee = v => { const x = lookList().find(y => y.id === v); closeSheet(); U.ex = Object.assign(U.ex || {meal:'now'}, {kind:x && x.see ? 'see' : 'food', meal:'now', sel:null, route:null, trip:null}); setTimeout(() => { go('map'); setTimeout(() => A.exsel(v), 800); }, 160); };
 
 /* Build a route: a short walk through the nearest picks, by real streets */
@@ -5282,6 +5312,29 @@ const xpic = (x, w) => { const cafe = /caf/i.test(x.dish || '');
 const creditsBlock = () => { const cm = f => `<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, '_'))}" target="_blank" rel="noopener">${esc(f.replace(/\.[a-z]+$/i, '').slice(0, 60))}</a></li>`, files = Object.values(SPOTIM).concat(Object.values(KINDIM), Object.values(CARE_AT).map(p => p.im).filter(Boolean));
   return `<details class="jset"><summary>Photo and logo credits</summary><p class="hint">Photos from Wikimedia Commons, under the Creative Commons licence named on each file’s page (CC BY, CC BY-SA or CC0). Tap one to see its author.</p><ul>${files.map(cm).join('')}</ul>
     <p class="hint">Logos (${LOGOS.length} brands): each brand’s own mark, as filed on Wikimedia Commons. They stay the property of their owners and only label that brand’s outlet.</p><p class="hint">Stock photos from Unsplash, by ${UPH_BY}.</p></details>`; };
+
+/* a brand's own site in Vietnam, only where the address was read on Wikidata and is the Vietnamese one (24 Dec 2026) */
+const BRANDSITE = [[/\bthe coffee house\b/, 'https://www.thecoffeehouse.com/'], [/\bhighlands coffee\b|^highlands$/, 'https://www.highlandscoffee.com.vn/'], [/\bcong ca ?phe\b/, 'https://congcaphe.com/'], [/\bpharmacity\b/, 'https://www.pharmacity.vn'], [/\bbach hoa xanh\b/, 'https://www.bachhoaxanh.com'], [/\bwin ?mart\b/, 'https://winmart.vn/'], [/\btechcombank\b/, 'https://techcombank.com/'], [/\bbidv\b/, 'https://www.bidv.com.vn/'], [/\bacb\b/, 'https://acb.com.vn/']];
+const brandSite = n => { const k = nkey(n), m = BRANDSITE.find(([re]) => re.test(k)); return m ? m[1] : ''; };
+/* what the live map itself says about one place: hours, phone, site, cuisine, cards. Read when you tap it, kept a week */
+const OSMT = {};
+async function placeTags(x){ const m = /^osm-([NWR])(\d+)$/.exec(x.id); if (!m) return null; if (OSMT[x.id]) return OSMT[x.id]; const q = `[out:json][timeout:8];${{N:'node', W:'way', R:'relation'}[m[1]]}(${m[2]});out tags;`;
+  try { OSMT[x.id] = await cached('ptag:' + x.id, 7 * 864e5, async () => { let last; for (const u of OVP) { try { const j = await jfetch(u + '?data=' + encodeURIComponent(q), {ms:9000}); if (j && j.elements) return (j.elements[0] && j.elements[0].tags) || {}; } catch (er) { last = er; } } throw last || new Error('overpass'); }); } catch (er) { OSMT[x.id] = {}; setTimeout(() => { delete OSMT[x.id]; }, 20000); }
+  return OSMT[x.id]; }
+const okUrl = u => /^https?:\/\/[^\s"'<>]+$/i.test(u || '') ? u : '';
+/* the card a traveller needs: who it is, how far, when it is open, what it costs if Tubudd checked it, and where the menu and the reviews are */
+function placeCard(x){ const T = OSMT[x.id] || {}, M = HOLO[x.id], pm = x.see ? '' : priceMy(x.price), op = x.see ? openNow(x) : null, site = okUrl(T.website || T['contact:website']) || brandSite(x.n), tel = (T.phone || T['contact:phone'] || '').replace(/[^+\d]/g, '');
+  const chip = (i, t, cls) => `<span class="pcx${cls ? ' ' + cls : ''}">${i ? ic(i) : ''}${t}</span>`, C = [];
+  if (x.see) { C.push(chip('clock', op[1], op[0] ? 'g' : 'w'), chip('', `about ${x.d} min inside`)); if (M && M.st === 'ok') C.push(chip('', plural(M.lv, 'floor'))); }
+  else { if (x.rate) C.push(chip('', `★ ${x.rate} on Google Maps`, 'g')); if (x.price) C.push(chip('coin', `${esc(x.price)} ₫${pm ? ' · ' + pm : ''}`));
+    if (T.opening_hours) C.push(chip('clock', esc(T.opening_hours.slice(0, 36)))); if (T.cuisine) C.push(chip('food', esc(T.cuisine.split(';').slice(0, 2).join(', ').replace(/_/g, ' '))));
+    if (T['payment:credit_cards'] === 'yes' || T['payment:visa'] === 'yes' || T['payment:mastercard'] === 'yes') C.push(chip('', 'Cards'));
+    if (/^(wlan|yes)$/.test(T.internet_access || '')) C.push(chip('', 'Wi-Fi')); if (T.air_conditioning === 'yes') C.push(chip('', 'Air-con')); if (/^(yes|only)$/.test(T['diet:vegetarian'] || '')) C.push(chip('', 'Vegetarian')); if (T.takeaway === 'yes') C.push(chip('', 'Takeaway')); }
+  return `<div class="pcd"><span class="pcd-p">${xpic(x, 320)}</span><div><b>${x.see ? 'Sight' : esc(x.dish)}</b><small>${ic('walk')}${walkMin(x.km)} min · ${fmtKm(x.km * 1.3)}</small><small>${ic('pin')}${esc(x.ad || 'On the map near you')}</small></div></div>
+    ${x.see && x.w ? `<p>${esc(x.w)}</p>` : ''}${C.length ? `<div class="pcxs">${C.join('')}</div>` : ''}
+    <div class="row2"><a class="btn p" href="${gdir(x)}" target="_blank" rel="noopener">${ic('route')}Directions</a><a class="btn o" href="${gmaps(x, x.n)}" target="_blank" rel="noopener">${ic('chat')}Reviews</a></div>
+    <div class="row2">${site ? `<a class="btn o" href="${esc(site)}" target="_blank" rel="noopener">${ic('list')}${x.see ? 'Website' : 'Menu and site'}</a>` : tel ? `<a class="btn o" href="tel:${esc(tel)}">${ic('phone')}Call</a>` : ''}<button class="btn o" data-a="looksee" data-v="${esc(x.id)}">${ic('map')}On the map</button></div>
+    <p class="hint">${x.rate ? 'Rating and price checked by Tubudd, 8 Dec 2026.' : x.see ? '' : 'Live from OpenStreetMap. Tubudd has not tried it: reviews, photos and prices open in Google Maps.'}</p>`; }
 
 /* ================= Live chat relay =================
    This prototype has no server of its own, so the chat between a guest and the Tubudd desk travels through public MQTT brokers.
