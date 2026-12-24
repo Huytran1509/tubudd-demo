@@ -5438,7 +5438,7 @@ A.scoutgo = () => { const K = SC(), ok = K.items.filter(i => i.st === 'ok' && i.
   const seen = new Set(), stops = [];
   for (const it of mine) { const m = it.m; if (m.kind === 'spot') { const s = DS.find(d => d.k === m.ref.k); if (s && !seen.has(s.k)) { seen.add(s.k); stops.push(spotStop(s)); } }
     else { const e = m.ref; if (!seen.has(e[0])) { seen.add(e[0]); stops.push({id:e[0], kind:'eat', n:e[3], dish:e[2], ad:e[4], la:e[5], ln:e[6], d:40, price:e[8], ph:e[9]}); } } }
-  if (!stops.length) return; const o0 = here() || (S.trip.stay && S.trip.stay.la ? S.trip.stay : CITY.meet || CITY.start);
+  if (!stops.length) return; let o0 = here() || (S.trip.stay && S.trip.stay.la ? S.trip.stay : CITY.meet || CITY.start); if (km(o0, stops[0]) > 60) o0 = CITY.meet || CITY.start;   /* your hotel is in the other city: start at this city's meeting point */
   S.plan = {day:K.day || dstr(addD(today(), 1)), start:'09:00', from:{n:o0.n || 'Where you start', la:o0.la, ln:o0.ln}, stops:stops.slice(0, 8), done:[], legs:null, sig:''}; save();
   const names = stops.slice(0, 5).map(s => s.n); hiPush(`My day plan · ${dlab(dpar(S.plan.day))} · ${CITY.n}: ${names.join(', ')}${stops.length > 5 ? ` and ${stops.length - 5} more` : ''}`);
   toast(left ? `Built from ${mine.length} of ${ok.length}: ${left} ${left === 1 ? 'place is' : 'places are'} in the other city.` : 'Your day is built and sent to the team.', 4200);
