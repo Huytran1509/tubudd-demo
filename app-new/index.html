@@ -945,6 +945,7 @@ details.note[open] summary span{display:block}
 .pcd{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}.pcd-p{display:block;width:76px;height:76px;border-radius:20px;overflow:hidden}.pcd-p>img,.pcd-p>.plg{width:100%;height:100%;border-radius:0;object-fit:cover;display:grid}
 .pcd b{display:block;font:800 17px/1.2 var(--d)}.pcd small{display:flex;align-items:center;gap:6px;font:500 13px/1.35 var(--f);color:var(--mut)}.pcd small .ic{width:14px;height:14px;flex:none}
 .pcxs{display:flex;flex-wrap:wrap;gap:6px}.pcx{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;border-radius:999px;background:var(--soft,#F5F7F5);font:600 12.5px/1 var(--f);color:var(--ink)}.pcx .ic{width:14px;height:14px}.pcx.g{background:var(--oks);color:var(--ok)}.pcx.w{background:var(--ambs);color:var(--amb)}
+.lkre{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;z-index:5}
 </style>
 </head>
 <body>
@@ -5076,7 +5077,7 @@ V['map/look'] = () => ({t:'Look around', tab:'map', up:'map', cls:'fmv',
   h:`<div class="fmw lk" id="fmw"><video id="lkv" playsinline muted></video><canvas class="lkg" id="lkg"></canvas><div class="lkc" id="lkc"></div>
     <div class="lktop"><b id="lkh">Look around</b><small id="lks">Hold the phone up and turn slowly</small></div>
     <div class="lkstart" id="lkstart"><b>See what is around you</b><p>Hold your phone up and turn. Each place stands as a little 3D model where it really is: real buildings from the map’s own outline, food places as a small shophouse with their picture.</p><button class="btn p" data-a="lookon">${ic('cam')}Turn on camera and compass</button><small>Nothing is recorded or sent. A phone compass can be a few degrees off.</small></div>
-    <input type="range" id="lkr" min="0" max="359" value="0" hidden aria-label="Turn left and right"></div>`,
+    <button class="btn p lkre" id="lkre" data-a="lookcam" hidden>${ic('cam')}Turn the camera on</button><input type="range" id="lkr" min="0" max="359" value="0" hidden aria-label="Turn left and right"></div>`,
   on:() => { const off1 = fillFix($('#fmw')), L = U.look = {st:null, hd:null, last:-99, t:0, dead:false, onO:null};
     return () => { L.dead = true; off1(); if (L.raf) cancelAnimationFrame(L.raf); if (L.st) L.st.getTracks().forEach(t => t.stop()); if (L.onO) { removeEventListener('deviceorientationabsolute', L.onO); removeEventListener('deviceorientation', L.onO); } U.look = null; }; }});
 /* how near a place is, from 1 (at your feet) to 0 (2.5 km away): it sets how large and how low its hologram stands */
@@ -5161,13 +5162,21 @@ function holoDraw(ts){ const L = U.look; if (!L || L.dead) return; L.raf = reque
   items.slice().sort((a, b) => b.x.km - a.x.km).forEach(it => { if (it.hide || it.cx < -it.R || it.cx > W + it.R) return; holoOne(g, it, t, still, it.x === L.vis[0]); });
   items.forEach(it => { const bt = $(`#lkc [data-lk="${CSS.escape(it.x.id)}"]`); if (!bt) return; const on = !it.hide && it.cx > 30 && it.cx < W - 30; bt.style.display = on ? '' : 'none'; if (on) { bt.style.left = clamp(it.cx, 78, W - 78).toFixed(1) + 'px'; bt.style.top = Math.min(H - 34, it.gy + it.R * .36 + 30).toFixed(1) + 'px'; } }); }
 const lookSet = h => { const L = U.look; if (!L || L.dead) return; L.hd = (h % 360 + 360) % 360; const n = Date.now(); if (Math.abs(L.hd - L.last) < 1.5 || n - L.t < 140) return; L.last = L.hd; L.t = n; lookDraw(); };
-A.lookon = async () => { const L = U.look; if (!L) return; $('#lkstart').hidden = true;
-  try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch (er) {}
-  try { L.st = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:'environment'}}}); if (L.dead) { L.st.getTracks().forEach(t => t.stop()); return; } const v = $('#lkv'); v.srcObject = L.st; await v.play(); } catch (er) { const w = $('#fmw'); if (w) w.classList.add('nocam'); toast('No camera here. The compass view still works.'); }
-  if (L.dead) return; L.onO = ev => { const h = ev.webkitCompassHeading != null ? ev.webkitCompassHeading : ev.absolute && ev.alpha != null ? 360 - ev.alpha : null; if (h == null) return; L.got = 1; lookSet(h); };
+/* iPhone shows one permission box per tap, so the camera and the compass are both asked for in the same tap, side by side */
+function lookCam(L){ if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject(new Error('unsupported'));
+  return navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:'environment'}}}).then(async st => { if (L.dead) { st.getTracks().forEach(t => t.stop()); return; }
+    L.st = st; const v = $('#lkv'); v.srcObject = st; try { await v.play(); } catch (er) {} const w = $('#fmw'); if (w) w.classList.remove('nocam'); const rb = $('#lkre'); if (rb) rb.hidden = true; }); }
+const lookCamFail = er => { const w = $('#fmw'); if (w) w.classList.add('nocam'); const rb = $('#lkre'); if (rb) rb.hidden = false;
+  toast(er && (er.name === 'NotAllowedError' || er.name === 'SecurityError') ? 'The camera was not allowed. In Safari tap “aA” by the address bar, Website Settings, Camera: Allow. Then tap “Turn the camera on”.' : 'No camera here. The 3D view works on the plain background.', 5500); };
+A.lookon = () => { const L = U.look; if (!L) return; $('#lkstart').hidden = true;
+  const camP = lookCam(L);   /* started first, inside the tap */
+  try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().catch(() => {}); } catch (er) {}
+  camP.catch(lookCamFail);
+  L.onO = ev => { const h = ev.webkitCompassHeading != null ? ev.webkitCompassHeading : ev.absolute && ev.alpha != null ? 360 - ev.alpha : null; if (h == null) return; L.got = 1; lookSet(h); };
   addEventListener('deviceorientationabsolute', L.onO); addEventListener('deviceorientation', L.onO); L.raf = requestAnimationFrame(holoDraw);
   setTimeout(() => { if (L.got || L.dead) return; const r = $('#lkr'); if (!r) return; r.hidden = false; r.oninput = () => { L.last = -99; L.t = 0; lookSet(+r.value); }; lookSet(0); $('#lks').textContent = 'No compass on this device. Drag the slider to turn.'; }, 2500);
   if (!here() && Live.geo.st !== 'wait' && A.geo) A.geo(); };
+A.lookcam = () => { const L = U.look; if (!L) return; lookCam(L).catch(lookCamFail); };
 A.lookpick = v => { const x = lookList().find(y => y.id === v); if (!x) return; U.lkid = v; sheet(x.n, placeCard(x)); if (/^osm-/.test(v) && !OSMT[v]) placeTags(x).then(() => { const bd = $('#sheet .shb'); if (U.lkid === v && bd && !$('#sheet').hidden) bd.innerHTML = placeCard(x); }); };
 A.looksee = v => { const x = lookList().find(y => y.id === v); closeSheet(); U.ex = Object.assign(U.ex || {meal:'now'}, {kind:x && x.see ? 'see' : 'food', meal:'now', sel:null, route:null, trip:null}); setTimeout(() => { go('map'); setTimeout(() => A.exsel(v), 800); }, 160); };
 
@@ -5290,7 +5299,8 @@ const nkey = n => fold(String(n || '')).toLowerCase().replace(/['’]/g, '').rep
 const logoOf = n => { const k = nkey(n), m = k ? LOGOS.find(([re]) => re.test(k)) : null; return m ? m[1] : ''; };
 const initials = n => { const w = String(n || '').replace(/['’]s?\b/g, '').replace(/[^\p{L}\p{N} ]+/gu, ' ').trim().split(/\s+/).filter(x => x && !/^(the|quán|quan|nhà|nha|hàng|hang|tiệm|tiem|cafe|café|coffee|cà|phê)$/i.test(x)); const a = w.length ? w : String(n || '?').trim().split(/\s+/); return ((a[0] || '?')[0] + (a[1] ? a[1][0] : '')).toUpperCase(); };
 const pthumb = (n, kind, cls) => { const f = logoOf(n); return `<span class="plg ${f ? 'has' : 'mono'} k-${kind || 'food'}${cls ? ' ' + cls : ''}"><i>${esc(initials(n))}</i>${f ? `<img src="${WMF(f, 200)}" alt="${esc(n)} logo" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has');this.parentNode.classList.add('mono');this.remove()">` : ''}</span>`; };
-const careAv = (k, cls) => { const P = CARE_AT[k]; return P.im ? `<span class="plg has pic${cls ? ' ' + cls : ''}"><i>${esc(initials(P.n))}</i><img src="${WMF(P.im, 480)}" alt="${esc(P.n)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has','pic');this.parentNode.classList.add('mono','k-care');this.remove()"></span>` : pthumb(P.n, 'care', cls); };
+const CARESTOCK = {fvc:'hall', hfh:'hosp', elite:'den', plat:'chair', vp:'den'};   /* a stock photo of that kind of place, never passed off as the clinic itself */
+const careAv = (k, cls) => { const P = CARE_AT[k]; if (!P.im && CARESTOCK[k]) return `<span class="plg has pic${cls ? ' ' + cls : ''}"><i>${esc(initials(P.n))}</i><img src="${uph(CARESTOCK[k], 480, 480)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has','pic');this.parentNode.classList.add('mono','k-care');this.remove()"></span>`; return P.im ? `<span class="plg has pic${cls ? ' ' + cls : ''}"><i>${esc(initials(P.n))}</i><img src="${WMF(P.im, 480)}" alt="${esc(P.n)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has','pic');this.parentNode.classList.add('mono','k-care');this.remove()"></span>` : pthumb(P.n, 'care', cls); };
 const cityBar = () => { const w = Live.wx; return `<button class="cxb" data-a="go" data-v="city"><img src="${CITYIMG[CITY.k]}" alt=""><span><small>Your city</small><b>${esc(CITY.n)}${w && w.ok ? ` · ${Math.round(w.current.temperature_2m)}°` : ''}</b></span>${ic('chev', 'ch')}</button>`; };
 const cxDay = d => d.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
 const cxCard = (a, v, pic, t, s, tag) => `<button class="cxc" data-a="${a}" data-v="${esc(v)}"><span class="cxp">${pic}${tag ? `<em>${tag}</em>` : ''}</span><b>${esc(t)}</b><small>${s}</small></button>`;
@@ -5313,7 +5323,7 @@ A.cxsee = v => { U.ex = {kind:'see', meal:'now', sel:null}; go('map/see'); setTi
 A.cxeat = v => { U.ex = {kind:'food', meal:'now', sel:null}; go('map/food'); setTimeout(() => { if ((NOW.p || '').startsWith('map')) A.exsel(v); }, 700); };
 /* one clinic or hospital: its picture, where it is, and every price the app holds for it */
 A.careplace = k => { const P = CARE_AT[k]; if (!P) return; const rows = CARE.map((r, i) => [r, i]).filter(([r]) => r[1] === k);
-  sheet(P.n, `<div class="cpl">${careAv(k, 'big')}${P.im ? '<small>Photo: Wikimedia Commons</small>' : ''}</div><p class="hint">${ic('pin')}${esc(P.ad)}</p>
+  sheet(P.n, `<div class="cpl">${careAv(k, 'big')}${P.im ? '<small>Photo: Wikimedia Commons</small>' : CARESTOCK[k] ? '<small>Stock photo</small>' : ''}</div><p class="hint">${ic('pin')}${esc(P.ad)}</p>
     ${rows.length ? `<div class="pkl">${rows.map(([r, i]) => `<button class="pkr" data-a="careopen" data-v="${i}">${phimg(carePh(r), 168, 168, 'tint t-' + carePh(r))}<span><small>${r[0] === 'implant' ? 'Dental implants' : 'Health check'}</small><b>${esc(r[2])}</b></span><strong>${carePrice(r)}</strong></button>`).join('')}</div>` : ''}
     <button class="btn p big" data-a="hbook" data-v="${rows.length ? rows[0][1] : -1}">${ic('hand')}Go with a Health Buddy</button>
     <div class="row2">${P.la ? `<a class="btn o" href="${gmaps(P, P.n)}" target="_blank" rel="noopener">${ic('map')}Map</a>` : ''}<a class="btn o" href="${P.src}" target="_blank" rel="noopener">${ic('ext')}Website</a></div>`); };
