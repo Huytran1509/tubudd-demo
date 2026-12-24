@@ -4967,9 +4967,9 @@ const RL = (() => {
     /* the desk's own key is made on the desk and locked with a passcode only the desk team knows */
     deskMake:async pass => { const k = await C.generateKey(EC, true, ['deriveKey']), salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), n = 310000;
       const wk = await C.deriveKey({name:'PBKDF2', salt, iterations:n, hash:'SHA-256'}, await C.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']), {name:'AES-GCM', length:256}, false, ['encrypt']);
-      return {v:1, p:b64(await C.exportKey('raw', k.publicKey)), w:{s:b64(salt), i:b64(iv), n, c:b64(await C.encrypt({name:'AES-GCM', iv}, wk, await C.exportKey('pkcs8', k.privateKey)))}}; },
+      return {v:1, p:b64(await C.exportKey('raw', k.publicKey)), w:{s:b64(salt), i:b64(iv), n, c:b64(await C.encrypt({name:'AES-GCM', iv}, wk, enc.encode(JSON.stringify(await C.exportKey('jwk', k.privateKey)))))}}; },
     deskOpen:async (rec, pass) => { try { const w = rec.w, wk = await C.deriveKey({name:'PBKDF2', salt:ub64(w.s), iterations:w.n, hash:'SHA-256'}, await C.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']), {name:'AES-GCM', length:256}, false, ['decrypt']);
-      return await C.importKey('pkcs8', await C.decrypt({name:'AES-GCM', iv:ub64(w.i)}, wk, ub64(w.c)), EC, false, ['deriveKey']); } catch (e) { return null; } },
+      return await C.importKey('jwk', JSON.parse(dec.decode(await C.decrypt({name:'AES-GCM', iv:ub64(w.i)}, wk, ub64(w.c)))), EC, false, ['deriveKey']); } catch (e) { return null; } },
     recOk:r => !!(r && r.v === 1 && typeof r.p === 'string' && r.p.length > 80 && r.p.length < 100 && r.w && r.w.s && r.w.i && r.w.c && r.w.n >= 100000 && r.w.n <= 2000000)};
 })();
 
